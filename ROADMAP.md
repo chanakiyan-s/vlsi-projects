@@ -11,7 +11,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] apb-slave-timer-gpio
 - [x] i2c-master
 - [x] set-associative-cache-controller
-- [ ] round-robin-arbiter-sva
+- [~] round-robin-arbiter-sva (started 2026-12-29 20:44 IST)
 - [ ] aes128-crypto-core
 - [ ] cordic-sin-cos
 - [ ] pipelined-fir-filter
