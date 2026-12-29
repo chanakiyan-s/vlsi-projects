@@ -35,6 +35,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 29 | [Gigabit Ethernet MAC with CRC-32 and flow control](ethernet-mac-crc32) | Networking, clock-domain crossing, CRC | 1,495,856 checks in 7 runs, 1,488,095 frames/s measured, 485 frames accepted by Wireshark, CRC proved for all inputs, 37 injected bugs caught |
 | 30 | [Radix-2 FFT processor, two architectures](radix2-fft-processor) | DSP, fixed-point, architecture trade-offs, formal | 1,352,118 checks over 34 runs, 4 to 1024 points, 694,176 words matched with a Python model and numpy, streaming and one-butterfly versions bit-exact, 32 injected bugs caught |
 | 31 | [AHB-Lite to APB4 bridge](ahb-lite-to-apb-bridge) | SoC bus, protocol conversion, formal | 23,211,131 checks over 10 configurations, every output predicted on every clock, bus rules and data path formally proved, matched with cocotbext-ahb and cocotbext-apb, 38 injected bugs caught |
+| 32 | [Soft-decision Viterbi decoder](viterbi-decoder) | Error correction, wireless (802.11) | 1,240,902 checks over 11 runs, IEEE example bits, 600 frames matched with scikit-commpy, measured bit error rate on the theory curve, 35 injected bugs caught |
 
 ## Run a project
 

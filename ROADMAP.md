@@ -30,7 +30,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] cocotb-verification-suite
 - [x] vga-controller-pattern-generator
 - [x] ethernet-mac-crc32
-- [~] viterbi-decoder (started 2026-12-30 03:05 IST)
+- [x] viterbi-decoder
 - [x] hamming-secded-ecc-memory
 - [x] radix2-fft-processor
 - [x] ahb-lite-to-apb-bridge
