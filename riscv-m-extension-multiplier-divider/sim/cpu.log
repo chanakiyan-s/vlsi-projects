@@ -1,0 +1,33 @@
+Every operand pair, 8-bit unit with the 4-bit word instructions
+XLEN= 8 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 :     851968 results compared, 0 wrong, 10.43 clocks per operation
+XLEN= 8 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 :     851968 results compared, 0 wrong, 6.97 clocks per operation
+XLEN= 8 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 :     851968 results compared, 0 wrong, 11.03 clocks per operation
+XLEN= 8 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 :     851968 results compared, 0 wrong, 7.36 clocks per operation
+XLEN= 8 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 :     851968 results compared, 0 wrong, 8.65 clocks per operation
+XLEN= 8 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 :     851968 results compared, 0 wrong, 6.75 clocks per operation
+XLEN= 8 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 :     851968 results compared, 0 wrong, 9.28 clocks per operation
+XLEN= 8 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 :     851968 results compared, 0 wrong, 5.82 clocks per operation
+XLEN= 8 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 :     851968 results compared, 0 wrong, 9.87 clocks per operation
+XLEN= 8 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 :     851968 results compared, 0 wrong, 6.21 clocks per operation
+XLEN= 8 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 :     851968 results compared, 0 wrong, 7.49 clocks per operation
+XLEN= 8 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 :     851968 results compared, 0 wrong, 5.60 clocks per operation
+XLEN= 8 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 :     851968 results compared, 0 wrong, 7.35 clocks per operation
+XLEN= 8 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 :     851968 results compared, 0 wrong, 3.89 clocks per operation
+XLEN= 8 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 :     851968 results compared, 0 wrong, 7.95 clocks per operation
+XLEN= 8 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 :     851968 results compared, 0 wrong, 4.28 clocks per operation
+XLEN= 8 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 :     851968 results compared, 0 wrong, 5.57 clocks per operation
+XLEN= 8 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 :     851968 results compared, 0 wrong, 3.67 clocks per operation
+Random operands
+XLEN=32 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 :    2000000 results compared, 0 wrong, 31.88 clocks per operation
+XLEN=32 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 :    2000000 results compared, 0 wrong, 11.46 clocks per operation
+XLEN=32 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 :    2000000 results compared, 0 wrong, 11.76 clocks per operation
+XLEN=32 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 :    2000000 results compared, 0 wrong, 3.31 clocks per operation
+XLEN=32 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 :    2000000 results compared, 0 wrong, 17.48 clocks per operation
+XLEN=32 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 :    2000000 results compared, 0 wrong, 25.02 clocks per operation
+XLEN=64 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 :    2000000 results compared, 0 wrong, 62.06 clocks per operation
+XLEN=64 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 :    2000000 results compared, 0 wrong, 22.04 clocks per operation
+XLEN=64 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 :    2000000 results compared, 0 wrong, 22.32 clocks per operation
+XLEN=64 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 :    2000000 results compared, 0 wrong, 4.89 clocks per operation
+XLEN=64 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 :    2000000 results compared, 0 wrong, 32.81 clocks per operation
+XLEN=64 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 :    2000000 results compared, 0 wrong, 47.56 clocks per operation
+ALL EQUAL

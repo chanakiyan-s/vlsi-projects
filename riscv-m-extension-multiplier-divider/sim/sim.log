@@ -1,0 +1,147 @@
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 FUSE=1 :  139368 operations  1358228 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 FUSE=0 :    8159 operations   116392 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=1 :  139553 operations  1205484 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=0 :    8391 operations   107166 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 FUSE=1 :  139241 operations  1432076 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 FUSE=0 :    8066 operations   121290 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 FUSE=1 :  139542 operations  1250996 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 FUSE=0 :    8312 operations   110162 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=1 :  139429 operations  1284248 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=0 :    8269 operations   111744 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 FUSE=1 :  139637 operations  1187044 checks 0 errors
+XLEN= 4 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 FUSE=0 :    8424 operations   105904 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 FUSE=1 :  139462 operations  1294750 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 FUSE=0 :    8289 operations   111020 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=1 :  139783 operations  1142110 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=0 :    8539 operations   101856 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 FUSE=1 :  139378 operations  1368606 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 FUSE=0 :    8161 operations   115666 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=1 :  139748 operations  1187878 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=0 :    8516 operations   104810 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 FUSE=1 :  139620 operations  1221076 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 FUSE=0 :    8412 operations   106290 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=1 :  139841 operations  1123792 checks 0 errors
+XLEN= 4 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=0 :    8629 operations   100532 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 FUSE=1 :  140178 operations  1105198 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 FUSE=0 :    9025 operations    95436 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 FUSE=1 :  140733 operations   953330 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 FUSE=0 :    9593 operations    87108 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=1 :  139936 operations  1178842 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=0 :    8835 operations    99970 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 FUSE=1 :  140593 operations   998668 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 FUSE=0 :    9393 operations    89658 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 FUSE=1 :  140394 operations  1031660 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 FUSE=0 :    9190 operations    90998 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=1 :  140803 operations   934988 checks 0 errors
+XLEN= 4 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=0 :    9581 operations    85780 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 FUSE=1 :   35769 operations   669088 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 FUSE=0 :    2879 operations    51526 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=1 :   36106 operations   545302 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=0 :    3201 operations    49448 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 FUSE=1 :   35696 operations   702160 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 FUSE=0 :    2831 operations    52352 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 FUSE=1 :   36011 operations   567366 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 FUSE=0 :    3127 operations    50024 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=1 :   35939 operations   602956 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=0 :    3033 operations    49970 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 FUSE=1 :   36111 operations   532118 checks 0 errors
+XLEN= 6 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 FUSE=0 :    3237 operations    48846 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 FUSE=1 :   35927 operations   602300 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 FUSE=0 :    3049 operations    49890 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=1 :   36387 operations   478770 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=0 :    3427 operations    48146 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 FUSE=1 :   35870 operations   635246 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 FUSE=0 :    2982 operations    50462 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=1 :   36296 operations   500774 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=0 :    3403 operations    48610 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 FUSE=1 :   36135 operations   536424 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 FUSE=0 :    3244 operations    48478 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=1 :   36444 operations   465758 checks 0 errors
+XLEN= 6 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=0 :    3509 operations    47664 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 FUSE=1 :   36562 operations   469812 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 FUSE=0 :    3628 operations    47572 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 FUSE=1 :   37451 operations   347758 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 FUSE=0 :    4458 operations    46886 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=1 :   36434 operations   502656 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=0 :    3536 operations    48088 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 FUSE=1 :   37265 operations   369202 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 FUSE=0 :    4269 operations    47174 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 FUSE=1 :   37001 operations   404480 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 FUSE=0 :    4013 operations    46464 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=1 :   37543 operations   334476 checks 0 errors
+XLEN= 6 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=0 :    4659 operations    46650 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 FUSE=1 :    5076 operations   234639 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 FUSE=0 :    5032 operations   242889 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=1 :    6028 operations   206153 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=0 :    5840 operations   214239 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 FUSE=1 :    5129 operations   236487 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 FUSE=0 :    4985 operations   244239 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 FUSE=1 :    5996 operations   207347 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 FUSE=0 :    5865 operations   215543 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=1 :    5498 operations   210341 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=0 :    5299 operations   219659 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 FUSE=1 :    6226 operations   196583 checks 0 errors
+XLEN=32 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 FUSE=0 :    6015 operations   205957 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 FUSE=1 :    5508 operations   213797 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 FUSE=0 :    5374 operations   219005 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=1 :    7086 operations   187099 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=0 :    6781 operations   191963 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 FUSE=1 :    5563 operations   215471 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 FUSE=0 :    5423 operations   220459 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=1 :    6941 operations   188243 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=0 :    6711 operations   193367 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 FUSE=1 :    6140 operations   189803 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 FUSE=0 :    5947 operations   196451 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=1 :    7343 operations   177509 checks 0 errors
+XLEN=32 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=0 :    7056 operations   184081 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 FUSE=1 :    7076 operations   196015 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 FUSE=0 :    6807 operations   196901 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 FUSE=1 :   12025 operations   179583 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 FUSE=0 :   11492 operations   179695 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=1 :    7012 operations   197309 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=0 :    6842 operations   198369 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 FUSE=1 :   11682 operations   180295 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 FUSE=0 :   11185 operations   180181 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 FUSE=1 :    8658 operations   174813 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 FUSE=0 :    8202 operations   177245 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=1 :   13838 operations   174231 checks 0 errors
+XLEN=32 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=0 :   12949 operations   175099 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 FUSE=1 :    6591 operations   566007 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 FUSE=0 :    6482 operations   595639 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=1 :    7331 operations   444043 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=0 :    7179 operations   473495 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 FUSE=1 :    6513 operations   569401 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 FUSE=0 :    6513 operations   598601 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 FUSE=1 :    7122 operations   446429 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 FUSE=0 :    7131 operations   476149 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=1 :    6721 operations   468335 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=0 :    6646 operations   504689 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 FUSE=1 :    7312 operations   407581 checks 0 errors
+XLEN=64 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 FUSE=0 :    7202 operations   444227 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 FUSE=1 :    6742 operations   478987 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 FUSE=0 :    6718 operations   498173 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=1 :    7875 operations   358071 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=0 :    7742 operations   377041 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 FUSE=1 :    6757 operations   482685 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 FUSE=0 :    6660 operations   501053 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=1 :    7794 operations   360767 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=0 :    7748 operations   379577 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 FUSE=1 :    7070 operations   381393 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 FUSE=0 :    6977 operations   407523 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=1 :    8113 operations   321871 checks 0 errors
+XLEN=64 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=0 :    7892 operations   347837 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 FUSE=1 :    8112 operations   400635 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 FUSE=0 :    8117 operations   404189 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 FUSE=1 :   12810 operations   290939 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 FUSE=0 :   12849 operations   294229 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=1 :    8161 operations   404205 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=0 :    8100 operations   406661 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 FUSE=1 :   12643 operations   292725 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 FUSE=0 :   12661 operations   296295 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 FUSE=1 :    9045 operations   304735 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 FUSE=0 :    8890 operations   314953 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=1 :   14656 operations   259159 checks 0 errors
+XLEN=64 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=0 :   14340 operations   268995 checks 0 errors
+----------------------------------------------------------------
+144 configurations, 3952300 operations, 55314006 checks, 0 errors
+TEST PASSED

@@ -1,0 +1,19 @@
+Random programs: 13 words of end state each
+MUL_ARCH=0 DIV_ARCH=0 SKIP=0 FUSE=0 : 100 of 100 programs correct, 60872 instructions
+MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=1 : 100 of 100 programs correct, 60872 instructions
+MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=1 : 100 of 100 programs correct, 60872 instructions
+MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=1 : 100 of 100 programs correct, 60872 instructions
+MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=1 : 100 of 100 programs correct, 60872 instructions
+MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=0 : 100 of 100 programs correct, 60872 instructions
+
+C programs, clocks (results compared with the emulator)
+                                              matmul   to_text       gcd   fir_q31    result
+RV32I, software from libgcc                    96708     54932     16309    174070   correct
+RV32IM, MUL=0 DIV=0 SKIP=0 FUSE=0              22573     11233     11344     21216   correct
+RV32IM, MUL=0 DIV=0 SKIP=0 FUSE=1              22573      6439     11344     12768   correct
+RV32IM, MUL=1 DIV=0 SKIP=0 FUSE=1              14893      6439     11119      8928   correct
+RV32IM, MUL=1 DIV=0 SKIP=1 FUSE=1              14893      3786      3699      8928   correct
+RV32IM, MUL=1 DIV=2 SKIP=1 FUSE=1              14893      2961      3421      8928   correct
+RV32IM, MUL=2 DIV=2 SKIP=1 FUSE=0               6189      4277      3166      4832   correct
+RV32IM, MUL=2 DIV=2 SKIP=1 FUSE=1               6189      2961      3166      4576   correct
+CORE TEST PASSED

@@ -1,0 +1,11 @@
+RV32: 1015808 results recorded from the emulator
+XLEN=32 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 :    1015808 results compared, 0 wrong, 29.95 clocks per operation
+XLEN=32 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 :    1015808 results compared, 0 wrong, 11.98 clocks per operation
+XLEN=32 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 :    1015808 results compared, 0 wrong, 12.26 clocks per operation
+XLEN=32 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 :    1015808 results compared, 0 wrong, 4.31 clocks per operation
+RV64: 1011712 results recorded from the emulator
+XLEN=64 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 :    1011712 results compared, 0 wrong, 55.82 clocks per operation
+XLEN=64 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 :    1011712 results compared, 0 wrong, 15.39 clocks per operation
+XLEN=64 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 :    1011712 results compared, 0 wrong, 15.74 clocks per operation
+XLEN=64 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 :    1011712 results compared, 0 wrong, 5.52 clocks per operation
+ALL EQUAL
