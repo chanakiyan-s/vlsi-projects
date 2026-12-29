@@ -29,6 +29,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 23 | [AXI Stream DMA engine](axi-stream-dma-engine) | SoC bus, data movement, formal | 38,135,586 checks over 8 configurations, 2,400 transfers matched with cocotbext-axi, buffer safety formally proved, 34 injected bugs caught |
 | 24 | [UVM-style FIFO verification](uvm-style-fifo-verification) | Verification methodology, UVM concepts, functional coverage | 74,040,250 checks in 810 runs over 6 configurations, own mini-UVM class library, scoreboard, cycle-accurate model and SVA compared, 100% functional and RTL code coverage, 26 injected bugs caught |
 | 25 | [cocotb verification suite: IPv4 packet filter](cocotb-verification-suite) | Python verification (cocotb), AXI4-Stream, networking | 1,956,210 checks over 7 configurations, 10,799 packets matched with tcpdump, reusable drivers, register model and coverage, 40 injected bugs caught |
+| 26 | [SHA-256 and SHA-224 hash engine](sha256-core) | Cryptography hardware, critical-path optimisation | 50,867,161 checks over 12 configurations, 79,400 digests matched with hashlib, exact clock counts, carry-save and unrolling compared, 28 injected bugs caught |
 
 ## Run a project
 
