@@ -60,6 +60,8 @@ BUGS = [
     (C, "&& w_strb[1] && w_data[8]", "&& w_data[8]", "counter clear ignores its byte strobe"),
     (C, "wire commit = aw_full && w_full && (!s_axil_bvalid || s_axil_bready);", "wire commit = aw_full;",
         "write does not wait for its data"),
+    (C, "wire commit = aw_full && w_full && (!s_axil_bvalid || s_axil_bready);", "wire commit = aw_full && w_full;",
+        "write response overwritten while waiting"),
     (C, "writable ? OKAY : SLVERR", "OKAY", "no error for a bad write address"),
     (C, "wr_rule && aw_word[1:0] != 2'd3", "wr_rule", "write to a hit counter reports OKAY"),
     (C, "32'hC3FFFFFF", "32'hFFFFFFFF", "reserved bits can be written"),

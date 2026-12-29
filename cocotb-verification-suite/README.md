@@ -7,10 +7,10 @@ A complete verification environment written in Python with **cocotb**, for a sma
 | Design | Checks each IPv4 header, applies up to 8 filter rules, drops or forwards whole packets |
 | Speed | One 32-bit beat per clock: 36,000 beats in 36,015 clocks, measured |
 | Latency | 6 clocks from the last beat in to the first beat out |
-| Verification | @TESTS@ test runs over 7 configurations and 5 seeds, **@CHECKS@ checks, 0 errors** |
+| Verification | 605 test runs over 7 configurations and 5 seeds, **1,956,210 checks, 0 errors** |
 | Functional coverage | 104 of 104 bins |
-| Independent reference | @TCPDUMP@ packets filtered the same way by the real **tcpdump** program |
-| Bug injection | @BUGS@ deliberate bugs, all caught |
+| Independent reference | 10,799 packets filtered the same way by the real **tcpdump** program |
+| Bug injection | 40 deliberate bugs, all caught |
 | Lint | Verilator `-Wall`: clean in 3 configurations |
 | Synthesis (Yosys) | Xilinx 7-series: 1572 LUTs, 1121 flip-flops, 1 block RAM. No timing or place and route was run |
 
@@ -32,7 +32,7 @@ If you know UVM, this table is the map:
 | Scoreboard and environment | `Env` | `tb/env.py` |
 | Predictor | `judge()`, `FifoModel` | `tb/model.py` |
 | Test | `@cocotb.test()` function | `tb/tests/` |
-| Factory test variants | `@cocotb.parametrize` | `tb/tests/` |
+| Test variants | `@cocotb.parametrize` | `tb/tests/` |
 
 ## The design
 ```mermaid
@@ -119,13 +119,14 @@ Other addresses and writes to read-only registers answer `SLVERR`. To change rul
 | `test_skid` | Order, no loss, full speed, READY and VALID exact on every clock |
 | `test_fifo` | Level and events exact on every clock, packets of depth -1, 0, +1 and +2 |
 | `reg_reset_values`, `reg_bit_bash`, `reg_unmapped` | Generated from the register table: reset, access type, byte strobes, all other addresses |
-| `directed_verdicts` | About 48 hand-made cases: every reason, priorities, padding, fragments, header lengths 20 to 60 |
+| `directed_verdicts` | 48 to 51 hand-made cases: every reason, priorities, padding, fragments, header lengths 20 to 60 |
 | `header_bit_flips` | None of the 160 single-bit header errors gets through |
 | `rule_bit_sensitivity` | A rule must not match if one bit of address, port, protocol or fragment offset differs |
 | `overflow_limits` | Exact fit, one beat too many, and that a lost packet gives its space back |
 | `dropped_packets_never_show` | Bad packets leave no beat on the output |
 | `latency_and_line_rate` | 6 clocks, one beat per clock |
 | `disable_mid_packet` | Disabling at 16 different moments never cuts a packet |
+| `reg_pipelined`, `reg_counter_clear` | New requests while responses wait, counter clear with all 16 strobe patterns |
 | `clear_vs_event`, `irq_enable_mask` | Simultaneous clear and event, each interrupt source alone |
 | `reset_during_traffic` | Reset at random moments leaves nothing behind |
 | `random_traffic`, `every_packet_kind` | 10 kinds of packets, random rules, gaps and stalls |
@@ -134,35 +135,47 @@ Other addresses and writes to read-only registers answer `SLVERR`. To change rul
 The protocol checks (VALID held, payload stable, `tkeep` legal, no X) run in every system test. The three system configurations use different numbers of rules, FIFO depths and counter widths; 4-bit counters make wrap-around happen often. The complete results are in [sim/sim.log](sim/sim.log).
 
 ## What the bug injection taught me
-`make bugs` puts one bug at a time into a copy of the RTL. My first run missed two, for two very different reasons:
+`make bugs` puts one bug at a time into a copy of the RTL. My first runs missed five, even though functional coverage was already at 100%. Four were holes in the tests:
 
-1. **A real hole in the tests.** The bug compared only 8 of the 13 fragment offset bits. It fails only when the offset is a multiple of 256, and no test used one. Random numbers were not going to find it soon. The fix was `rule_bit_sensitivity`, which flips every single bit.
-2. **Not a bug at all.** Removing the second carry addition of the checksum changed nothing. The textbook adds the carries back twice, but for a *check* once is enough: a sum `high*65536 + low` is a non-zero multiple of 65535 exactly when `high + low = 65535`, which has no carry. I checked all 2^21 sums, then **removed the extra adder from the design**.
+1. **Fragment offset compared on 8 of 13 bits.** This fails only when the offset is a multiple of 256, and no test used one. Now `rule_bit_sensitivity` flips every single bit.
+2. **Highest checksum carry lost.** All my option bytes were `0x01`, so the sum was never large. Now options are random, and one packet has 40 bytes of `0xFF`.
+3. **Counter clear ignores its byte strobe.** The register test wrote every strobe pattern, but only while the counters were zero. Now `reg_counter_clear` does it after traffic.
+4. **Read data overwritten while waiting.** My bus master waited for each response before the next request, so the situation never happened. Now `reg_pipelined` sends requests early.
 
-So a missed bug means one of two things: the test is weak, or the logic is not needed. Both are worth knowing.
+The fifth was **not a bug at all.** Removing the second carry addition of the checksum changed nothing. The textbook adds the carries back twice, but for a *check* once is enough: a sum `high*65536 + low` is a non-zero multiple of 65535 exactly when `high + low = 65535`, which has no carry. I checked all 2^21 sums, then **removed the extra adder from the design**.
+
+So a missed bug means one of two things: the test is weak, or the logic is not needed. And 100% functional coverage only means that you reached every situation *you thought of*.
 
 Two mistakes were in my own testbench. The tcpdump test once overflowed the small FIFO, and tcpdump has no FIFO, so the results differed. And my random seed depended on how many tests had run before, so a failing test passed when run alone. Now each test has its own seed.
 
 ## Waveform
-Three packets back to back: good, bad checksum, good. Watch `level`: it climbs to 9 while the bad packet is written, then falls back to 2 when the packet is dropped (`e_drop`). Only the two good packets come out. `v_reason` counts only together with a last beat.
+Three packets back to back: good, bad checksum, good (the picture starts inside the first one). Watch `level`: it climbs to 9 while the bad packet is written, then falls back to 2 when the packet is dropped (`e_drop`). Only the two good packets come out. `v_reason` counts only together with a last beat.
 
 ![waveform](docs/waveform.png)
 
 ## Area
 Yosys, default size (4 rules, 512-beat FIFO, 32-bit counters), generic cells per module:
 
-@AREA@
+| Module | Cells | Flip-flops |
+|---|---|---|
+| `sdp_ram` | 38,985 | 18,981 |
+| `pkt_filter_csr` | 4,453 | 847 |
+| `axis_pkt_fifo` | 223 | 45 |
+| `axis_skid_buffer` | 118 | 76 |
+| `ipv4_parser` | 818 | 127 |
+| `pkt_filter_top` | 236 | 188 |
+| `rule_match` (4 copies) | 147 | 0 |
 
 `sdp_ram` is the packet memory. In generic synthesis it becomes flip-flops, but on an FPGA it fits in one block RAM. Most of the logic is in the registers: 4 rules and 12 counters.
 
 ## Run it
 ```bash
 pip install -r requirements.txt     # cocotb, scapy, matplotlib
-make quick                          # 1 seed, under a minute
+make quick                          # 1 seed, about a minute
 make sim                            # 5 seeds
 make lint
 make synth
-make bugs                           # several minutes
+make bugs                           # about 15 minutes on 2 cores
 python3 tb/run.py --only top_small -t clear_vs_event -v     # one test, full log
 ```
 Start reading with `tb/tests/test_skid.py` (short, no library), then `tb/env.py`, then `tb/tests/test_top.py`.
@@ -181,7 +194,7 @@ Start reading with `tb/tests/test_skid.py` (short, no library), then `tb/env.py`
 11. **Why junk on data when VALID is low?** With zeros, a design that ignores VALID may still work by luck.
 
 ## Extensions to try
-Add an Ethernet and VLAN header parser, IPv6, a source address match, or a token-bucket rate limit per rule. On the testbench side, run it on a second simulator (cocotb 2.1 also supports Verilator), or reuse `tb/vip` for the AXI4-Lite project in this repository.
+Add an Ethernet and VLAN header parser, IPv6, a source address match, or a token-bucket rate limit per rule. On the testbench side, run it on a second simulator (cocotb also supports recent Verilator versions), or reuse `tb/vip` for the AXI4-Lite project in this repository.
 
 ---
 Author: **Chanakiyan S**, M.Tech VLSI Design, Amrita Vishwa Vidyapeetham, Coimbatore

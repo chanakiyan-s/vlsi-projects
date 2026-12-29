@@ -1,14 +1,14 @@
 cocotb 2.1.0, Icarus Verilog, 5 seeds per configuration
-PASS  skid_w8       seed 1  10/10 tests    40,504 checks       0 packets     13,545 cycles
-PASS  skid_w8       seed 2  10/10 tests    40,504 checks       0 packets     13,545 cycles
-PASS  skid_w8       seed 3  10/10 tests    40,504 checks       0 packets     13,545 cycles
-PASS  skid_w8       seed 4  10/10 tests    40,504 checks       0 packets     13,545 cycles
-PASS  skid_w8       seed 5  10/10 tests    40,504 checks       0 packets     13,545 cycles
-PASS  skid_w37      seed 1  10/10 tests    40,504 checks       0 packets     13,545 cycles
-PASS  skid_w37      seed 2  10/10 tests    40,504 checks       0 packets     13,545 cycles
-PASS  skid_w37      seed 3  10/10 tests    40,504 checks       0 packets     13,545 cycles
-PASS  skid_w37      seed 4  10/10 tests    40,504 checks       0 packets     13,545 cycles
-PASS  skid_w37      seed 5  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  skid_w8       seed 1  10/10 tests    36,914 checks       0 packets     13,545 cycles
+PASS  skid_w8       seed 2  10/10 tests    36,882 checks       0 packets     13,545 cycles
+PASS  skid_w8       seed 3  10/10 tests    36,951 checks       0 packets     13,545 cycles
+PASS  skid_w8       seed 4  10/10 tests    36,972 checks       0 packets     13,545 cycles
+PASS  skid_w8       seed 5  10/10 tests    37,041 checks       0 packets     13,545 cycles
+PASS  skid_w37      seed 1  10/10 tests    36,870 checks       0 packets     13,545 cycles
+PASS  skid_w37      seed 2  10/10 tests    36,895 checks       0 packets     13,545 cycles
+PASS  skid_w37      seed 3  10/10 tests    36,883 checks       0 packets     13,545 cycles
+PASS  skid_w37      seed 4  10/10 tests    37,088 checks       0 packets     13,545 cycles
+PASS  skid_w37      seed 5  10/10 tests    36,931 checks       0 packets     13,545 cycles
 PASS  fifo_d8       seed 1  10/10 tests    24,201 checks   1,808 packets      9,652 cycles
 PASS  fifo_d8       seed 2  10/10 tests    22,763 checks   1,808 packets      9,107 cycles
 PASS  fifo_d8       seed 3  10/10 tests    23,065 checks   1,808 packets      9,192 cycles
@@ -19,21 +19,21 @@ PASS  fifo_d64      seed 2  10/10 tests    89,136 checks   1,808 packets     34,
 PASS  fifo_d64      seed 3  10/10 tests    90,588 checks   1,808 packets     35,378 cycles
 PASS  fifo_d64      seed 4  10/10 tests    87,921 checks   1,808 packets     33,775 cycles
 PASS  fifo_d64      seed 5  10/10 tests    90,145 checks   1,808 packets     34,942 cycles
-PASS  top_default   seed 1  23/23 tests    81,910 checks   4,167 packets    205,370 cycles
-PASS  top_default   seed 2  23/23 tests    76,315 checks   4,053 packets    225,623 cycles
-PASS  top_default   seed 3  23/23 tests    77,283 checks   4,015 packets    216,479 cycles
-PASS  top_default   seed 4  23/23 tests    85,456 checks   4,129 packets    202,871 cycles
-PASS  top_default   seed 5  23/23 tests    75,733 checks   4,281 packets    188,068 cycles
-PASS  top_small     seed 1  23/23 tests    68,408 checks   4,053 packets    113,835 cycles
-PASS  top_small     seed 2  23/23 tests    63,443 checks   3,787 packets    112,509 cycles
-PASS  top_small     seed 3  23/23 tests    68,476 checks   4,088 packets    114,033 cycles
-PASS  top_small     seed 4  23/23 tests    66,645 checks   4,167 packets    114,876 cycles
-PASS  top_small     seed 5  23/23 tests    66,950 checks   3,939 packets    113,358 cycles
-PASS  top_one_rule  seed 1  23/23 tests    50,882 checks   4,012 packets    115,833 cycles
-PASS  top_one_rule  seed 2  23/23 tests    53,100 checks   4,088 packets    111,211 cycles
-PASS  top_one_rule  seed 3  23/23 tests    50,736 checks   4,050 packets    114,471 cycles
-PASS  top_one_rule  seed 4  23/23 tests    53,940 checks   4,012 packets    113,768 cycles
-PASS  top_one_rule  seed 5  23/23 tests    53,925 checks   3,594 packets    122,491 cycles
+PASS  top_default   seed 1  27/27 tests    80,683 checks   3,951 packets    237,739 cycles
+PASS  top_default   seed 2  27/27 tests    77,922 checks   4,255 packets    190,857 cycles
+PASS  top_default   seed 3  27/27 tests    84,515 checks   4,179 packets    202,377 cycles
+PASS  top_default   seed 4  27/27 tests    77,365 checks   4,217 packets    198,492 cycles
+PASS  top_default   seed 5  27/27 tests    88,596 checks   4,103 packets    240,075 cycles
+PASS  top_small     seed 1  27/27 tests    67,893 checks   3,799 packets    115,306 cycles
+PASS  top_small     seed 2  27/27 tests    67,242 checks   3,912 packets    114,748 cycles
+PASS  top_small     seed 3  27/27 tests    66,992 checks   3,913 packets    114,068 cycles
+PASS  top_small     seed 4  27/27 tests    71,382 checks   4,103 packets    115,363 cycles
+PASS  top_small     seed 5  27/27 tests    70,759 checks   4,103 packets    116,588 cycles
+PASS  top_one_rule  seed 1  27/27 tests    57,899 checks   4,062 packets    118,676 cycles
+PASS  top_one_rule  seed 2  27/27 tests    53,539 checks   4,024 packets    115,369 cycles
+PASS  top_one_rule  seed 3  27/27 tests    55,975 checks   4,024 packets    118,142 cycles
+PASS  top_one_rule  seed 4  27/27 tests    51,133 checks   4,024 packets    117,986 cycles
+PASS  top_one_rule  seed 5  27/27 tests    56,109 checks   3,948 packets    116,860 cycles
 
 Functional coverage, merged over all runs
   outcome                  6/6  
@@ -54,9 +54,9 @@ Functional coverage, merged over all runs
   reset_during_traffic     1/1  
   total 104/104
 
-Packets compared with tcpdump: 10,797
+Packets compared with tcpdump: 10,799
 Latency, last beat in to first beat out: {6} cycles
 Line rate: 36,000 beats in 36,015 cycles
 
-545 tests passed, 0 failed, 1,957,021 checks, 78,515 packets
+605 tests passed, 0 failed, 1,956,210 checks, 78,697 packets
 RESULT: PASS

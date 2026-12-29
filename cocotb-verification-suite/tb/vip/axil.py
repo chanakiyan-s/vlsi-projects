@@ -69,6 +69,30 @@ class AxilMaster:
             await ar
             return tuple(await r)
 
+    async def read_burst(self, addrs, stall=0):
+        """Send requests as fast as possible while the responses are taken slowly."""
+        async def requests():
+            for a in addrs:
+                await self._send("arvalid", "arready", {"araddr": a}, 0)
+        async with self.rlock:
+            req = cocotb.start_soon(requests())
+            out = [tuple(await self._recv("rvalid", "rready", ["rdata", "rresp"], stall)) for _ in addrs]
+            await req
+            return out
+
+    async def write_burst(self, writes, stall=0):
+        """The same for (address, data) pairs. Return the response codes."""
+        async def channel(valid, ready, payloads):
+            for p in payloads:
+                await self._send(valid, ready, p, 0)
+        async with self.wlock:
+            aw = cocotb.start_soon(channel("awvalid", "awready", [{"awaddr": a} for a, _ in writes]))
+            w = cocotb.start_soon(channel("wvalid", "wready", [{"wdata": d, "wstrb": 0xF} for _, d in writes]))
+            out = [(await self._recv("bvalid", "bready", ["bresp"], stall))[0] for _ in writes]
+            await aw
+            await w
+            return out
+
 
 class AxilChecker:
     """Passive protocol checker. Call sample() once per rising edge."""

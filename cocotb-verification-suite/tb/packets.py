@@ -13,14 +13,16 @@ KINDS = ("good", "bad_csum", "bad_version", "short_ihl", "ihl_too_long", "len_to
          "len_too_short", "runt", "mac_err", "junk")
 
 
-def ipv4(rng, payload=None, proto=None, ihl=5, dst=None, dport=None, frag=0, mf=0, pad=0):
-    """A correct packet. scapy fills in lengths and checksums."""
+def ipv4(rng, payload=None, proto=None, ihl=5, dst=None, dport=None, frag=0, mf=0, pad=0, options=None):
+    """A correct packet. scapy fills in lengths and checksums.
+
+    options: "nop", "ones" (0xFF bytes) or None (random bytes)."""
     if dst is None:
         dst = rng.choice(SUBNETS) | rng.getrandbits(rng.choice([2, 8, 16]))
     proto = rng.choice([17, 17, 6, 6, 1, 47]) if proto is None else proto
     dport = rng.choice(PORTS + [rng.getrandbits(16)]) if dport is None else dport
     payload = rng.randbytes(rng.choice([0, 1, 2, 3, 4, 5, rng.randint(6, 60)])) if payload is None else payload
-    opts = [IPOption(b"\x01")] * ((ihl - 5) * 4)                       # no-operation options
+    opts = [IPOption(b"\x01")] * ((ihl - 5) * 4)                       # no-operation options first
     p = IP(dst=".".join(str(b) for b in dst.to_bytes(4, "big")), src="172.16.0.%d" % rng.randint(1, 254),
            ttl=rng.randint(1, 255), id=rng.getrandbits(16), tos=rng.getrandbits(8),
            flags=mf, frag=frag, proto=proto, options=opts)
@@ -33,6 +35,9 @@ def ipv4(rng, payload=None, proto=None, ihl=5, dst=None, dport=None, frag=0, mf=
     if payload:
         p = p / Raw(payload)
     raw = bytes(p)
+    if ihl > 5 and options != "nop":                               # large values make large checksums
+        n = 4 * (ihl - 5)
+        raw = fix_csum(raw[:20] + (b"\xff" * n if options == "ones" else rng.randbytes(n)) + raw[20 + n:])
     assert raw[0] == 0x40 | ihl
     assert scapy_checksum(raw[:4 * ihl]) == 0
     return raw + rng.randbytes(pad)

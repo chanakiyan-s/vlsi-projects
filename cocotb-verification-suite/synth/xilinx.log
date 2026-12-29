@@ -3298,6 +3298,6 @@ Found and reported 0 problems.
      SRL16E                         54
 
 Warnings: 3 unique messages, 4 total
-End of script. Logfile hash: 52bf32b094, CPU: user 9.01s system 0.03s, MEM: 148.49 MB peak
+End of script. Logfile hash: 52bf32b094, CPU: user 7.18s system 0.04s, MEM: 148.53 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 22% 25x read_verilog (2 sec), 18% 8x techmap (1 sec), ...
+Time spent: 24% 25x read_verilog (1 sec), 17% 8x techmap (1 sec), ...

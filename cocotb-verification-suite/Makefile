@@ -39,7 +39,7 @@ synth:
 
 png:
 	$(PYTHON) tb/run.py --only demo_waves --seeds 1
-	$(PYTHON) tools/vcd2png.py sim/build/demo_waves_s1/dump.vcd docs/waveform.png 1020 1340 clk s_axis_tvalid s_axis_tdata s_axis_tlast \
+	$(PYTHON) tools/vcd2png.py sim/build/demo_waves_s1/dump.vcd docs/waveform.png 1080 1330 clk s_axis_tvalid s_axis_tdata s_axis_tlast \
 	  p_done p_csum_bad v_reason level e_commit e_drop m_axis_tvalid m_axis_tdata m_axis_tlast
 
 clean:

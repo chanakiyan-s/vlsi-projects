@@ -3234,6 +3234,6 @@ Dumping module `\pkt_filter_top'.
 Dumping module `\rule_match'.
 
 Warnings: 1 unique messages, 2 total
-End of script. Logfile hash: a5ff6813cf, CPU: user 10.75s system 0.05s, MEM: 155.21 MB peak
+End of script. Logfile hash: a5ff6813cf, CPU: user 10.07s system 0.05s, MEM: 154.86 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 23% 43x opt_expr (2 sec), 14% 30x opt_clean (1 sec), ...
+Time spent: 22% 43x opt_expr (2 sec), 15% 30x opt_clean (1 sec), ...

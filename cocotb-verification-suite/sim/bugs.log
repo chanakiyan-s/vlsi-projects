@@ -1,0 +1,82 @@
+ 1 CAUGHT by 26 of 74 tests  skid buffer loses the parked beat  [axis_skid_buffer.v]
+            first: skid_w8:random_flow/p_valid=0.2/p_ready=0.2
+ 2 CAUGHT by 26 of 74 tests  skid buffer sends the wrong beat after a stall  [axis_skid_buffer.v]
+            first: skid_w8:random_flow/p_valid=0.2/p_ready=0.2
+ 3 CAUGHT by 11 of 74 tests  skid buffer runs at half speed  [axis_skid_buffer.v]
+            first: skid_w8:random_flow/p_valid=0.2/p_ready=0.2
+ 4 CAUGHT by 17 of 74 tests  FIFO full one word early  [axis_pkt_fifo.v]
+            first: fifo_d8:random_packets/p_gap=0.0/p_ready=0.15
+ 5 CAUGHT by 46 of 74 tests  commit leaves out the last beat  [axis_pkt_fifo.v]
+            first: fifo_d8:random_packets/p_gap=0.0/p_ready=0.15
+ 6 CAUGHT by 24 of 74 tests  overflowed packet is committed  [axis_pkt_fifo.v]
+            first: fifo_d8:random_packets/p_gap=0.0/p_ready=0.15
+ 7 CAUGHT by 13 of 74 tests  overflow on the last beat is missed  [axis_pkt_fifo.v]
+            first: fifo_d8:random_packets/p_gap=0.0/p_ready=0.15
+ 8 CAUGHT by  6 of 74 tests  storing resumes in the middle of an overflowed packet  [axis_pkt_fifo.v]
+            first: fifo_d8:random_packets/p_gap=0.0/p_ready=0.15
+ 9 CAUGHT by 17 of 74 tests  memory freed at fetch, not at output  [axis_pkt_fifo.v]
+            first: fifo_d8:random_packets/p_gap=0.0/p_ready=0.15
+10 CAUGHT by 48 of 74 tests  reader sees packets before their verdict  [axis_pkt_fifo.v]
+            first: fifo_d8:random_packets/p_gap=0.0/p_ready=0.15
+11 CAUGHT by 36 of 74 tests  parser never sees a second packet start  [ipv4_parser.v]
+            first: top_small:reg_counter_clear
+12 CAUGHT by 20 of 74 tests  checksum not cleared for back-to-back packets  [ipv4_parser.v]
+            first: top_small:rule_bit_sensitivity
+13 CAUGHT by  2 of 74 tests  highest checksum carry is lost  [ipv4_parser.v]
+            first: top_small:directed_verdicts
+14 CAUGHT by 22 of 74 tests  options left out of the checksum  [ipv4_parser.v]
+            first: top_small:directed_verdicts
+15 CAUGHT by 13 of 74 tests  port read from the options  [ipv4_parser.v]
+            first: top_small:directed_verdicts
+16 CAUGHT by  2 of 74 tests  fragment offset compared on 8 bits only  [ipv4_parser.v]
+            first: top_small:rule_bit_sensitivity
+17 CAUGHT by  4 of 74 tests  port taken from later fragments  [ipv4_parser.v]
+            first: top_small:directed_verdicts
+18 CAUGHT by  2 of 74 tests  port taken from outside the packet  [ipv4_parser.v]
+            first: top_small:directed_verdicts
+19 CAUGHT by 16 of 74 tests  length checked in words, not bytes  [ipv4_parser.v]
+            first: top_small:directed_verdicts
+20 CAUGHT by 11 of 74 tests  header length 4 accepted  [ipv4_parser.v]
+            first: top_small:directed_verdicts
+21 CAUGHT by 20 of 74 tests  total length shorter than the header accepted  [ipv4_parser.v]
+            first: top_small:directed_verdicts
+22 CAUGHT by  5 of 74 tests  lowest address bit not compared  [rule_match.v]
+            first: top_small:directed_verdicts
+23 CAUGHT by  2 of 74 tests  highest port bit not compared  [rule_match.v]
+            first: top_small:rule_bit_sensitivity
+24 CAUGHT by 28 of 74 tests  invalid rules still match  [rule_match.v]
+            first: top_small:directed_verdicts
+25 CAUGHT by 16 of 74 tests  rule address not masked  [rule_match.v]
+            first: top_small:rule_bit_sensitivity
+26 CAUGHT by  7 of 74 tests  all matching rules act, not only the first  [pkt_filter_top.v]
+            first: top_small:directed_verdicts
+27 CAUGHT by 22 of 74 tests  one packet counted for two reasons  [pkt_filter_top.v]
+            first: top_small:directed_verdicts
+28 CAUGHT by 10 of 74 tests  checksum enable bit ignored  [pkt_filter_top.v]
+            first: top_small:directed_verdicts
+29 CAUGHT by  2 of 74 tests  disable cuts a packet in half  [pkt_filter_top.v]
+            first: top_small:disable_mid_packet
+30 CAUGHT by  2 of 74 tests  READY ignored while disabled  [pkt_filter_top.v]
+            first: top_small:disable_mid_packet
+31 CAUGHT by  5 of 74 tests  rule hits counted for overflowed packets  [pkt_filter_top.v]
+            first: top_small:random_traffic/p_gap=0.0/p_ready=0.4
+32 CAUGHT by  2 of 74 tests  interrupt lost when cleared in the same cycle  [pkt_filter_csr.v]
+            first: top_small:clear_vs_event/what=irq
+33 CAUGHT by  2 of 74 tests  count lost when cleared in the same cycle  [pkt_filter_csr.v]
+            first: top_small:clear_vs_event/what=counter
+34 CAUGHT by  2 of 74 tests  counter clear ignores its byte strobe  [pkt_filter_csr.v]
+            first: top_small:reg_counter_clear
+35 CAUGHT by 16 of 74 tests  write does not wait for its data  [pkt_filter_csr.v]
+            first: top_small:reg_bit_bash/delay=4
+36 CAUGHT by  2 of 74 tests  write response overwritten while waiting  [pkt_filter_csr.v]
+            first: top_small:reg_pipelined/stall=5
+37 CAUGHT by 12 of 74 tests  no error for a bad write address  [pkt_filter_csr.v]
+            first: top_small:reg_bit_bash/delay=0
+38 CAUGHT by  4 of 74 tests  write to a hit counter reports OKAY  [pkt_filter_csr.v]
+            first: top_small:reg_bit_bash/delay=0
+39 CAUGHT by  4 of 74 tests  reserved bits can be written  [pkt_filter_csr.v]
+            first: top_small:reg_bit_bash/delay=0
+40 CAUGHT by  4 of 74 tests  read data overwritten while waiting  [pkt_filter_csr.v]
+            first: top_small:reg_pipelined/stall=1
+
+40 of 40 bugs caught, 0 missed

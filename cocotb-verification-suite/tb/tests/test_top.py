@@ -68,6 +68,39 @@ async def reg_unmapped(dut):
     env.finish()
 
 
+@cocotb.test(**LIMIT)
+@cocotb.parametrize(stall=[0, 1, 5])
+async def reg_pipelined(dut, stall):
+    """New requests arrive while earlier responses are still waiting to be taken."""
+    env = await Env(dut).start()
+    bad = 0xFC                                          # unmapped, so the responses differ
+    data = [env.rng.getrandbits(32) for _ in range(4)]
+    writes = [(0x20, data[0]), (bad, 1), (0x24, data[1]), (0x20, data[2]), (0x00, 2), (0x24, data[3])]
+    assert await env.axil.write_burst(writes, stall) == [0, SLVERR, 0, 0, SLVERR, 0]
+    got = await env.axil.read_burst([0x00, 0x20, bad, 0x24, 0x00, bad, 0x20], stall)
+    ident = (0x50464C54, 0)
+    assert got == [ident, (data[2], 0), (0, SLVERR), (data[3], 0), ident, (0, SLVERR), (data[2], 0)]
+    env.regs.checks += 13
+    env.finish()
+
+
+@cocotb.test(**LIMIT)
+async def reg_counter_clear(dut):
+    """The clear bit is in byte 1: it needs that strobe, and must not touch byte 0."""
+    env = await Env(dut).start()
+    await env.configure(rules=(Rule(),))
+    for strb in range(16):
+        await env.send(*(Packet(ipv4(env.rng)) for _ in range(3)))
+        await env.check_registers()
+        await env.regs.write("CTRL", 1 << 8 | env.regs["CTRL"].value, strb)
+        if strb & 2:
+            env.count.clear()
+            env.hits.clear()
+        await env.check_registers()
+        await env.regs.check("CTRL")
+    env.finish()
+
+
 # ------------------------------------------------------------------ verdicts
 def with_port(rng, **kw):
     return ipv4(rng, proto=17, dport=53, dst=0x0A010203, **kw)
@@ -126,6 +159,9 @@ async def directed_verdicts(dut):
     ]
     cases += [(f"port with {4 * i}-byte header", with_port(rng, ihl=i, payload=b""), 0,
                {"rules": udp53}, RULE, 0) for i in range(5, 16)]
+    big = with_port(rng, ihl=15, payload=b"", options="ones")
+    cases += [("large checksum", big, 0, {}, PASS, None),
+              ("large checksum, 1 bit wrong", big[:59] + b"\xfe" + big[60:], 0, {}, CSUM, None)]
     if env.nrules >= 2:
         a, b = Rule(0x0A000000, 0xFF000000), Rule(0x0A010000, 0xFFFF0000, drop=True)
         cases += [("first rule wins (pass)", good, 0, {"rules": (a, b)}, PASS, 0),
