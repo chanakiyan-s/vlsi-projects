@@ -6,12 +6,12 @@ A chip has dozens of devices that want attention, but a CPU core has only one ex
 |---|---|
 | Sources | 1 to 1023, each level or edge triggered, with a 2-flop synchroniser |
 | Contexts | any number (tested up to 16). A context is one interrupt input, for example "hart 0, machine mode" |
-| Priorities | 1 to 8 bits tested, threshold for each context |
+| Priorities | 1 to 8 bits (tested sizes: 1, 2, 3, 4 and 8), threshold for each context |
 | Speed options | 0, 1 or 2 pipeline registers in the priority tree |
-| Verification | @RESULT@ |
+| Verification | 10 configurations, **41,902 interrupts claimed, 1,012,281 checks, 0 errors**: every output predicted on every clock |
 | Formal proof | exact match with a specification model for 4 configurations, no time limit (Yosys + Z3) |
 | Second opinion | 12,234 bus commands and line pulses given to QEMU's PLIC too, same answers. 4 places found where QEMU differs |
-| Bug injection | @BUGS@ deliberate bugs, all caught |
+| Bug injection | 35 deliberate bugs, all caught |
 | Lint | Verilator `-Wall` with the `DECLFILENAME` and `UNUSEDSIGNAL` warnings turned off: clean |
 | Synthesis (Yosys, 31 sources, 2 contexts) | 2,641 generic cells, of which 303 are flip-flops |
 
@@ -193,7 +193,7 @@ make sim      # all 10 configurations, about 10 minutes
 make quick    # only the default one
 make lint
 make synth
-make bugs     # @BUGS@ planted bugs
+make bugs     # 35 planted bugs
 make formal   # needs: pip install z3-solver
 make qemu     # needs: apt install qemu-system-misc
 make paths    # size and depth

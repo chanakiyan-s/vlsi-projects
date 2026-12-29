@@ -1,0 +1,33 @@
+--- config 0: NSRC=31 NCTX=2 PRIO_W=3 PIPE=1 SYNC=2 CNT_W=2
+  clocks: line to eip 5, claim to eip low 2, threshold to eip 1
+  15282 transfers, 5025 claims, 4895 completions, 45258 clocks, 91682 checks, 0 errors
+--- config 1: NSRC=31 NCTX=2 PRIO_W=3 PIPE=0 SYNC=2 CNT_W=2
+  clocks: line to eip 4, claim to eip low 1, threshold to eip 1
+  15277 transfers, 4950 claims, 4835 completions, 45048 clocks, 91457 checks, 0 errors
+--- config 2: NSRC=31 NCTX=2 PRIO_W=3 PIPE=2 SYNC=2 CNT_W=2
+  clocks: line to eip 6, claim to eip low 3, threshold to eip 1
+  15345 transfers, 5039 claims, 4905 completions, 46882 clocks, 98940 checks, 0 errors
+--- config 3: NSRC=1 NCTX=1 PRIO_W=1 PIPE=2 SYNC=0 CNT_W=2
+  clocks: line to eip 4, claim to eip low 3, threshold to eip 1
+  11133 transfers, 635 claims, 632 completions, 35457 clocks, 70030 checks, 0 errors
+--- config 4: NSRC=7 NCTX=4 PRIO_W=2 PIPE=0 SYNC=0 CNT_W=0
+  clocks: line to eip 2, claim to eip low 1, threshold to eip 1
+  12888 transfers, 2529 claims, 2508 completions, 38990 clocks, 77951 checks, 0 errors
+--- config 5: NSRC=95 NCTX=2 PRIO_W=3 PIPE=1 SYNC=2 CNT_W=1
+  clocks: line to eip 5, claim to eip low 2, threshold to eip 1
+  17763 transfers, 5634 claims, 5329 completions, 53250 clocks, 107996 checks, 0 errors
+--- config 6: NSRC=127 NCTX=4 PRIO_W=4 PIPE=2 SYNC=2 CNT_W=2
+  clocks: line to eip 6, claim to eip low 3, threshold to eip 1
+  20797 transfers, 6160 claims, 5722 completions, 70839 clocks, 142701 checks, 0 errors
+--- config 7: NSRC=32 NCTX=3 PRIO_W=8 PIPE=1 SYNC=1 CNT_W=2
+  clocks: line to eip 4, claim to eip low 2, threshold to eip 1
+  15900 transfers, 5424 claims, 5276 completions, 46976 clocks, 95447 checks, 0 errors
+--- config 8: NSRC=1023 NCTX=1 PRIO_W=3 PIPE=2 SYNC=2 CNT_W=2
+  clocks: line to eip 6, claim to eip low 3, threshold to eip 1
+  25457 transfers, 1692 claims, 1458 completions, 56806 clocks, 138677 checks, 0 errors
+--- config 9: NSRC=10 NCTX=16 PRIO_W=3 PIPE=1 SYNC=3 CNT_W=4
+  clocks: line to eip 6, claim to eip low 2, threshold to eip 1
+  15753 transfers, 4814 claims, 4774 completions, 49022 clocks, 97400 checks, 0 errors
+
+*** ALL TESTS PASSED : 10 configurations, 165595 transfers, 41902 interrupts claimed, 1012281 checks, 0 errors ***
+

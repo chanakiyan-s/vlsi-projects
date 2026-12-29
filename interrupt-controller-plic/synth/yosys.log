@@ -1545,6 +1545,6 @@ Found and reported 0 problems.
 8.2. Executing DEMUXMAP pass.
 Dumping module `\plic'.
 
-End of script. Logfile hash: a946ff8c28, CPU: user 3.27s system 0.03s, MEM: 43.27 MB peak
+End of script. Logfile hash: a946ff8c28, CPU: user 2.97s system 0.02s, MEM: 43.46 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 31% 24x opt_expr (1 sec), 16% 21x opt_clean (0 sec), ...
+Time spent: 31% 24x opt_expr (0 sec), 18% 21x opt_clean (0 sec), ...
