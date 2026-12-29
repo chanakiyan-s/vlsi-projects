@@ -31,6 +31,7 @@ module codec_env #(parameter K = 32, CW = 7, HSIAO = 1, TRIPLES = 0, SEED = 1)
         if (ok !== 1'b1) begin
             errors = errors + 1;
             if (errors < 6) $display("  [ERR] K=%0d HSIAO=%0d %0s d=%h e=%h", K, HSIAO, m, d, e);
+            if ($test$plusargs("stop")) $finish;         // used by the bug injection
         end
     end endtask
 

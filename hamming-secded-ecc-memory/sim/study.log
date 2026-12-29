@@ -1,0 +1,18 @@
+bits  code     | 3 wrong bits: miscorrected     | 4 wrong bits: not noticed
+8     Hamming  |     220 of     286 =  76.9% |      55 of       715 =  7.69%
+8     Hsiao    |     220 of     286 =  76.9% |      55 of       715 =  7.69%
+16    Hamming  |    1052 of    1540 =  68.3% |     263 of      7315 =  3.60%
+16    Hsiao    |    1008 of    1540 =  65.5% |     252 of      7315 =  3.44%
+32    Hamming  |    6332 of    9139 =  69.3% |    1583 of     82251 =  1.92%
+32    Hsiao    |    5452 of    9139 =  59.7% |    1363 of     82251 =  1.66%
+64    Hamming  |   45304 of   59640 =  76.0% |   11326 of   1028790 =  1.10%
+64    Hsiao    |   33580 of   59640 =  56.3% |    8395 of   1028790 =  0.82%
+128   Hamming  |  350648 of  419220 =  83.6% |   87662 of  14043870 =  0.62%
+128   Hsiao    |  225328 of  419220 =  53.7% |   56332 of  14043870 =  0.40%
+
+Scrubbing: 256 words x 39 bits, one random bit flip every 500 clocks on average, 40 million clocks
+scrub pass every    512 clocks |  80240 flips |   148 words lost | theory    160
+scrub pass every   2048 clocks |  80240 flips |   631 words lost | theory    640
+scrub pass every   8193 clocks |  80240 flips |  2455 words lost | theory   2560
+scrub pass every  32787 clocks |  80240 flips |  8536 words lost | theory  10246
+no scrubbing                   |  80240 flips | 39016 words lost | theory  40000

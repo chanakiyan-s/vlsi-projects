@@ -48,6 +48,7 @@ module mem_env #(parameter DW = 32, AW = 5, HSIAO = 1, ADDR_ECC = 1, CNTW = 16, 
         if (ok !== 1'b1) begin
             errors = errors + 1;
             if (errors < 6) $display("  [ERR] DW=%0d HSIAO=%0d AE=%0d %0s, t=%0t", DW, HSIAO, ADDR_ECC, m, $time);
+            if ($test$plusargs("stop")) $finish;         // used by the bug injection
         end
     end endtask
 

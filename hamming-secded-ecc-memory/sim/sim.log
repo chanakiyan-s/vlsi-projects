@@ -1,0 +1,38 @@
+VCD info: dumpfile sim/ecc.vcd opened for output.
+Known answers, Hamming(7,4)
+Codes: every single and double error
+  Hamming K=  4 + 4: ones  16, per row  4.. 4,    844 checks, 0 errors, triples miscorrected 56 of 56 (100.0%)
+  Hsiao   K=  4 + 4: ones  16, per row  4.. 4,    845 checks, 0 errors, triples miscorrected 56 of 56 (100.0%)
+  Hamming K=  8 + 5: ones  29, per row  5.. 7,   1456 checks, 0 errors, triples miscorrected 220 of 286 (76.9%)
+  Hsiao   K=  8 + 5: ones  29, per row  5.. 6,   1458 checks, 0 errors, triples miscorrected 220 of 286 (76.9%)
+  Hamming K= 11 + 5: ones  40, per row  8.. 8,   2121 checks, 0 errors, triples miscorrected 560 of 560 (100.0%)
+  Hsiao   K= 11 + 5: ones  40, per row  8.. 8,   2122 checks, 0 errors, triples miscorrected 560 of 560 (100.0%)
+  Hamming K= 16 + 6: ones  56, per row  6..11,   4366 checks, 0 errors, triples miscorrected 1052 of 1540 (68.3%)
+  Hsiao   K= 16 + 6: ones  54, per row  9.. 9,   4368 checks, 0 errors, triples miscorrected 1008 of 1540 (65.5%)
+  Hsiao   K= 26 + 6: ones  96, per row 16..16,  11847 checks, 0 errors, triples miscorrected 4960 of 4960 (100.0%)
+  Hamming K= 32 + 7: ones 115, per row  7..19,  20768 checks, 0 errors, triples miscorrected 6332 of 9139 (69.3%)
+  Hsiao   K= 32 + 7: ones 103, per row 14..15,  20770 checks, 0 errors, triples miscorrected 5452 of 9139 (59.7%)
+  Hsiao   K= 57 + 7: ones 224, per row 32..32,   5316 checks, 0 errors
+  Hamming K= 64 + 8: ones 248, per row  8..36, 125760 checks, 0 errors, triples miscorrected 45304 of 59640 (76.0%)
+  Hsiao   K= 64 + 8: ones 216, per row 27..27, 125762 checks, 0 errors, triples miscorrected 33580 of 59640 (56.3%)
+  Hsiao   K= 77 + 8: ones 281, per row 35..36,   8652 checks, 0 errors
+  Hsiao   K=120 + 8: ones 512, per row 64..64,  18241 checks, 0 errors
+  Hamming K=128 + 9: ones 539, per row  9..69,  20712 checks, 0 errors
+  Hsiao   K=128 + 9: ones 481, per row 53..54,  20714 checks, 0 errors
+  Hsiao   K=247 + 9: ones 1152, per row 128..128,  68670 checks, 0 errors
+Memories
+  Hsiao   DW= 32+7 AW=5 addr=1 cnt=16:  148584 checks, 0 errors | 7450 ops, 1895 upsets, 805 CE, 950 UE, 610 repairs, 41 cancelled, 378 RMW on bad words, 30 wrong-row reads, 125 forced scrub slots
+  Hamming DW= 32+7 AW=5 addr=1 cnt=16:  149839 checks, 0 errors | 7372 ops, 1890 upsets, 764 CE, 928 UE, 547 repairs, 55 cancelled, 379 RMW on bad words, 30 wrong-row reads, 126 forced scrub slots
+  Hsiao   DW= 32+7 AW=4 addr=0 cnt=16:  147533 checks, 0 errors | 7345 ops, 1846 upsets, 803 CE, 869 UE, 559 repairs, 64 cancelled, 371 RMW on bad words, 0 wrong-row reads, 130 forced scrub slots
+  Hamming DW= 32+7 AW=4 addr=0 cnt= 4:  148658 checks, 0 errors | 7362 ops, 1857 upsets, 738 CE, 1054 UE, 559 repairs, 47 cancelled, 343 RMW on bad words, 0 wrong-row reads, 377 forced scrub slots
+  Hsiao   DW= 64+8 AW=5 addr=1 cnt=16:  154140 checks, 0 errors | 7458 ops, 1853 upsets, 850 CE, 1028 UE, 657 repairs, 43 cancelled, 372 RMW on bad words, 30 wrong-row reads, 139 forced scrub slots
+  Hamming DW= 64+8 AW=4 addr=1 cnt= 6:  157977 checks, 0 errors | 7435 ops, 1824 upsets, 821 CE, 1213 UE, 629 repairs, 58 cancelled, 377 RMW on bad words, 20 wrong-row reads, 740 forced scrub slots
+  Hsiao   DW=  8+5 AW=3 addr=1 cnt= 5:  129791 checks, 0 errors | 7251 ops, 2039 upsets, 715 CE, 785 UE, 535 repairs, 95 cancelled, 201 RMW on bad words, 12 wrong-row reads, 233 forced scrub slots
+  Hsiao   DW=  8+5 AW=4 addr=0 cnt= 8:  129561 checks, 0 errors | 7291 ops, 2018 upsets, 704 CE, 673 UE, 548 repairs, 72 cancelled, 159 RMW on bad words, 0 wrong-row reads, 202 forced scrub slots
+  Hsiao   DW= 16+6 AW=6 addr=1 cnt=16:  147842 checks, 0 errors | 7556 ops, 1956 upsets, 744 CE, 865 UE, 575 repairs, 49 cancelled, 285 RMW on bad words, 42 wrong-row reads, 129 forced scrub slots
+  Hamming DW= 24+7 AW=4 addr=1 cnt=16:  148504 checks, 0 errors | 7362 ops, 1850 upsets, 784 CE, 926 UE, 582 repairs, 54 cancelled, 356 RMW on bad words, 20 wrong-row reads, 489 forced scrub slots
+  Hsiao   DW=128+9 AW=4 addr=1 cnt=16:  120980 checks, 0 errors | 5855 ops, 1496 upsets, 658 CE, 822 UE, 503 repairs, 47 cancelled, 300 RMW on bad words, 20 wrong-row reads, 109 forced scrub slots
+  Hsiao   DW= 64+8 AW=8 addr=1 cnt=16:  115375 checks, 0 errors | 4747 ops, 1271 upsets, 738 CE, 511 UE, 616 repairs, 22 cancelled, 226 RMW on bad words, 72 wrong-row reads, 70 forced scrub slots
+TOTAL: 2163608 checks, 0 errors
+ALL TESTS PASSED
+tb/tb_ecc.v:78: $finish called at 1730546000 (1ps)

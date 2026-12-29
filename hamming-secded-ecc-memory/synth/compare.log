@@ -1,0 +1,17 @@
+bits  code     | encoder        | check + correct path    
+               |  gates   depth |  gates   depth
+8     Hamming  |     16       3 |     81      13
+8     Hsiao    |     19       3 |     85      13
+8     textbook |     20       7 |
+16    Hamming  |     36       4 |    144      15
+16    Hsiao    |     34       3 |    139      14
+16    textbook |     52       9 |
+32    Hamming  |     79       5 |    248      17
+32    Hsiao    |     83       5 |    253      17
+32    textbook |     91      11 |
+64    Hamming  |    178       6 |    457      19
+64    Hsiao    |    185       6 |    472      19
+64    textbook |    226      13 |
+128   Hamming  |    343       7 |    858      21
+128   Hsiao    |    401       7 |    931      21
+128   textbook |    321      15 |

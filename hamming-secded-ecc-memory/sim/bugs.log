@@ -1,0 +1,30 @@
+caught  1. table: two equal Hsiao columns -> [ERR] K=32 HSIAO=1 two equal columns
+caught  2. table: a column with even weight -> [ERR] K=64 HSIAO=1 column weight is not odd
+caught  3. Hamming: overall parity ignores the check bits -> [ERR] overall parity
+caught  4. error in a check bit called uncorrectable -> [ERR] K=4 HSIAO=0 single error not corrected
+caught  5. odd syndrome without a column accepted as correctable -> [ERR] K=8 HSIAO=0 wrong verdict on triple error
+caught  6. triple error without a column goes unnoticed -> [ERR] K=8 HSIAO=0 triple error not noticed at all
+caught  7. check uses the address of the next request -> [ERR] DW=32 HSIAO=1 AE=1 wrong status
+caught  8. wrong row reported as a corrected error -> [ERR] DW=32 HSIAO=1 AE=1 wrong status
+caught  9. repair overwrites newer data -> [ERR] DW=32 HSIAO=1 AE=1 req_ready
+caught  10. race check misses the second clock -> [ERR] DW=32 HSIAO=1 AE=1 req_ready
+caught  11. race check misses the first clock -> [ERR] DW=32 HSIAO=1 AE=1 req_ready
+caught  12. a second read cancels the repair -> [ERR] DW=32 HSIAO=1 AE=1 RAM contents differ from the model
+caught  13. partial write hides a double error -> [ERR] DW=32 HSIAO=1 AE=1 req_ready
+caught  14. partial write merges into uncorrected data -> [ERR] DW=32 HSIAO=1 AE=1 RAM contents differ from the model
+caught  15. repair after a read picks up bus data -> [ERR] DW=32 HSIAO=1 AE=1 RAM contents differ from the model
+caught  16. bus not blocked during a partial write -> [ERR] DW=32 HSIAO=1 AE=1 req_ready
+caught  17. scrubber reads during a partial write -> [ERR] DW=32 HSIAO=1 AE=1 scrubber took a busy clock
+caught  18. request accepted while a repair uses the port -> [ERR] DW=32 HSIAO=1 AE=1 req_ready
+caught  19. last row not initialised -> [ERR] DW=32 HSIAO=1 AE=1 init_done
+caught  20. scrub reads answer on the user port -> [ERR] DW=32 HSIAO=1 AE=1 answer missing, late or unexpected
+caught  21. injection mask stays armed -> [ERR] DW=32 HSIAO=1 AE=1 RAM contents differ from the model
+caught  22. injection skips partial writes -> [ERR] DW=32 HSIAO=1 AE=1 RAM contents differ from the model
+caught  23. full writes are checked like reads -> [ERR] DW=32 HSIAO=1 AE=1 wrong status
+caught  24. error counter wraps around -> [ERR] DW=32 HSIAO=0 AE=0 error counters
+caught  25. uncorrectable error does not replace the log -> [ERR] DW=32 HSIAO=1 AE=1 log flags
+caught  26. error in the clock of a clear is lost -> [ERR] DW=32 HSIAO=1 AE=1 log flags
+caught  27. interrupt one error late -> [ERR] DW=32 HSIAO=1 AE=1 interrupts
+caught  28. scrubber starves on a busy bus -> [ERR] DW=32 HSIAO=1 AE=1 scrubber starves
+caught  29. scrubber skips every second row -> [ERR] DW=32 HSIAO=1 AE=1 scrubber skips an address
+29 of 29 bugs caught

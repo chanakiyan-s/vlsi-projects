@@ -1,0 +1,954 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -lib rtl/ecc_ram.v; read_verilog -Irtl rtl/ecc_dec.v rtl/ecc_enc.v rtl/ecc_log.v rtl/ecc_mem.v rtl/ecc_scrub.v; synth -flatten -top ecc_mem; check -assert; stat; write_verilog -noattr synth/ecc_mem_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/ecc_ram.v
+Parsing Verilog input from `rtl/ecc_ram.v' to AST representation.
+Generating RTLIL representation for module `\ecc_ram'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/ecc_dec.v
+Parsing Verilog input from `rtl/ecc_dec.v' to AST representation.
+Generating RTLIL representation for module `\ecc_dec'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/ecc_enc.v
+Parsing Verilog input from `rtl/ecc_enc.v' to AST representation.
+Generating RTLIL representation for module `\ecc_enc'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/ecc_log.v
+Parsing Verilog input from `rtl/ecc_log.v' to AST representation.
+Generating RTLIL representation for module `\ecc_log'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/ecc_mem.v
+Parsing Verilog input from `rtl/ecc_mem.v' to AST representation.
+Generating RTLIL representation for module `\ecc_mem'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/ecc_scrub.v
+Parsing Verilog input from `rtl/ecc_scrub.v' to AST representation.
+Generating RTLIL representation for module `\ecc_scrub'.
+Successfully finished Verilog frontend.
+
+7. Executing SYNTH pass.
+
+7.1. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1.1. Analyzing design hierarchy..
+Top module:  \ecc_mem
+Used module:     \ecc_enc
+Used module:     \ecc_log
+Used module:     \ecc_scrub
+Used module:     \ecc_dec
+Parameter \K = 40
+Parameter \CW = 7
+Parameter \HSIAO = 1
+
+7.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\ecc_enc'.
+Parameter \K = 40
+Parameter \CW = 7
+Parameter \HSIAO = 1
+Generating RTLIL representation for module `$paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_enc'.
+Parameter \K = 40
+Parameter \CW = 7
+Parameter \HSIAO = 1
+Found cached RTLIL representation for module `$paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_enc'.
+Parameter \AW = 8
+Parameter \CW = 7
+Parameter \CNTW = 16
+
+7.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\ecc_log'.
+Parameter \AW = 8
+Parameter \CW = 7
+Parameter \CNTW = 16
+Generating RTLIL representation for module `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log'.
+Parameter \AW = 8
+Parameter \PATIENCE = 16
+
+7.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\ecc_scrub'.
+Parameter \AW = 8
+Parameter \PATIENCE = 16
+Generating RTLIL representation for module `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub'.
+Parameter \K = 40
+Parameter \CW = 7
+Parameter \HSIAO = 1
+
+7.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\ecc_dec'.
+Parameter \K = 40
+Parameter \CW = 7
+Parameter \HSIAO = 1
+Generating RTLIL representation for module `$paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_dec'.
+
+7.1.6. Analyzing design hierarchy..
+Top module:  \ecc_mem
+Used module:     $paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_enc
+Used module:     $paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log
+Used module:     $paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub
+Used module:     $paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_dec
+
+7.1.7. Analyzing design hierarchy..
+Top module:  \ecc_mem
+Used module:     $paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_enc
+Used module:     $paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log
+Used module:     $paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub
+Used module:     $paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_dec
+Removing unused module `\ecc_scrub'.
+Removing unused module `\ecc_log'.
+Removing unused module `\ecc_enc'.
+Removing unused module `\ecc_dec'.
+Removed 4 unused modules.
+
+7.2. Executing PROC pass (convert processes to netlists).
+
+7.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/ecc_mem.v:171$150 in module ecc_mem.
+Marked 4 switch rules as full_case in process $proc$rtl/ecc_mem.v:160$138 in module ecc_mem.
+Marked 2 switch rules as full_case in process $proc$rtl/ecc_mem.v:103$122 in module ecc_mem.
+Marked 1 switch rules as full_case in process $proc$rtl/ecc_mem.v:87$105 in module ecc_mem.
+Marked 5 switch rules as full_case in process $proc$rtl/ecc_scrub.v:28$222 in module $paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.
+Marked 2 switch rules as full_case in process $proc$rtl/ecc_log.v:40$205 in module $paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.
+Removed a total of 0 dead cases.
+
+7.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 10 redundant assignments.
+Promoted 23 assignments to connections.
+
+7.2.4. Executing PROC_INIT pass (extract init attributes).
+
+7.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+Found async reset \rst_n in `\ecc_mem.$proc$rtl/ecc_mem.v:103$122'.
+Found async reset \rst_n in `\ecc_mem.$proc$rtl/ecc_mem.v:87$105'.
+Found async reset \rst_n in `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.$proc$rtl/ecc_scrub.v:28$222'.
+Found async reset \rst_n in `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+
+7.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+7.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+Creating decoders for process `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+     1/8: $0\wb_valid[0:0]
+     2/8: $0\rsp_ue[0:0]
+     3/8: $0\rsp_ce[0:0]
+     4/8: $0\rsp_we[0:0]
+     5/8: $0\rsp_valid[0:0]
+     6/8: $0\s2_valid[0:0]
+     7/8: $0\s1_valid[0:0]
+     8/8: $0\rmw_busy[0:0]
+Creating decoders for process `\ecc_mem.$proc$rtl/ecc_mem.v:160$138'.
+     1/4: $4\merged[31:24]
+     2/4: $3\merged[23:16]
+     3/4: $2\merged[15:8]
+     4/4: $1\merged[7:0]
+Creating decoders for process `\ecc_mem.$proc$rtl/ecc_mem.v:103$122'.
+     1/1: $0\inj_q[38:0]
+Creating decoders for process `\ecc_mem.$proc$rtl/ecc_mem.v:87$105'.
+     1/2: $0\init_addr[7:0]
+     2/2: $0\run[0:0]
+Creating decoders for process `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.$proc$rtl/ecc_scrub.v:28$222'.
+     1/6: $0\pass_done[0:0]
+     2/6: $0\age[4:0]
+     3/6: $0\cnt[15:0]
+     4/6: $0\pend[0:0]
+     5/6: $0\force_slot[0:0]
+     6/6: $0\addr[7:0]
+Creating decoders for process `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+     1/7: $0\ue_count[15:0]
+     2/7: $0\ce_count[15:0]
+     3/7: $0\log_synd[6:0]
+     4/7: $0\log_addr[7:0]
+     5/7: $0\log_scrub[0:0]
+     6/7: $0\log_ue[0:0]
+     7/7: $0\log_valid[0:0]
+
+7.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ecc_mem.\merged' from process `\ecc_mem.$proc$rtl/ecc_mem.v:160$138'.
+No latch inferred for signal `\ecc_mem.\b' from process `\ecc_mem.$proc$rtl/ecc_mem.v:160$138'.
+
+7.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ecc_mem.\rsp_rdata' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$378' with positive edge clock.
+Creating register for signal `\ecc_mem.\wb_user' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$379' with positive edge clock.
+Creating register for signal `\ecc_mem.\wb_addr' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$380' with positive edge clock.
+Creating register for signal `\ecc_mem.\wb_data' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$381' with positive edge clock.
+Creating register for signal `\ecc_mem.\s1_we' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$382' with positive edge clock.
+Creating register for signal `\ecc_mem.\s1_full' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$383' with positive edge clock.
+Creating register for signal `\ecc_mem.\s1_scrub' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$384' with positive edge clock.
+Creating register for signal `\ecc_mem.\s1_addr' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$385' with positive edge clock.
+Creating register for signal `\ecc_mem.\s1_wdata' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$386' with positive edge clock.
+Creating register for signal `\ecc_mem.\s1_wstrb' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$387' with positive edge clock.
+Creating register for signal `\ecc_mem.\s2_we' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$388' with positive edge clock.
+Creating register for signal `\ecc_mem.\s2_full' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$389' with positive edge clock.
+Creating register for signal `\ecc_mem.\s2_scrub' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$390' with positive edge clock.
+Creating register for signal `\ecc_mem.\s2_addr' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$391' with positive edge clock.
+Creating register for signal `\ecc_mem.\s2_wdata' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$392' with positive edge clock.
+Creating register for signal `\ecc_mem.\s2_rdata' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$393' with positive edge clock.
+Creating register for signal `\ecc_mem.\s2_wstrb' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$394' with positive edge clock.
+Creating register for signal `\ecc_mem.\s2_synd' using process `\ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+  created $dff cell `$procdff$395' with positive edge clock.
+Creating register for signal `\ecc_mem.\rsp_valid' using process `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+  created $adff cell `$procdff$396' with positive edge clock and negative level reset.
+Creating register for signal `\ecc_mem.\rsp_we' using process `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+  created $adff cell `$procdff$397' with positive edge clock and negative level reset.
+Creating register for signal `\ecc_mem.\rsp_ce' using process `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+  created $adff cell `$procdff$398' with positive edge clock and negative level reset.
+Creating register for signal `\ecc_mem.\rsp_ue' using process `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+  created $adff cell `$procdff$399' with positive edge clock and negative level reset.
+Creating register for signal `\ecc_mem.\rmw_busy' using process `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+  created $adff cell `$procdff$400' with positive edge clock and negative level reset.
+Creating register for signal `\ecc_mem.\wb_valid' using process `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+  created $adff cell `$procdff$401' with positive edge clock and negative level reset.
+Creating register for signal `\ecc_mem.\s1_valid' using process `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+  created $adff cell `$procdff$402' with positive edge clock and negative level reset.
+Creating register for signal `\ecc_mem.\s2_valid' using process `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+  created $adff cell `$procdff$403' with positive edge clock and negative level reset.
+Creating register for signal `\ecc_mem.\inj_q' using process `\ecc_mem.$proc$rtl/ecc_mem.v:103$122'.
+  created $adff cell `$procdff$404' with positive edge clock and negative level reset.
+Creating register for signal `\ecc_mem.\run' using process `\ecc_mem.$proc$rtl/ecc_mem.v:87$105'.
+  created $adff cell `$procdff$405' with positive edge clock and negative level reset.
+Creating register for signal `\ecc_mem.\init_addr' using process `\ecc_mem.$proc$rtl/ecc_mem.v:87$105'.
+  created $adff cell `$procdff$406' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.\addr' using process `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.$proc$rtl/ecc_scrub.v:28$222'.
+  created $adff cell `$procdff$407' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.\force_slot' using process `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.$proc$rtl/ecc_scrub.v:28$222'.
+  created $adff cell `$procdff$408' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.\pass_done' using process `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.$proc$rtl/ecc_scrub.v:28$222'.
+  created $adff cell `$procdff$409' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.\pend' using process `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.$proc$rtl/ecc_scrub.v:28$222'.
+  created $adff cell `$procdff$410' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.\cnt' using process `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.$proc$rtl/ecc_scrub.v:28$222'.
+  created $adff cell `$procdff$411' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.\age' using process `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.$proc$rtl/ecc_scrub.v:28$222'.
+  created $adff cell `$procdff$412' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.\ce_count' using process `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+  created $adff cell `$procdff$413' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.\ue_count' using process `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+  created $adff cell `$procdff$414' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.\log_valid' using process `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+  created $adff cell `$procdff$415' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.\log_ue' using process `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+  created $adff cell `$procdff$416' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.\log_scrub' using process `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+  created $adff cell `$procdff$417' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.\log_addr' using process `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+  created $adff cell `$procdff$418' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.\log_synd' using process `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+  created $adff cell `$procdff$419' with positive edge clock and negative level reset.
+
+7.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `ecc_mem.$proc$rtl/ecc_mem.v:188$162'.
+Found and cleaned up 2 empty switches in `\ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+Removing empty process `ecc_mem.$proc$rtl/ecc_mem.v:171$150'.
+Found and cleaned up 4 empty switches in `\ecc_mem.$proc$rtl/ecc_mem.v:160$138'.
+Removing empty process `ecc_mem.$proc$rtl/ecc_mem.v:160$138'.
+Found and cleaned up 2 empty switches in `\ecc_mem.$proc$rtl/ecc_mem.v:103$122'.
+Removing empty process `ecc_mem.$proc$rtl/ecc_mem.v:103$122'.
+Found and cleaned up 1 empty switch in `\ecc_mem.$proc$rtl/ecc_mem.v:87$105'.
+Removing empty process `ecc_mem.$proc$rtl/ecc_mem.v:87$105'.
+Found and cleaned up 5 empty switches in `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.$proc$rtl/ecc_scrub.v:28$222'.
+Removing empty process `$paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.$proc$rtl/ecc_scrub.v:28$222'.
+Found and cleaned up 2 empty switches in `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+Removing empty process `$paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.$proc$rtl/ecc_log.v:40$205'.
+Cleaned up 16 empty switches.
+
+7.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_dec.
+<suppressed ~3 debug messages>
+Optimizing module ecc_mem.
+<suppressed ~4 debug messages>
+Optimizing module $paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.
+<suppressed ~4 debug messages>
+Optimizing module $paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_enc.
+<suppressed ~7 debug messages>
+
+7.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_dec.
+Deleting now unused module $paramod$6cfe557c1e2660fdbf43a567b2620d28885541fb\ecc_scrub.
+Deleting now unused module $paramod$56aeaed1a59c4ae3e6e24f06a1e8b1a7546fe9d4\ecc_log.
+Deleting now unused module $paramod$160f758ca36cecc18adcd0640d48aa6f0053fec1\ecc_enc.
+<suppressed ~5 debug messages>
+
+7.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+Removed 9 unused cells and 191 unused wires.
+<suppressed ~10 debug messages>
+
+7.6. Executing CHECK pass (checking for obvious problems).
+Checking module ecc_mem...
+Found and reported 0 problems.
+
+7.7. Executing OPT pass (performing simple optimizations).
+
+7.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+7.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ecc_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $flatten\u_scrub.$procmux$334: \u_scrub.pend -> 1'1
+      Replacing known input bits on port A of cell $flatten\u_scrub.$procmux$332: \u_scrub.pend -> 1'0
+      Replacing known input bits on port B of cell $procmux$310: \run -> 1'1
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+7.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ecc_mem.
+Performed a total of 0 changes.
+
+7.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+7.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ecc_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+7.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ecc_mem.
+Performed a total of 0 changes.
+
+7.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+
+7.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.7.16. Finished OPT passes. (There is nothing left to do.)
+
+7.8. Executing FSM pass (extract and optimize FSM).
+
+7.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+7.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+7.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+
+7.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+7.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+7.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+7.9. Executing OPT pass (performing simple optimizations).
+
+7.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ecc_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+7.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ecc_mem.
+Performed a total of 0 changes.
+
+7.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$406 ($adff) from module ecc_mem (D = $add$rtl/ecc_mem.v:91$108_Y, Q = \init_addr).
+Adding EN signal on $procdff$404 ($adff) from module ecc_mem (D = $0\inj_q[38:0], Q = \inj_q).
+Adding EN signal on $procdff$400 ($adff) from module ecc_mem (D = $0\rmw_busy[0:0], Q = \rmw_busy).
+Adding EN signal on $flatten\u_scrub.$procdff$412 ($adff) from module ecc_mem (D = $flatten\u_scrub.$0\age[4:0], Q = \u_scrub.age).
+Adding EN signal on $flatten\u_scrub.$procdff$411 ($adff) from module ecc_mem (D = $flatten\u_scrub.$0\cnt[15:0], Q = \u_scrub.cnt).
+Adding EN signal on $flatten\u_scrub.$procdff$408 ($adff) from module ecc_mem (D = $flatten\u_scrub.$0\force_slot[0:0], Q = \u_scrub.force_slot).
+Adding EN signal on $flatten\u_scrub.$procdff$407 ($adff) from module ecc_mem (D = $flatten\u_scrub.$add$rtl/ecc_scrub.v:36$228_Y, Q = \u_scrub.addr).
+Adding EN signal on $flatten\u_log.$procdff$419 ($adff) from module ecc_mem (D = $flatten\u_log.$0\log_synd[6:0], Q = \u_log.log_synd).
+Adding EN signal on $flatten\u_log.$procdff$418 ($adff) from module ecc_mem (D = $flatten\u_log.$0\log_addr[7:0], Q = \u_log.log_addr).
+Adding EN signal on $flatten\u_log.$procdff$417 ($adff) from module ecc_mem (D = $flatten\u_log.$0\log_scrub[0:0], Q = \u_log.log_scrub).
+Adding EN signal on $flatten\u_log.$procdff$416 ($adff) from module ecc_mem (D = $flatten\u_log.$0\log_ue[0:0], Q = \u_log.log_ue).
+Adding EN signal on $flatten\u_log.$procdff$415 ($adff) from module ecc_mem (D = $flatten\u_log.$0\log_valid[0:0], Q = \u_log.log_valid).
+
+7.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+Removed 3 unused cells and 3 unused wires.
+<suppressed ~4 debug messages>
+
+7.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+<suppressed ~9 debug messages>
+
+7.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ecc_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+7.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ecc_mem.
+Performed a total of 0 changes.
+
+7.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+7.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+7.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ecc_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+7.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ecc_mem.
+Performed a total of 0 changes.
+
+7.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+
+7.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.9.23. Finished OPT passes. (There is nothing left to do.)
+
+7.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 3) from port B of cell ecc_mem.$auto$opt_dff.cc:195:make_patterns_logic$436 ($ne).
+Removed top 2 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$283 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$282 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$279 ($eq).
+Removed top 3 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$278 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$276 ($eq).
+Removed top 2 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$273 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$271 ($eq).
+Removed top 2 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$270 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$269 ($eq).
+Removed top 3 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$266 ($eq).
+Removed top 2 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$264 ($eq).
+Removed top 2 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$263 ($eq).
+Removed top 2 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$261 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$259 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$258 ($eq).
+Removed top 3 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$256 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$254 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$253 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$251 ($eq).
+Removed top 1 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$249 ($eq).
+Removed top 4 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$248 ($eq).
+Removed top 2 bits (of 7) from port B of cell ecc_mem.$flatten\u_dec.$eq$rtl/ecc_dec.v:25$246 ($eq).
+Removed top 24 bits (of 32) from port Y of cell ecc_mem.$flatten\u_dec.$sub$rtl/ecc_dec.v:29$236 ($sub).
+Removed top 15 bits (of 16) from port B of cell ecc_mem.$flatten\u_log.$add$rtl/ecc_log.v:47$214 ($add).
+Removed top 15 bits (of 16) from port B of cell ecc_mem.$flatten\u_log.$add$rtl/ecc_log.v:46$210 ($add).
+
+7.11. Executing PEEPOPT pass (run peephole optimizers).
+
+7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+
+7.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module ecc_mem:
+  creating $macc model for $add$rtl/ecc_mem.v:91$108 ($add).
+  creating $macc model for $flatten\u_dec.$sub$rtl/ecc_dec.v:29$236 ($sub).
+  creating $macc model for $flatten\u_log.$add$rtl/ecc_log.v:46$210 ($add).
+  creating $macc model for $flatten\u_log.$add$rtl/ecc_log.v:47$214 ($add).
+  creating $macc model for $flatten\u_scrub.$add$rtl/ecc_scrub.v:36$228 ($add).
+  creating $macc model for $flatten\u_scrub.$add$rtl/ecc_scrub.v:39$231 ($add).
+  creating $macc model for $flatten\u_scrub.$add$rtl/ecc_scrub.v:41$233 ($add).
+  creating $alu model for $macc $flatten\u_scrub.$add$rtl/ecc_scrub.v:41$233.
+  creating $alu model for $macc $flatten\u_scrub.$add$rtl/ecc_scrub.v:39$231.
+  creating $alu model for $macc $flatten\u_scrub.$add$rtl/ecc_scrub.v:36$228.
+  creating $alu model for $macc $flatten\u_log.$add$rtl/ecc_log.v:47$214.
+  creating $alu model for $macc $flatten\u_log.$add$rtl/ecc_log.v:46$210.
+  creating $alu model for $macc $flatten\u_dec.$sub$rtl/ecc_dec.v:29$236.
+  creating $alu model for $macc $add$rtl/ecc_mem.v:91$108.
+  creating $alu model for $flatten\u_log.$ge$rtl/ecc_log.v:31$197 ($ge): new $alu
+  creating $alu model for $flatten\u_scrub.$ge$rtl/ecc_scrub.v:38$230 ($ge): new $alu
+  creating $alu cell for $flatten\u_scrub.$ge$rtl/ecc_scrub.v:38$230: $auto$alumacc.cc:485:replace_alu$468
+  creating $alu cell for $flatten\u_log.$ge$rtl/ecc_log.v:31$197: $auto$alumacc.cc:485:replace_alu$481
+  creating $alu cell for $add$rtl/ecc_mem.v:91$108: $auto$alumacc.cc:485:replace_alu$494
+  creating $alu cell for $flatten\u_dec.$sub$rtl/ecc_dec.v:29$236: $auto$alumacc.cc:485:replace_alu$497
+  creating $alu cell for $flatten\u_log.$add$rtl/ecc_log.v:46$210: $auto$alumacc.cc:485:replace_alu$500
+  creating $alu cell for $flatten\u_log.$add$rtl/ecc_log.v:47$214: $auto$alumacc.cc:485:replace_alu$503
+  creating $alu cell for $flatten\u_scrub.$add$rtl/ecc_scrub.v:36$228: $auto$alumacc.cc:485:replace_alu$506
+  creating $alu cell for $flatten\u_scrub.$add$rtl/ecc_scrub.v:39$231: $auto$alumacc.cc:485:replace_alu$509
+  creating $alu cell for $flatten\u_scrub.$add$rtl/ecc_scrub.v:41$233: $auto$alumacc.cc:485:replace_alu$512
+  created 9 $alu and 0 $macc cells.
+
+7.14. Executing SHARE pass (SAT-based resource sharing).
+
+7.15. Executing OPT pass (performing simple optimizations).
+
+7.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ecc_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+7.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ecc_mem.
+Performed a total of 0 changes.
+
+7.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+7.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ecc_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+7.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ecc_mem.
+Performed a total of 0 changes.
+
+7.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+
+7.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.15.16. Finished OPT passes. (There is nothing left to do.)
+
+7.16. Executing MEMORY pass.
+
+7.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+7.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+7.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+
+7.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+
+7.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+
+7.18. Executing OPT pass (performing simple optimizations).
+
+7.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+<suppressed ~27 debug messages>
+
+7.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+7.18.5. Finished fast OPT passes.
+
+7.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7.20. Executing OPT pass (performing simple optimizations).
+
+7.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+<suppressed ~3 debug messages>
+
+7.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ecc_mem..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+7.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ecc_mem.
+Performed a total of 0 changes.
+
+7.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+Removed a total of 0 cells.
+
+7.20.6. Executing OPT_SHARE pass.
+
+7.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+
+7.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+
+7.20.10. Finished OPT passes. (There is nothing left to do.)
+
+7.21. Executing TECHMAP pass (map to technology primitives).
+
+7.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+7.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$0cb8c8207ef60c40f3d931234779bbc53d5f6b86\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1243 debug messages>
+
+7.22. Executing OPT pass (performing simple optimizations).
+
+7.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+<suppressed ~1051 debug messages>
+
+7.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+<suppressed ~1191 debug messages>
+Removed a total of 397 cells.
+
+7.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+Removed 155 unused cells and 799 unused wires.
+<suppressed ~156 debug messages>
+
+7.22.5. Finished fast OPT passes.
+
+7.23. Executing ABC pass (technology mapping using ABC).
+
+7.23.1. Extracting gate netlist of module `\ecc_mem' to `<abc-temp-dir>/input.blif'..
+Extracted 1297 gates and 1711 wires to a netlist network with 413 inputs and 270 outputs.
+
+7.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOR cells:       21
+ABC RESULTS:               MUX cells:       92
+ABC RESULTS:               NOT cells:       13
+ABC RESULTS:             ORNOT cells:       51
+ABC RESULTS:              XNOR cells:      100
+ABC RESULTS:               AND cells:       80
+ABC RESULTS:               XOR cells:      311
+ABC RESULTS:              NAND cells:       44
+ABC RESULTS:            ANDNOT cells:      324
+ABC RESULTS:                OR cells:      141
+ABC RESULTS:        internal signals:     1028
+ABC RESULTS:           input signals:      413
+ABC RESULTS:          output signals:      270
+Removing temp directory.
+
+7.24. Executing OPT pass (performing simple optimizations).
+
+7.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ecc_mem.
+<suppressed ~10 debug messages>
+
+7.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ecc_mem'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+7.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ecc_mem..
+Removed 0 unused cells and 1010 unused wires.
+<suppressed ~10 debug messages>
+
+7.24.5. Finished fast OPT passes.
+
+7.25. Executing HIERARCHY pass (managing design hierarchy).
+
+7.25.1. Analyzing design hierarchy..
+Top module:  \ecc_mem
+
+7.25.2. Analyzing design hierarchy..
+Top module:  \ecc_mem
+Removed 0 unused modules.
+
+7.26. Printing statistics.
+
+=== ecc_mem ===
+
+   Number of wires:               1102
+   Number of wire bits:           2707
+   Number of public wires:         130
+   Number of public wire bits:    1603
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1521
+     $_ANDNOT_                     324
+     $_AND_                         80
+     $_DFFE_PN0N_                    8
+     $_DFFE_PN0P_                   88
+     $_DFF_PN0_                     42
+     $_DFF_P_                      206
+     $_MUX_                         92
+     $_NAND_                        44
+     $_NOR_                         20
+     $_NOT_                         13
+     $_ORNOT_                       51
+     $_OR_                         141
+     $_XNOR_                       100
+     $_XOR_                        311
+     ecc_ram                         1
+
+7.27. Executing CHECK pass (checking for obvious problems).
+Checking module ecc_mem...
+Found and reported 0 problems.
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module ecc_mem...
+Found and reported 0 problems.
+
+9. Printing statistics.
+
+=== ecc_mem ===
+
+   Number of wires:               1102
+   Number of wire bits:           2707
+   Number of public wires:         130
+   Number of public wire bits:    1603
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1521
+     $_ANDNOT_                     324
+     $_AND_                         80
+     $_DFFE_PN0N_                    8
+     $_DFFE_PN0P_                   88
+     $_DFF_PN0_                     42
+     $_DFF_P_                      206
+     $_MUX_                         92
+     $_NAND_                        44
+     $_NOR_                         20
+     $_NOT_                         13
+     $_ORNOT_                       51
+     $_OR_                         141
+     $_XNOR_                       100
+     $_XOR_                        311
+     ecc_ram                         1
+
+10. Executing Verilog backend.
+
+10.1. Executing BMUXMAP pass.
+
+10.2. Executing DEMUXMAP pass.
+Dumping module `\ecc_mem'.
+
+End of script. Logfile hash: 004e1309ed, CPU: user 0.61s system 0.01s, MEM: 23.66 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 24% 23x opt_expr (0 sec), 15% 1x abc (0 sec), ...
