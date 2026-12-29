@@ -1,0 +1,1297 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/div_core.v rtl/lzc.v rtl/mul_fast.v rtl/mul_serial.v rtl/muldiv_unit.v; synth -flatten -top muldiv_unit; check -assert; stat; write_verilog -noattr synth/muldiv_unit_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/div_core.v
+Parsing Verilog input from `rtl/div_core.v' to AST representation.
+Generating RTLIL representation for module `\div_core'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/lzc.v
+Parsing Verilog input from `rtl/lzc.v' to AST representation.
+Generating RTLIL representation for module `\lzc'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/mul_fast.v
+Parsing Verilog input from `rtl/mul_fast.v' to AST representation.
+Generating RTLIL representation for module `\mul_fast'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/mul_serial.v
+Parsing Verilog input from `rtl/mul_serial.v' to AST representation.
+Generating RTLIL representation for module `\mul_serial'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/muldiv_unit.v
+Parsing Verilog input from `rtl/muldiv_unit.v' to AST representation.
+Generating RTLIL representation for module `\muldiv_unit'.
+Successfully finished Verilog frontend.
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \muldiv_unit
+Used module:     \mul_serial
+Used module:     \div_core
+Used module:         \lzc
+Parameter \W = 32
+
+6.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\lzc'.
+Parameter \W = 32
+Generating RTLIL representation for module `$paramod\lzc\W=s32'00000000000000000000000000100000'.
+Parameter \W = 32
+Found cached RTLIL representation for module `$paramod\lzc\W=s32'00000000000000000000000000100000'.
+Parameter \XLEN = 32
+Parameter \BOOTH = 1
+
+6.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\mul_serial'.
+Parameter \XLEN = 32
+Parameter \BOOTH = 1
+Generating RTLIL representation for module `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial'.
+Parameter \XLEN = 32
+Parameter \ARCH = 0
+Parameter \SKIP = 1
+
+6.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\div_core'.
+Parameter \XLEN = 32
+Parameter \ARCH = 0
+Parameter \SKIP = 1
+Generating RTLIL representation for module `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core'.
+
+6.1.5. Analyzing design hierarchy..
+Top module:  \muldiv_unit
+Used module:     $paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial
+Used module:     $paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core
+Used module:         \lzc
+Parameter \W = 32
+Found cached RTLIL representation for module `$paramod\lzc\W=s32'00000000000000000000000000100000'.
+Parameter \W = 32
+Found cached RTLIL representation for module `$paramod\lzc\W=s32'00000000000000000000000000100000'.
+
+6.1.6. Analyzing design hierarchy..
+Top module:  \muldiv_unit
+Used module:     $paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial
+Used module:     $paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core
+Used module:         $paramod\lzc\W=s32'00000000000000000000000000100000
+
+6.1.7. Analyzing design hierarchy..
+Top module:  \muldiv_unit
+Used module:     $paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial
+Used module:     $paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core
+Used module:         $paramod\lzc\W=s32'00000000000000000000000000100000
+Removing unused module `\mul_serial'.
+Removing unused module `\mul_fast'.
+Removing unused module `\lzc'.
+Removing unused module `\div_core'.
+Removed 4 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$rtl/div_core.v:99$182 in module $paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.
+Marked 2 switch rules as full_case in process $proc$rtl/mul_serial.v:59$170 in module $paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.
+Marked 1 switch rules as full_case in process $proc$rtl/mul_serial.v:49$164 in module $paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.
+Marked 3 switch rules as full_case in process $proc$rtl/mul_serial.v:36$160 in module $paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.
+Marked 6 switch rules as full_case in process $proc$rtl/lzc.v:14$133 in module $paramod\lzc\W=s32'00000000000000000000000000100000.
+Marked 5 switch rules as full_case in process $proc$rtl/muldiv_unit.v:94$116 in module muldiv_unit.
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 4 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+Found async reset \rst_n in `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:59$170'.
+Found async reset \rst_n in `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:36$160'.
+Found async reset \rst_n in `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~28 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+     1/7: $0\r[32:0]
+     2/7: $0\neg_q[0:0]
+     3/7: $0\q[31:0]
+     4/7: $0\d[31:0]
+     5/7: $0\neg_r[0:0]
+     6/7: $0\cnt[5:0]
+     7/7: $0\st[2:0]
+Creating decoders for process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:59$170'.
+     1/3: $0\g_booth.prev[0:0]
+     2/3: $0\g_booth.q[33:0]
+     3/3: $0\p[32:0]
+Creating decoders for process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:49$164'.
+     1/1: $1\g_booth.addend[34:0]
+Creating decoders for process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:36$160'.
+     1/2: $0\run[0:0]
+     2/2: $0\cnt[4:0]
+Creating decoders for process `$paramod\lzc\W=s32'00000000000000000000000000100000.$proc$rtl/lzc.v:14$133'.
+     1/11: $6\c[5:0]
+     2/11: $5\v[31:0]
+     3/11: $5\c[5:0]
+     4/11: $4\v[31:0]
+     5/11: $4\c[5:0]
+     6/11: $3\v[31:0]
+     7/11: $3\c[5:0]
+     8/11: $2\v[31:0]
+     9/11: $2\c[5:0]
+    10/11: $1\v[31:0]
+    11/11: $1\c[5:0]
+Creating decoders for process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+     1/11: $0\start[0:0]
+     2/11: $0\div_mode[1:0]
+     3/11: $0\mul_mode[1:0]
+     4/11: $0\have_div[0:0]
+     5/11: $0\have_mul[0:0]
+     6/11: $0\tag_q[4:0]
+     7/11: $0\b_q[31:0]
+     8/11: $0\a_q[31:0]
+     9/11: $0\word_q[0:0]
+    10/11: $0\op_q[2:0]
+    11/11: $0\st[1:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.\g_booth.addend' from process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:49$164'.
+No latch inferred for signal `$paramod\lzc\W=s32'00000000000000000000000000100000.\v' from process `$paramod\lzc\W=s32'00000000000000000000000000100000.$proc$rtl/lzc.v:14$133'.
+No latch inferred for signal `$paramod\lzc\W=s32'00000000000000000000000000100000.\c' from process `$paramod\lzc\W=s32'00000000000000000000000000100000.$proc$rtl/lzc.v:14$133'.
+No latch inferred for signal `$paramod\lzc\W=s32'00000000000000000000000000100000.\i' from process `$paramod\lzc\W=s32'00000000000000000000000000100000.$proc$rtl/lzc.v:14$133'.
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.\st' using process `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+  created $adff cell `$procdff$452' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.\cnt' using process `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+  created $adff cell `$procdff$453' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.\q' using process `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+  created $adff cell `$procdff$454' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.\d' using process `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+  created $adff cell `$procdff$455' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.\r' using process `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+  created $adff cell `$procdff$456' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.\neg_q' using process `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+  created $adff cell `$procdff$457' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.\neg_r' using process `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+  created $adff cell `$procdff$458' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.\p' using process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:59$170'.
+  created $adff cell `$procdff$459' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.\g_booth.q' using process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:59$170'.
+  created $adff cell `$procdff$460' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.\g_booth.prev' using process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:59$170'.
+  created $adff cell `$procdff$461' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.\cnt' using process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:36$160'.
+  created $adff cell `$procdff$462' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.\run' using process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:36$160'.
+  created $adff cell `$procdff$463' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\start' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$464' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\st' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$465' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\op_q' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$466' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\word_q' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$467' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\a_q' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$468' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\b_q' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$469' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\tag_q' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$470' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\have_mul' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$471' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\have_div' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$472' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\mul_mode' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$473' with positive edge clock and negative level reset.
+Creating register for signal `\muldiv_unit.\div_mode' using process `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+  created $adff cell `$procdff$474' with positive edge clock and negative level reset.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 8 empty switches in `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+Removing empty process `$paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.$proc$rtl/div_core.v:99$182'.
+Found and cleaned up 2 empty switches in `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:59$170'.
+Removing empty process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:59$170'.
+Found and cleaned up 1 empty switch in `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:49$164'.
+Removing empty process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:49$164'.
+Found and cleaned up 3 empty switches in `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:36$160'.
+Removing empty process `$paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.$proc$rtl/mul_serial.v:36$160'.
+Found and cleaned up 6 empty switches in `$paramod\lzc\W=s32'00000000000000000000000000100000.$proc$rtl/lzc.v:14$133'.
+Removing empty process `$paramod\lzc\W=s32'00000000000000000000000000100000.$proc$rtl/lzc.v:14$133'.
+Found and cleaned up 8 empty switches in `\muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+Removing empty process `muldiv_unit.$proc$rtl/muldiv_unit.v:94$116'.
+Cleaned up 28 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.
+<suppressed ~3 debug messages>
+Optimizing module $paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.
+<suppressed ~2 debug messages>
+Optimizing module $paramod\lzc\W=s32'00000000000000000000000000100000.
+<suppressed ~21 debug messages>
+Optimizing module muldiv_unit.
+<suppressed ~9 debug messages>
+
+6.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$b71260f4fb1abf846c8b136b1108e51f8dd96f28\div_core.
+Deleting now unused module $paramod$10f1b78d94aa6a0c0a89cf21d1696ae9295b34eb\mul_serial.
+Deleting now unused module $paramod\lzc\W=s32'00000000000000000000000000100000.
+<suppressed ~4 debug messages>
+
+6.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+
+6.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 10 unused cells and 224 unused wires.
+<suppressed ~15 debug messages>
+
+6.6. Executing CHECK pass (checking for obvious problems).
+Checking module muldiv_unit...
+Found and reported 0 problems.
+
+6.7. Executing OPT pass (performing simple optimizations).
+
+6.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+
+6.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+6.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \muldiv_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\g_mserial.u_mul.$procmux$308: \g_mserial.u_mul.run -> 1'0
+      Replacing known input bits on port A of cell $flatten\u_div.$procmux$210: \u_div.r -> { 1'0 \u_div.r [31:0] }
+      Replacing known input bits on port A of cell $flatten\u_div.$ternary$rtl/div_core.v:78$204: \u_div.g_rest.diff -> { 1'0 \u_div.g_rest.diff [31:0] }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+6.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \muldiv_unit.
+Performed a total of 0 changes.
+
+6.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~1 debug messages>
+
+6.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+
+6.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \muldiv_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+6.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \muldiv_unit.
+Performed a total of 0 changes.
+
+6.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+
+6.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+
+6.7.16. Finished OPT passes. (There is nothing left to do.)
+
+6.8. Executing FSM pass (extract and optimize FSM).
+
+6.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register muldiv_unit.st.
+Found FSM state register muldiv_unit.u_div.st.
+
+6.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\st' from module `\muldiv_unit'.
+  found $adff cell for state register: $procdff$465
+  root of input selection tree: $0\st[1:0]
+  found reset state: 2'00 (from async reset)
+  found ctrl input: \flush
+  found ctrl input: \accept
+  found ctrl input: \g_mserial.u_mul.done
+  found ctrl input: \u_div.done
+  found ctrl input: $and$rtl/muldiv_unit.v:113$127_Y
+  found state code: 2'11
+  found ctrl input: \hit
+  found ctrl input: \req_op [2]
+  found state code: 2'01
+  found state code: 2'10
+  found ctrl output: \resp_valid
+  found ctrl output: $eq$rtl/muldiv_unit.v:54$83_Y
+  found ctrl output: $eq$rtl/muldiv_unit.v:71$108_Y
+  found ctrl output: $eq$rtl/muldiv_unit.v:72$110_Y
+  ctrl inputs: { \g_mserial.u_mul.done \u_div.done $and$rtl/muldiv_unit.v:113$127_Y \hit \accept \req_op [2] \flush }
+  ctrl outputs: { $0\st[1:0] $eq$rtl/muldiv_unit.v:72$110_Y $eq$rtl/muldiv_unit.v:71$108_Y $eq$rtl/muldiv_unit.v:54$83_Y \resp_valid }
+  transition:       2'00 7'000-0-0 ->       2'00 6'000010
+  transition:       2'00 7'001-0-0 ->       2'00 6'000010
+  transition:       2'00 7'01--0-0 ->       2'11 6'110010
+  transition:       2'00 7'1---0-0 ->       2'11 6'110010
+  transition:       2'00 7'---0100 ->       2'01 6'010010
+  transition:       2'00 7'---0110 ->       2'10 6'100010
+  transition:       2'00 7'---11-0 ->       2'11 6'110010
+  transition:       2'00 7'------1 ->       2'00 6'000010
+  transition:       2'10 7'000-0-0 ->       2'10 6'101000
+  transition:       2'10 7'001-0-0 ->       2'00 6'001000
+  transition:       2'10 7'01--0-0 ->       2'11 6'111000
+  transition:       2'10 7'1---0-0 ->       2'11 6'111000
+  transition:       2'10 7'---0100 ->       2'01 6'011000
+  transition:       2'10 7'---0110 ->       2'10 6'101000
+  transition:       2'10 7'---11-0 ->       2'11 6'111000
+  transition:       2'10 7'------1 ->       2'00 6'001000
+  transition:       2'01 7'000-0-0 ->       2'01 6'010100
+  transition:       2'01 7'001-0-0 ->       2'00 6'000100
+  transition:       2'01 7'01--0-0 ->       2'11 6'110100
+  transition:       2'01 7'1---0-0 ->       2'11 6'110100
+  transition:       2'01 7'---0100 ->       2'01 6'010100
+  transition:       2'01 7'---0110 ->       2'10 6'100100
+  transition:       2'01 7'---11-0 ->       2'11 6'110100
+  transition:       2'01 7'------1 ->       2'00 6'000100
+  transition:       2'11 7'000-0-0 ->       2'11 6'110001
+  transition:       2'11 7'001-0-0 ->       2'00 6'000001
+  transition:       2'11 7'01--0-0 ->       2'11 6'110001
+  transition:       2'11 7'1---0-0 ->       2'11 6'110001
+  transition:       2'11 7'---0100 ->       2'01 6'010001
+  transition:       2'11 7'---0110 ->       2'10 6'100001
+  transition:       2'11 7'---11-0 ->       2'11 6'110001
+  transition:       2'11 7'------1 ->       2'00 6'000001
+Extracting FSM `\u_div.st' from module `\muldiv_unit'.
+  found $adff cell for state register: $flatten\u_div.$procdff$452
+  root of input selection tree: $flatten\u_div.$0\st[2:0]
+  found reset state: 3'000 (from async reset)
+  found ctrl input: \flush
+  found ctrl input: \u_div.start
+  found ctrl input: $flatten\u_div.$procmux$212_CMP
+  found ctrl input: $flatten\u_div.$procmux$213_CMP
+  found ctrl input: $flatten\u_div.$procmux$214_CMP
+  found state code: 3'100
+  found ctrl input: $flatten\u_div.$eq$rtl/div_core.v:121$192_Y
+  found ctrl input: $flatten\u_div.$eq$rtl/div_core.v:117$189_Y
+  found state code: 3'010
+  found ctrl input: \u_div.zero
+  found state code: 3'001
+  found ctrl output: $flatten\u_div.$procmux$214_CMP
+  found ctrl output: $flatten\u_div.$procmux$213_CMP
+  found ctrl output: $flatten\u_div.$procmux$212_CMP
+  found ctrl output: $flatten\u_div.$eq$rtl/div_core.v:48$179_Y
+  ctrl inputs: { \u_div.start \u_div.zero $flatten\u_div.$eq$rtl/div_core.v:117$189_Y $flatten\u_div.$eq$rtl/div_core.v:121$192_Y \flush }
+  ctrl outputs: { $flatten\u_div.$eq$rtl/div_core.v:48$179_Y $flatten\u_div.$0\st[2:0] $flatten\u_div.$procmux$212_CMP $flatten\u_div.$procmux$213_CMP $flatten\u_div.$procmux$214_CMP }
+  transition:      3'000 5'0---0 ->      3'000 7'0000000
+  transition:      3'000 5'10--0 ->      3'001 7'0001000
+  transition:      3'000 5'11--0 ->      3'000 7'0000000
+  transition:      3'000 5'----1 ->      3'000 7'0000000
+  transition:      3'100 5'0---0 ->      3'000 7'1000000
+  transition:      3'100 5'10--0 ->      3'001 7'1001000
+  transition:      3'100 5'11--0 ->      3'000 7'1000000
+  transition:      3'100 5'----1 ->      3'000 7'1000000
+  transition:      3'010 5'0--00 ->      3'010 7'0010010
+  transition:      3'010 5'0--10 ->      3'100 7'0100010
+  transition:      3'010 5'10--0 ->      3'001 7'0001010
+  transition:      3'010 5'11--0 ->      3'000 7'0000010
+  transition:      3'010 5'----1 ->      3'000 7'0000010
+  transition:      3'001 5'0-0-0 ->      3'010 7'0010001
+  transition:      3'001 5'0-1-0 ->      3'100 7'0100001
+  transition:      3'001 5'10--0 ->      3'001 7'0001001
+  transition:      3'001 5'11--0 ->      3'000 7'0000001
+  transition:      3'001 5'----1 ->      3'000 7'0000001
+
+6.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_div.st$481' from module `\muldiv_unit'.
+Optimizing FSM `$fsm$\st$475' from module `\muldiv_unit'.
+  Merging pattern 7'000-0-0 and 7'001-0-0 from group (0 0 6'000010).
+  Merging pattern 7'001-0-0 and 7'000-0-0 from group (0 0 6'000010).
+
+6.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 23 unused cells and 23 unused wires.
+<suppressed ~24 debug messages>
+
+6.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\st$475' from module `\muldiv_unit'.
+  Removing unused output signal $0\st[1:0] [0].
+  Removing unused output signal $0\st[1:0] [1].
+Optimizing FSM `$fsm$\u_div.st$481' from module `\muldiv_unit'.
+  Removing unused output signal $flatten\u_div.$0\st[2:0] [0].
+  Removing unused output signal $flatten\u_div.$0\st[2:0] [1].
+  Removing unused output signal $flatten\u_div.$0\st[2:0] [2].
+
+6.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\st$475' from module `\muldiv_unit' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+Recoding FSM `$fsm$\u_div.st$481' from module `\muldiv_unit' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> ---1
+  100 -> --1-
+  010 -> -1--
+  001 -> 1---
+
+6.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\st$475' from module `muldiv_unit':
+-------------------------------------
+
+  Information on FSM $fsm$\st$475 (\st):
+
+  Number of input signals:    7
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \flush
+    1: \req_op [2]
+    2: \accept
+    3: \hit
+    4: $and$rtl/muldiv_unit.v:113$127_Y
+    5: \u_div.done
+    6: \g_mserial.u_mul.done
+
+  Output signals:
+    0: \resp_valid
+    1: $eq$rtl/muldiv_unit.v:54$83_Y
+    2: $eq$rtl/muldiv_unit.v:71$108_Y
+    3: $eq$rtl/muldiv_unit.v:72$110_Y
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 7'00--0-0   ->     0 4'0010
+      1:     0 7'------1   ->     0 4'0010
+      2:     0 7'---0110   ->     1 4'0010
+      3:     0 7'---0100   ->     2 4'0010
+      4:     0 7'01--0-0   ->     3 4'0010
+      5:     0 7'1---0-0   ->     3 4'0010
+      6:     0 7'---11-0   ->     3 4'0010
+      7:     1 7'001-0-0   ->     0 4'1000
+      8:     1 7'------1   ->     0 4'1000
+      9:     1 7'---0110   ->     1 4'1000
+     10:     1 7'000-0-0   ->     1 4'1000
+     11:     1 7'---0100   ->     2 4'1000
+     12:     1 7'01--0-0   ->     3 4'1000
+     13:     1 7'1---0-0   ->     3 4'1000
+     14:     1 7'---11-0   ->     3 4'1000
+     15:     2 7'001-0-0   ->     0 4'0100
+     16:     2 7'------1   ->     0 4'0100
+     17:     2 7'---0110   ->     1 4'0100
+     18:     2 7'---0100   ->     2 4'0100
+     19:     2 7'000-0-0   ->     2 4'0100
+     20:     2 7'01--0-0   ->     3 4'0100
+     21:     2 7'1---0-0   ->     3 4'0100
+     22:     2 7'---11-0   ->     3 4'0100
+     23:     3 7'001-0-0   ->     0 4'0001
+     24:     3 7'------1   ->     0 4'0001
+     25:     3 7'---0110   ->     1 4'0001
+     26:     3 7'---0100   ->     2 4'0001
+     27:     3 7'000-0-0   ->     3 4'0001
+     28:     3 7'01--0-0   ->     3 4'0001
+     29:     3 7'1---0-0   ->     3 4'0001
+     30:     3 7'---11-0   ->     3 4'0001
+
+-------------------------------------
+
+FSM `$fsm$\u_div.st$481' from module `muldiv_unit':
+-------------------------------------
+
+  Information on FSM $fsm$\u_div.st$481 (\u_div.st):
+
+  Number of input signals:    5
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \flush
+    1: $flatten\u_div.$eq$rtl/div_core.v:121$192_Y
+    2: $flatten\u_div.$eq$rtl/div_core.v:117$189_Y
+    3: \u_div.zero
+    4: \u_div.start
+
+  Output signals:
+    0: $flatten\u_div.$procmux$214_CMP
+    1: $flatten\u_div.$procmux$213_CMP
+    2: $flatten\u_div.$procmux$212_CMP
+    3: $flatten\u_div.$eq$rtl/div_core.v:48$179_Y
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 5'11--0   ->     0 4'0000
+      1:     0 5'0---0   ->     0 4'0000
+      2:     0 5'----1   ->     0 4'0000
+      3:     0 5'10--0   ->     3 4'0000
+      4:     1 5'11--0   ->     0 4'1000
+      5:     1 5'0---0   ->     0 4'1000
+      6:     1 5'----1   ->     0 4'1000
+      7:     1 5'10--0   ->     3 4'1000
+      8:     2 5'11--0   ->     0 4'0010
+      9:     2 5'----1   ->     0 4'0010
+     10:     2 5'0--10   ->     1 4'0010
+     11:     2 5'0--00   ->     2 4'0010
+     12:     2 5'10--0   ->     3 4'0010
+     13:     3 5'11--0   ->     0 4'0001
+     14:     3 5'----1   ->     0 4'0001
+     15:     3 5'0-1-0   ->     1 4'0001
+     16:     3 5'0-0-0   ->     2 4'0001
+     17:     3 5'10--0   ->     3 4'0001
+
+-------------------------------------
+
+6.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\st$475' from module `\muldiv_unit'.
+Mapping FSM `$fsm$\u_div.st$481' from module `\muldiv_unit'.
+
+6.9. Executing OPT pass (performing simple optimizations).
+
+6.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+<suppressed ~9 debug messages>
+
+6.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+6.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \muldiv_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/5 on $pmux $flatten\u_div.$procmux$208.
+    dead port 1/2 on $mux $flatten\u_div.$procmux$210.
+    dead port 2/2 on $mux $flatten\u_div.$procmux$210.
+Removed 3 multiplexer ports.
+<suppressed ~37 debug messages>
+
+6.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \muldiv_unit.
+Performed a total of 0 changes.
+
+6.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$474 ($adff) from module muldiv_unit (D = { \r_dm [1] 1'0 }, Q = \div_mode).
+Adding EN signal on $procdff$473 ($adff) from module muldiv_unit (D = \r_mm, Q = \mul_mode).
+Adding EN signal on $procdff$472 ($adff) from module muldiv_unit (D = $procmux$390_Y, Q = \have_div).
+Adding EN signal on $procdff$471 ($adff) from module muldiv_unit (D = $procmux$403_Y, Q = \have_mul).
+Adding EN signal on $procdff$470 ($adff) from module muldiv_unit (D = \req_tag, Q = \tag_q).
+Adding EN signal on $procdff$469 ($adff) from module muldiv_unit (D = \req_b, Q = \b_q).
+Adding EN signal on $procdff$468 ($adff) from module muldiv_unit (D = \req_a, Q = \a_q).
+Adding EN signal on $procdff$467 ($adff) from module muldiv_unit (D = 1'0, Q = \word_q).
+Adding EN signal on $procdff$466 ($adff) from module muldiv_unit (D = \req_op, Q = \op_q).
+Adding EN signal on $flatten\u_div.$procdff$458 ($adff) from module muldiv_unit (D = \u_div.n_neg, Q = \u_div.neg_r).
+Adding EN signal on $flatten\u_div.$procdff$457 ($adff) from module muldiv_unit (D = $flatten\u_div.$xor$rtl/div_core.v:107$186_Y, Q = \u_div.neg_q).
+Adding EN signal on $flatten\u_div.$procdff$456 ($adff) from module muldiv_unit (D = $flatten\u_div.$procmux$219_Y, Q = \u_div.r).
+Adding EN signal on $flatten\u_div.$procdff$455 ($adff) from module muldiv_unit (D = $flatten\u_div.$ternary$rtl/div_core.v:105$185_Y, Q = \u_div.d).
+Adding EN signal on $flatten\u_div.$procdff$454 ($adff) from module muldiv_unit (D = $flatten\u_div.$procmux$241_Y, Q = \u_div.q).
+Adding EN signal on $flatten\u_div.$procdff$453 ($adff) from module muldiv_unit (D = $flatten\u_div.$procmux$265_Y, Q = \u_div.cnt).
+Adding EN signal on $flatten\g_mserial.u_mul.$procdff$462 ($adff) from module muldiv_unit (D = $flatten\g_mserial.u_mul.$procmux$319_Y, Q = \g_mserial.u_mul.cnt).
+Adding EN signal on $flatten\g_mserial.u_mul.$procdff$461 ($adff) from module muldiv_unit (D = $flatten\g_mserial.u_mul.$0\g_booth.prev[0:0], Q = \g_mserial.u_mul.g_booth.prev).
+Adding EN signal on $flatten\g_mserial.u_mul.$procdff$460 ($adff) from module muldiv_unit (D = $flatten\g_mserial.u_mul.$0\g_booth.q[33:0], Q = \g_mserial.u_mul.g_booth.q).
+Adding EN signal on $flatten\g_mserial.u_mul.$procdff$459 ($adff) from module muldiv_unit (D = $flatten\g_mserial.u_mul.$0\p[32:0], Q = \g_mserial.u_mul.p).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$605 ($adffe) from module muldiv_unit.
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$560 ($adffe) from module muldiv_unit.
+
+6.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 31 unused cells and 50 unused wires.
+<suppressed ~32 debug messages>
+
+6.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+<suppressed ~12 debug messages>
+
+6.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \muldiv_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+6.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \muldiv_unit.
+Performed a total of 0 changes.
+
+6.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+<suppressed ~75 debug messages>
+Removed a total of 25 cells.
+
+6.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 2 unused cells and 27 unused wires.
+<suppressed ~3 debug messages>
+
+6.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+
+6.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \muldiv_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~27 debug messages>
+
+6.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \muldiv_unit.
+Performed a total of 0 changes.
+
+6.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+
+6.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+
+6.9.23. Finished OPT passes. (There is nothing left to do.)
+
+6.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell muldiv_unit.$auto$fsm_map.cc:77:implement_pattern_cache$545 ($eq).
+Removed top 2 bits (of 3) from port B of cell muldiv_unit.$auto$opt_dff.cc:195:make_patterns_logic$643 ($ne).
+Removed top 2 bits (of 3) from port B of cell muldiv_unit.$auto$opt_dff.cc:195:make_patterns_logic$629 ($ne).
+Removed top 1 bits (of 4) from port B of cell muldiv_unit.$auto$fsm_map.cc:77:implement_pattern_cache$508 ($eq).
+Removed top 2 bits (of 5) from port B of cell muldiv_unit.$auto$fsm_map.cc:77:implement_pattern_cache$492 ($eq).
+Removed top 1 bits (of 4) from port B of cell muldiv_unit.$auto$fsm_map.cc:77:implement_pattern_cache$501 ($eq).
+Removed top 1 bits (of 3) from port B of cell muldiv_unit.$auto$opt_dff.cc:195:make_patterns_logic$585 ($ne).
+Removed top 1 bits (of 3) from port B of cell muldiv_unit.$auto$opt_dff.cc:195:make_patterns_logic$576 ($ne).
+Removed top 2 bits (of 6) from mux cell muldiv_unit.$flatten\u_div.\g_skip.u_lzd.$procmux$349 ($mux).
+Removed top 3 bits (of 6) from mux cell muldiv_unit.$flatten\u_div.\g_skip.u_lzd.$procmux$343 ($mux).
+Removed top 4 bits (of 6) from mux cell muldiv_unit.$flatten\u_div.\g_skip.u_lzd.$procmux$337 ($mux).
+Removed top 5 bits (of 6) from mux cell muldiv_unit.$flatten\u_div.\g_skip.u_lzd.$procmux$331 ($mux).
+Removed top 2 bits (of 6) from mux cell muldiv_unit.$flatten\u_div.\g_skip.u_lzn.$procmux$349 ($mux).
+Removed top 3 bits (of 6) from mux cell muldiv_unit.$flatten\u_div.\g_skip.u_lzn.$procmux$343 ($mux).
+Removed top 4 bits (of 6) from mux cell muldiv_unit.$flatten\u_div.\g_skip.u_lzn.$procmux$337 ($mux).
+Removed top 5 bits (of 6) from mux cell muldiv_unit.$flatten\u_div.\g_skip.u_lzn.$procmux$331 ($mux).
+Removed top 1 bits (of 33) from FF cell muldiv_unit.$auto$ff.cc:266:slice$625 ($adffe).
+Removed top 1 bits (of 4) from port B of cell muldiv_unit.$auto$fsm_map.cc:77:implement_pattern_cache$519 ($eq).
+Removed top 1 bits (of 3) from port B of cell muldiv_unit.$auto$fsm_map.cc:77:implement_pattern_cache$541 ($eq).
+Removed top 1 bits (of 33) from mux cell muldiv_unit.$flatten\u_div.$procmux$219 ($mux).
+Removed top 1 bits (of 33) from mux cell muldiv_unit.$flatten\u_div.$procmux$217 ($mux).
+Removed top 1 bits (of 33) from mux cell muldiv_unit.$flatten\u_div.$procmux$208 ($pmux).
+Removed top 1 bits (of 33) from mux cell muldiv_unit.$flatten\u_div.$procmux$206 ($mux).
+Removed top 1 bits (of 33) from mux cell muldiv_unit.$flatten\u_div.$ternary$rtl/div_core.v:78$204 ($mux).
+Removed top 1 bits (of 33) from port B of cell muldiv_unit.$flatten\u_div.$sub$rtl/div_core.v:76$202 ($sub).
+Removed top 33 bits (of 65) from port A of cell muldiv_unit.$flatten\u_div.$shl$rtl/div_core.v:64$201 ($shl).
+Removed top 1 bits (of 65) from port Y of cell muldiv_unit.$flatten\u_div.$shl$rtl/div_core.v:64$201 ($shl).
+Removed top 1 bits (of 6) from mux cell muldiv_unit.$flatten\u_div.\g_skip.u_lzd.$procmux$355 ($mux).
+Removed top 1 bits (of 6) from mux cell muldiv_unit.$flatten\u_div.\g_skip.u_lzn.$procmux$355 ($mux).
+Removed top 5 bits (of 6) from port B of cell muldiv_unit.$flatten\u_div.$eq$rtl/div_core.v:121$192 ($eq).
+Removed top 1 bits (of 3) from port B of cell muldiv_unit.$flatten\g_mserial.u_mul.$procmux$307_CMP1 ($eq).
+Removed top 2 bits (of 3) from port B of cell muldiv_unit.$flatten\g_mserial.u_mul.$procmux$307_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell muldiv_unit.$flatten\g_mserial.u_mul.$procmux$306_CMP0 ($eq).
+Removed top 2 bits (of 35) from port A of cell muldiv_unit.$flatten\g_mserial.u_mul.$neg$rtl/mul_serial.v:54$168 ($neg).
+Removed top 1 bits (of 35) from port A of cell muldiv_unit.$flatten\g_mserial.u_mul.$neg$rtl/mul_serial.v:53$167 ($neg).
+Removed top 4 bits (of 5) from port B of cell muldiv_unit.$flatten\g_mserial.u_mul.$eq$rtl/mul_serial.v:31$156 ($eq).
+Removed top 1 bits (of 33) from wire muldiv_unit.$flatten\u_div.$procmux$206_Y.
+Removed top 6 bits (of 33) from wire muldiv_unit.$flatten\u_div.$procmux$208_Y.
+Removed top 2 bits (of 33) from wire muldiv_unit.$flatten\u_div.$procmux$217_Y.
+Removed top 5 bits (of 33) from wire muldiv_unit.$flatten\u_div.$procmux$219_Y.
+Removed top 5 bits (of 32) from wire muldiv_unit.$flatten\u_div.$procmux$231_Y.
+Removed top 4 bits (of 32) from wire muldiv_unit.$flatten\u_div.$procmux$233_Y.
+Removed top 1 bits (of 6) from wire muldiv_unit.$flatten\u_div.\g_skip.u_lzd.$1\c[5:0].
+Removed top 2 bits (of 6) from wire muldiv_unit.$flatten\u_div.\g_skip.u_lzd.$2\c[5:0].
+Removed top 3 bits (of 6) from wire muldiv_unit.$flatten\u_div.\g_skip.u_lzd.$3\c[5:0].
+Removed top 4 bits (of 6) from wire muldiv_unit.$flatten\u_div.\g_skip.u_lzd.$4\c[5:0].
+Removed top 5 bits (of 6) from wire muldiv_unit.$flatten\u_div.\g_skip.u_lzd.$5\c[5:0].
+Removed top 1 bits (of 6) from wire muldiv_unit.$flatten\u_div.\g_skip.u_lzn.$1\c[5:0].
+Removed top 2 bits (of 6) from wire muldiv_unit.$flatten\u_div.\g_skip.u_lzn.$2\c[5:0].
+Removed top 3 bits (of 6) from wire muldiv_unit.$flatten\u_div.\g_skip.u_lzn.$3\c[5:0].
+Removed top 4 bits (of 6) from wire muldiv_unit.$flatten\u_div.\g_skip.u_lzn.$4\c[5:0].
+Removed top 5 bits (of 6) from wire muldiv_unit.$flatten\u_div.\g_skip.u_lzn.$5\c[5:0].
+
+6.11. Executing PEEPOPT pass (run peephole optimizers).
+
+6.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+6.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module muldiv_unit:
+  creating $macc model for $flatten\g_mserial.u_mul.$add$rtl/mul_serial.v:57$169 ($add).
+  creating $macc model for $flatten\g_mserial.u_mul.$neg$rtl/mul_serial.v:53$167 ($neg).
+  creating $macc model for $flatten\g_mserial.u_mul.$neg$rtl/mul_serial.v:54$168 ($neg).
+  creating $macc model for $flatten\g_mserial.u_mul.$sub$rtl/mul_serial.v:40$163 ($sub).
+  creating $macc model for $flatten\u_div.$add$rtl/div_core.v:61$198 ($add).
+  creating $macc model for $flatten\u_div.$neg$rtl/div_core.v:105$184 ($neg).
+  creating $macc model for $flatten\u_div.$neg$rtl/div_core.v:112$187 ($neg).
+  creating $macc model for $flatten\u_div.$neg$rtl/div_core.v:128$194 ($neg).
+  creating $macc model for $flatten\u_div.$neg$rtl/div_core.v:129$195 ($neg).
+  creating $macc model for $flatten\u_div.$sub$rtl/div_core.v:120$191 ($sub).
+  creating $macc model for $flatten\u_div.$sub$rtl/div_core.v:61$197 ($sub).
+  creating $macc model for $flatten\u_div.$sub$rtl/div_core.v:64$200 ($sub).
+  creating $macc model for $flatten\u_div.$sub$rtl/div_core.v:76$202 ($sub).
+  merging $macc model for $flatten\u_div.$sub$rtl/div_core.v:61$197 into $flatten\u_div.$add$rtl/div_core.v:61$198.
+  creating $alu model for $macc $flatten\u_div.$sub$rtl/div_core.v:64$200.
+  creating $alu model for $macc $flatten\u_div.$sub$rtl/div_core.v:76$202.
+  creating $alu model for $macc $flatten\u_div.$sub$rtl/div_core.v:120$191.
+  creating $alu model for $macc $flatten\u_div.$neg$rtl/div_core.v:129$195.
+  creating $alu model for $macc $flatten\u_div.$neg$rtl/div_core.v:128$194.
+  creating $alu model for $macc $flatten\u_div.$neg$rtl/div_core.v:112$187.
+  creating $alu model for $macc $flatten\u_div.$neg$rtl/div_core.v:105$184.
+  creating $alu model for $macc $flatten\g_mserial.u_mul.$sub$rtl/mul_serial.v:40$163.
+  creating $alu model for $macc $flatten\g_mserial.u_mul.$add$rtl/mul_serial.v:57$169.
+  creating $macc cell for $flatten\g_mserial.u_mul.$neg$rtl/mul_serial.v:54$168: $auto$alumacc.cc:365:replace_macc$688
+  creating $macc cell for $flatten\g_mserial.u_mul.$neg$rtl/mul_serial.v:53$167: $auto$alumacc.cc:365:replace_macc$689
+  creating $macc cell for $flatten\u_div.$add$rtl/div_core.v:61$198: $auto$alumacc.cc:365:replace_macc$690
+  creating $alu model for $flatten\u_div.$gt$rtl/div_core.v:60$196 ($gt): new $alu
+  creating $alu cell for $flatten\u_div.$gt$rtl/div_core.v:60$196: $auto$alumacc.cc:485:replace_alu$692
+  creating $alu cell for $flatten\g_mserial.u_mul.$add$rtl/mul_serial.v:57$169: $auto$alumacc.cc:485:replace_alu$703
+  creating $alu cell for $flatten\g_mserial.u_mul.$sub$rtl/mul_serial.v:40$163: $auto$alumacc.cc:485:replace_alu$706
+  creating $alu cell for $flatten\u_div.$neg$rtl/div_core.v:105$184: $auto$alumacc.cc:485:replace_alu$709
+  creating $alu cell for $flatten\u_div.$neg$rtl/div_core.v:112$187: $auto$alumacc.cc:485:replace_alu$712
+  creating $alu cell for $flatten\u_div.$neg$rtl/div_core.v:128$194: $auto$alumacc.cc:485:replace_alu$715
+  creating $alu cell for $flatten\u_div.$neg$rtl/div_core.v:129$195: $auto$alumacc.cc:485:replace_alu$718
+  creating $alu cell for $flatten\u_div.$sub$rtl/div_core.v:120$191: $auto$alumacc.cc:485:replace_alu$721
+  creating $alu cell for $flatten\u_div.$sub$rtl/div_core.v:76$202: $auto$alumacc.cc:485:replace_alu$724
+  creating $alu cell for $flatten\u_div.$sub$rtl/div_core.v:64$200: $auto$alumacc.cc:485:replace_alu$727
+  created 10 $alu and 3 $macc cells.
+
+6.14. Executing SHARE pass (SAT-based resource sharing).
+
+6.15. Executing OPT pass (performing simple optimizations).
+
+6.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+<suppressed ~1 debug messages>
+
+6.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \muldiv_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+6.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \muldiv_unit.
+Performed a total of 0 changes.
+
+6.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 2 unused cells and 3 unused wires.
+<suppressed ~4 debug messages>
+
+6.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+
+6.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \muldiv_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~35 debug messages>
+
+6.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \muldiv_unit.
+Performed a total of 0 changes.
+
+6.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+
+6.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+
+6.15.16. Finished OPT passes. (There is nothing left to do.)
+
+6.16. Executing MEMORY pass.
+
+6.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+
+6.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+
+6.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+
+6.18. Executing OPT pass (performing simple optimizations).
+
+6.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+<suppressed ~32 debug messages>
+
+6.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+6.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 2 unused cells and 15 unused wires.
+<suppressed ~3 debug messages>
+
+6.18.5. Finished fast OPT passes.
+
+6.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.20. Executing OPT pass (performing simple optimizations).
+
+6.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+<suppressed ~1 debug messages>
+
+6.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \muldiv_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+6.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \muldiv_unit.
+    Consolidated identical input bits for $mux cell $flatten\u_div.\g_skip.u_lzd.$procmux$337:
+      Old ports: A=$auto$wreduce.cc:461:run$680 [1:0], B={ 1'1 $auto$wreduce.cc:461:run$680 [0] }, Y=$auto$wreduce.cc:461:run$681 [1:0]
+      New ports: A=$auto$wreduce.cc:461:run$680 [1], B=1'1, Y=$auto$wreduce.cc:461:run$681 [1]
+      New connections: $auto$wreduce.cc:461:run$681 [0] = $auto$wreduce.cc:461:run$680 [0]
+    Consolidated identical input bits for $mux cell $flatten\u_div.\g_skip.u_lzd.$procmux$343:
+      Old ports: A=$auto$wreduce.cc:461:run$679 [2:0], B={ 1'1 $auto$wreduce.cc:461:run$679 [1:0] }, Y=$auto$wreduce.cc:461:run$680 [2:0]
+      New ports: A=$auto$wreduce.cc:461:run$679 [2], B=1'1, Y=$auto$wreduce.cc:461:run$680 [2]
+      New connections: $auto$wreduce.cc:461:run$680 [1:0] = $auto$wreduce.cc:461:run$679 [1:0]
+    Consolidated identical input bits for $mux cell $flatten\u_div.\g_skip.u_lzd.$procmux$349:
+      Old ports: A=$auto$wreduce.cc:461:run$678 [3:0], B={ 1'1 $auto$wreduce.cc:461:run$678 [2:0] }, Y=$auto$wreduce.cc:461:run$679 [3:0]
+      New ports: A=$auto$wreduce.cc:461:run$678 [3], B=1'1, Y=$auto$wreduce.cc:461:run$679 [3]
+      New connections: $auto$wreduce.cc:461:run$679 [2:0] = $auto$wreduce.cc:461:run$678 [2:0]
+    Consolidated identical input bits for $mux cell $flatten\u_div.\g_skip.u_lzd.$procmux$355:
+      Old ports: A=5'00000, B=5'10000, Y=$auto$wreduce.cc:461:run$678 [4:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$678 [4]
+      New connections: $auto$wreduce.cc:461:run$678 [3:0] = 4'0000
+    Consolidated identical input bits for $mux cell $flatten\u_div.\g_skip.u_lzn.$procmux$337:
+      Old ports: A=$auto$wreduce.cc:461:run$685 [1:0], B={ 1'1 $auto$wreduce.cc:461:run$685 [0] }, Y=$auto$wreduce.cc:461:run$686 [1:0]
+      New ports: A=$auto$wreduce.cc:461:run$685 [1], B=1'1, Y=$auto$wreduce.cc:461:run$686 [1]
+      New connections: $auto$wreduce.cc:461:run$686 [0] = $auto$wreduce.cc:461:run$685 [0]
+    Consolidated identical input bits for $mux cell $flatten\u_div.\g_skip.u_lzn.$procmux$343:
+      Old ports: A=$auto$wreduce.cc:461:run$684 [2:0], B={ 1'1 $auto$wreduce.cc:461:run$684 [1:0] }, Y=$auto$wreduce.cc:461:run$685 [2:0]
+      New ports: A=$auto$wreduce.cc:461:run$684 [2], B=1'1, Y=$auto$wreduce.cc:461:run$685 [2]
+      New connections: $auto$wreduce.cc:461:run$685 [1:0] = $auto$wreduce.cc:461:run$684 [1:0]
+    Consolidated identical input bits for $mux cell $flatten\u_div.\g_skip.u_lzn.$procmux$349:
+      Old ports: A=$auto$wreduce.cc:461:run$683 [3:0], B={ 1'1 $auto$wreduce.cc:461:run$683 [2:0] }, Y=$auto$wreduce.cc:461:run$684 [3:0]
+      New ports: A=$auto$wreduce.cc:461:run$683 [3], B=1'1, Y=$auto$wreduce.cc:461:run$684 [3]
+      New connections: $auto$wreduce.cc:461:run$684 [2:0] = $auto$wreduce.cc:461:run$683 [2:0]
+    Consolidated identical input bits for $mux cell $flatten\u_div.\g_skip.u_lzn.$procmux$355:
+      Old ports: A=5'00000, B=5'10000, Y=$auto$wreduce.cc:461:run$683 [4:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$683 [4]
+      New connections: $auto$wreduce.cc:461:run$683 [3:0] = 4'0000
+  Optimizing cells in module \muldiv_unit.
+Performed a total of 8 changes.
+
+6.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.20.6. Executing OPT_SHARE pass.
+
+6.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+
+6.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+<suppressed ~10 debug messages>
+
+6.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \muldiv_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+6.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \muldiv_unit.
+Performed a total of 0 changes.
+
+6.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.20.14. Executing OPT_SHARE pass.
+
+6.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+6.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+
+6.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \muldiv_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+6.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \muldiv_unit.
+Performed a total of 0 changes.
+
+6.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+Removed a total of 0 cells.
+
+6.20.22. Executing OPT_SHARE pass.
+
+6.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+
+6.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+
+6.20.26. Finished OPT passes. (There is nothing left to do.)
+
+6.21. Executing TECHMAP pass (map to technology primitives).
+
+6.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+6.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper maccmap for cells of type $macc.
+  sub { \g_mserial.u_mul.g_booth.m [34] \a_q } (33 bits, signed)
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using template $paramod$constmap:55d39f7a2cc6caefe88dbac8e3ad4998e19c90c8$paramod$8ac1cd03185838f516ceef7d902199c92b3a1cdd\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$c6baa65225090ac0a120feab1b920965244aa496\_90_alu for cells of type $alu.
+Using template $paramod$8fabc56b80a569262acfc42757a02ca0b8e91278\_90_pmux for cells of type $pmux.
+Using template $paramod$72b968ed6b17ef8a7cf0df9d34b0e808c4135266\_90_pmux for cells of type $pmux.
+Using template $paramod$46bb7404051772a584cf91a8bfdc4832ffc1d8ba\_90_alu for cells of type $alu.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_90_alu for cells of type $alu.
+Using template $paramod$ba2b8c117ce4915aa78c6334bae512cf5c3ff68e\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+  sub { \g_mserial.u_mul.g_booth.m [34] \a_q 1'0 } (34 bits, signed)
+  add \u_div.g_skip.lzd (6 bits, unsigned)
+  sub \u_div.g_skip.lzn (6 bits, unsigned)
+  add 6'000001 (6 bits, unsigned)
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+No more expansions possible.
+<suppressed ~3153 debug messages>
+
+6.22. Executing OPT pass (performing simple optimizations).
+
+6.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+<suppressed ~1865 debug messages>
+
+6.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+<suppressed ~699 debug messages>
+Removed a total of 233 cells.
+
+6.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 303 unused cells and 1399 unused wires.
+<suppressed ~304 debug messages>
+
+6.22.5. Finished fast OPT passes.
+
+6.23. Executing ABC pass (technology mapping using ABC).
+
+6.23.1. Extracting gate netlist of module `\muldiv_unit' to `<abc-temp-dir>/input.blif'..
+Extracted 2933 gates and 3263 wires to a netlist network with 328 inputs and 233 outputs.
+
+6.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:      133
+ABC RESULTS:             ORNOT cells:       91
+ABC RESULTS:              NAND cells:       71
+ABC RESULTS:                OR cells:      453
+ABC RESULTS:               NOR cells:      174
+ABC RESULTS:              XNOR cells:       61
+ABC RESULTS:               AND cells:       97
+ABC RESULTS:               MUX cells:      634
+ABC RESULTS:            ANDNOT cells:      742
+ABC RESULTS:               XOR cells:      324
+ABC RESULTS:        internal signals:     2702
+ABC RESULTS:           input signals:      328
+ABC RESULTS:          output signals:      233
+Removing temp directory.
+
+6.24. Executing OPT pass (performing simple optimizations).
+
+6.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module muldiv_unit.
+<suppressed ~232 debug messages>
+
+6.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\muldiv_unit'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+6.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \muldiv_unit..
+Removed 4 unused cells and 1099 unused wires.
+<suppressed ~30 debug messages>
+
+6.24.5. Finished fast OPT passes.
+
+6.25. Executing HIERARCHY pass (managing design hierarchy).
+
+6.25.1. Analyzing design hierarchy..
+Top module:  \muldiv_unit
+
+6.25.2. Analyzing design hierarchy..
+Top module:  \muldiv_unit
+Removed 0 unused modules.
+
+6.26. Printing statistics.
+
+=== muldiv_unit ===
+
+   Number of wires:               2812
+   Number of wire bits:           3944
+   Number of public wires:          82
+   Number of public wire bits:    1214
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3030
+     $_ANDNOT_                     740
+     $_AND_                         97
+     $_DFFE_PN0N_                   68
+     $_DFFE_PN0P_                  186
+     $_DFF_PN0_                      8
+     $_DFF_PN1_                      1
+     $_MUX_                        633
+     $_NAND_                        71
+     $_NOR_                        171
+     $_NOT_                        129
+     $_ORNOT_                       90
+     $_OR_                         452
+     $_XNOR_                        61
+     $_XOR_                        323
+
+6.27. Executing CHECK pass (checking for obvious problems).
+Checking module muldiv_unit...
+Found and reported 0 problems.
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module muldiv_unit...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== muldiv_unit ===
+
+   Number of wires:               2812
+   Number of wire bits:           3944
+   Number of public wires:          82
+   Number of public wire bits:    1214
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3030
+     $_ANDNOT_                     740
+     $_AND_                         97
+     $_DFFE_PN0N_                   68
+     $_DFFE_PN0P_                  186
+     $_DFF_PN0_                      8
+     $_DFF_PN1_                      1
+     $_MUX_                        633
+     $_NAND_                        71
+     $_NOR_                        171
+     $_NOT_                        129
+     $_ORNOT_                       90
+     $_OR_                         452
+     $_XNOR_                        61
+     $_XOR_                        323
+
+9. Executing Verilog backend.
+
+9.1. Executing BMUXMAP pass.
+
+9.2. Executing DEMUXMAP pass.
+Dumping module `\muldiv_unit'.
+
+End of script. Logfile hash: bc00e65005, CPU: user 1.19s system 0.02s, MEM: 36.03 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 25% 31x opt_expr (0 sec), 13% 24x opt_clean (0 sec), ...

@@ -1,0 +1,43 @@
+42 of 42 configurations proved
+CH=0 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 11 s
+XLEN=4 WORD=1 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 12 s
+XLEN=4 WORD=1 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 12 s
+XLEN=4 WORD=1 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 12 s
+XLEN=4 WORD=1 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 10 s
+XLEN=4 WORD=1 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 11 s
+XLEN=4 WORD=1 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 10 s
+XLEN=4 WORD=1 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 11 s
+XLEN=4 WORD=1 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 11 s
+XLEN=4 WORD=1 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 12 s
+XLEN=4 WORD=1 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 11 s
+XLEN=4 WORD=1 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 11 s
+XLEN=4 WORD=1 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 10 s
+XLEN=4 WORD=1 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 9 s
+XLEN=4 WORD=1 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 7 s
+XLEN=4 WORD=1 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 6 s
+XLEN=4 WORD=1 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 5 s
+XLEN=4 WORD=1 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 5 s
+XLEN=6 WORD=1 MUL_ARCH=0 DIV_ARCH=0 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 29 s
+XLEN=6 WORD=1 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 28 s
+XLEN=6 WORD=1 MUL_ARCH=0 DIV_ARCH=1 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 31 s
+XLEN=6 WORD=1 MUL_ARCH=0 DIV_ARCH=1 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 35 s
+XLEN=6 WORD=1 MUL_ARCH=0 DIV_ARCH=2 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 28 s
+XLEN=6 WORD=1 MUL_ARCH=0 DIV_ARCH=2 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 26 s
+XLEN=6 WORD=1 MUL_ARCH=1 DIV_ARCH=0 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 29 s
+XLEN=6 WORD=1 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 28 s
+XLEN=6 WORD=1 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 53 s
+XLEN=6 WORD=1 MUL_ARCH=1 DIV_ARCH=1 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 71 s
+XLEN=6 WORD=1 MUL_ARCH=1 DIV_ARCH=2 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 63 s
+XLEN=6 WORD=1 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 60 s
+XLEN=6 WORD=1 MUL_ARCH=2 DIV_ARCH=0 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 100 s
+XLEN=6 WORD=1 MUL_ARCH=2 DIV_ARCH=0 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 138 s
+XLEN=6 WORD=1 MUL_ARCH=2 DIV_ARCH=1 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 155 s
+XLEN=6 WORD=1 MUL_ARCH=2 DIV_ARCH=1 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 224 s
+XLEN=6 WORD=1 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 81 s
+XLEN=6 WORD=1 MUL_ARCH=2 DIV_ARCH=2 SKIP=0 FUSE=1 parts base 0 1 2 3 4 5 6 7 : proved, 137 s
+XLEN=4 WORD=0 MUL_ARCH=0 DIV_ARCH=0 SKIP=1 FUSE=0 parts base 0 1 2 3 4 5 6 7 : proved, 10 s
+XLEN=4 WORD=0 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=0 parts base 0 1 2 3 4 5 6 7 : proved, 12 s
+XLEN=4 WORD=0 MUL_ARCH=2 DIV_ARCH=2 SKIP=1 FUSE=0 parts base 0 1 2 3 4 5 6 7 : proved, 11 s
+XLEN=8 WORD=1 MUL_ARCH=1 DIV_ARCH=0 SKIP=1 FUSE=1 parts 4 5 6 7 : proved, 126 s
+XLEN=8 WORD=1 MUL_ARCH=1 DIV_ARCH=1 SKIP=1 FUSE=1 parts 4 5 6 7 : proved, 171 s
+XLEN=8 WORD=1 MUL_ARCH=1 DIV_ARCH=2 SKIP=1 FUSE=1 parts 4 5 6 7 : proved, 68 s

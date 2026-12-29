@@ -1,0 +1,49 @@
+CAUGHT  MULHSU treats rs2 as signed                                | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=95000 | op=2 w=0 a=0 b=0 
+CAUGHT  MULH and MULHU mixed up                                    | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=85000 | op=1 w=0 a=0 b=0 
+CAUGHT  word result not sign-extended                              | result | X=4 mul=1 div=1 skip=0 fuse=1 t=445000 | op=4 w=1 a=0 b=0 | v
+CAUGHT  word division uses the full divisor                        | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=5005000 | op=4 w=1 a=0 b=
+CAUGHT  REM returns the quotient                                   | result | X=4 mul=1 div=1 skip=0 fuse=1 t=245000 | op=6 w=0 a=0 b=0 | v
+CAUGHT  reuse: only rs1 is compared                                | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=515000 | op=0 w=0 a=0 b=1
+CAUGHT  reuse: DIVU answer given for DIV                           | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=215000 | op=5 w=0 a=0 b=0
+CAUGHT  reuse: MULHU answer given for MULH                         | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=95000 | op=2 w=0 a=0 b=0 
+CAUGHT  reuse: old result kept when operands change                | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=5324465000 | op=0 w=1 a=f
+CAUGHT  reuse: flag is set at the start, wrong after flush         | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=89685000 | op=6 w=0 a=d b
+CAUGHT  flush does not reach the divider                           | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=98655000 | op=6 w=0 a=d b
+CAUGHT  flush: a new request is still accepted                     | req_ready | X=4 mul=1 div=1 skip=0 fuse=1 t=100055000 | op=0 w=0 a=d b
+CAUGHT  response dropped when resp_ready is low                    | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=102615000 | op=0 w=0 a=d 
+CAUGHT  tag not stored                                             | tag | X=4 mul=1 div=1 skip=0 fuse=1 t=75000 | op=0 w=0 a=0 b=0 | v=1 r
+CAUGHT  reset forgets the reuse flags                              | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=35000 | op=0 w=0 a=0 b=0 
+CAUGHT  divide by zero: quotient 0                                 | result | X=4 mul=1 div=1 skip=0 fuse=1 t=205000 | op=4 w=0 a=0 b=0 | v
+CAUGHT  divide by zero: remainder 0                                | result | X=4 mul=1 div=1 skip=0 fuse=1 t=9125000 | op=6 w=0 a=1 b=0 | 
+CAUGHT  remainder takes the sign of the quotient                   | result | X=4 mul=1 div=1 skip=0 fuse=1 t=11225000 | op=6 w=1 a=1 b=2 |
+CAUGHT  quotient: sign of the divisor ignored                      | result | X=4 mul=1 div=1 skip=0 fuse=1 t=11545000 | op=4 w=0 a=1 b=f |
+CAUGHT  DIVU works with signed numbers                             | result | X=4 mul=1 div=1 skip=0 fuse=1 t=28425000 | op=5 w=0 a=f b=2 |
+CAUGHT  one division step too few                                  | resp_valid | X=4 mul=1 div=1 skip=0 fuse=1 t=735000 | op=4 w=0 a=0 b=1
+CAUGHT  non-restoring: no final correction                         | result | X=4 mul=1 div=1 skip=0 fuse=1 t=905000 | op=6 w=0 a=0 b=1 | v
+CAUGHT  non-restoring: +1 of the subtraction missing               | result | X=4 mul=1 div=1 skip=0 fuse=1 t=905000 | op=6 w=0 a=0 b=1 | v
+CAUGHT  restoring: equal does not count as fits                    | result | X=4 mul=0 div=0 skip=0 fuse=1 t=9625000 | op=4 w=0 a=1 b=1 | 
+CAUGHT  restoring: remainder not restored                          | result | X=4 mul=0 div=0 skip=0 fuse=1 t=965000 | op=6 w=0 a=0 b=1 | v
+CAUGHT  radix-4: 3 x d is only 2 x d                               | result | X=4 mul=0 div=2 skip=0 fuse=1 t=17055000 | op=4 w=0 a=2 b=1 |
+CAUGHT  radix-4: digit 2 stores the remainder of digit 1           | result | X=4 mul=0 div=2 skip=0 fuse=1 t=17175000 | op=6 w=0 a=2 b=1 |
+CAUGHT  radix-4: top bit of 3 x d lost                             | result | X=4 mul=0 div=2 skip=0 fuse=1 t=26955000 | op=5 w=0 a=f b=f |
+CAUGHT  skip: one step too many skipped                            | resp_valid | X=4 mul=0 div=0 skip=1 fuse=1 t=7555000 | op=4 w=0 a=1 b=
+CAUGHT  skip: radix-4 rounds the wrong way                         | resp_valid | X=4 mul=0 div=2 skip=1 fuse=1 t=7555000 | op=4 w=0 a=1 b=
+CAUGHT  leading zeros: 0 counted as W-1                            | resp_valid | X=4 mul=0 div=0 skip=1 fuse=1 t=795000 | op=4 w=0 a=0 b=1
+CAUGHT  Booth: 011 gives +1 instead of +2                          | result | X=4 mul=1 div=1 skip=0 fuse=1 t=13995000 | op=0 w=0 a=1 b=7 |
+CAUGHT  Booth: remembered bit lost                                 | result | X=4 mul=1 div=1 skip=0 fuse=1 t=10395000 | op=0 w=0 a=1 b=2 |
+CAUGHT  Booth: unsigned b is sign-extended                         | result | X=4 mul=1 div=1 skip=0 fuse=1 t=11415000 | op=2 w=0 a=1 b=f |
+CAUGHT  Booth: arithmetic shift became logical                     | result | X=4 mul=1 div=1 skip=0 fuse=1 t=10405000 | op=1 w=0 a=1 b=2 |
+CAUGHT  radix-2: last step does not subtract                       | result | X=4 mul=0 div=0 skip=0 fuse=1 t=11315000 | op=1 w=0 a=1 b=f |
+CAUGHT  radix-2: a treated as unsigned                             | result | X=4 mul=0 div=0 skip=0 fuse=1 t=27035000 | op=1 w=0 a=f b=1 |
+CAUGHT  fast multiplier: a treated as unsigned                     | result | X=4 mul=2 div=0 skip=0 fuse=1 t=19555000 | op=1 w=0 a=f b=1 |
+CAUGHT  fast multiplier: b treated as unsigned                     | result | X=4 mul=2 div=0 skip=0 fuse=1 t=8155000 | op=1 w=0 a=1 b=f | 
+39 of 39 bugs caught by the testbench
+By formal proof:
+CAUGHT  reuse: only rs1 is compared                                | counterexample
+CAUGHT  reuse: old result kept when operands change                | counterexample
+CAUGHT  remainder takes the sign of the quotient                   | counterexample
+CAUGHT  Booth: 011 gives +1 instead of +2                          | counterexample
+CAUGHT  non-restoring: no final correction                         | counterexample
+CAUGHT  reset forgets the reuse flags                              | counterexample
+CAUGHT  divider state machine never finishes                       | counterexample
+7 of 7 bugs caught by the proof

@@ -1,0 +1,15 @@
+XLEN = 32                                        gates      FF   depth  clocks
+mul_serial, radix-2                                701     144      28  34
+mul_serial, radix-4 Booth                          914     148      27  19
+mul_fast                                          9976     128      44  2
+div_core, restoring                               1335     212      26  35
+div_core, restoring, skip                         3132     216      44  4 to 36
+div_core, non-restoring                           1659     216      26  36
+div_core, non-restoring, skip                     3076     216      44  4 to 37
+div_core, radix-4                                 2716     284      30  20
+div_core, radix-4, skip                           4041     284      43  4 to 20
+muldiv_unit MUL=0 DIV=0 SKIP=0 FUSE=0             2169     516      28
+muldiv_unit MUL=0 DIV=0 SKIP=0 FUSE=1             2394     520      28
+muldiv_unit MUL=1 DIV=0 SKIP=1 FUSE=0             3873     522      44
+muldiv_unit MUL=1 DIV=0 SKIP=1 FUSE=1             4076     526      44
+muldiv_unit MUL=2 DIV=2 SKIP=1 FUSE=1            13297     574      44

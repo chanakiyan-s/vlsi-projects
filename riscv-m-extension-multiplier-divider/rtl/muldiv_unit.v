@@ -118,4 +118,8 @@ module muldiv_unit #(
                                   : (op_q[1:0] == 2'b00) ? m_lo : m_hi;
     assign resp_data = word_q ? {{XLEN-H{res[H-1]}}, res[H-1:0]} : res;
     assign resp_tag  = tag_q;
+
+`ifdef FORMAL
+`include "fv_muldiv.vh"
+`endif
 endmodule

@@ -117,6 +117,7 @@ module muldiv_env #(
                 $display("  ERROR %0s | X=%0d mul=%0d div=%0d skip=%0d fuse=%0d t=%0t | op=%0d w=%b a=%h b=%h | v=%b r=%b data=%h exp=%h tag=%0d exp=%0d age=%0d lat=%0d",
                     what, X, MUL_ARCH, DIV_ARCH, SKIP, FUSE, $time, last_op, last_w, la, lb,
                     resp_valid, req_ready, resp_data, exp_data, resp_tag, exp_tag, age, lat);
+            if ($test$plusargs("stop")) begin $display("TEST FAILED"); $finish; end
         end
     endtask
     reg [2:0] last_op = 0;
