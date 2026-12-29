@@ -12,7 +12,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] i2c-master
 - [x] set-associative-cache-controller
 - [x] round-robin-arbiter-sva
-- [ ] aes128-crypto-core
+- [~] aes128-crypto-core (started 2026-12-29 21:39 IST)
 - [ ] cordic-sin-cos
 - [ ] pipelined-fir-filter
 - [ ] ieee754-fp-adder
