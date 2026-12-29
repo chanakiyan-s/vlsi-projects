@@ -24,7 +24,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] cnn-convolution-engine
 - [~] low-power-clock-gated-alu (started 2026-12-30 01:14 IST)
 - [~] dft-scan-chain-lfsr-misr-bist (started 2026-12-30 01:23 IST)
-- [ ] axi-stream-dma-engine
+- [~] axi-stream-dma-engine (started 2026-12-30 01:48 IST)
 - [ ] sha256-core
 - [ ] uvm-style-fifo-verification
 - [ ] cocotb-verification-suite
