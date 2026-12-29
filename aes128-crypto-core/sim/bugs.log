@@ -1,0 +1,21 @@
+CAUGHT  one wrong entry in the S-box table                   | exhaustive S-box check
+CAUGHT  wrong LAMBDA in the composite field                  | exhaustive S-box check
+CAUGHT  InvShiftRows moves the wrong way                     | [CF=1 DEC=1] 1215 ns: wrong output data
+CAUGHT  MixColumns also in the last round                    | [CF=1 DEC=1] 815 ns: wrong output data
+CAUGHT  InvMixColumns without the pre-multiplication         | [CF=1 DEC=1] 1215 ns: wrong output data
+CAUGHT  wrong Rcon in round 9                                | [CF=1 DEC=1] 815 ns: wrong output data
+CAUGHT  backward key step uses the wrong word                | [CF=1 DEC=1] 1215 ns: wrong output data
+CAUGHT  backward Rcon off by one                             | [CF=1 DEC=1] 1215 ns: wrong output data
+CAUGHT  decryption starts from the first round key           | [CF=1 DEC=1] 1215 ns: wrong output data
+CAUGHT  nine rounds instead of ten                           | [CF=1 DEC=1] 695 ns: key_ready
+CAUGHT  waiting key does not block data                      | [CF=1 DEC=1] 845 ns: in_ready
+CAUGHT  waiting configuration does not block data            | [CF=1 DEC=1] 1095 ns: in_ready
+CAUGHT  CBC chain not forwarded at full speed                | [CF=1 DEC=0] 83695 ns: wrong output data
+CAUGHT  CBC decrypt chains plaintext                         | [CF=1 DEC=1] 4225 ns: wrong output data
+CAUGHT  CTR decrypt runs the cipher backwards                | [CF=1 DEC=1] 5225 ns: wrong output data
+CAUGHT  CTR counter carries through 32 bits only             | [CF=1 DEC=0] 98425 ns: wrong output data
+CAUGHT  counter rotation stops one digit early               | [CF=1 DEC=0] 3495 ns: wrong output data
+CAUGHT  input held while valid, not when accepted            | [CF=1 DEC=0] 90885 ns: wrong output data
+CAUGHT  half-finished state visible at the output            | [CF=1 DEC=1] 715 ns: unfinished data visible
+CAUGHT  zeroize forgets the last round key                   | [CF=0 DEC=0] 171897 ns: secret left behind
+20 of 20 bugs caught

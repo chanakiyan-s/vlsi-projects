@@ -1,0 +1,12 @@
+  S-boxes: 1024 checks (every input, both versions), 0 errors
+  S-box table    , decrypt 0: 8269 blocks, 915 keys, 629428 checks, 0 errors
+    ECB enc/dec 2075/936, CBC 872/879, CTR 1006/863, back-to-back 5463, stalled clocks 17002, zeroize/reset 64
+  S-box composite, decrypt 0: 8208 blocks, 969 keys, 630688 checks, 0 errors
+    ECB enc/dec 2136/815, CBC 800/989, CTR 880/916, back-to-back 5409, stalled clocks 17525, zeroize/reset 64
+  S-box composite, decrypt 1: 9355 blocks, 960 keys, 701718 checks, 0 errors
+    ECB enc/dec 2009/2115, CBC 1041/916, CTR 840/811, back-to-back 5542, stalled clocks 16225, zeroize/reset 64
+  S-box table    , decrypt 1: 9435 blocks, 944 keys, 704163 checks, 0 errors
+    ECB enc/dec 2017/2142, CBC 948/848, CTR 844/977, back-to-back 5587, stalled clocks 15818, zeroize/reset 64
+  Total: 2817676 checks, 0 errors
+*** ALL TESTS PASSED ***
+tb/tb_aes128.v:61: $finish called at 1409765000 (1ps)

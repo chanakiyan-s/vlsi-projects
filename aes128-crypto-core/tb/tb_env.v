@@ -85,7 +85,7 @@ module tb_env #(
             check(out_valid === (busy && cyc - t_take >= 11), "out_valid (latency)");
             check(in_ready  === (m_key_ok && !key_valid && !cfg_valid &&
                                  (!busy || (out_valid && out_ready))), "in_ready");
-            if (!out_valid) check(out_data === 128'h0, "out_data not 0 while out_valid = 0");
+            if (!out_valid) check(out_data === 128'h0 && dut.core_out === 128'h0, "unfinished data visible");
             if (!p_kill && p_valid && !p_ready)
                 check(out_valid && out_data === p_data, "output changed while stalled");
 

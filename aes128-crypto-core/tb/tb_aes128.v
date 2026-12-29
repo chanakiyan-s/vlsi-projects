@@ -35,11 +35,12 @@ module tb_aes128 #(
     initial begin
         if ($test$plusargs("wave")) begin
             $dumpfile("sim/aes128.vcd");
-            $dumpvars(2, e[0].env);
+            $dumpvars(3, e[0].env);
             #1300 $dumpoff;
         end
     end
     initial begin
+        $timeformat(-9, 0, " ns", 0);
         #1;
         for (i = 0; i < 512; i = i + 1) begin
             {inv, x} = i[8:0];
@@ -59,8 +60,14 @@ module tb_aes128 #(
         else            $display("*** TEST FAILED: %0d errors ***", tot_e);
         $finish;
     end
+    // +quick: stop at the first error (used by tools/bug_injection.sh)
+    always @(posedge clk)
+        if ($test$plusargs("quick") && sb_errors + err[0] + err[1] + err[2] + err[3] != 0 && go) begin
+            $display("*** TEST FAILED: first error at %0t ***", $time);
+            $finish;
+        end
     initial begin
-        #(1_000_000_000);
+        #(300_000 + 1500 * N_RANDOM + 400 * N_CHAIN);
         $display("*** TEST FAILED: timeout ***");
         $finish;
     end

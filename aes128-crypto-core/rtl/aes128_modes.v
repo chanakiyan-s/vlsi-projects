@@ -43,6 +43,15 @@ module aes128_modes #(
     reg [127:0] chain;          // CBC: previous ciphertext, CTR: counter
     reg [127:0] hold;           // input block, needed again at the output
 
+    // CTR counter + 1, done 16 bits per clock while the cipher is busy. The
+    // chain register rotates by 16 bits, so only its lowest digit needs an adder.
+    // After 8 clocks every digit is back in place. The next block cannot be
+    // accepted before clock 11, so this costs no speed, and it avoids a 128-bit
+    // carry chain in a single clock.
+    reg         inc_busy, inc_carry;
+    reg [2:0]   inc_step;
+    wire [16:0] inc_digit = {1'b0, chain[15:0]} + {16'h0, inc_carry};
+
     wire is_cbc     = (mode == CBC);
     wire is_ctr     = (mode == CTR);
     wire is_cbc_dec = is_cbc && decrypt && (DECRYPT != 0);
@@ -77,8 +86,10 @@ module aes128_modes #(
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             mode <= 2'd0;  decrypt <= 1'b0;  chain <= 128'h0;  hold <= 128'h0;
+            inc_busy <= 1'b0;  inc_carry <= 1'b0;  inc_step <= 3'd0;
         end else if (zeroize) begin
             mode <= 2'd0;  decrypt <= 1'b0;  chain <= 128'h0;  hold <= 128'h0;
+            inc_busy <= 1'b0;  inc_carry <= 1'b0;  inc_step <= 3'd0;
         end else if (cfg_valid && cfg_ready) begin
             mode    <= cfg_mode;
             decrypt <= cfg_decrypt;
@@ -88,8 +99,16 @@ module aes128_modes #(
                 hold <= in_data;
             if (give && is_cbc)
                 chain <= is_cbc_dec ? hold : core_out;
-            if (take && is_ctr)
-                chain <= chain + 128'd1;        // full 128-bit big-endian counter
+            if (take && is_ctr) begin
+                inc_busy  <= 1'b1;
+                inc_carry <= 1'b1;
+                inc_step  <= 3'd0;
+            end else if (inc_busy) begin
+                chain     <= {inc_digit[15:0], chain[127:16]};
+                inc_carry <= inc_digit[16];
+                inc_step  <= inc_step + 3'd1;
+                inc_busy  <= (inc_step != 3'd7);
+            end
         end
     end
 endmodule

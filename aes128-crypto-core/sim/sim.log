@@ -1,0 +1,13 @@
+VCD info: dumpfile sim/aes128.vcd opened for output.
+  S-boxes: 1024 checks (every input, both versions), 0 errors
+  S-box table    , decrypt 0: 1185 blocks, 263 keys, 96493 checks, 0 errors
+    ECB enc/dec 583/71, CBC 97/82, CTR 113/117, back-to-back 689, stalled clocks 892, zeroize/reset 64
+  S-box composite, decrypt 0: 1199 blocks, 257 keys, 100328 checks, 0 errors
+    ECB enc/dec 543/112, CBC 74/77, CTR 129/123, back-to-back 710, stalled clocks 1608, zeroize/reset 64
+  S-box table    , decrypt 1: 1532 blocks, 263 keys, 119073 checks, 0 errors
+    ECB enc/dec 406/545, CBC 109/127, CTR 122/127, back-to-back 824, stalled clocks 936, zeroize/reset 64
+  S-box composite, decrypt 1: 1533 blocks, 258 keys, 119593 checks, 0 errors
+    ECB enc/dec 438/543, CBC 93/124, CTR 134/104, back-to-back 827, stalled clocks 1114, zeroize/reset 64
+  Total: 479396 checks, 0 errors
+*** ALL TESTS PASSED ***
+tb/tb_aes128.v:61: $finish called at 240625000 (1ps)

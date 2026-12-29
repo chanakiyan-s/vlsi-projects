@@ -81,6 +81,12 @@ def to_hex(v):
     return format(int(v, 2), "X")
 
 
+def fit(text, share):
+    # Shorten a value that is wider than its box to its first digits + ".."
+    room = int(share * 150)
+    return text if len(text) <= room else text[:max(room - 2, 1)] + ".."
+
+
 def main():
     vcd, out, t0, t1 = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4])
     sigs = sys.argv[5:]
@@ -110,7 +116,7 @@ def main():
                 ys = [y + 0.42, y + 0.75, y + 0.75, y + 0.42, y + 0.1, y + 0.1, y + 0.42]
                 ax.plot(xs, ys, color="tab:green", lw=1)
                 if tb - ta > (t1 - t0) / 60:
-                    ax.text((ta + tb) / 2, y + 0.42, to_hex(va), ha="center", va="center", fontsize=7)
+                    ax.text((ta + tb) / 2, y + 0.42, fit(to_hex(va), (tb - ta) / (t1 - t0)), ha="center", va="center", fontsize=7)
         # vertical edges for 1-bit
         if wd[s] == 1:
             for (t, v) in pts:

@@ -1,0 +1,7 @@
+  CBC decrypt: 916 blocks
+  CBC encrypt: 1041 blocks
+  CTR decrypt: 811 blocks
+  CTR encrypt: 840 blocks
+  ECB decrypt: 2854 blocks
+  ECB encrypt: 2929 blocks
+OpenSSL cross-check: 9391 blocks, 0 mismatches

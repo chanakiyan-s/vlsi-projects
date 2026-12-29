@@ -1,0 +1,11 @@
+module           S-box      decrypt    gates    FFs  depth
+aes_sbox         table      -            982      0     12
+aes_sbox         composite  -            241      0     29
+aes128_core      table      1          22040    522     37
+aes128_core      composite  1           9104    522     51
+aes128_core      table      0          12873    393     20
+aes128_core      composite  0           6217    393     34
+aes128_modes     table      1          25123    786     37
+aes128_modes     composite  1          12371    786     51
+aes128_modes     table      0          15844    656     20
+aes128_modes     composite  0           9173    656     33
