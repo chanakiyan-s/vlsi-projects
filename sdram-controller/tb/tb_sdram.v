@@ -8,7 +8,10 @@ module tb_sdram;
     localparam N = 12;
     reg  [N:0] go = 0;
     wire [N:0] d;
-    tb_model_check mc (go[0], d[0]);
+    wire mc_done, ru_done;
+    assign d[0] = mc_done && ru_done;
+    tb_model_check  mc (go[0], mc_done);
+    tb_refresh_unit ru (go[0], ru_done);
     //          MHz: 100             256 Mbit x16 geometry unless noted
     sdram_env #(.SEED(1))                                                               e1  (go[1],  d[1]);
     sdram_env #(.CLK_PS(7500), .CL(3), .BL(8), .SEED(2))                                e2  (go[2],  d[2]);
@@ -33,7 +36,10 @@ module tb_sdram;
             #1 go[i] = 1;  wait (d[i]);
             case (i)
                 0: begin add(mc.checks, mc.errors);
-                         $display("[checker check] %0d hand-made command sequences, %0d mistakes", mc.checks, mc.errors); end
+                         $display("[checker check] %0d hand-made command sequences, %0d mistakes", mc.checks, mc.errors);
+                         add(ru.checks, ru.errors);
+                         $display("[refresh counter] %0d clocks, %0d of them with a refresh due and done at once, %0d errors",
+                                  ru.checks, ru.same, ru.errors); end
                 1: add(e1.checks, e1.errors);     2: add(e2.checks, e2.errors);
                 3: add(e3.checks, e3.errors);     4: add(e4.checks, e4.errors);
                 5: add(e5.checks, e5.errors);     6: add(e6.checks, e6.errors);
@@ -68,6 +74,7 @@ module demo;
 
     // for the picture only
     wire [7:0]  dq = b_oe ? b_dq : qoe ? q : 8'hzz;
+    wire [31:0] answer = rv ? rdata : 32'hz;
     reg  [31:0] cmd_text;
     always @(*) case ({ras_n, cas_n, we_n})
         3: cmd_text = "ACT";  5: cmd_text = "RD";  4: cmd_text = "WR";  2: cmd_text = "PRE";

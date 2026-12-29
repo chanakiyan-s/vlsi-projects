@@ -9,7 +9,7 @@
 TOP     = sdram_ctrl
 TB      = tb_sdram
 RTL     = $(wildcard rtl/*.v)
-TBSRC   = tb/sdram_model.v tb/sdram_env.v tb/tb_model_check.v
+TBSRC   = tb/sdram_model.v tb/sdram_env.v tb/tb_model_check.v tb/tb_refresh_unit.v
 WARN    = -Wall -Wno-timescale -Wno-sensitivity-entire-array
 SHELL   = /bin/bash -o pipefail
 export PYTHONDONTWRITEBYTECODE = 1
@@ -46,8 +46,8 @@ synth:
 	@grep -E "Number of cells|_DFF" synth/yosys.log | tail -8
 
 png:
-	python3 tools/vcd2png.py sim/sdram.vcd docs/waveform.png 325 745 clk req_valid req_ready req_we \
-	  cmd_text ba a dq dut.q_valid rsp_valid rsp_rdata
+	python3 tools/vcd2png.py sim/sdram.vcd docs/waveform.png 280 570 clk req_valid req_ready req_we \
+	  cmd_text ba a dq dut.q_valid rsp_valid answer
 
 wave:
 	gtkwave sim/*.vcd &

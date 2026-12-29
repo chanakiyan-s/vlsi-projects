@@ -55,6 +55,7 @@ module sdram_env #(
     reg [AW-1:0] base;
     reg [BA_W-1:0] tb_;  reg [ROW_W-1:0] tr;  reg [COL_W-1:0] tc;  reg [AW+LB-1:0] f;
     task build_pool; begin
+        if ((3 << (BA_W + COL_W - LB)) < NC + 100) begin $display("TEST FAILED: too few columns for the address pool");  $finish; end
         for (i = 0; i < AW; i = i + 1) begin                    // each address line on its own
             pool[i] = {{(AW-1){1'b0}}, 1'b1} << i;  pool[AW+i] = ~pool[i];
         end
@@ -83,9 +84,27 @@ module sdram_env #(
     reg [W-1:0] exp [0:255];
     integer cov_full = 0, cov_urgent = 0, cov_idle = 0, cov_look = 0, cov_mask = 0, cov_drain = 0, cov_pre2 = 0;
     integer cov_wr_rd = 0, cov_rd_wr = 0;  reg last_we = 0;
+    // Bad look-ahead decisions cost time but never give wrong data, so the data check
+    // can't see them. This one can: every ACTIVATE and PRECHARGE must serve the oldest
+    // waiting request of that bank. The list of requests is the testbench's own.
+    reg [AW-1:0] wait_a [0:255];  integer w_in = 0, w_out = 0, w;
+    task useful(input [BA_W-1:0] b, input [ROW_W-1:0] r, input is_act); begin
+        w = w_out;
+        while (w < w_in && bank(wait_a[w % 256]) != b) w = w + 1;
+        checks = checks + 1;
+        if (w == w_in) err("ACTIVATE or PRECHARGE for nobody");
+        else if (is_act ? row(wait_a[w % 256]) != r : row(wait_a[w % 256]) == r)
+            err(is_act ? "ACTIVATE of the wrong row" : "PRECHARGE of a row that is still needed");
+    end endtask
+
     always @(posedge clk) begin
         cyc = cyc + 1;
-        if (rst_n) begin
+        if (!rst_n) w_out = w_in;
+        else begin
+            if (dut.do_act) useful(dut.act_ba, dut.act_row, 1'b1);
+            if (dut.do_pre) useful(dut.pre_ba, dut.b_row[dut.pre_ba], 1'b0);
+            if (dut.do_rd || dut.do_wr) w_out = w_out + 1;
+            if (v && ready) begin wait_a[w_in % 256] = addr;  w_in = w_in + 1; end
             if (rv) begin
                 checks = checks + 1;  last_rsp = cyc;
                 if (rp == wp) err("a response nobody asked for");

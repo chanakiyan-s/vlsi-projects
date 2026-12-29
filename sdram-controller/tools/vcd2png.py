@@ -75,7 +75,12 @@ def parse_vcd(path, wanted):
     return changes, width_by_name
 
 
-def to_hex(v):
+def to_hex(v, name=""):
+    if name.endswith("_text"):            # ASCII signal: print the letters
+        v = v.zfill(32)
+        return "".join(chr(int(v[i:i+8], 2)) for i in range(0, len(v), 8)).replace("\0", "").strip()
+    if v.strip("zZ") == "":
+        return ""
     if any(c in "xXzZ" for c in v):
         return "x"
     return format(int(v, 2), "X")
@@ -110,7 +115,7 @@ def main():
                 ys = [y + 0.42, y + 0.75, y + 0.75, y + 0.42, y + 0.1, y + 0.1, y + 0.42]
                 ax.plot(xs, ys, color="tab:green", lw=1)
                 if tb - ta > (t1 - t0) / 60:
-                    ax.text((ta + tb) / 2, y + 0.42, to_hex(va), ha="center", va="center", fontsize=7)
+                    ax.text((ta + tb) / 2, y + 0.42, to_hex(va, s), ha="center", va="center", fontsize=7)
         # vertical edges for 1-bit
         if wd[s] == 1:
             for (t, v) in pts:

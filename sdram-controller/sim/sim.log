@@ -1,0 +1,19 @@
+VCD info: dumpfile sim/sdram.vcd opened for output.
+[checker check] 58 hand-made command sequences, 0 mistakes
+[refresh counter] 200000 clocks, 391 of them with a refresh due and done at once, 0 errors
+[ 100 MHz x16 CL2 BL4 open   depth 4 map 0 ref 4 4 banks]   12934 reads    6502 writes   9060 ACT  124 refresh | look-ahead  4998, urgent  95, idle  29 | ok
+[ 133 MHz x16 CL3 BL8 open   depth 4 map 0 ref 4 4 banks]   12639 reads    6779 writes   8620 ACT  182 refresh | look-ahead  5021, urgent 144, idle  38 | ok
+[ 100 MHz x16 CL2 BL1 closed depth 4 map 0 ref 4 4 banks]   12458 reads    6979 writes  19453 ACT  137 refresh | look-ahead  5438, urgent 112, idle  25 | ok
+[ 100 MHz x16 CL2 BL2 closed depth 2 map 0 ref 4 2 banks]   12818 reads    6587 writes  19416 ACT  159 refresh | look-ahead  2968, urgent 125, idle  34 | ok
+[ 100 MHz x32 CL3 BL4 open   depth 1 map 0 ref 4 4 banks]   12797 reads    6618 writes   8848 ACT  140 refresh | look-ahead     0, urgent 130, idle  10 | ok
+[ 133 MHz x8  CL3 BL8 closed depth 4 map 1 ref 4 4 banks]   12831 reads    6572 writes  19454 ACT  236 refresh | look-ahead  5304, urgent 209, idle  27 | ok
+[  50 MHz x16 CL2 BL4 open   depth 2 map 0 ref 1 4 banks]   12648 reads    6770 writes   8867 ACT  254 refresh | look-ahead  4120, urgent 221, idle  33 | ok
+[ 167 MHz x16 CL3 BL4 open   depth 4 map 0 ref 8 4 banks]   12578 reads    6841 writes   8748 ACT   79 refresh | look-ahead  4364, urgent  37, idle  42 | ok
+[ 100 MHz x16 CL2 BL1 open   depth 8 map 1 ref 4 4 banks]   12775 reads    6672 writes   8292 ACT   70 refresh | look-ahead  2766, urgent  39, idle  31 | ok
+[ 133 MHz x16 CL2 BL2 open   depth 3 map 0 ref 4 4 banks]   12203 reads    7249 writes   8000 ACT   70 refresh | look-ahead  2375, urgent  42, idle  28 | ok
+[ 167 MHz x32 CL3 BL4 closed depth 4 map 0 ref 4 4 banks]   12773 reads    6626 writes  19415 ACT  132 refresh | look-ahead  5413, urgent  96, idle  36 | ok
+[  50 MHz x16 CL2 BL1 open   depth 4 map 0 ref 4 2 banks]   12740 reads    6700 writes   8306 ACT  121 refresh | look-ahead  1504, urgent  71, idle  50 | ok
+
+*** ALL TESTS PASSED : 1013800 checks, 0 errors ***
+
+tb/tb_sdram.v:53: $finish called at 18317571250 (1ps)
