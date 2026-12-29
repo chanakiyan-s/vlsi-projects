@@ -1,0 +1,19 @@
+    seen: 45 read errors, 63 write errors, 174 bad TKEEP, 153 TUSER, 43 bad packets, 72719 x queue full, 169 x data before address
+  64 bit | burst  16 | buffer   64 |  4 open | queue  4 |  2141 +  2139 transfers |  1803687 +   940793 bytes |  5910313 checks | 0 errors
+    seen: 26 read errors, 54 write errors, 104 bad TKEEP, 100 TUSER, 24 bad packets, 65795 x queue full, 269 x data before address
+  32 bit | burst  16 | buffer   32 |  2 open | queue  2 |  1261 +  1269 transfers |   937701 +   569421 bytes |  4509275 checks | 0 errors
+    seen: 20 read errors, 57 write errors, 22 bad TKEEP, 150 TUSER, 17 bad packets, 5436 x queue full, 130 x data before address
+ 128 bit | burst  32 | buffer   64 |  4 open | queue  8 |  2168 +  2155 transfers |   415022 +   242541 bytes |  3112271 checks | 0 errors
+    seen: 22 read errors, 124 write errors, 23 bad TKEEP, 110 TUSER, 22 bad packets, 40752 x queue full, 38 x data before address
+  32 bit | burst 256 | buffer  512 |  3 open | queue  4 |  1282 +  1287 transfers |   748740 +   513160 bytes |  4109601 checks | 0 errors
+    seen: 20 read errors, 31 write errors, 93 bad TKEEP, 74 TUSER, 19 bad packets, 354744 x queue full, 17136 x data before address
+  64 bit | burst   1 | buffer    4 |  1 open | queue  4 |  1237 +  1232 transfers |  1165416 +   653894 bytes |  8517178 checks | 0 errors
+    seen: 22 read errors, 88 write errors, 27 bad TKEEP, 125 TUSER, 20 bad packets, 5609 x queue full, 163 x data before address
+  64 bit | burst   8 | buffer    8 |  8 open | queue 16 |  1656 +  1654 transfers |   195428 +   128119 bytes |  3107886 checks | 0 errors
+    seen: 11 read errors, 36 write errors, 19 bad TKEEP, 78 TUSER, 11 bad packets, 8498 x queue full, 109 x data before address
+ 256 bit | burst  16 | buffer   32 |  4 open | queue  4 |  4337 +  4286 transfers |  1219684 +   759163 bytes |  4508612 checks | 0 errors
+    seen: 22 read errors, 88 write errors, 24 bad TKEEP, 93 TUSER, 21 bad packets, 63764 x queue full, 4200 x data before address
+  64 bit | burst   2 | buffer   16 |  5 open | queue  2 |  1216 +  1213 transfers |   911216 +   495253 bytes |  4360450 checks | 0 errors
+Total: 38135586 checks, 0 errors
+ALL TESTS PASSED
+tb/tb_axi_dma.v:37: $finish called at 36784785000 (1ps)

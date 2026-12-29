@@ -9,7 +9,7 @@ A processor that copies data itself spends all its time on loads and stores. A *
 | Transfers | Any start address, any packet length, just under 16 MB each |
 | Adjustable | Bus width, burst length, buffer size, open bursts, queue depth |
 | Speed | One word per clock, also for unaligned addresses (measured below) |
-| Simulation | **@CHECKS@ checks, 0 errors**, 8 configurations, 32 to 256 bits |
+| Simulation | **38,135,586 checks, 0 errors**, 8 configurations, 32 to 256 bits |
 | Second opinion | 2,400 transfers against the AXI models of [cocotbext-axi](https://github.com/alexforencich/cocotbext-axi), all correct |
 | Formal proof | The read buffer can never overflow, no read burst crosses 4 KB (4 configurations) |
 | Bug injection | 34 deliberate bugs, all caught |
@@ -109,7 +109,13 @@ What it refuses (STATUS bit 3, nothing else happens): length 0, a full queue, a 
 
 | Burst | Open bursts | Latency 2 | Latency 20 | Latency 50 | Latency 100 |
 |---|---|---|---|---|---|
-@T1@
+| 16 | 1 | 80 / 80 | 42 / 42 | 24 / 24 | 14 / 14 |
+| 16 | 2 | 100 / 100 | 84 / 84 | 47 / 47 | 27 / 27 |
+| 16 | 4 | 100 / 100 | 100 / 99 | 94 / 93 | 55 / 54 |
+| 16 | 8 | 100 / 100 | 100 / 99 | 100 / 98 | 100 / 97 |
+| 64 | 1 | 94 / 93 | 75 / 74 | 56 / 55 | 39 / 38 |
+| 64 | 2 | 100 / 98 | 100 / 98 | 100 / 97 | 77 / 75 |
+| 4 | 8 | 100 / 100 | 100 / 99 | 57 / 57 | 30 / 30 |
 
 - **One open burst pays the full latency each time.** By hand: 16 words per 16 + 4 + latency clocks gives 40% at latency 20. The simulation says 42%.
 - **You need open words >= latency.** The bus must be kept busy while the first answer is on its way. At latency 100, 4 x 16 = 64 words are not enough (55%), 8 x 16 = 128 words are (100%).
@@ -119,7 +125,12 @@ Short packets, 8 commands in the queue, latency 20:
 
 | Bytes | Aligned | Address 3 bytes further |
 |---|---|---|
-@T2@
+| 8 | 30 / 16 | 26 / 14 |
+| 64 | 100 / 68 | 90 / 62 |
+| 65 | 90 / 63 | 82 / 63 |
+| 256 | 100 / 87 | 97 / 85 |
+| 1500 | 100 / 97 | 99 / 97 |
+| 4000 | 100 / 99 | 100 / 99 |
 
 The percentages count bytes, so a half-empty last beat costs a little too (65 bytes need 9 beats). An unaligned MM2S packet costs one more clock, because the realigner first loads one word without any output. The S2MM numbers include the wait for the last response, which weighs more on short packets. The 8-byte rows show the limit of 4 open bursts: each packet needs a burst of its own, for a single word.
 

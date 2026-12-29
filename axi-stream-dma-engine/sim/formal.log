@@ -1,0 +1,5 @@
+ 32 bit, burst   4, buffer   8, 2 open: first clocks PASSED, induction PASSED, full buffer reached: PASSED
+ 64 bit, burst  16, buffer  64, 4 open: first clocks PASSED, induction PASSED, full buffer reached: not run
+128 bit, burst  32, buffer  64, 4 open: first clocks PASSED, induction PASSED, full buffer reached: not run
+ 32 bit, burst 256, buffer 512, 3 open: first clocks PASSED, induction PASSED, full buffer reached: not run
+ALL PROOFS PASSED

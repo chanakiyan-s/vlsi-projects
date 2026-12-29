@@ -1,0 +1,4 @@
+cocotbext-axi, 32 bit: 800 transfers, 1824964 bytes, all correct
+cocotbext-axi, 64 bit: 800 transfers, 1824964 bytes, all correct
+cocotbext-axi, 128 bit: 800 transfers, 1824964 bytes, all correct
+COCOTB PASSED
