@@ -37,7 +37,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [~] axi4-full-memory-slave-bursts (started 2026-12-30 04:06 IST)
 - [~] weight-stationary-tpu-int8-requantise (started 2026-12-30 04:18 IST)
 - [~] riscv-m-extension-multiplier-divider (started 2026-12-30 04:21 IST)
-- [ ] interrupt-controller-plic
+- [~] interrupt-controller-plic (started 2026-12-30 04:33 IST)
 - [ ] clock-divider-glitch-free-mux
 - [ ] cdc-handshake-synchroniser-library
 - [ ] parallel-prefix-adder-comparison
