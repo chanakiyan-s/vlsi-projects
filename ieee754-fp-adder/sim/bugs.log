@@ -1,0 +1,22 @@
+CAUGHT  sort: only the exponents are compared              | EW=8 FW=23 DUAL=1 result: 80000002 - 807fdfff rm=1 gives 80802003 flags 00000, expected 007fdffd flags 00000
+CAUGHT  sort: subtract flips the sign of a, not b          | EW=8 FW=23 DUAL=1 result: 80000002 - 807fdfff rm=1 gives 807fe001 flags 00000, expected 007fdffd flags 00000
+CAUGHT  sort: subnormals get a hidden 1                    | EW=8 FW=23 DUAL=1 result: 807fff80 + 00000000 rm=6 gives 80ffff80 flags 00000, expected 807fff80 flags 00000
+CAUGHT  sort: subnormal exponent counted as 0, not 1       | EW=8 FW=7 DUAL=1 result: 807f + 807f rm=6 gives 80be flags 00001, expected 80fe flags 00000
+CAUGHT  sort: x - x is +0 in every rounding mode           | EW=8 FW=23 DUAL=0 result: 01000003 - 01000003 rm=2 gives 00000000 flags 00000, expected 80000000 flags 00000
+CAUGHT  sort: inf - inf is not invalid                     | EW=5 FW=10 DUAL=0 result: fc00 - fc00 rm=0 gives 7c00 flags 00000, expected 7e00 flags 10000
+CAUGHT  sort: signalling NaN in the smaller slot missed    | EW=8 FW=23 DUAL=1 flags: ffb00000 + fff00000 rm=4 gives 7fc00000 flags 00000, expected 7fc00000 flags 10000
+CAUGHT  align: sticky bit missing                          | EW=5 FW=10 DUAL=1 flags: 437f + 7aff rm=0 gives 7aff flags 00000, expected 7aff flags 00001
+CAUGHT  align: long shifts wrap around                     | EW=11 FW=52 DUAL=0 result: 0b4fffff7fffffff + 527ffffffffffffe rm=5 gives 5280000000000001 flags 00001, expected 527ffffffffffffe flags 00001
+CAUGHT  normalise: exponent runs below 1                   | EW=8 FW=23 DUAL=1 result: 807fff80 + 00000000 rm=6 gives 807fff00 flags 00000, expected 807fff80 flags 00000
+CAUGHT  leading zeros: halves swapped                      | EW=5 FW=10 DUAL=0 result: 4c00 + 8008 rm=4 gives 0400 flags 00001, expected 4c00 flags 00001
+CAUGHT  round: ties always go up                           | EW=11 FW=52 DUAL=1 result: ceaf6348594109b2 - 4ea00000001fffff rm=0 gives ceb7b1a42cb084d9 flags 00001, expected ceb7b1a42cb084d8 flags 00001
+CAUGHT  round: RMM treats a tie like RNE                   | EW=5 FW=10 DUAL=0 result: 87fe + 85ff rm=4 gives 8afe flags 00001, expected 8aff flags 00001
+CAUGHT  round: RDN ignores the sign                        | EW=8 FW=23 DUAL=1 result: 7f0001ff + 21e2f543 rm=2 gives 7f000200 flags 00001, expected 7f0001ff flags 00001
+CAUGHT  round: carry does not reach the exponent           | EW=5 FW=10 DUAL=0 result: 4c00 + 8008 rm=4 gives 4800 flags 00001, expected 4c00 flags 00001
+CAUGHT  round: overflow gives infinity when RTZ            | EW=8 FW=7 DUAL=1 result: ff7f - 7f7f rm=1 gives ff80 flags 00101, expected ff7f flags 00101
+CAUGHT  round: overflow does not set inexact               | EW=5 FW=10 DUAL=1 flags: fbfb + fbfd rm=4 gives fc00 flags 00100, expected fc00 flags 00101
+CAUGHT  single: sticky lost when the sum carries           | EW=8 FW=23 DUAL=0 result: 1880000f + 1e7ff800 rm=3 gives 1e800400 flags 00000, expected 1e800401 flags 00001
+CAUGHT  dual: sticky lost when the sum carries             | EW=8 FW=23 DUAL=1 flags: b4ffffff - 29007fff rm=4 gives b5000000 flags 00000, expected b5000000 flags 00001
+CAUGHT  dual: near path also used for difference 2         | known case DUAL=1: 41200000 - 40400000 rm=0 gives 41600000 flags 00000, expected 40e00000 flags 00000
+CAUGHT  dual: far path does not shift left after borrow    | EW=11 FW=52 DUAL=1 result: 7a40000000000000 - 15e00000003fffff rm=3 gives 0010000000000000 flags 00001, expected 7a40000000000000 flags 00001
+CAUGHT  dual: one-place alignment missing                  | EW=5 FW=10 DUAL=1 result: 8f80 - 9020 rm=1 gives 10a0 flags 00000, expected 0300 flags 00000

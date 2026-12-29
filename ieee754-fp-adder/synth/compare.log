@@ -1,0 +1,10 @@
+format    core    effort     gates    FFs  depth
+float16   single  small        675    124     31
+float16   single  balanced     710    124     25
+float16   single  fast         940    124     22
+float16   dual    small        769    109     31
+float16   dual    balanced     832    109     25
+float16   dual    fast        1166    109     20
+bfloat16  single  small        682    121     34
+bfloat16  single  balanced     697    121     29
+bfloat16  single  fast        1029    121     24

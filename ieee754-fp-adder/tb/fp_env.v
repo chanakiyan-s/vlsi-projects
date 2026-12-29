@@ -9,7 +9,7 @@
 module fp_env #(
     parameter EW = 8, parameter FW = 23, parameter DUAL = 1,
     parameter ALL = 0, parameter OPS = 10000,
-    parameter SEED = 1, parameter FILE = ""
+    parameter SEED = 1
 )(input wire go, output reg done);
     localparam W   = EW + FW + 1;
     localparam LAT = DUAL ? 4 : 5;
@@ -27,7 +27,7 @@ module fp_env #(
         .out_valid(out_valid), .out_ready(out_ready), .result(result), .flags(flags));
     fp_ref #(.EW(EW), .FW(FW)) model ();
 
-    integer checks = 0, errors = 0, ops = 0, seed = SEED, fd = 0;
+    integer checks = 0, errors = 0, ops = 0, seed = SEED;
     integer n_tie = 0, n_sub = 0, n_cancel = 0, n_ovf = 0, n_nan = 0, n_nx = 0, n_zero = 0, n_refuse = 0, n_cexp = 0, n_drop = 0;
 
     // ---------------------------------------------------------------- scoreboard
@@ -62,7 +62,6 @@ module fp_env #(
             if (result !== er) fail("result");
             if (flags  !== ef) fail("flags");
             if (!out_ready) n_refuse = n_refuse + 1;
-            else if (fd != 0 && rst_n) $fdisplay(fd, "%h %h %0d %0d %h %h", xa, xb, xs, xr, result, flags);
         end
         if (rst_n && (out_ready || !mv[LAT])) begin      // what the next clock edge will do
             for (i = LAT; i > 1; i = i - 1) begin mv[i] = mv[i-1]; mq[i] = mq[i-1]; end
@@ -138,7 +137,6 @@ module fp_env #(
     initial begin
         done = 0;
         wait (go);
-        if (FILE != "" && $test$plusargs("vec")) fd = $fopen(FILE, "w");
         #1 rst_n = 0; #20 @(posedge clk) #1 rst_n = 1;
         // T1: full speed, one operation per clock
         total = ALL ? 10 << (2 * W) : OPS;
@@ -170,7 +168,6 @@ module fp_env #(
         if (ALL) begin checks = checks + 1; if (ops < total) fail("not exhaustive"); end
         $display("  %s EW=%2d FW=%2d %s | %8d operations | %7d rounded, %6d ties, %6d subnormal, %6d big cancellations, %6d overflows, %6d NaN | %8d checks, %0d errors",
             DUAL ? "dual  " : "single", EW, FW, ALL ? "all pairs" : "random   ", ops, n_nx, n_tie, n_sub, n_cancel, n_ovf, n_nan, checks, errors);
-        if (fd != 0) $fclose(fd);
         done = 1;
     end
 endmodule

@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 // =============================================================================
 // Top of the self-checking testbench
-//  +wave writes sim/fp.vcd (a short demo), +vec writes results for check_fpu.c,
-//  +stop ends at the first error, +quick leaves out the slow exhaustive runs
+//  +wave writes sim/fp.vcd (a short demo), +stop ends at the first
+//  error, +quick leaves out the slow exhaustive FP8 runs
 // =============================================================================
 module tb_fp;
     reg go = 0, slow = 0;
@@ -10,10 +10,10 @@ module tb_fp;
     wire [13:0] d;
     fp_known known (go, kd);
     //      exponent  fraction architecture
-    fp_env #(.EW( 8), .FW(23), .DUAL(0), .OPS(60000), .SEED(11), .FILE("sim/f32_single.txt")) e0  (go, d[0]);
-    fp_env #(.EW( 8), .FW(23), .DUAL(1), .OPS(60000), .SEED(12), .FILE("sim/f32_dual.txt"))   e1  (go, d[1]);
-    fp_env #(.EW(11), .FW(52), .DUAL(0), .OPS(15000), .SEED(13), .FILE("sim/f64_single.txt")) e2  (go, d[2]);
-    fp_env #(.EW(11), .FW(52), .DUAL(1), .OPS(15000), .SEED(14), .FILE("sim/f64_dual.txt"))   e3  (go, d[3]);
+    fp_env #(.EW( 8), .FW(23), .DUAL(0), .OPS(60000), .SEED(11)) e0  (go, d[0]);
+    fp_env #(.EW( 8), .FW(23), .DUAL(1), .OPS(60000), .SEED(12)) e1  (go, d[1]);
+    fp_env #(.EW(11), .FW(52), .DUAL(0), .OPS(15000), .SEED(13)) e2  (go, d[2]);
+    fp_env #(.EW(11), .FW(52), .DUAL(1), .OPS(15000), .SEED(14)) e3  (go, d[3]);
     fp_env #(.EW( 5), .FW(10), .DUAL(0), .OPS(60000), .SEED(15)) e4  (go, d[4]);     // float16
     fp_env #(.EW( 5), .FW(10), .DUAL(1), .OPS(60000), .SEED(16)) e5  (go, d[5]);
     fp_env #(.EW( 8), .FW( 7), .DUAL(0), .OPS(60000), .SEED(17)) e6  (go, d[6]);     // bfloat16

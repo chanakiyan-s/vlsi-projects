@@ -1,0 +1,1080 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv rtl/fp_add_dual.v rtl/fp_add_single.v rtl/fp_adder.v rtl/fp_align.v rtl/fp_lzc.v rtl/fp_norm.v rtl/fp_prep.v rtl/fp_round.v; synth -flatten -top fp_adder; check -assert; stat; write_verilog -noattr synth/fp_adder_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/fp_add_dual.v
+Parsing SystemVerilog input from `rtl/fp_add_dual.v' to AST representation.
+Generating RTLIL representation for module `\fp_add_dual'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/fp_add_single.v
+Parsing SystemVerilog input from `rtl/fp_add_single.v' to AST representation.
+Generating RTLIL representation for module `\fp_add_single'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/fp_adder.v
+Parsing SystemVerilog input from `rtl/fp_adder.v' to AST representation.
+Generating RTLIL representation for module `\fp_adder'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/fp_align.v
+Parsing SystemVerilog input from `rtl/fp_align.v' to AST representation.
+Generating RTLIL representation for module `\fp_align'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/fp_lzc.v
+Parsing SystemVerilog input from `rtl/fp_lzc.v' to AST representation.
+Generating RTLIL representation for module `\fp_lzc'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/fp_norm.v
+Parsing SystemVerilog input from `rtl/fp_norm.v' to AST representation.
+Generating RTLIL representation for module `\fp_norm'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/fp_prep.v
+Parsing SystemVerilog input from `rtl/fp_prep.v' to AST representation.
+Generating RTLIL representation for module `\fp_prep'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/fp_round.v
+Parsing SystemVerilog input from `rtl/fp_round.v' to AST representation.
+Generating RTLIL representation for module `\fp_round'.
+Successfully finished Verilog frontend.
+
+9. Executing SYNTH pass.
+
+9.1. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1.1. Analyzing design hierarchy..
+Top module:  \fp_adder
+Used module:     \fp_add_dual
+Used module:         \fp_round
+Used module:         \fp_norm
+Used module:             \fp_lzc
+Used module:         \fp_align
+Used module:         \fp_prep
+Parameter \EW = 8
+Parameter \FW = 23
+
+9.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_round'.
+Parameter \EW = 8
+Parameter \FW = 23
+Generating RTLIL representation for module `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_round'.
+Parameter \EW = 8
+Parameter \N = 25
+
+9.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_norm'.
+Parameter \EW = 8
+Parameter \N = 25
+Generating RTLIL representation for module `$paramod$aa40e0983a1dfc219178042efa2ef45175abb561\fp_norm'.
+Parameter \EW = 8
+Parameter \FW = 23
+
+9.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_align'.
+Parameter \EW = 8
+Parameter \FW = 23
+Generating RTLIL representation for module `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_align'.
+Parameter \EW = 8
+Parameter \FW = 23
+
+9.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_prep'.
+Parameter \EW = 8
+Parameter \FW = 23
+Generating RTLIL representation for module `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_prep'.
+Parameter \L = 5
+
+9.1.6. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_lzc'.
+Parameter \L = 5
+Generating RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000101'.
+Parameter \EW = 8
+Parameter \FW = 23
+
+9.1.7. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_add_dual'.
+Parameter \EW = 8
+Parameter \FW = 23
+Generating RTLIL representation for module `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual'.
+Parameter \L = 4
+
+9.1.8. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_lzc'.
+Parameter \L = 4
+Generating RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000100'.
+Parameter \L = 4
+Found cached RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000100'.
+
+9.1.9. Analyzing design hierarchy..
+Top module:  \fp_adder
+Used module:     $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual
+Used module:         \fp_round
+Used module:         \fp_norm
+Used module:             $paramod\fp_lzc\L=s32'00000000000000000000000000000101
+Used module:                 \fp_lzc
+Used module:                     $paramod\fp_lzc\L=s32'00000000000000000000000000000100
+Used module:         \fp_align
+Used module:         \fp_prep
+Parameter \L = 4
+Found cached RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000100'.
+Parameter \L = 4
+Found cached RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000100'.
+Parameter \EW = 8
+Parameter \FW = 23
+Found cached RTLIL representation for module `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_round'.
+Parameter \EW = 8
+Parameter \N = 25
+Found cached RTLIL representation for module `$paramod$aa40e0983a1dfc219178042efa2ef45175abb561\fp_norm'.
+Parameter \EW = 8
+Parameter \FW = 23
+Found cached RTLIL representation for module `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_align'.
+Parameter \EW = 8
+Parameter \FW = 23
+Found cached RTLIL representation for module `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_prep'.
+Parameter \L = 3
+
+9.1.10. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_lzc'.
+Parameter \L = 3
+Generating RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000011'.
+Parameter \L = 3
+Found cached RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000011'.
+
+9.1.11. Analyzing design hierarchy..
+Top module:  \fp_adder
+Used module:     $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_round
+Used module:         $paramod$aa40e0983a1dfc219178042efa2ef45175abb561\fp_norm
+Used module:             \fp_lzc
+Used module:                 $paramod\fp_lzc\L=s32'00000000000000000000000000000100
+Used module:                     $paramod\fp_lzc\L=s32'00000000000000000000000000000011
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_align
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_prep
+Parameter \L = 5
+Found cached RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000101'.
+Parameter \L = 2
+
+9.1.12. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_lzc'.
+Parameter \L = 2
+Generating RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000010'.
+Parameter \L = 2
+Found cached RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000010'.
+
+9.1.13. Analyzing design hierarchy..
+Top module:  \fp_adder
+Used module:     $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_round
+Used module:         $paramod$aa40e0983a1dfc219178042efa2ef45175abb561\fp_norm
+Used module:             $paramod\fp_lzc\L=s32'00000000000000000000000000000101
+Used module:                 $paramod\fp_lzc\L=s32'00000000000000000000000000000100
+Used module:                     $paramod\fp_lzc\L=s32'00000000000000000000000000000011
+Used module:                         $paramod\fp_lzc\L=s32'00000000000000000000000000000010
+Used module:                             \fp_lzc
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_align
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_prep
+Parameter \L = 1
+
+9.1.14. Executing AST frontend in derive mode using pre-parsed AST for module `\fp_lzc'.
+Parameter \L = 1
+Generating RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000001'.
+Parameter \L = 1
+Found cached RTLIL representation for module `$paramod\fp_lzc\L=s32'00000000000000000000000000000001'.
+
+9.1.15. Analyzing design hierarchy..
+Top module:  \fp_adder
+Used module:     $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_round
+Used module:         $paramod$aa40e0983a1dfc219178042efa2ef45175abb561\fp_norm
+Used module:             $paramod\fp_lzc\L=s32'00000000000000000000000000000101
+Used module:                 $paramod\fp_lzc\L=s32'00000000000000000000000000000100
+Used module:                     $paramod\fp_lzc\L=s32'00000000000000000000000000000011
+Used module:                         $paramod\fp_lzc\L=s32'00000000000000000000000000000010
+Used module:                             $paramod\fp_lzc\L=s32'00000000000000000000000000000001
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_align
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_prep
+
+9.1.16. Analyzing design hierarchy..
+Top module:  \fp_adder
+Used module:     $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_round
+Used module:         $paramod$aa40e0983a1dfc219178042efa2ef45175abb561\fp_norm
+Used module:             $paramod\fp_lzc\L=s32'00000000000000000000000000000101
+Used module:                 $paramod\fp_lzc\L=s32'00000000000000000000000000000100
+Used module:                     $paramod\fp_lzc\L=s32'00000000000000000000000000000011
+Used module:                         $paramod\fp_lzc\L=s32'00000000000000000000000000000010
+Used module:                             $paramod\fp_lzc\L=s32'00000000000000000000000000000001
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_align
+Used module:         $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_prep
+Removing unused module `\fp_round'.
+Removing unused module `\fp_prep'.
+Removing unused module `\fp_norm'.
+Removing unused module `\fp_lzc'.
+Removing unused module `\fp_align'.
+Removing unused module `\fp_add_single'.
+Removing unused module `\fp_add_dual'.
+Removed 7 unused modules.
+
+9.2. Executing PROC pass (convert processes to netlists).
+
+9.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$rtl/fp_add_dual.v:75$212 in module $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.
+Marked 1 switch rules as full_case in process $proc$rtl/fp_add_dual.v:31$200 in module $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.
+Removed a total of 0 dead cases.
+
+9.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+9.2.4. Executing PROC_INIT pass (extract init attributes).
+
+9.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:31$200'.
+
+9.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+9.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:93$218'.
+     1/2: $0\flags[4:0]
+     2/2: $0\result[31:0]
+Creating decoders for process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:75$212'.
+     1/3: $0\sig3[26:0]
+     2/3: $0\e3[7:0]
+     3/3: $0\side3[5:0]
+Creating decoders for process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:60$203'.
+     1/7: $0\dif2[24:0]
+     2/7: $0\small2[26:0]
+     3/7: $0\near2[0:0]
+     4/7: $0\es2[0:0]
+     5/7: $0\big2[23:0]
+     6/7: $0\e2[7:0]
+     7/7: $0\side2[5:0]
+Creating decoders for process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:50$202'.
+     1/6: $0\es1[0:0]
+     2/6: $0\small1[23:0]
+     3/6: $0\big1[23:0]
+     4/6: $0\diff1[7:0]
+     5/6: $0\e1[7:0]
+     6/6: $0\side1[5:0]
+Creating decoders for process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:31$200'.
+     1/1: $0\v[3:0]
+
+9.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+9.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\result' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:93$218'.
+  created $dff cell `$procdff$284' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\flags' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:93$218'.
+  created $dff cell `$procdff$285' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\side3' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:75$212'.
+  created $dff cell `$procdff$286' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\e3' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:75$212'.
+  created $dff cell `$procdff$287' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\sig3' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:75$212'.
+  created $dff cell `$procdff$288' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\side2' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:60$203'.
+  created $dff cell `$procdff$289' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\e2' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:60$203'.
+  created $dff cell `$procdff$290' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\big2' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:60$203'.
+  created $dff cell `$procdff$291' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\es2' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:60$203'.
+  created $dff cell `$procdff$292' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\near2' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:60$203'.
+  created $dff cell `$procdff$293' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\small2' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:60$203'.
+  created $dff cell `$procdff$294' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\dif2' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:60$203'.
+  created $dff cell `$procdff$295' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\side1' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:50$202'.
+  created $dff cell `$procdff$296' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\e1' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:50$202'.
+  created $dff cell `$procdff$297' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\diff1' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:50$202'.
+  created $dff cell `$procdff$298' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\big1' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:50$202'.
+  created $dff cell `$procdff$299' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\small1' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:50$202'.
+  created $dff cell `$procdff$300' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\es1' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:50$202'.
+  created $dff cell `$procdff$301' with positive edge clock.
+Creating register for signal `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.\v' using process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:31$200'.
+  created $adff cell `$procdff$302' with positive edge clock and negative level reset.
+
+9.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:93$218'.
+Removing empty process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:93$218'.
+Found and cleaned up 4 empty switches in `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:75$212'.
+Removing empty process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:75$212'.
+Found and cleaned up 1 empty switch in `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:60$203'.
+Removing empty process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:60$203'.
+Found and cleaned up 1 empty switch in `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:50$202'.
+Removing empty process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:50$202'.
+Found and cleaned up 1 empty switch in `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:31$200'.
+Removing empty process `$paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.$proc$rtl/fp_add_dual.v:31$200'.
+Cleaned up 8 empty switches.
+
+9.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_align.
+Optimizing module $paramod$aa40e0983a1dfc219178042efa2ef45175abb561\fp_norm.
+Optimizing module $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_round.
+<suppressed ~3 debug messages>
+Optimizing module $paramod\fp_lzc\L=s32'00000000000000000000000000000001.
+Optimizing module $paramod\fp_lzc\L=s32'00000000000000000000000000000010.
+Optimizing module $paramod\fp_lzc\L=s32'00000000000000000000000000000011.
+Optimizing module $paramod\fp_lzc\L=s32'00000000000000000000000000000100.
+Optimizing module $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.
+Optimizing module fp_adder.
+Optimizing module $paramod\fp_lzc\L=s32'00000000000000000000000000000101.
+Optimizing module $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_prep.
+
+9.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_align.
+Deleting now unused module $paramod$aa40e0983a1dfc219178042efa2ef45175abb561\fp_norm.
+Deleting now unused module $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_round.
+Deleting now unused module $paramod\fp_lzc\L=s32'00000000000000000000000000000001.
+Deleting now unused module $paramod\fp_lzc\L=s32'00000000000000000000000000000010.
+Deleting now unused module $paramod\fp_lzc\L=s32'00000000000000000000000000000011.
+Deleting now unused module $paramod\fp_lzc\L=s32'00000000000000000000000000000100.
+Deleting now unused module $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_add_dual.
+Deleting now unused module $paramod\fp_lzc\L=s32'00000000000000000000000000000101.
+Deleting now unused module $paramod$2b2fa7eccf5b3dbfc4cec5a32c53965c856cea3e\fp_prep.
+<suppressed ~14 debug messages>
+
+9.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+<suppressed ~25 debug messages>
+
+9.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+Removed 2 unused cells and 155 unused wires.
+<suppressed ~3 debug messages>
+
+9.6. Executing CHECK pass (checking for obvious problems).
+Checking module fp_adder...
+Found and reported 0 problems.
+
+9.7. Executing OPT pass (performing simple optimizations).
+
+9.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+9.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $flatten\g_dual.u_core.$procmux$236: { \g_dual.u_core.sum [27:2] $flatten\g_dual.u_core.$reduce_or$rtl/fp_add_dual.v:80$214_Y } -> { 1'1 \g_dual.u_core.sum [26:2] $flatten\g_dual.u_core.$reduce_or$rtl/fp_add_dual.v:80$214_Y }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~27 debug messages>
+
+9.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_adder.
+Performed a total of 0 changes.
+
+9.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+9.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~27 debug messages>
+
+9.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_adder.
+Performed a total of 0 changes.
+
+9.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.7.16. Finished OPT passes. (There is nothing left to do.)
+
+9.8. Executing FSM pass (extract and optimize FSM).
+
+9.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+9.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+9.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+9.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+9.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+9.9. Executing OPT pass (performing simple optimizations).
+
+9.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~27 debug messages>
+
+9.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_adder.
+Performed a total of 0 changes.
+
+9.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$302 ($adff) from module fp_adder (D = { \g_dual.u_core.v [2:0] \in_valid }, Q = \g_dual.u_core.v).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$301 ($dff) from module fp_adder (D = \g_dual.u_core.p_es, Q = \g_dual.u_core.es1).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$300 ($dff) from module fp_adder (D = { \g_dual.u_core.u_prep.ns \g_dual.u_core.u_prep.s [22:0] }, Q = \g_dual.u_core.small1).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$299 ($dff) from module fp_adder (D = { \g_dual.u_core.u_prep.nl \g_dual.u_core.u_prep.l [22:0] }, Q = \g_dual.u_core.big1).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$298 ($dff) from module fp_adder (D = \g_dual.u_core.p_diff, Q = \g_dual.u_core.diff1).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$297 ($dff) from module fp_adder (D = { \g_dual.u_core.u_prep.l [30:24] \g_dual.u_core.p_exp [0] }, Q = \g_dual.u_core.e1).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$296 ($dff) from module fp_adder (D = { \g_dual.u_core.p_sign \rm \g_dual.u_core.p_kind }, Q = \g_dual.u_core.side1).
+Adding SRST signal on $auto$ff.cc:266:slice$309 ($dffe) from module fp_adder (D = $flatten\g_dual.u_core.\u_prep.$ternary$rtl/fp_prep.v:59$195_Y [1], Q = \g_dual.u_core.side1 [1], rval = 1'1).
+Adding SRST signal on $auto$ff.cc:266:slice$309 ($dffe) from module fp_adder (D = $flatten\g_dual.u_core.\u_prep.$ternary$rtl/fp_prep.v:58$196_Y [0], Q = \g_dual.u_core.side1 [0], rval = 1'1).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$295 ($dff) from module fp_adder (D = $flatten\g_dual.u_core.$sub$rtl/fp_add_dual.v:64$208_Y, Q = \g_dual.u_core.dif2).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$294 ($dff) from module fp_adder (D = { \g_dual.u_core.u_align.w [49:24] \g_dual.u_core.al [0] }, Q = \g_dual.u_core.small2).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$293 ($dff) from module fp_adder (D = $flatten\g_dual.u_core.$logic_and$rtl/fp_add_dual.v:62$206_Y, Q = \g_dual.u_core.near2).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$292 ($dff) from module fp_adder (D = \g_dual.u_core.es1, Q = \g_dual.u_core.es2).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$291 ($dff) from module fp_adder (D = \g_dual.u_core.big1, Q = \g_dual.u_core.big2).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$290 ($dff) from module fp_adder (D = \g_dual.u_core.e1, Q = \g_dual.u_core.e2).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$289 ($dff) from module fp_adder (D = \g_dual.u_core.side1, Q = \g_dual.u_core.side2).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$288 ($dff) from module fp_adder (D = $flatten\g_dual.u_core.$procmux$239_Y, Q = \g_dual.u_core.sig3).
+Adding SRST signal on $auto$ff.cc:266:slice$322 ($dffe) from module fp_adder (D = $flatten\g_dual.u_core.$procmux$236_Y [1:0], Q = \g_dual.u_core.sig3 [1:0], rval = 2'00).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$287 ($dff) from module fp_adder (D = $flatten\g_dual.u_core.$procmux$250_Y, Q = \g_dual.u_core.e3).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$286 ($dff) from module fp_adder (D = \g_dual.u_core.side2, Q = \g_dual.u_core.side3).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$285 ($dff) from module fp_adder (D = { \g_dual.u_core.f [4] 1'0 \g_dual.u_core.f [2] 1'0 \g_dual.u_core.f [0] }, Q = \g_dual.u_core.flags).
+Adding EN signal on $flatten\g_dual.u_core.$procdff$284 ($dff) from module fp_adder (D = \g_dual.u_core.r, Q = \g_dual.u_core.result).
+Adding SRST signal on $auto$ff.cc:266:slice$328 ($dffe) from module fp_adder (D = { \g_dual.u_core.u_round.num [30:23] \g_dual.u_core.u_round.num [21:0] }, Q = { \g_dual.u_core.result [30:23] \g_dual.u_core.result [21:0] }, rval = 30'111111110000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$328 ($dffe) from module fp_adder (D = { $flatten\g_dual.u_core.\u_round.$ternary$rtl/fp_round.v:43$147_Y [31] $flatten\g_dual.u_core.\u_round.$ternary$rtl/fp_round.v:43$147_Y [22] }, Q = { \g_dual.u_core.result [31] \g_dual.u_core.result [22] }, rval = 2'01).
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$327 ($dffe) from module fp_adder.
+Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$327 ($dffe) from module fp_adder.
+
+9.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+Removed 21 unused cells and 23 unused wires.
+<suppressed ~26 debug messages>
+
+9.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+9.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_adder.
+Performed a total of 0 changes.
+
+9.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.9.16. Finished OPT passes. (There is nothing left to do.)
+
+9.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 3) from port B of cell fp_adder.$flatten\g_dual.u_core.\u_round.$eq$rtl/fp_round.v:24$119 ($eq).
+Removed top 1 bits (of 3) from port B of cell fp_adder.$flatten\g_dual.u_core.\u_round.$eq$rtl/fp_round.v:25$120 ($eq).
+Removed top 1 bits (of 3) from port B of cell fp_adder.$flatten\g_dual.u_core.\u_round.$eq$rtl/fp_round.v:26$122 ($eq).
+Removed top 30 bits (of 31) from port B of cell fp_adder.$flatten\g_dual.u_core.\u_round.$add$rtl/fp_round.v:34$133 ($add).
+Removed top 7 bits (of 31) from mux cell fp_adder.$flatten\g_dual.u_core.\u_round.$ternary$rtl/fp_round.v:40$145 ($mux).
+Removed top 9 bits (of 32) from mux cell fp_adder.$flatten\g_dual.u_core.\u_round.$ternary$rtl/fp_round.v:43$147 ($mux).
+Removed top 27 bits (of 32) from port A of cell fp_adder.$flatten\g_dual.u_core.\u_norm.$gt$rtl/fp_norm.v:29$155 ($gt).
+Removed top 24 bits (of 32) from port B of cell fp_adder.$flatten\g_dual.u_core.\u_norm.$gt$rtl/fp_norm.v:29$155 ($gt).
+Removed top 24 bits (of 32) from mux cell fp_adder.$flatten\g_dual.u_core.\u_norm.$ternary$rtl/fp_norm.v:29$156 ($mux).
+Removed top 1 bits (of 3) from port B of cell fp_adder.$flatten\g_dual.u_core.\u_prep.$eq$rtl/fp_prep.v:47$177 ($eq).
+Removed top 1 bits (of 2) from mux cell fp_adder.$flatten\g_dual.u_core.\u_prep.$ternary$rtl/fp_prep.v:59$195 ($mux).
+Removed top 1 bits (of 2) from mux cell fp_adder.$flatten\g_dual.u_core.\u_prep.$ternary$rtl/fp_prep.v:58$196 ($mux).
+Removed top 27 bits (of 28) from port B of cell fp_adder.$flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:72$211 ($add).
+Removed top 1 bits (of 28) from port A of cell fp_adder.$flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:72$210 ($add).
+Removed top 1 bits (of 28) from port A of cell fp_adder.$flatten\g_dual.u_core.$xor$rtl/fp_add_dual.v:72$209 ($xor).
+Removed top 24 bits (of 32) from port A of cell fp_adder.$flatten\g_dual.u_core.\u_align.$gt$rtl/fp_align.v:22$159 ($gt).
+Removed top 27 bits (of 32) from port B of cell fp_adder.$flatten\g_dual.u_core.\u_align.$gt$rtl/fp_align.v:22$159 ($gt).
+Removed top 1 bits (of 2) from wire fp_adder.$flatten\g_dual.u_core.\u_prep.$ternary$rtl/fp_prep.v:58$196_Y.
+Removed top 7 bits (of 31) from wire fp_adder.$flatten\g_dual.u_core.\u_round.$ternary$rtl/fp_round.v:40$145_Y.
+
+9.11. Executing PEEPOPT pass (run peephole optimizers).
+
+9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+9.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fp_adder:
+  creating $macc model for $flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:72$210 ($add).
+  creating $macc model for $flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:72$211 ($add).
+  creating $macc model for $flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:80$213 ($add).
+  creating $macc model for $flatten\g_dual.u_core.$sub$rtl/fp_add_dual.v:64$208 ($sub).
+  creating $macc model for $flatten\g_dual.u_core.$sub$rtl/fp_add_dual.v:82$217 ($sub).
+  creating $macc model for $flatten\g_dual.u_core.\u_norm.$sub$rtl/fp_norm.v:32$158 ($sub).
+  creating $macc model for $flatten\g_dual.u_core.\u_prep.$sub$rtl/fp_prep.v:40$173 ($sub).
+  creating $macc model for $flatten\g_dual.u_core.\u_round.$add$rtl/fp_round.v:34$133 ($add).
+  merging $macc model for $flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:72$210 into $flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:72$211.
+  creating $alu model for $macc $flatten\g_dual.u_core.\u_prep.$sub$rtl/fp_prep.v:40$173.
+  creating $alu model for $macc $flatten\g_dual.u_core.\u_norm.$sub$rtl/fp_norm.v:32$158.
+  creating $alu model for $macc $flatten\g_dual.u_core.$sub$rtl/fp_add_dual.v:82$217.
+  creating $alu model for $macc $flatten\g_dual.u_core.$sub$rtl/fp_add_dual.v:64$208.
+  creating $alu model for $macc $flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:80$213.
+  creating $alu model for $macc $flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:72$211.
+  creating $alu model for $macc $flatten\g_dual.u_core.\u_round.$add$rtl/fp_round.v:34$133.
+  creating $alu model for $flatten\g_dual.u_core.\u_align.$gt$rtl/fp_align.v:22$159 ($gt): new $alu
+  creating $alu model for $flatten\g_dual.u_core.\u_norm.$gt$rtl/fp_norm.v:29$155 ($gt): new $alu
+  creating $alu model for $flatten\g_dual.u_core.\u_prep.$gt$rtl/fp_prep.v:30$164 ($gt): new $alu
+  creating $alu model for $flatten\g_dual.u_core.\u_prep.$eq$rtl/fp_prep.v:46$175 ($eq): merged with $flatten\g_dual.u_core.\u_prep.$gt$rtl/fp_prep.v:30$164.
+  creating $alu cell for $flatten\g_dual.u_core.\u_prep.$gt$rtl/fp_prep.v:30$164, $flatten\g_dual.u_core.\u_prep.$eq$rtl/fp_prep.v:46$175: $auto$alumacc.cc:485:replace_alu$339
+  creating $alu cell for $flatten\g_dual.u_core.\u_norm.$gt$rtl/fp_norm.v:29$155: $auto$alumacc.cc:485:replace_alu$346
+  creating $alu cell for $flatten\g_dual.u_core.\u_align.$gt$rtl/fp_align.v:22$159: $auto$alumacc.cc:485:replace_alu$357
+  creating $alu cell for $flatten\g_dual.u_core.\u_round.$add$rtl/fp_round.v:34$133: $auto$alumacc.cc:485:replace_alu$362
+  creating $alu cell for $flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:72$211: $auto$alumacc.cc:485:replace_alu$365
+  creating $alu cell for $flatten\g_dual.u_core.$add$rtl/fp_add_dual.v:80$213: $auto$alumacc.cc:485:replace_alu$368
+  creating $alu cell for $flatten\g_dual.u_core.$sub$rtl/fp_add_dual.v:64$208: $auto$alumacc.cc:485:replace_alu$371
+  creating $alu cell for $flatten\g_dual.u_core.$sub$rtl/fp_add_dual.v:82$217: $auto$alumacc.cc:485:replace_alu$374
+  creating $alu cell for $flatten\g_dual.u_core.\u_norm.$sub$rtl/fp_norm.v:32$158: $auto$alumacc.cc:485:replace_alu$377
+  creating $alu cell for $flatten\g_dual.u_core.\u_prep.$sub$rtl/fp_prep.v:40$173: $auto$alumacc.cc:485:replace_alu$380
+  created 10 $alu and 0 $macc cells.
+
+9.14. Executing SHARE pass (SAT-based resource sharing).
+
+9.15. Executing OPT pass (performing simple optimizations).
+
+9.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+<suppressed ~4 debug messages>
+
+9.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+9.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_adder.
+Performed a total of 0 changes.
+
+9.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$329 ($sdffce) from module fp_adder (D = \g_dual.u_core.u_round.r [30:24], Q = \g_dual.u_core.result [30:24], rval = 7'1111111).
+
+9.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+Removed 4 unused cells and 8 unused wires.
+<suppressed ~6 debug messages>
+
+9.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+9.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_adder.
+    New input vector for $reduce_or cell $auto$opt_dff.cc:254:combine_resets$385: { \g_dual.u_core.side3 [1:0] \g_dual.u_core.u_round.of }
+  Optimizing cells in module \fp_adder.
+Performed a total of 1 changes.
+
+9.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.15.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.15.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+9.15.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_adder.
+Performed a total of 0 changes.
+
+9.15.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.15.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.15.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.15.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.15.23. Finished OPT passes. (There is nothing left to do.)
+
+9.16. Executing MEMORY pass.
+
+9.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+9.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+9.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+9.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+9.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+9.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+9.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+9.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+9.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.18. Executing OPT pass (performing simple optimizations).
+
+9.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+<suppressed ~6 debug messages>
+
+9.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+9.18.5. Finished fast OPT passes.
+
+9.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+9.20. Executing OPT pass (performing simple optimizations).
+
+9.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+9.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_adder.
+    Consolidated identical input bits for $mux cell $flatten\g_dual.u_core.\u_round.$ternary$rtl/fp_round.v:40$145:
+      Old ports: A=24'100000000000000000000000, B=24'011111111111111111111111, Y=$auto$wreduce.cc:461:run$335 [23:0]
+      New ports: A=2'10, B=2'01, Y={ $auto$wreduce.cc:461:run$335 [23] $auto$wreduce.cc:461:run$335 [0] }
+      New connections: $auto$wreduce.cc:461:run$335 [22:1] = { $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] $auto$wreduce.cc:461:run$335 [0] }
+  Optimizing cells in module \fp_adder.
+Performed a total of 1 changes.
+
+9.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.20.6. Executing OPT_SHARE pass.
+
+9.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+9.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp_adder.
+Performed a total of 0 changes.
+
+9.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.20.14. Executing OPT_SHARE pass.
+
+9.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.20.18. Finished OPT passes. (There is nothing left to do.)
+
+9.21. Executing TECHMAP pass (map to technology primitives).
+
+9.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+9.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod$ebf89ea36a793f0f77858f212141d47c833068ad\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$1f5ecc07cd5dcf6a7d1c0e9bb53ee372ecbec124\_90_alu for cells of type $alu.
+Using template $paramod$cc48387a3f2cae79a81035f3d5a9b4758cb77854\_90_alu for cells of type $alu.
+Using template $paramod$constmap:cb1ad6f60728788db3a72adb9b792a1c08272282$paramod$fbdb17be343a4e4833eb5cce3e4001c15e97bc71\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod$constmap:a85e950a14c103265bd47db2dab0835d4822ba50$paramod$9c6d2b6b67c0508ba14f782cd038209649bbd179\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_90_alu for cells of type $alu.
+Using template $paramod$4868d58a04723871777326409a611fa912defcd8\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$788c3d57e5abb3a3f89aea6d4acd665be37f4e9b\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011111 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2643 debug messages>
+
+9.22. Executing OPT pass (performing simple optimizations).
+
+9.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+<suppressed ~464 debug messages>
+
+9.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+<suppressed ~114 debug messages>
+Removed a total of 38 cells.
+
+9.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$2281 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [49], Q = \g_dual.u_core.small2 [26], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2266 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [34], Q = \g_dual.u_core.small2 [11], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2267 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [35], Q = \g_dual.u_core.small2 [12], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2268 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [36], Q = \g_dual.u_core.small2 [13], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2269 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [37], Q = \g_dual.u_core.small2 [14], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2270 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [38], Q = \g_dual.u_core.small2 [15], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2271 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [39], Q = \g_dual.u_core.small2 [16], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2272 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [40], Q = \g_dual.u_core.small2 [17], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2273 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [41], Q = \g_dual.u_core.small2 [18], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2274 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [42], Q = \g_dual.u_core.small2 [19], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2275 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [43], Q = \g_dual.u_core.small2 [20], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2276 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [44], Q = \g_dual.u_core.small2 [21], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2277 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [45], Q = \g_dual.u_core.small2 [22], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2278 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [46], Q = \g_dual.u_core.small2 [23], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2279 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [47], Q = \g_dual.u_core.small2 [24], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$2280 ($_DFFE_PP_) from module fp_adder (D = $techmap$flatten\g_dual.u_core.\u_align.$shr$rtl/fp_align.v:23$161.$10\buffer[49:0] [48], Q = \g_dual.u_core.small2 [25], rval = 1'0).
+
+9.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+Removed 250 unused cells and 516 unused wires.
+<suppressed ~251 debug messages>
+
+9.22.5. Rerunning OPT passes. (Removed registers in this run.)
+
+9.22.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+
+9.22.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+Removed a total of 0 cells.
+
+9.22.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.22.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+
+9.22.10. Finished fast OPT passes.
+
+9.23. Executing ABC pass (technology mapping using ABC).
+
+9.23.1. Extracting gate netlist of module `\fp_adder' to `<abc-temp-dir>/input.blif'..
+Extracted 1647 gates and 1903 wires to a netlist network with 254 inputs and 195 outputs.
+
+9.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.23.1.2. Re-integrating ABC results.
+ABC RESULTS:              NAND cells:       37
+ABC RESULTS:              XNOR cells:       52
+ABC RESULTS:             ORNOT cells:       73
+ABC RESULTS:               NOR cells:      128
+ABC RESULTS:                OR cells:      170
+ABC RESULTS:               XOR cells:      186
+ABC RESULTS:               AND cells:       43
+ABC RESULTS:               NOT cells:      127
+ABC RESULTS:            ANDNOT cells:      351
+ABC RESULTS:               MUX cells:      450
+ABC RESULTS:        internal signals:     1454
+ABC RESULTS:           input signals:      254
+ABC RESULTS:          output signals:      195
+Removing temp directory.
+
+9.24. Executing OPT pass (performing simple optimizations).
+
+9.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp_adder.
+<suppressed ~59 debug messages>
+
+9.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp_adder'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+9.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp_adder..
+Removed 1 unused cells and 948 unused wires.
+<suppressed ~117 debug messages>
+
+9.24.5. Finished fast OPT passes.
+
+9.25. Executing HIERARCHY pass (managing design hierarchy).
+
+9.25.1. Analyzing design hierarchy..
+Top module:  \fp_adder
+
+9.25.2. Analyzing design hierarchy..
+Top module:  \fp_adder
+Removed 0 unused modules.
+
+9.26. Printing statistics.
+
+=== fp_adder ===
+
+   Number of wires:               1623
+   Number of wire bits:           2874
+   Number of public wires:         149
+   Number of public wire bits:    1352
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1852
+     $_ANDNOT_                     351
+     $_AND_                         43
+     $_DFFE_PN0P_                    4
+     $_DFFE_PP_                    187
+     $_MUX_                        450
+     $_NAND_                        37
+     $_NOR_                        126
+     $_NOT_                        126
+     $_ORNOT_                       73
+     $_OR_                         170
+     $_SDFFCE_PN0P_                 16
+     $_SDFFCE_PP0P_                 25
+     $_SDFFCE_PP1P_                 11
+     $_XNOR_                        52
+     $_XOR_                        181
+
+9.27. Executing CHECK pass (checking for obvious problems).
+Checking module fp_adder...
+Found and reported 0 problems.
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module fp_adder...
+Found and reported 0 problems.
+
+11. Printing statistics.
+
+=== fp_adder ===
+
+   Number of wires:               1623
+   Number of wire bits:           2874
+   Number of public wires:         149
+   Number of public wire bits:    1352
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1852
+     $_ANDNOT_                     351
+     $_AND_                         43
+     $_DFFE_PN0P_                    4
+     $_DFFE_PP_                    187
+     $_MUX_                        450
+     $_NAND_                        37
+     $_NOR_                        126
+     $_NOT_                        126
+     $_ORNOT_                       73
+     $_OR_                         170
+     $_SDFFCE_PN0P_                 16
+     $_SDFFCE_PP0P_                 25
+     $_SDFFCE_PP1P_                 11
+     $_XNOR_                        52
+     $_XOR_                        181
+
+12. Executing Verilog backend.
+
+12.1. Executing BMUXMAP pass.
+
+12.2. Executing DEMUXMAP pass.
+Dumping module `\fp_adder'.
+
+End of script. Logfile hash: 4fadb33e1b, CPU: user 1.02s system 0.03s, MEM: 29.49 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 23% 31x opt_expr (0 sec), 17% 23x opt_clean (0 sec), ...

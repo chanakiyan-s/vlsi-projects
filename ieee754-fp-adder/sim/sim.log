@@ -1,0 +1,20 @@
+VCD info: dumpfile sim/fp.vcd opened for output.
+  42 float32 cases worked out by hand, on both architectures: 210 checks, 0 errors
+  dual   EW=11 FW=52 random    |    16269 operations |    7994 rounded,    903 ties,   1094 subnormal,   1266 big cancellations,    300 overflows,   2397 NaN |    73213 checks, 0 errors
+  single EW=11 FW=52 random    |    16214 operations |    7972 rounded,    873 ties,   1097 subnormal,   1265 big cancellations,    315 overflows,   2409 NaN |    73209 checks, 0 errors
+  dual   EW= 2 FW= 3 all pairs |    42160 operations |    7392 rounded,   4912 ties,   5610 subnormal,    707 big cancellations,   3830 overflows,  16452 NaN |   177036 checks, 0 errors
+  dual   EW= 3 FW= 2 all pairs |    42206 operations |   19347 rounded,   5722 ties,   1350 subnormal,    100 big cancellations,   1224 overflows,   7638 NaN |   177192 checks, 0 errors
+  single EW= 2 FW= 3 all pairs |    42197 operations |    7370 rounded,   4898 ties,   5625 subnormal,    695 big cancellations,   3821 overflows,  16474 NaN |   176994 checks, 0 errors
+  single EW= 3 FW= 2 all pairs |    42174 operations |   19327 rounded,   5741 ties,   1330 subnormal,    102 big cancellations,   1221 overflows,   7661 NaN |   177124 checks, 0 errors
+  single EW= 8 FW=23 random    |    61246 operations |   29646 rounded,   3701 ties,   4171 subnormal,   4552 big cancellations,   1230 overflows,   9327 NaN |   253283 checks, 0 errors
+  dual   EW= 8 FW=23 random    |    61221 operations |   29709 rounded,   3599 ties,   4170 subnormal,   4575 big cancellations,   1298 overflows,   9265 NaN |   253137 checks, 0 errors
+  dual   EW= 8 FW= 7 random    |    61122 operations |   30285 rounded,   4220 ties,   4162 subnormal,   3945 big cancellations,   1284 overflows,   9151 NaN |   253041 checks, 0 errors
+  single EW= 8 FW= 7 random    |    61226 operations |   30514 rounded,   4395 ties,   4050 subnormal,   3934 big cancellations,   1333 overflows,   9157 NaN |   253209 checks, 0 errors
+  single EW= 5 FW=10 random    |    61256 operations |   26310 rounded,   4522 ties,   5061 subnormal,   4252 big cancellations,   1560 overflows,  11463 NaN |   253109 checks, 0 errors
+  dual   EW= 5 FW=10 random    |    61216 operations |   26357 rounded,   4546 ties,   5118 subnormal,   4352 big cancellations,   1608 overflows,  11135 NaN |   253065 checks, 0 errors
+  dual   EW= 5 FW= 2 all pairs |   656568 operations |  553235 rounded,  32592 ties,   1290 subnormal,    582 big cancellations,   1961 overflows,  30610 NaN |  2634672 checks, 0 errors
+  single EW= 5 FW= 2 all pairs |   656550 operations |  553270 rounded,  32610 ties,   1297 subnormal,    580 big cancellations,   1964 overflows,  30604 NaN |  2634600 checks, 0 errors
+
+*** ALL TESTS PASSED : 7643120 checks, 0 errors ***
+
+tb/tb_fp.v:39: $finish called at 6593786000 (1ps)
