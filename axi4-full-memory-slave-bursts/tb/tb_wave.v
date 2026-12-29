@@ -12,7 +12,7 @@ module tb_wave;
     wire [1:0]  reserved = e.dut.g_mon.u_mon.valid;
     integer k;
     initial begin
-        e.on = 1; e.reset; e.fill;
+        e.c_glitch = 2000; e.on = 1; e.reset; e.fill;      // no shaking of the inputs here
         for (k = 0; k < 8; k = k + 1) begin e.post_w(0, 12'h100 + 4 * k, 0, 2, 1, 0, 1, 0); e.bd[(e.bt_n - 1) % e.NB] = 32'hA0 + 4 * k; end
         e.idle;
         $dumpfile("sim/axi4_mem_slave.vcd"); $dumpvars(0, tb_wave);
