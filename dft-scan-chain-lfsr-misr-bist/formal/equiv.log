@@ -767,6 +767,6 @@ Found 41 $equiv cells in equiv:
   Of those cells 41 are proven and 0 are unproven.
   Equivalence successfully proven!
 
-End of script. Logfile hash: e31f0be0d0, CPU: user 0.40s system 0.01s, MEM: 36.44 MB peak
+End of script. Logfile hash: e31f0be0d0, CPU: user 0.33s system 0.02s, MEM: 36.38 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 45% 1x equiv_induct (0 sec), 10% 11x opt_clean (0 sec), ...
+Time spent: 45% 1x equiv_induct (0 sec), 11% 11x opt_clean (0 sec), ...

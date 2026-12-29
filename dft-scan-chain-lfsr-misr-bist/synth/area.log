@@ -1,0 +1,5 @@
+                                                gates   flip-flops
+core.v without test logic                         234           39
+with scan, wrapper cells and test point           402           56
+with logic BIST                                   663          128
+scan adds 168 gates and 17 flip-flops, BIST adds 261 gates and 72 flip-flops

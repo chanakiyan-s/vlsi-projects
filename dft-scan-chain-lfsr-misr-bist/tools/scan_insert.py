@@ -121,7 +121,7 @@ def write_verilog(d, ins, outs, path, fault):
     P(");")
     if fault:
         ns = len(d.sites)
-        P("    integer fault_id = 0;")
+        P("    integer fault_id = -1;   // any later value, 0 included, is a change and sets f0 and f1")
         P(f"    reg [{ns-1}:0] f0, f1;   // one-hot: site stuck at 0, site stuck at 1")
         P("    integer k;")
         P("    always @(fault_id) begin")

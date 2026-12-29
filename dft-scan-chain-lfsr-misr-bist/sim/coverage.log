@@ -1,0 +1,42 @@
+build/core_scan_notp: 335 gates, 56 scan cells {'WI': 13, 'FF': 39, 'WO': 2, 'PAD': 2}, 2522 stuck-at faults, 1402 after collapsing
+netlist/core_scan: 337 gates, 56 scan cells {'WI': 13, 'FF': 39, 'WO': 2, 'CP': 1, 'PAD': 1}, 2534 stuck-at faults, 1408 after collapsing
+collapsing check: 2534 faults fall into 1408 classes, and all members of a class agree
+golden signature after 1024 patterns: 41e0
+faults detected: 2474 of 2534 (97.63 %), collapsed: 1349 of 1408 (95.81 %)
+detected at the scan outputs but hidden by the MISR (aliasing): 0
+not detected by BIST:
+    7  core logic
+         NOT gate n47, pin Y stuck-at-1
+         NOT gate n47, pin A (op1_2) stuck-at-0
+         NAND gate n176, pin A (op1_2) stuck-at-1
+         NAND gate n182, pin B (op1_0) stuck-at-1
+         OR gate n177, pin A (n175) stuck-at-0
+         AND gate n198, pin A (n47) stuck-at-1
+         NAND gate n174, pin A (n47) stuck-at-1
+    1  test_mode input of a test point
+         AND gate half_tpen, pin A (test_mode) stuck-at-1
+   52  input pin side of a wrapper cell
+
+coverage of collapsed faults after N patterns, in %
+                                                     1       4      16      64     256    1024   missed in core logic
+  test point + phase shifter (this design)       31.39   51.78   78.62   90.48   95.24   95.81   6
+  no test point                                  31.03   50.50   76.03   87.73   92.15   93.65   37
+  no phase shifter                               38.49   65.48   80.18   91.26   91.97   92.05   59
+  neither                                        37.73   61.77   76.18   89.59   91.01   91.80   63
+  neither, and only an 8-bit LFSR                43.15   61.98   66.26   88.30   91.73   91.73   64
+
+no test point, more patterns (collapsed core-logic faults missed)
+    1024 patterns: 37
+    2048 patterns: 24
+    4096 patterns: 12
+    8192 patterns: 12
+   16384 patterns: 11
+
+aliasing: faults that reach the scan outputs but leave a good signature
+  MISR width   20 seeds x detected faults   aliased   expected (count / 2^width)
+           4                        26496      1644   1656.00
+           6                        26496       466   414.00
+           8                        26496        99   103.50
+          10                        26496        26   25.88
+          12                        26496         3   6.47
+          16                        26496         1   0.40

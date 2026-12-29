@@ -30,9 +30,13 @@ dft:
 	 python3 tools/fault_sim.py) | tee sim/coverage.log
 	python3 tools/atpg.py | tee sim/atpg.log
 
+# -fno-life: with this optimisation Verilator 5.020 drops the updates of the
+# counters in tb_fault.v, and the test then "passes" without checking anything.
+# The second run has two wrong predictions planted and must report two mismatches.
 faultsim: build/faults.hex build/full_det.hex
-	verilator --binary --timing -O3 --timescale 1ns/1ps -Wno-lint -Wno-style -Irtl -I. --Mdir build/vf \
+	verilator --binary --timing -O3 -fno-life -fno-life-post --timescale 1ns/1ps -Wno-lint -Wno-style -Irtl -I. --Mdir build/vf \
 	  --top-module tb_fault $(RTL) build/core_scan_fault.v tb/tb_fault.v > build/verilator.log
+	./build/vf/Vtb_fault +limit=10 +plant | grep -q "^2 mismatches"
 	./build/vf/Vtb_fault | grep -v finish | tee sim/faultsim.log
 	@grep -q "FAULT SIMULATION PASSED" sim/faultsim.log
 

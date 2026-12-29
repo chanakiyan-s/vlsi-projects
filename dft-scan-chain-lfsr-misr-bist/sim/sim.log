@@ -1,0 +1,16 @@
+units: LFSR widths 2 to 16, both forms, full period; 24-bit load, hold and step;
+       MISR at 4, 8, 16, 32 bits against polynomial division: 265306 checks, 0 errors
+UNIT TESTS PASSED
+T1 functional mode against the reference model: 600000 checks, timer expired 28 times
+T2 scan chains, 4 chains of 14: 39 loads read back
+T3 load, capture, unload with random states: 5000 captures, 0 errors, test point active in 2493
+T4 netlist/topup.hex: 4 patterns, 0 errors
+T4 netlist/full.hex: 43 patterns, 0 errors
+T5 BIST with unknown (X) pins, 11 lengths: signature 41e0 after 1024 patterns, 15377 clocks
+T6 functional mode directly after BIST: 0 errors
+T7 BIST from an unknown core state: signature 858f, pass
+T8 golden value with one wrong bit: BIST fails for all 16 bits
+T9 single wrong response bits: 400 of 400 change the signature
+T10 start in test mode, 30 resets during BIST, test_mode during BIST: 0 errors
+688413 checks, 0 errors
+ALL TESTS PASSED

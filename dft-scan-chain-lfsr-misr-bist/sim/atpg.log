@@ -1,0 +1,14 @@
+faults missed by BIST (collapsed): 59
+  39 detected by 4 external scan patterns, 74 tester clocks
+  20 proved untestable through the scan chains:
+     14 make the chip stay in test mode, so only a functional test can see them
+     6 are redundant, no test of any kind exists:
+        NAND gate n174, pin A (n47) stuck-at-1
+        AND gate n198, pin A (n47) stuck-at-1
+        OR gate n177, pin A (n175) stuck-at-0
+        NAND gate n182, pin B (op1_0) stuck-at-1
+        NAND gate n176, pin A (op1_2) stuck-at-1
+        NOT gate n47, pin Y stuck-at-1
+  final stuck-at coverage, collapsed: 1388 of 1408 by scan, 1402 of 1408 with the functional test, 6 redundant
+
+stand-alone pattern set: 43 deterministic patterns detect 1375 of 1408 faults (all that the external scan mode can test; 13 pin-blocking faults show only in BIST), 659 clocks, 4816 bits of tester memory

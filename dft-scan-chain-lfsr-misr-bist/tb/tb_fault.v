@@ -101,6 +101,8 @@ module tb_fault;
             $fclose(fd);
         end
 
+        if ($value$plusargs("limit=%d", k)) nf = k;                // quick look at the first k faults
+        if ($test$plusargs("plant")) begin flist[3][0] = ~flist[3][0]; fdet[5] = ~fdet[5]; end
         for (i = -1; i < nf; i = i + 1) begin                      // -1 is the good chip
             dut.u_core.fault_id = i < 0 ? 0 : {16'd0, flist[i][31:16]};
             reset;

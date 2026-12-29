@@ -847,6 +847,6 @@ Found and reported 0 problems.
      $_XNOR_                        25
      $_XOR_                         62
 
-End of script. Logfile hash: bae1ab7db2, CPU: user 0.72s system 0.01s, MEM: 19.15 MB peak
+End of script. Logfile hash: bae1ab7db2, CPU: user 0.69s system 0.01s, MEM: 19.09 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 31% 21x opt_expr (0 sec), 18% 19x opt_clean (0 sec), ...
+Time spent: 32% 21x opt_expr (0 sec), 17% 19x opt_clean (0 sec), ...

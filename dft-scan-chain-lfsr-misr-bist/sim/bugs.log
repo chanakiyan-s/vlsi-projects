@@ -1,0 +1,30 @@
+caught  first unload is not masked, X reaches the MISR             chip test: signature
+caught  scan enable stays high in the capture clock                chip test: signature
+caught  one shift clock too few                                    chip test: BIST length
+caught  one shift clock too many                                   chip test: BIST length
+caught  one pattern too few                                        chip test: BIST length
+caught  pattern count not sampled at start                         chip test: done
+caught  core is not reset after BIST                               chip test: acc
+caught  pass is always set                                         chip test: wrong golden must fail
+caught  done and pass keep the old result during a run             chip test: busy after start
+caught  start is accepted while a run is active                    chip test: BIST length
+caught  MISR is not cleared                                        chip test: signature
+caught  LFSR is not seeded again                                   chip test: signature
+caught  LFSR also steps in the capture clock                       chip test: signature
+caught  BIST can start in test mode                                chip test: start ignored in test mode
+caught  scan_en works in functional mode                           chip test: acc
+caught  irq is not blocked during BIST                             chip test: outputs quiet in BIST
+caught  pins are not blocked during BIST                           chip test: signature
+caught  MISR sees only three of four chains                        chip test: signature
+caught  phase shifter: one tap wrong                               chip test: signature
+caught  polynomial of the 24-bit LFSR: one term missing            chip test: signature; unit test
+caught  polynomial of degree 13 is not primitive                   unit test
+caught  zero seed locks the LFSR                                   unit test
+caught  MISR without feedback                                      chip test: signature; unit test
+caught  MISR input overwrites instead of XOR                       chip test: signature; unit test
+caught  scan mux inputs swapped                                    chip test: acc
+caught  wrapper drives the core from the pin in test               chip test: capture result
+caught  two neighbours in chain 1 connected wrongly                chip test: chain integrity
+caught  test point active in functional mode                       chip test: tmr
+caught  scan stitching inverts one bit                             chip test: chain integrity
+29 of 29 bugs caught

@@ -1,0 +1,759 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `synth/core.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/core.v
+Parsing Verilog input from `rtl/core.v' to AST representation.
+Generating RTLIL representation for module `\core'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \core
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \core
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/core.v:88$33 in module core.
+Marked 1 switch rules as full_case in process $proc$rtl/core.v:65$21 in module core.
+Marked 1 switch rules as full_case in process $proc$rtl/core.v:56$15 in module core.
+Marked 1 switch rules as full_case in process $proc$rtl/core.v:33$1 in module core.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 1 assignment to connection.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\core.$proc$rtl/core.v:88$33'.
+Found async reset \rst_n in `\core.$proc$rtl/core.v:65$21'.
+Found async reset \rst_n in `\core.$proc$rtl/core.v:33$1'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\core.$proc$rtl/core.v:88$33'.
+     1/4: $0\tmr[13:0] [13:7]
+     2/4: $0\tmr[13:0] [6:0]
+     3/4: $0\run[0:0]
+     4/4: $0\tc[0:0]
+Creating decoders for process `\core.$proc$rtl/core.v:65$21'.
+     1/4: $0\ovf[0:0]
+     2/4: $0\zero[0:0]
+     3/4: $0\carry[0:0]
+     4/4: $0\acc[7:0]
+Creating decoders for process `\core.$proc$rtl/core.v:56$15'.
+     1/1: $1\res[7:0]
+Creating decoders for process `\core.$proc$rtl/core.v:33$1'.
+     1/3: $0\v1[0:0]
+     2/3: $0\d1[7:0]
+     3/3: $0\op1[2:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\core.\res' from process `\core.$proc$rtl/core.v:56$15'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\core.\tmr' using process `\core.$proc$rtl/core.v:88$33'.
+  created $adff cell `$procdff$82' with positive edge clock and negative level reset.
+Creating register for signal `\core.\run' using process `\core.$proc$rtl/core.v:88$33'.
+  created $adff cell `$procdff$83' with positive edge clock and negative level reset.
+Creating register for signal `\core.\tc' using process `\core.$proc$rtl/core.v:88$33'.
+  created $adff cell `$procdff$84' with positive edge clock and negative level reset.
+Creating register for signal `\core.\acc' using process `\core.$proc$rtl/core.v:65$21'.
+  created $adff cell `$procdff$85' with positive edge clock and negative level reset.
+Creating register for signal `\core.\carry' using process `\core.$proc$rtl/core.v:65$21'.
+  created $adff cell `$procdff$86' with positive edge clock and negative level reset.
+Creating register for signal `\core.\zero' using process `\core.$proc$rtl/core.v:65$21'.
+  created $adff cell `$procdff$87' with positive edge clock and negative level reset.
+Creating register for signal `\core.\ovf' using process `\core.$proc$rtl/core.v:65$21'.
+  created $adff cell `$procdff$88' with positive edge clock and negative level reset.
+Creating register for signal `\core.\v1' using process `\core.$proc$rtl/core.v:33$1'.
+  created $adff cell `$procdff$89' with positive edge clock and negative level reset.
+Creating register for signal `\core.\op1' using process `\core.$proc$rtl/core.v:33$1'.
+  created $adff cell `$procdff$90' with positive edge clock and negative level reset.
+Creating register for signal `\core.\d1' using process `\core.$proc$rtl/core.v:33$1'.
+  created $adff cell `$procdff$91' with positive edge clock and negative level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\core.$proc$rtl/core.v:88$33'.
+Removing empty process `core.$proc$rtl/core.v:88$33'.
+Found and cleaned up 2 empty switches in `\core.$proc$rtl/core.v:65$21'.
+Removing empty process `core.$proc$rtl/core.v:65$21'.
+Found and cleaned up 1 empty switch in `\core.$proc$rtl/core.v:56$15'.
+Removing empty process `core.$proc$rtl/core.v:56$15'.
+Found and cleaned up 1 empty switch in `\core.$proc$rtl/core.v:33$1'.
+Removing empty process `core.$proc$rtl/core.v:33$1'.
+Cleaned up 8 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+<suppressed ~2 debug messages>
+
+2.3. Executing FLATTEN pass (flatten design).
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 3 unused cells and 46 unused wires.
+<suppressed ~4 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module core...
+Found and reported 0 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+2.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+2.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.7.16. Finished OPT passes. (There is nothing left to do.)
+
+2.8. Executing FSM pass (extract and optimize FSM).
+
+2.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$91 ($adff) from module core (D = \cmd_data, Q = \d1).
+Adding EN signal on $procdff$90 ($adff) from module core (D = \cmd_op, Q = \op1).
+Adding EN signal on $procdff$88 ($adff) from module core (D = $and$rtl/core.v:76$26_Y, Q = \ovf).
+Adding EN signal on $procdff$87 ($adff) from module core (D = $eq$rtl/core.v:73$23_Y, Q = \zero).
+Adding EN signal on $procdff$86 ($adff) from module core (D = \sum [8], Q = \carry).
+Adding EN signal on $procdff$85 ($adff) from module core (D = \res, Q = \acc).
+Adding EN signal on $procdff$84 ($adff) from module core (D = $0\tc[0:0], Q = \tc).
+Adding EN signal on $procdff$83 ($adff) from module core (D = $0\run[0:0], Q = \run).
+Adding EN signal on $procdff$82 ($adff) from module core (D = $0\tmr[13:0] [13:7], Q = \tmr [13:7]).
+Adding EN signal on $procdff$82 ($adff) from module core (D = $0\tmr[13:0] [6:0], Q = \tmr [6:0]).
+
+2.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 8 unused cells and 8 unused wires.
+<suppressed ~9 debug messages>
+
+2.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+<suppressed ~4 debug messages>
+
+2.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+2.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+2.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+2.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.9.23. Finished OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell core.$eq$rtl/core.v:47$3 ($eq).
+Removed top 2 bits (of 3) from port B of cell core.$eq$rtl/core.v:50$6 ($eq).
+Removed top 1 bits (of 9) from port A of cell core.$add$rtl/core.v:53$13 ($add).
+Removed top 1 bits (of 9) from port B of cell core.$add$rtl/core.v:53$13 ($add).
+Removed top 8 bits (of 9) from port B of cell core.$add$rtl/core.v:53$14 ($add).
+Removed top 6 bits (of 7) from port B of cell core.$add$rtl/core.v:98$36 ($add).
+Removed top 6 bits (of 7) from port B of cell core.$add$rtl/core.v:99$37 ($add).
+Removed top 1 bits (of 3) from port B of cell core.$procmux$76_CMP0 ($eq).
+
+2.11. Executing PEEPOPT pass (run peephole optimizers).
+
+2.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module core:
+  creating $macc model for $add$rtl/core.v:53$13 ($add).
+  creating $macc model for $add$rtl/core.v:53$14 ($add).
+  creating $macc model for $add$rtl/core.v:98$36 ($add).
+  creating $macc model for $add$rtl/core.v:99$37 ($add).
+  merging $macc model for $add$rtl/core.v:53$13 into $add$rtl/core.v:53$14.
+  creating $alu model for $macc $add$rtl/core.v:98$36.
+  creating $alu model for $macc $add$rtl/core.v:53$14.
+  creating $alu model for $macc $add$rtl/core.v:99$37.
+  creating $alu cell for $add$rtl/core.v:99$37: $auto$alumacc.cc:485:replace_alu$114
+  creating $alu cell for $add$rtl/core.v:53$14: $auto$alumacc.cc:485:replace_alu$117
+  creating $alu cell for $add$rtl/core.v:98$36: $auto$alumacc.cc:485:replace_alu$120
+  created 3 $alu and 0 $macc cells.
+
+2.14. Executing SHARE pass (SAT-based resource sharing).
+
+2.15. Executing OPT pass (performing simple optimizations).
+
+2.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+2.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+2.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+2.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.15.16. Finished OPT passes. (There is nothing left to do.)
+
+2.16. Executing MEMORY pass.
+
+2.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.18. Executing OPT pass (performing simple optimizations).
+
+2.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+<suppressed ~6 debug messages>
+
+2.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+2.18.5. Finished fast OPT passes.
+
+2.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.20. Executing OPT pass (performing simple optimizations).
+
+2.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+<suppressed ~1 debug messages>
+
+2.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+2.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+2.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.20.6. Executing OPT_SHARE pass.
+
+2.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.20.10. Finished OPT passes. (There is nothing left to do.)
+
+2.21. Executing TECHMAP pass (map to technology primitives).
+
+2.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod$4ccbe221165818e15f326ddee3d1183c7924e12f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_xor.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$ee721315a7b0169d82611b9aea01747035b97792\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $reduce_or.
+No more expansions possible.
+<suppressed ~511 debug messages>
+
+2.22. Executing OPT pass (performing simple optimizations).
+
+2.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+<suppressed ~116 debug messages>
+
+2.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+2.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 22 unused cells and 180 unused wires.
+<suppressed ~23 debug messages>
+
+2.22.5. Finished fast OPT passes.
+
+2.23. Executing ABC pass (technology mapping using ABC).
+
+2.23.1. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
+Extracted 261 gates and 300 wires to a netlist network with 38 inputs and 35 outputs.
+
+2.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.23.1.2. Re-integrating ABC results.
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:              NAND cells:       15
+ABC RESULTS:               XOR cells:       37
+ABC RESULTS:               MUX cells:       16
+ABC RESULTS:              XNOR cells:       15
+ABC RESULTS:               AND cells:       12
+ABC RESULTS:               NOR cells:       17
+ABC RESULTS:            ANDNOT cells:       73
+ABC RESULTS:                OR cells:       46
+ABC RESULTS:        internal signals:      227
+ABC RESULTS:           input signals:       38
+ABC RESULTS:          output signals:       35
+Removing temp directory.
+
+2.24. Executing OPT pass (performing simple optimizations).
+
+2.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 0 unused cells and 156 unused wires.
+<suppressed ~8 debug messages>
+
+2.24.5. Finished fast OPT passes.
+
+2.25. Executing HIERARCHY pass (managing design hierarchy).
+
+2.25.1. Analyzing design hierarchy..
+Top module:  \core
+
+2.25.2. Analyzing design hierarchy..
+Top module:  \core
+Removed 0 unused modules.
+
+2.26. Printing statistics.
+
+=== core ===
+
+   Number of wires:                238
+   Number of wire bits:            304
+   Number of public wires:          23
+   Number of public wire bits:      76
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                281
+     $_ANDNOT_                      73
+     $_AND_                         12
+     $_DFFE_PN0P_                   38
+     $_DFF_PN0_                      1
+     $_MUX_                         16
+     $_NAND_                        15
+     $_NOR_                         17
+     $_NOT_                          5
+     $_ORNOT_                        6
+     $_OR_                          46
+     $_XNOR_                        15
+     $_XOR_                         37
+
+2.27. Executing CHECK pass (checking for obvious problems).
+Checking module core...
+Found and reported 0 problems.
+
+3. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+6. Executing ABC pass (technology mapping using ABC).
+
+6.1. Extracting gate netlist of module `\core' to `<abc-temp-dir>/input.blif'..
+Extracted 280 gates and 332 wires to a netlist network with 52 inputs and 41 outputs.
+
+6.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 10 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        7
+ABC RESULTS:               XOR cells:        6
+ABC RESULTS:               NOR cells:       10
+ABC RESULTS:              XNOR cells:       25
+ABC RESULTS:                OR cells:       51
+ABC RESULTS:               AND cells:       80
+ABC RESULTS:              NAND cells:      156
+ABC RESULTS:        internal signals:      239
+ABC RESULTS:           input signals:       52
+ABC RESULTS:          output signals:       41
+Removing temp directory.
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 0 unused cells and 312 unused wires.
+<suppressed ~5 debug messages>
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module core...
+Found and reported 0 problems.
+
+9. Printing statistics.
+
+=== core ===
+
+   Number of wires:                351
+   Number of wire bits:            389
+   Number of public wires:          19
+   Number of public wire bits:      57
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                374
+     $_AND_                         80
+     $_DFF_PN0_                     39
+     $_NAND_                       156
+     $_NOR_                         10
+     $_NOT_                          7
+     $_OR_                          51
+     $_XNOR_                        25
+     $_XOR_                          6
+
+10. Executing JSON backend.
+
+End of script. Logfile hash: ad40d2b87f, CPU: user 0.16s system 0.00s, MEM: 14.66 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 53% 2x abc (0 sec), 12% 22x opt_expr (0 sec), ...
