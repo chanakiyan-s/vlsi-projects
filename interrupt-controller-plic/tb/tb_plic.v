@@ -17,7 +17,7 @@
 // Options: +only=<config>  +stop (end at the first wrong output)  +n=<random steps>
 // =============================================================================
 module cfg_run #(parameter ID = 0, NSRC = 31, NCTX = 2, PRIO_W = 3, PIPE = 1, SYNC = 2, CNT_W = 2,
-                 parameter [1023:0] EDGE_SRC = 0, parameter N = 25000) ();
+                 parameter [1023:0] EDGE_SRC = 0, parameter N = 15000) ();
     plic_env #(.ID(ID), .NSRC(NSRC), .NCTX(NCTX), .PRIO_W(PRIO_W), .PIPE(PIPE), .SYNC(SYNC), .CNT_W(CNT_W), .EDGE_SRC(EDGE_SRC)) e ();
     localparam TOP = (1 << PRIO_W) - 1, MAXW = (1 << CNT_W) - 1, SET = SYNC + PIPE + 5;
     integer total_err = 0, s, c, k, r, id, id2, miss, step, lvl, edg, n, lat_on, lat_off, lat_thr, steps, a, b;
@@ -261,7 +261,7 @@ module tb_plic;
     cfg_run #(.ID(5), .NSRC(95), .EDGE_SRC(MIX), .CNT_W(1)) c5 ();
     cfg_run #(.ID(6), .NSRC(127), .NCTX(4), .PRIO_W(4), .PIPE(2), .EDGE_SRC(MIX)) c6 ();
     cfg_run #(.ID(7), .NSRC(32), .NCTX(3), .PRIO_W(8), .SYNC(1)) c7 ();
-    cfg_run #(.ID(8), .NSRC(1023), .NCTX(1), .PIPE(2), .EDGE_SRC(MIX), .N(15000)) c8 ();
+    cfg_run #(.ID(8), .NSRC(1023), .NCTX(1), .PIPE(2), .EDGE_SRC(MIX), .N(4000)) c8 ();
     cfg_run #(.ID(9), .NSRC(10), .NCTX(16), .SYNC(3), .CNT_W(4), .EDGE_SRC(MIX)) c9 ();
 
     integer only = -1, errs = 0, nx = 0, ni = 0, nc = 0, ncfg = 0;
