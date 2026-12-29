@@ -7,7 +7,7 @@
 #         make synth      -> Yosys generic synthesis
 #         make compare    -> gates, flip-flops and logic depth per configuration
 #         make constants  -> write rtl/sha256_k.v again from the prime numbers
-#         make png        -> redraw docs/waveform.png
+#         make png        -> redraw the waveforms in docs/
 #         make wave       -> open waveform in GTKWave
 #         make clean
 TOP     = sha256_top
@@ -32,12 +32,7 @@ quick:
 	@grep -q "ALL TESTS PASSED" sim/quick.log
 
 long:
-	@mkdir -p sim
-	@rm -f sim/vec_*.txt
-	verilator --binary --timing -O3 -Wno-fatal -Wno-lint -Wno-style --top-module $(TB) \
-	  -GN_RANDOM=3000 -GN_CHAIN=1000 -GMAX_LEN=1100 -GMILLION=1 \
-	  --Mdir sim/obj_dir -o long $(TBSRC) $(RTL) > sim/build.txt
-	sim/obj_dir/long +vec | tee sim/long.log
+	bash tools/long.sh | tee sim/long.log
 	@grep -q "ALL TESTS PASSED" sim/long.log
 
 crosscheck:
@@ -54,7 +49,8 @@ constants:
 	python3 tools/gen_constants.py
 
 png:
-	python3 tools/vcd2png.py sim/sha256.vcd docs/waveform.png 30 1010 clk in_valid in_ready in_last blk_valid u_core.fsm u_core.t u_core.w u_core.s dig_valid digest
+	python3 tools/vcd2png.py sim/sha256.vcd docs/start.png 172 252 clk blk_valid u_core.fsm u_core.t u_core.w u_core.s g_early.kw dig_valid
+	python3 tools/vcd2png.py sim/sha256.vcd docs/waveform.png 802 882 clk u_core.fsm u_core.t u_core.s g_early.kw u_core.hash dig_valid digest
 
 wave:
 	gtkwave sim/*.vcd &
@@ -71,6 +67,6 @@ synth:
 	@grep -E "Number of cells|_DFF" synth/yosys.log | tail -6
 
 clean:
-	rm -rf sim/*.vvp sim/*.vcd sim/vec_*.txt sim/obj_dir sim/build.txt synth/*_netlist.v
+	rm -rf sim/*.vvp sim/*.vcd sim/vec_*.txt sim/obj_dir* sim/build.txt synth/*_netlist.v
 
 .PHONY: all sim quick long crosscheck bugs compare constants png wave lint synth clean
