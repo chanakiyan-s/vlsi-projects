@@ -1,6 +1,6 @@
-sim/*.vvp
-sim/*.vcd
-synth/*_netlist.v
+**/sim/*.vvp
+**/sim/*.vcd
+**/synth/*_netlist.v
 *.fst
 __pycache__/
 *.pyc
