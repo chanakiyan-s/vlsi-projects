@@ -27,6 +27,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 21 | [Scan chains and logic BIST](dft-scan-chain-lfsr-misr-bist) | Design for test (DFT), fault simulation, ATPG | 953,719 checks, all 2,534 stuck-at faults simulated in the full chip, 1,402 of 1,408 collapsed faults detected and 6 proved untestable, formal equivalence, 29 injected bugs caught |
 | 22 | [Network-on-chip router and mesh](network-on-chip-router) | On-chip networks, flow control | 16,606,520 checks over 16 configurations, 10 million packets measured on an 8x8 mesh, a routing deadlock shown and fixed, 24 injected bugs caught |
 | 23 | [AXI Stream DMA engine](axi-stream-dma-engine) | SoC bus, data movement, formal | 38,135,586 checks over 8 configurations, 2,400 transfers matched with cocotbext-axi, buffer safety formally proved, 34 injected bugs caught |
+| 24 | [UVM-style FIFO verification](uvm-style-fifo-verification) | Verification methodology, UVM concepts, functional coverage | 74,040,250 checks in 810 runs over 6 configurations, own mini-UVM class library, scoreboard, cycle-accurate model and SVA compared, 100% functional and RTL code coverage, 26 injected bugs caught |
 
 ## Run a project
 
