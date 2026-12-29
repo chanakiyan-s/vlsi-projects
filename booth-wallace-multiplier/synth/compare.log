@@ -21,4 +21,3 @@ W     rows   tree      rows  gates  depth |  gates  depth
 32    Booth  Wallace     17   5912    130 |   6340     43
 32    Booth  Dadda       17   5706    130 |   6039     41
 32    a * b  (Yosys)      -   7639    129 |   9867     43
-64    AND    linear      65  24851    316 |  33080    212

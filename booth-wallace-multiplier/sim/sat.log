@@ -1,0 +1,13 @@
+AND linear = Booth Wallace               W=4    367 AND nodes  equal for all inputs         0.04 s
+AND linear = Booth Wallace               W=5    550 AND nodes  equal for all inputs         0.14 s
+AND linear = Booth Wallace               W=6    774 AND nodes  equal for all inputs         0.67 s
+AND linear = Booth Wallace               W=7   1031 AND nodes  equal for all inputs         3.75 s
+AND linear = Booth Wallace               W=8   1310 AND nodes  equal for all inputs        27.43 s
+AND linear = Booth Wallace               W=9   1628 AND nodes  equal for all inputs       235.20 s
+Booth Wallace = Booth Dadda              W=4    234 AND nodes  equal for all inputs         0.04 s
+Booth Wallace = Booth Dadda              W=5    393 AND nodes  equal for all inputs         0.05 s
+Booth Wallace = Booth Dadda              W=6    555 AND nodes  equal for all inputs         0.14 s
+Booth Wallace = Booth Dadda              W=7    746 AND nodes  equal for all inputs         0.97 s
+Booth Wallace = Booth Dadda              W=8    965 AND nodes  equal for all inputs         3.74 s
+Booth Wallace = Booth Dadda              W=9   1149 AND nodes  equal for all inputs         1.21 s
+damaged: AND linear = Booth Wallace      W=8   1306 AND nodes  DIFFERENT                    0.05 s

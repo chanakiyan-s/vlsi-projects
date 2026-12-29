@@ -1100,6 +1100,6 @@ Found and reported 0 problems.
 14.2. Executing DEMUXMAP pass.
 Dumping module `\booth_wallace_mult'.
 
-End of script. Logfile hash: 21e280fe9f, CPU: user 1.63s system 0.01s, MEM: 24.12 MB peak
+End of script. Logfile hash: 21e280fe9f, CPU: user 1.16s system 0.00s, MEM: 24.42 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 25% 12x read_verilog (0 sec), 20% 20x opt_clean (0 sec), ...
+Time spent: 28% 12x read_verilog (0 sec), 19% 21x opt_expr (0 sec), ...

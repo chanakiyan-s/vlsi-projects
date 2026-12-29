@@ -1,0 +1,75 @@
+Known answers: 66 checks, 0 errors
+  W=4  Booth linear  MAC=0 PIPE=0 all inputs    3539 checks, 0 errors
+  W=4  Booth Wallace MAC=0 PIPE=1 all inputs    3588 checks, 0 errors
+  W=4  Booth Dadda   MAC=0 PIPE=2 all inputs    3516 checks, 0 errors
+  W=4  AND   linear  MAC=0 PIPE=3 all inputs    3469 checks, 0 errors
+  W=4  AND   Wallace MAC=0 PIPE=0 all inputs    3512 checks, 0 errors
+  W=4  AND   Dadda   MAC=0 PIPE=1 all inputs    3497 checks, 0 errors
+  W=4  Booth linear  MAC=1 PIPE=2 all inputs    3502 checks, 0 errors
+  W=4  Booth Wallace MAC=1 PIPE=3 all inputs    3478 checks, 0 errors
+  W=4  Booth Dadda   MAC=1 PIPE=0 all inputs    3558 checks, 0 errors
+  W=4  AND   linear  MAC=1 PIPE=1 all inputs    3509 checks, 0 errors
+  W=4  AND   Wallace MAC=1 PIPE=2 all inputs    3568 checks, 0 errors
+  W=4  AND   Dadda   MAC=1 PIPE=3 all inputs    3507 checks, 0 errors
+  W=5  Booth linear  MAC=0 PIPE=1 all inputs    6631 checks, 0 errors
+  W=5  Booth Wallace MAC=0 PIPE=2 all inputs    6595 checks, 0 errors
+  W=5  Booth Dadda   MAC=0 PIPE=3 all inputs    6572 checks, 0 errors
+  W=5  AND   linear  MAC=0 PIPE=0 all inputs    6630 checks, 0 errors
+  W=5  AND   Wallace MAC=0 PIPE=1 all inputs    6578 checks, 0 errors
+  W=5  AND   Dadda   MAC=0 PIPE=2 all inputs    6614 checks, 0 errors
+  W=5  Booth linear  MAC=1 PIPE=3 all inputs    6589 checks, 0 errors
+  W=5  Booth Wallace MAC=1 PIPE=0 all inputs    6644 checks, 0 errors
+  W=5  Booth Dadda   MAC=1 PIPE=1 all inputs    6643 checks, 0 errors
+  W=5  AND   linear  MAC=1 PIPE=2 all inputs    6639 checks, 0 errors
+  W=5  AND   Wallace MAC=1 PIPE=3 all inputs    6642 checks, 0 errors
+  W=5  AND   Dadda   MAC=1 PIPE=0 all inputs    6606 checks, 0 errors
+  W=8  Booth linear  MAC=1 PIPE=1 all inputs  264725 checks, 0 errors
+  W=8  Booth Wallace MAC=1 PIPE=2 all inputs  264688 checks, 0 errors
+  W=8  Booth Dadda   MAC=1 PIPE=3 all inputs  264757 checks, 0 errors
+  W=8  AND   linear  MAC=1 PIPE=0 all inputs  264727 checks, 0 errors
+  W=8  AND   Wallace MAC=1 PIPE=1 all inputs  264738 checks, 0 errors
+  W=8  AND   Dadda   MAC=1 PIPE=2 all inputs  264698 checks, 0 errors
+  W=16 Booth linear  MAC=1 PIPE=0 random        6448 checks, 0 errors
+  W=16 Booth Wallace MAC=1 PIPE=1 random        6423 checks, 0 errors
+  W=16 Booth Dadda   MAC=1 PIPE=2 random        6547 checks, 0 errors
+  W=16 AND   linear  MAC=1 PIPE=3 random        6484 checks, 0 errors
+  W=16 AND   Wallace MAC=1 PIPE=0 random        6542 checks, 0 errors
+  W=16 AND   Dadda   MAC=1 PIPE=1 random        6464 checks, 0 errors
+  W=16 Booth linear  MAC=0 PIPE=3 random        6527 checks, 0 errors
+  W=16 Booth Wallace MAC=0 PIPE=0 random        6518 checks, 0 errors
+  W=16 Booth Dadda   MAC=0 PIPE=1 random        6554 checks, 0 errors
+  W=16 AND   linear  MAC=0 PIPE=2 random        6472 checks, 0 errors
+  W=16 AND   Wallace MAC=0 PIPE=3 random        6417 checks, 0 errors
+  W=16 AND   Dadda   MAC=0 PIPE=0 random        6514 checks, 0 errors
+  W=32 Booth linear  MAC=1 PIPE=1 random        3488 checks, 0 errors
+  W=32 Booth Wallace MAC=1 PIPE=2 random        3567 checks, 0 errors
+  W=32 Booth Dadda   MAC=1 PIPE=3 random        3472 checks, 0 errors
+  W=32 AND   linear  MAC=1 PIPE=0 random        3554 checks, 0 errors
+  W=32 AND   Wallace MAC=1 PIPE=1 random        3594 checks, 0 errors
+  W=32 AND   Dadda   MAC=1 PIPE=2 random        3546 checks, 0 errors
+  W=32 Booth linear  MAC=0 PIPE=0 random        3536 checks, 0 errors
+  W=32 Booth Wallace MAC=0 PIPE=1 random        3551 checks, 0 errors
+  W=32 Booth Dadda   MAC=0 PIPE=2 random        3571 checks, 0 errors
+  W=32 AND   linear  MAC=0 PIPE=3 random        3503 checks, 0 errors
+  W=32 AND   Wallace MAC=0 PIPE=0 random        3550 checks, 0 errors
+  W=32 AND   Dadda   MAC=0 PIPE=1 random        3504 checks, 0 errors
+  W=7  Booth linear  MAC=1 PIPE=1 random        6262 checks, 0 errors
+  W=11 Booth Wallace MAC=1 PIPE=0 random        6317 checks, 0 errors
+  W=7  Booth Dadda   MAC=0 PIPE=3 random        6303 checks, 0 errors
+  W=11 AND   linear  MAC=0 PIPE=2 random        6469 checks, 0 errors
+  W=7  AND   Wallace MAC=1 PIPE=1 random        6277 checks, 0 errors
+  W=11 AND   Dadda   MAC=1 PIPE=0 random        6335 checks, 0 errors
+  W=24 Booth linear  MAC=0 PIPE=3 random        6847 checks, 0 errors
+  W=33 Booth Wallace MAC=0 PIPE=2 random        1737 checks, 0 errors
+  W=24 Booth Dadda   MAC=1 PIPE=1 random        6846 checks, 0 errors
+  W=33 AND   linear  MAC=1 PIPE=0 random        1738 checks, 0 errors
+  W=24 AND   Wallace MAC=0 PIPE=3 random        6756 checks, 0 errors
+  W=33 AND   Dadda   MAC=0 PIPE=2 random        1743 checks, 0 errors
+  W=64 Booth linear  MAC=1 PIPE=1 random        2736 checks, 0 errors
+  W=53 Booth Wallace MAC=1 PIPE=0 random        2314 checks, 0 errors
+  W=64 Booth Dadda   MAC=0 PIPE=3 random        2702 checks, 0 errors
+  W=53 AND   linear  MAC=0 PIPE=2 random        2266 checks, 0 errors
+  W=64 AND   Wallace MAC=1 PIPE=1 random        2735 checks, 0 errors
+  W=53 AND   Dadda   MAC=1 PIPE=0 random        2294 checks, 0 errors
+TOTAL: 72 configurations, 1909048 checks, 0 errors
+ALL TESTS PASSED

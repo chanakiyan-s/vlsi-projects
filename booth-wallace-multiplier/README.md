@@ -7,9 +7,9 @@ A fast integer multiplier built by hand: radix-4 **Booth** recoding halves the r
 | Default size | 16 x 16 bits, 32-bit result (`W` parameter, any width from 4) |
 | Signs | Signed or unsigned, chosen per operand and per operation: RISC-V `MUL`, `MULH`, `MULHSU`, `MULHU` in one core |
 | Speed | One result per clock, latency 0 to 3 clocks (`PIPE`) |
-| Simulation | **@CHECKS@ checks, 0 errors**: 72 configurations, widths 4 to 64. W = 4, 5 and 8 with **every** input |
+| Simulation | **1,909,048 checks, 0 errors**: 72 configurations, widths 4 to 64. W = 4, 5 and 8 with **every** input |
 | Against a real CPU | 40 million random `a * b + c` (32 and 64 bits), equal to the computer's own multiplier |
-| Formal proof | Different architectures proved equal for all inputs, up to W = @PW@ |
+| Formal proof | Different architectures proved equal for all inputs, up to W = 9 |
 | Bug injection | 24 deliberate bugs, all caught |
 | Lint | Verilator `-Wall` (unused-signal and file-name warnings off): clean in 48 configurations |
 | Synthesis (Yosys) | 1,755 generic cells, 263 of them flip-flops (default design) |
@@ -58,7 +58,7 @@ Every one of these is easy to make: times 2 is a shift, a minus sign is an inver
 
 ### 2. Signs without long rows
 - **Signed or unsigned:** each operand gets one extra top bit: its sign bit if signed, 0 if unsigned. After that everything is signed. This is why W = 16 needs 9 digits, not 8.
-- **The +1:** `-x` is `~x + 1`. The +1 is not added on the spot. It sits in the empty corner of the next row, so it costs no extra row (except when W is odd).
+- **The +1:** `-x` is `~x + 1`. The +1 is not added on the spot. It sits in the empty corner of the next row, so it costs no extra row (except when W is odd: then the top digit can be negative too, and its +1 needs a small row of its own. Tests with only 8, 16 and 32 bits would never reach that case).
 - **Sign extension:** copying each sign bit all the way to the left would fill the tree with useless bits. A sign bit `s` in column `p` is worth `-s x 2^p`, and `-s = (1 - s) - 1`. So: invert the sign bit, and collect all the `-1` parts into one constant, worked out before synthesis. It becomes a `1` in front of each row and the pattern `~s s s` in the first row.
 
 ### 3. Adding rows without waiting for carries
@@ -78,13 +78,35 @@ The two remaining numbers go into the only carry-propagate adder. **The addend `
 ## Measured results
 Combinational versions, mapped to 2-input gates (`make compare`). An XOR counts as one gate although it is bigger in reality, so these numbers show trends, not a timing or area report. "Fast" keeps the fast carry tree in the last adder.
 
-@TABLE@
+| W | Architecture | Rows | Gates, small | Depth, small | Gates, fast | Depth, fast |
+|---|---|---|---|---|---|---|
+| 8 | AND + linear | 9 | 415 | 36 | 538 | 32 |
+| 8 | AND + Wallace | 9 | 436 | 31 | 555 | 22 |
+| 8 | AND + Dadda | 9 | 429 | 30 | 543 | 21 |
+| 8 | Booth + linear | 5 | 445 | 35 | 487 | 26 |
+| 8 | Booth + Wallace | 5 | 445 | 35 | 489 | 26 |
+| 8 | Booth + Dadda | 5 | 412 | 34 | 475 | 25 |
+| 8 | `a * b`, left to Yosys | - | 508 | 30 | 648 | 24 |
+| 16 | AND + linear | 17 | 1,600 | 76 | 2,119 | 60 |
+| 16 | AND + Wallace | 17 | 1,711 | 63 | 2,178 | 34 |
+| 16 | AND + Dadda | 17 | 1,629 | 62 | 2,142 | 29 |
+| 16 | Booth + linear | 9 | 1,633 | 67 | 1,715 | 42 |
+| 16 | Booth + Wallace | 9 | 1,564 | 66 | 1,705 | 34 |
+| 16 | Booth + Dadda | 9 | 1,496 | 66 | 1,670 | 32 |
+| 16 | `a * b`, left to Yosys | - | 1,974 | 64 | 2,484 | 33 |
+| 32 | AND + linear | 33 | 6,280 | 156 | 8,347 | 112 |
+| 32 | AND + Wallace | 33 | 6,602 | 125 | 8,559 | 43 |
+| 32 | AND + Dadda | 33 | 6,378 | 126 | 8,114 | 38 |
+| 32 | Booth + linear | 17 | 6,194 | 131 | 6,280 | 70 |
+| 32 | Booth + Wallace | 17 | 5,912 | 130 | 6,340 | 43 |
+| 32 | Booth + Dadda | 17 | 5,706 | 130 | 6,039 | 41 |
+| 32 | `a * b`, left to Yosys | - | 7,639 | 129 | 9,867 | 43 |
 
 What I learned from it:
 1. **The tree sets the speed.** For 32 bits, depth falls from 112 to 43 by rearranging the same adders. The linear chain grows with W, the trees only with its logarithm.
 2. **Booth saves size here, not depth.** At 32 bits it needs 26% fewer gates than AND + Dadda, but its depth is 41 against 38. Half the rows saves only two levels of the tree, and the encoder and row selection use that up again.
 3. **"Half the rows" is not half the gates.** Each Booth bit needs a selector and an inverter where a plain bit needs one AND gate.
-4. **At 8 bits, Booth is not worth it** in this comparison. That fits AI accelerators, whose many small multipliers often use plain rows.
+4. **The gain shrinks with the width.** At 8 bits, Booth + Dadda saves only 12% of the gates of AND + Dadda, and it is deeper (25 against 21).
 5. **The last adder matters.** The small script turns it into a ripple-carry adder, and then all trees look equally slow.
 
 ## Test plan
@@ -106,14 +128,21 @@ The expected result comes from the simulator's own wide multiplication, which kn
 ### Why formal tools struggle with multipliers
 `make sat` asks a SAT solver to prove that two versions are equal for all inputs:
 
-@SAT@
+| W | AND linear = Booth Wallace | Booth Wallace = Booth Dadda |
+|---|---|---|
+| 4 | 0.04 s | 0.04 s |
+| 5 | 0.14 s | 0.05 s |
+| 6 | 0.67 s | 0.14 s |
+| 7 | 3.75 s | 0.97 s |
+| 8 | 27.43 s | 3.74 s |
+| 9 | 235.2 s | 1.21 s |
 
-@SATTEXT@
+All of them are proved, but look at the first column: **each extra bit makes the proof about 6 times slower**. At that pace 16 bits would take around 2 years. The second pair is easier because both sides start from the same rows, so the solver finds matching signals inside. Real projects use special equivalence checkers that understand arithmetic, or split the problem: prove the rows, the tree and the adder separately. A deliberately damaged copy is checked too, to be sure the method can find a difference.
 
 ### Three mistakes I made
 1. **One wide bus made simulation over 50 times slower.** The first Dadda tree kept a whole stage in one long vector. Every bit that changed woke up all its readers. With one small bus per column, the same test fell from 14 s to 0.2 s. The hardware is identical.
 2. **A known answer that was wrong.** I typed the expected value of 1234567 x 7654321 by hand and got it wrong. Always work out such values with a tool, here Python.
-3. **An odd width needs one more row.** For even W the top Booth digit is never negative. For odd W it can be, and its +1 has no next row to sit in. Testing only 8, 16 and 32 bits would never show this.
+3. **A synthesis script that never finished.** My first "fast" script used the ABC command `dch`, which searches for signals that are equal inside the circuit. On the 32-bit Booth + Wallace version I stopped it after about ten minutes. It seems to hit the same wall as the proofs above.
 
 ## Waveform
 Six operations in a row with `c` added, results 3 clocks later. `ts_q` and `tc_q` are the two numbers that leave the tree: each pair adds up to `p` one clock later.
@@ -131,13 +160,13 @@ Six operations in a row with `c` added, results 3 clocks later. `ts_q` and `tc_q
 
 ## Run it
 ```bash
-make sim       # about 7 minutes
+make sim       # 7 to 10 minutes
 make lint
 make synth
 make bugs      # about 2 minutes
 make cpu       # about 6 minutes, needs a 64-bit computer
 make compare   # size and depth, slow for 64 bits
-make sat       # formal equivalence, @SATTIME@
+make sat       # formal equivalence, about 5 minutes
 ```
 
 ## Interview questions
