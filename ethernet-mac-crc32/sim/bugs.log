@@ -47,22 +47,31 @@ caught  RX: pause obeyed although the FCS is wrong
 caught  RX: pause opcode not checked
          tb_eth_mac_rx: FAIL status flags at 1120756000
 caught  FIFO: bad frame not rolled back
-         tb_async_frame_fifo: FAIL byte belongs to a complete frame at 2995000 (tb_async_frame_fifo.c[6].rx.check)
+         tb_async_frame_fifo: FAIL byte belongs to a complete frame at 9904000 (tb_async_frame_fifo.c[6].rx.check)
 caught  FIFO: full one byte too late
          tb_async_frame_fifo: FAIL full FIFO makes the source wait at 1464000 (tb_async_frame_fifo.c[6].tx.check)
 caught  FIFO: after an overflow the rest of the frame is stored
-         tb_async_frame_fifo: FAIL overflow pulse for a good frame only at 4215000 (tb_async_frame_fifo.c[6].tx.check)
+         tb_async_frame_fifo: FAIL byte and last flag at 16847000 (tb_async_frame_fifo.c[3].rx.check)
 caught  FIFO: too long frame blocks for ever
-         tb_async_frame_fifo: FAIL overflow pulse for a good frame only at 4215000 (tb_async_frame_fifo.c[6].tx.check)
+         tb_async_frame_fifo: FAIL overflow pulse for a good frame only at 25100000 (tb_async_frame_fifo.c[6].tx.check)
 MISSED  FIFO: binary read pointer, ordinary simulation
          tb_async_frame_fifo: passes (expected: this is why the stress mode exists)
 caught  FIFO: binary read pointer, CDC stress
          tb_async_frame_fifo with CDC stress: FAIL level in range at 653000 (tb_async_frame_fifo.c[6].rx.check)
-MISSED  FIFO: commit pointer in Gray code instead of a handshake
-         tb_async_frame_fifo with CDC stress: passes
+caught  FIFO: commit pointer in Gray code instead of a handshake
+         tb_async_frame_fifo with CDC stress: FAIL reader sees a pointer that never existed at 517000 (tb_async_frame_fifo.c[6].rx.check)
 caught  CDC: data may change before it is acknowledged
-         tb_async_frame_fifo with CDC stress: RESULT tb_async_frame_fifo: FAIL, timeout
-MISSED  CDC: value arriving during a transfer is forgotten
-         tb_async_frame_fifo: passes
+         tb_async_frame_fifo with CDC stress: FAIL all frames came out at 404504000 (tb_async_frame_fifo.c[4].tx.check)
+caught  CDC: value arriving during a transfer is forgotten
+         tb_async_frame_fifo: FAIL all frames came out at 70032000 (tb_async_frame_fifo.c[6].rx.check)
 caught  Flow control: no refresh of a long pause
          tb_eth_mac: FAIL no frame lost at 8300670000
+caught  Flow control: no XON when the FIFO is empty again
+         tb_eth_mac: FAIL the last pause frame says go on at 11276766000
+caught  Flow control: XOFF level never reached
+         tb_eth_mac: FAIL no frame lost at 10487758000
+caught  Top: aborted frame is sent anyway
+         tb_eth_mac: FAIL received frame was sent, in order, once at 3263531000
+caught  Top: receive FIFO keeps bad frames
+         tb_eth_mac: FAIL received frame is identical at 2285857000
+RESULT bug injection: PASS, 37 of 38 runs caught the bug, 1 expected miss

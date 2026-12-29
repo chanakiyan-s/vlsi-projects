@@ -38,3 +38,18 @@ T2 line rate: 250 frames of 64 bytes in 21000 clocks = 1488095 frames/s
 T3 noisy cable: 65 faults, 64 of 1000 frames rejected, 0 damaged frames delivered
 T4 aborted and too long frames never reach the cable: 100 good ones pass, 50 too long
 T5 slow reader, flow control OFF: 135 of 300 frames lost, FIFO peak 8192
+T6 slow reader, flow control ON: 0 of 300 frames lost, 78 pause frames, FIFO peak 5471 of 8192
+T7 reader stopped for 50,000 clocks: none lost, 1 pause frames during the stop, FIFO peak 4541
+T8 reset in full traffic, 6 times: clean restart
+RESULT tb_eth_mac: PASS, 6190 checks, 0 errors, 3374 frames on the wires
+--- two MACs, pause time 128 quanta
+T1 random traffic both ways: 400 + 400 frames, 160465 bytes, none lost
+T2 line rate: 250 frames of 64 bytes in 21000 clocks = 1488095 frames/s
+   40 frames of 1518 bytes in 61520 clocks = 98.43% of the line for user data
+T3 noisy cable: 63 faults, 61 of 1000 frames rejected, 0 damaged frames delivered
+T4 aborted and too long frames never reach the cable: 100 good ones pass, 50 too long
+T5 slow reader, flow control OFF: 134 of 300 frames lost, FIFO peak 8192
+T6 slow reader, flow control ON: 0 of 300 frames lost, 136 pause frames, FIFO peak 5565 of 8192
+T7 reader stopped for 50,000 clocks: none lost, 11 pause frames during the stop, FIFO peak 4541
+T8 reset in full traffic, 6 times: clean restart
+RESULT tb_eth_mac: PASS, 6213 checks, 0 errors, 3449 frames on the wires

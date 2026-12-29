@@ -1,4 +1,4 @@
-# Usage:  make sim     -> all self-checking testbenches (Icarus Verilog, about 7 minutes)
+# Usage:  make sim     -> all self-checking testbenches (Icarus Verilog, about 10 minutes)
 #         make quick   -> CRC, transmit MAC and FIFO only (about 1 minute)
 #         make packets -> real packets, judged by Wireshark (needs tshark and scapy)
 #         make formal  -> proof that the CRC logic is right for all inputs (Yosys SAT)

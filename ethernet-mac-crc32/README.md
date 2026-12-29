@@ -9,10 +9,10 @@ The block between a processor's network driver and the Ethernet PHY chip. It tur
 | Receive | FCS, length, `RX_ER` and address checks, pause decode, whole-frame drop |
 | Buffers | 4 KB transmit and 8 KB receive store-and-forward FIFOs, each across two clocks |
 | Speed (measured) | 1,488,095 frames/s with 64-byte frames, the theoretical maximum |
-| Verification | 7 test runs, **@CHECKS@ checks, 0 errors** |
+| Verification | 7 test runs, **1,495,856 checks, 0 errors** |
 | Outside judges | 485 wire frames accepted by Wireshark and `zlib`, with 401 real packets returned byte for byte |
 | Proof | CRC logic proved equal to the textbook serial CRC for all 2^40 inputs (Yosys SAT) |
-| Bug injection | @CAUGHT@ deliberate bugs, all caught |
+| Bug injection | 37 deliberate bugs, all caught |
 | Lint | Verilator `-Wall`: clean |
 | Synthesis (Yosys) | Transmit 856 cells, receive 644 cells. Whole MAC on a Xilinx 7-series: 609 LUTs, 599 flip-flops, 3 block RAMs |
 
@@ -80,8 +80,8 @@ Two complete MACs, joined by a cable, with all four of their clocks different:
 | 64-byte frames, full speed | 84 clocks each, 1,488,095 frames/s |
 | 1518-byte frames, full speed | 1538 clocks each, 98.4% of the line carries frame data |
 | Noisy cable | Damaged frames rejected, 0 delivered |
-| Slow reader, flow control **off** | **@LOST@ of 300 frames lost** |
-| Slow reader, flow control **on** | **0 of 300 lost**, FIFO peak @PEAK@ of 8192 bytes |
+| Slow reader, flow control **off** | **134 of 300 frames lost** |
+| Slow reader, flow control **on** | **0 of 300 lost**, FIFO peak 5,565 of 8192 bytes |
 | Reader stopped for 50,000 clocks | 0 lost. With a short pause time, the request was refreshed |
 
 ## Test plan
@@ -111,7 +111,7 @@ The end of one frame and the start of the next. On `gmii_txd`: the last padding 
 
 ## Run it
 ```bash
-make sim       # all tests, about 7 minutes
+make sim       # all tests, about 10 minutes
 make quick     # CRC, transmit and FIFO, about 1 minute
 make packets   # Wireshark check (apt-get install tshark, pip install scapy)
 make formal    # CRC proof
