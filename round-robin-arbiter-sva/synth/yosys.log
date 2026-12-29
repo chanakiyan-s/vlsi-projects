@@ -118,9 +118,9 @@ Creating decoders for process `\rr_arbiter.$proc$rtl/rr_arbiter.v:41$14'.
 
 6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
 Creating register for signal `\rr_arbiter.\mask' using process `\rr_arbiter.$proc$rtl/rr_arbiter.v:41$14'.
-  created $adff cell `$procdff$80' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$78' with positive edge clock and negative level reset.
 Creating register for signal `\rr_arbiter.\held' using process `\rr_arbiter.$proc$rtl/rr_arbiter.v:41$14'.
-  created $adff cell `$procdff$81' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$79' with positive edge clock and negative level reset.
 
 6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
@@ -171,8 +171,8 @@ Removed 0 multiplexer ports.
 
 6.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \rr_arbiter.
-    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$74: \gnt [3:2]
-    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$73: { \gnt [3] \gnt [1] }
+    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$72: \gnt [3:2]
+    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$71: { \gnt [3] \gnt [1] }
   Optimizing cells in module \rr_arbiter.
 Performed a total of 2 changes.
 
@@ -261,7 +261,7 @@ Finding identical cells in module `\rr_arbiter'.
 Removed a total of 0 cells.
 
 6.9.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding EN signal on $procdff$80 ($adff) from module rr_arbiter (D = $not$rtl/rr_arbiter.v:48$20_Y, Q = \mask).
+Adding EN signal on $procdff$78 ($adff) from module rr_arbiter (D = $not$rtl/rr_arbiter.v:48$20_Y, Q = \mask).
 
 6.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \rr_arbiter..
@@ -300,9 +300,9 @@ Optimizing module rr_arbiter.
 6.9.16. Finished OPT passes. (There is nothing left to do.)
 
 6.10. Executing WREDUCE pass (reducing word size of cells).
-Removed top 3 bits (of 4) from port B of cell rr_arbiter.$flatten\u_hi.$add$rtl/prio_lsb.v:12$76 ($add).
+Removed top 3 bits (of 4) from port B of cell rr_arbiter.$flatten\u_hi.$add$rtl/prio_lsb.v:12$74 ($add).
 Removed top 3 bits (of 4) from port B of cell rr_arbiter.$sub$rtl/rr_arbiter.v:48$18 ($sub).
-Removed top 3 bits (of 4) from port B of cell rr_arbiter.$flatten\u_any.$add$rtl/prio_lsb.v:12$76 ($add).
+Removed top 3 bits (of 4) from port B of cell rr_arbiter.$flatten\u_any.$add$rtl/prio_lsb.v:12$74 ($add).
 
 6.11. Executing PEEPOPT pass (run peephole optimizers).
 
@@ -311,15 +311,15 @@ Finding unused cells or wires in module \rr_arbiter..
 
 6.13. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module rr_arbiter:
-  creating $macc model for $flatten\u_any.$add$rtl/prio_lsb.v:12$76 ($add).
-  creating $macc model for $flatten\u_hi.$add$rtl/prio_lsb.v:12$76 ($add).
+  creating $macc model for $flatten\u_any.$add$rtl/prio_lsb.v:12$74 ($add).
+  creating $macc model for $flatten\u_hi.$add$rtl/prio_lsb.v:12$74 ($add).
   creating $macc model for $sub$rtl/rr_arbiter.v:48$18 ($sub).
   creating $alu model for $macc $sub$rtl/rr_arbiter.v:48$18.
-  creating $alu model for $macc $flatten\u_hi.$add$rtl/prio_lsb.v:12$76.
-  creating $alu model for $macc $flatten\u_any.$add$rtl/prio_lsb.v:12$76.
-  creating $alu cell for $flatten\u_any.$add$rtl/prio_lsb.v:12$76: $auto$alumacc.cc:485:replace_alu$83
-  creating $alu cell for $flatten\u_hi.$add$rtl/prio_lsb.v:12$76: $auto$alumacc.cc:485:replace_alu$86
-  creating $alu cell for $sub$rtl/rr_arbiter.v:48$18: $auto$alumacc.cc:485:replace_alu$89
+  creating $alu model for $macc $flatten\u_hi.$add$rtl/prio_lsb.v:12$74.
+  creating $alu model for $macc $flatten\u_any.$add$rtl/prio_lsb.v:12$74.
+  creating $alu cell for $flatten\u_any.$add$rtl/prio_lsb.v:12$74: $auto$alumacc.cc:485:replace_alu$81
+  creating $alu cell for $flatten\u_hi.$add$rtl/prio_lsb.v:12$74: $auto$alumacc.cc:485:replace_alu$84
+  creating $alu cell for $sub$rtl/rr_arbiter.v:48$18: $auto$alumacc.cc:485:replace_alu$87
   created 3 $alu and 0 $macc cells.
 
 6.14. Executing SHARE pass (SAT-based resource sharing).
@@ -502,7 +502,7 @@ Finding identical cells in module `\rr_arbiter'.
 Removed a total of 0 cells.
 
 6.22.3. Executing OPT_DFF pass (perform DFF optimizations).
-Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$243 ($_DFFE_PN0P_) from module rr_arbiter.
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$241 ($_DFFE_PN0P_) from module rr_arbiter.
 
 6.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \rr_arbiter..
@@ -684,7 +684,7 @@ Removed 4 unused modules.
 Cleaned up 0 empty switches.
 
 13.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 1 switch rules as full_case in process $proc$rtl/rr_arbiter_rotate.v:42$450 in module rr_arbiter_rotate.
+Marked 1 switch rules as full_case in process $proc$rtl/rr_arbiter_rotate.v:40$448 in module rr_arbiter_rotate.
 Removed a total of 0 dead cases.
 
 13.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
@@ -694,30 +694,30 @@ Promoted 0 assignments to connections.
 13.2.4. Executing PROC_INIT pass (extract init attributes).
 
 13.2.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst_n in `\rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:42$450'.
+Found async reset \rst_n in `\rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:40$448'.
 
 13.2.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
 <suppressed ~1 debug messages>
 
 13.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:42$450'.
+Creating decoders for process `\rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:40$448'.
      1/2: $0\held[3:0]
      2/2: $0\ptr[1:0]
 
 13.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
 
 13.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\rr_arbiter_rotate.\ptr' using process `\rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:42$450'.
-  created $adff cell `$procdff$501' with positive edge clock and negative level reset.
-Creating register for signal `\rr_arbiter_rotate.\held' using process `\rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:42$450'.
-  created $adff cell `$procdff$502' with positive edge clock and negative level reset.
+Creating register for signal `\rr_arbiter_rotate.\ptr' using process `\rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:40$448'.
+  created $adff cell `$procdff$497' with positive edge clock and negative level reset.
+Creating register for signal `\rr_arbiter_rotate.\held' using process `\rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:40$448'.
+  created $adff cell `$procdff$498' with positive edge clock and negative level reset.
 
 13.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 13.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 1 empty switch in `\rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:42$450'.
-Removing empty process `rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:42$450'.
+Found and cleaned up 1 empty switch in `\rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:40$448'.
+Removing empty process `rr_arbiter_rotate.$proc$rtl/rr_arbiter_rotate.v:40$448'.
 Cleaned up 1 empty switch.
 
 13.2.12. Executing OPT_EXPR pass (perform const folding).
@@ -762,8 +762,8 @@ Removed 0 multiplexer ports.
 
 13.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \rr_arbiter_rotate.
-    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$495: \gnt [3:2]
-    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$494: { \gnt [3] \gnt [1] }
+    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$491: \gnt [3:2]
+    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$490: { \gnt [3] \gnt [1] }
   Optimizing cells in module \rr_arbiter_rotate.
 Performed a total of 2 changes.
 
@@ -852,7 +852,7 @@ Finding identical cells in module `\rr_arbiter_rotate'.
 Removed a total of 0 cells.
 
 13.9.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding EN signal on $procdff$501 ($adff) from module rr_arbiter_rotate (D = $ternary$rtl/rr_arbiter_rotate.v:49$456_Y, Q = \ptr).
+Adding EN signal on $procdff$497 ($adff) from module rr_arbiter_rotate (D = $add$rtl/rr_arbiter_rotate.v:50$452_Y, Q = \ptr).
 
 13.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \rr_arbiter_rotate..
@@ -870,7 +870,7 @@ Running muxtree optimizer on module \rr_arbiter_rotate..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~3 debug messages>
+<suppressed ~2 debug messages>
 
 13.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \rr_arbiter_rotate.
@@ -891,10 +891,10 @@ Optimizing module rr_arbiter_rotate.
 13.9.16. Finished OPT passes. (There is nothing left to do.)
 
 13.10. Executing WREDUCE pass (reducing word size of cells).
-Removed top 1 bits (of 2) from port B of cell rr_arbiter_rotate.$add$rtl/rr_arbiter_rotate.v:49$455 ($add).
-Removed top 3 bits (of 4) from port B of cell rr_arbiter_rotate.$flatten\u_pick.$add$rtl/prio_lsb.v:12$497 ($add).
-Removed top 4 bits (of 8) from port Y of cell rr_arbiter_rotate.$shr$rtl/rr_arbiter_rotate.v:29$442 ($shr).
-Removed top 4 bits (of 8) from port A of cell rr_arbiter_rotate.$shl$rtl/rr_arbiter_rotate.v:33$443 ($shl).
+Removed top 1 bits (of 2) from port B of cell rr_arbiter_rotate.$add$rtl/rr_arbiter_rotate.v:50$452 ($add).
+Removed top 3 bits (of 4) from port B of cell rr_arbiter_rotate.$flatten\u_pick.$add$rtl/prio_lsb.v:12$493 ($add).
+Removed top 4 bits (of 8) from port Y of cell rr_arbiter_rotate.$shr$rtl/rr_arbiter_rotate.v:27$440 ($shr).
+Removed top 4 bits (of 8) from port A of cell rr_arbiter_rotate.$shl$rtl/rr_arbiter_rotate.v:31$441 ($shl).
 
 13.11. Executing PEEPOPT pass (run peephole optimizers).
 
@@ -905,12 +905,12 @@ Removed 0 unused cells and 1 unused wires.
 
 13.13. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module rr_arbiter_rotate:
-  creating $macc model for $add$rtl/rr_arbiter_rotate.v:49$455 ($add).
-  creating $macc model for $flatten\u_pick.$add$rtl/prio_lsb.v:12$497 ($add).
-  creating $alu model for $macc $flatten\u_pick.$add$rtl/prio_lsb.v:12$497.
-  creating $alu model for $macc $add$rtl/rr_arbiter_rotate.v:49$455.
-  creating $alu cell for $add$rtl/rr_arbiter_rotate.v:49$455: $auto$alumacc.cc:485:replace_alu$504
-  creating $alu cell for $flatten\u_pick.$add$rtl/prio_lsb.v:12$497: $auto$alumacc.cc:485:replace_alu$507
+  creating $macc model for $add$rtl/rr_arbiter_rotate.v:50$452 ($add).
+  creating $macc model for $flatten\u_pick.$add$rtl/prio_lsb.v:12$493 ($add).
+  creating $alu model for $macc $flatten\u_pick.$add$rtl/prio_lsb.v:12$493.
+  creating $alu model for $macc $add$rtl/rr_arbiter_rotate.v:50$452.
+  creating $alu cell for $add$rtl/rr_arbiter_rotate.v:50$452: $auto$alumacc.cc:485:replace_alu$500
+  creating $alu cell for $flatten\u_pick.$add$rtl/prio_lsb.v:12$493: $auto$alumacc.cc:485:replace_alu$503
   created 2 $alu and 0 $macc cells.
 
 13.14. Executing SHARE pass (SAT-based resource sharing).
@@ -930,7 +930,7 @@ Running muxtree optimizer on module \rr_arbiter_rotate..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~3 debug messages>
+<suppressed ~2 debug messages>
 
 13.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \rr_arbiter_rotate.
@@ -1013,7 +1013,7 @@ Running muxtree optimizer on module \rr_arbiter_rotate..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~3 debug messages>
+<suppressed ~2 debug messages>
 
 13.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \rr_arbiter_rotate.
@@ -1068,40 +1068,39 @@ Successfully finished Verilog frontend.
 13.21.2. Continuing TECHMAP pass.
 Using extmapper simplemap for cells of type $reduce_or.
 Using extmapper simplemap for cells of type $logic_and.
-Using extmapper simplemap for cells of type $eq.
-Using extmapper simplemap for cells of type $adff.
 Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
-Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adff.
 Using extmapper simplemap for cells of type $and.
 Using extmapper simplemap for cells of type $adffe.
 Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
 Using template $paramod$constmap:d643537205724e7ce1169b12d9f9e011aa74b3c8$paramod$f3f60b7cb9e74896147c0c567be7aa39ecf11449\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
 Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $or.
 Using template $paramod$constmap:c234fc9e9444480dc4664b8a71dddde60decac86$paramod$d45a745761a8cee5fd89c8b85b79c07cde203344\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
 Using extmapper simplemap for cells of type $xor.
 Using extmapper simplemap for cells of type $pos.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
 No more expansions possible.
-<suppressed ~668 debug messages>
+<suppressed ~666 debug messages>
 
 13.22. Executing OPT pass (performing simple optimizations).
 
 13.22.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module rr_arbiter_rotate.
-<suppressed ~43 debug messages>
+<suppressed ~39 debug messages>
 
 13.22.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\rr_arbiter_rotate'.
-<suppressed ~15 debug messages>
-Removed a total of 5 cells.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
 
 13.22.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 13.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \rr_arbiter_rotate..
-Removed 4 unused cells and 81 unused wires.
+Removed 4 unused cells and 77 unused wires.
 <suppressed ~5 debug messages>
 
 13.22.5. Finished fast OPT passes.
@@ -1109,7 +1108,7 @@ Removed 4 unused cells and 81 unused wires.
 13.23. Executing ABC pass (technology mapping using ABC).
 
 13.23.1. Extracting gate netlist of module `\rr_arbiter_rotate' to `<abc-temp-dir>/input.blif'..
-Extracted 62 gates and 74 wires to a netlist network with 11 inputs and 14 outputs.
+Extracted 58 gates and 70 wires to a netlist network with 11 inputs and 14 outputs.
 
 13.23.1.1. Executing ABC.
 Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
@@ -1124,16 +1123,16 @@ ABC: + map
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 13.23.1.2. Re-integrating ABC results.
-ABC RESULTS:              NAND cells:        1
 ABC RESULTS:               AND cells:        4
-ABC RESULTS:               NOR cells:        2
-ABC RESULTS:                OR cells:        8
-ABC RESULTS:              XNOR cells:        1
-ABC RESULTS:               NOT cells:        5
+ABC RESULTS:              NAND cells:        3
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        9
 ABC RESULTS:             ORNOT cells:        2
 ABC RESULTS:               MUX cells:       19
-ABC RESULTS:            ANDNOT cells:       13
-ABC RESULTS:        internal signals:       49
+ABC RESULTS:            ANDNOT cells:        9
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:       45
 ABC RESULTS:           input signals:       11
 ABC RESULTS:          output signals:       14
 Removing temp directory.
@@ -1152,8 +1151,8 @@ Removed a total of 0 cells.
 
 13.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \rr_arbiter_rotate..
-Removed 1 unused cells and 40 unused wires.
-<suppressed ~5 debug messages>
+Removed 0 unused cells and 36 unused wires.
+<suppressed ~4 debug messages>
 
 13.24.5. Finished fast OPT passes.
 
@@ -1171,24 +1170,24 @@ Removed 0 unused modules.
 === rr_arbiter_rotate ===
 
    Number of wires:                 62
-   Number of wire bits:            101
+   Number of wire bits:            103
    Number of public wires:          18
    Number of public wire bits:      54
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
    Number of cells:                 60
-     $_ANDNOT_                      13
+     $_ANDNOT_                       9
      $_AND_                          4
      $_DFFE_PN0P_                    2
      $_DFF_PN0_                      4
      $_MUX_                         19
-     $_NAND_                         1
-     $_NOR_                          2
-     $_NOT_                          4
+     $_NAND_                         3
+     $_NOR_                          1
+     $_NOT_                          6
      $_ORNOT_                        2
-     $_OR_                           8
-     $_XNOR_                         1
+     $_OR_                           9
+     $_XOR_                          1
 
 13.27. Executing CHECK pass (checking for obvious problems).
 Checking module rr_arbiter_rotate...
@@ -1267,7 +1266,7 @@ Removed 4 unused modules.
 Cleaned up 0 empty switches.
 
 20.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 2 switch rules as full_case in process $proc$rtl/wrr_arbiter.v:56$963 in module wrr_arbiter.
+Marked 2 switch rules as full_case in process $proc$rtl/wrr_arbiter.v:56$940 in module wrr_arbiter.
 Removed a total of 0 dead cases.
 
 20.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
@@ -1277,40 +1276,40 @@ Promoted 2 assignments to connections.
 20.2.4. Executing PROC_INIT pass (extract init attributes).
 
 20.2.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst_n in `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$963'.
+Found async reset \rst_n in `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$940'.
 
 20.2.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
 <suppressed ~2 debug messages>
 
 20.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$963'.
+Creating decoders for process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$940'.
      1/4: $0\held[3:0]
-     2/4: $0\owner[3:0]
+     2/4: $0\mask[3:0]
      3/4: $0\credit[2:0]
-     4/4: $0\mask[3:0]
-Creating decoders for process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:48$951'.
+     4/4: $0\owner[3:0]
+Creating decoders for process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:48$928'.
 
 20.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `\wrr_arbiter.\win_weight' from process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:48$951'.
-No latch inferred for signal `\wrr_arbiter.\i' from process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:48$951'.
+No latch inferred for signal `\wrr_arbiter.\win_weight' from process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:48$928'.
+No latch inferred for signal `\wrr_arbiter.\i' from process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:48$928'.
 
 20.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\wrr_arbiter.\mask' using process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$963'.
-  created $adff cell `$procdff$994' with positive edge clock and negative level reset.
-Creating register for signal `\wrr_arbiter.\held' using process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$963'.
-  created $adff cell `$procdff$995' with positive edge clock and negative level reset.
-Creating register for signal `\wrr_arbiter.\credit' using process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$963'.
-  created $adff cell `$procdff$996' with positive edge clock and negative level reset.
-Creating register for signal `\wrr_arbiter.\owner' using process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$963'.
-  created $adff cell `$procdff$997' with positive edge clock and negative level reset.
+Creating register for signal `\wrr_arbiter.\owner' using process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$940'.
+  created $adff cell `$procdff$971' with positive edge clock and negative level reset.
+Creating register for signal `\wrr_arbiter.\held' using process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$940'.
+  created $adff cell `$procdff$972' with positive edge clock and negative level reset.
+Creating register for signal `\wrr_arbiter.\credit' using process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$940'.
+  created $adff cell `$procdff$973' with positive edge clock and negative level reset.
+Creating register for signal `\wrr_arbiter.\mask' using process `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$940'.
+  created $adff cell `$procdff$974' with positive edge clock and negative level reset.
 
 20.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 20.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 2 empty switches in `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$963'.
-Removing empty process `wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$963'.
-Removing empty process `wrr_arbiter.$proc$rtl/wrr_arbiter.v:48$951'.
+Found and cleaned up 2 empty switches in `\wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$940'.
+Removing empty process `wrr_arbiter.$proc$rtl/wrr_arbiter.v:56$940'.
+Removing empty process `wrr_arbiter.$proc$rtl/wrr_arbiter.v:48$928'.
 Cleaned up 2 empty switches.
 
 20.2.12. Executing OPT_EXPR pass (perform const folding).
@@ -1355,8 +1354,8 @@ Removed 0 multiplexer ports.
 
 20.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \wrr_arbiter.
-    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$975: \gnt [3:2]
-    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$974: { \gnt [3] \gnt [1] }
+    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$952: \gnt [3:2]
+    New input vector for $reduce_or cell $flatten\u_idx.$reduce_or$rtl/onehot_to_bin.v:22$951: { \gnt [3] \gnt [1] }
   Optimizing cells in module \wrr_arbiter.
 Performed a total of 2 changes.
 
@@ -1445,9 +1444,9 @@ Finding identical cells in module `\wrr_arbiter'.
 Removed a total of 0 cells.
 
 20.9.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding EN signal on $procdff$997 ($adff) from module wrr_arbiter (D = \gnt, Q = \owner).
-Adding EN signal on $procdff$996 ($adff) from module wrr_arbiter (D = $procmux$985_Y, Q = \credit).
-Adding EN signal on $procdff$994 ($adff) from module wrr_arbiter (D = $not$rtl/wrr_arbiter.v:69$970_Y, Q = \mask).
+Adding EN signal on $procdff$974 ($adff) from module wrr_arbiter (D = $not$rtl/wrr_arbiter.v:69$947_Y, Q = \mask).
+Adding EN signal on $procdff$973 ($adff) from module wrr_arbiter (D = $procmux$962_Y, Q = \credit).
+Adding EN signal on $procdff$971 ($adff) from module wrr_arbiter (D = \gnt, Q = \owner).
 
 20.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \wrr_arbiter..
@@ -1515,11 +1514,11 @@ Optimizing module wrr_arbiter.
 20.9.23. Finished OPT passes. (There is nothing left to do.)
 
 20.10. Executing WREDUCE pass (reducing word size of cells).
-Removed top 3 bits (of 4) from port B of cell wrr_arbiter.$flatten\u_hi.$add$rtl/prio_lsb.v:12$977 ($add).
-Removed top 3 bits (of 4) from port B of cell wrr_arbiter.$flatten\u_any.$add$rtl/prio_lsb.v:12$977 ($add).
-Removed top 3 bits (of 4) from port B of cell wrr_arbiter.$sub$rtl/wrr_arbiter.v:69$968 ($sub).
-Removed top 2 bits (of 3) from port B of cell wrr_arbiter.$sub$rtl/wrr_arbiter.v:66$967 ($sub).
-Removed top 2 bits (of 3) from port B of cell wrr_arbiter.$sub$rtl/wrr_arbiter.v:70$972 ($sub).
+Removed top 2 bits (of 3) from port B of cell wrr_arbiter.$sub$rtl/wrr_arbiter.v:66$944 ($sub).
+Removed top 3 bits (of 4) from port B of cell wrr_arbiter.$sub$rtl/wrr_arbiter.v:69$945 ($sub).
+Removed top 3 bits (of 4) from port B of cell wrr_arbiter.$flatten\u_any.$add$rtl/prio_lsb.v:12$954 ($add).
+Removed top 3 bits (of 4) from port B of cell wrr_arbiter.$flatten\u_hi.$add$rtl/prio_lsb.v:12$954 ($add).
+Removed top 2 bits (of 3) from port B of cell wrr_arbiter.$sub$rtl/wrr_arbiter.v:70$949 ($sub).
 
 20.11. Executing PEEPOPT pass (run peephole optimizers).
 
@@ -1528,21 +1527,21 @@ Finding unused cells or wires in module \wrr_arbiter..
 
 20.13. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module wrr_arbiter:
-  creating $macc model for $flatten\u_any.$add$rtl/prio_lsb.v:12$977 ($add).
-  creating $macc model for $flatten\u_hi.$add$rtl/prio_lsb.v:12$977 ($add).
-  creating $macc model for $sub$rtl/wrr_arbiter.v:66$967 ($sub).
-  creating $macc model for $sub$rtl/wrr_arbiter.v:69$968 ($sub).
-  creating $macc model for $sub$rtl/wrr_arbiter.v:70$972 ($sub).
-  creating $alu model for $macc $sub$rtl/wrr_arbiter.v:70$972.
-  creating $alu model for $macc $sub$rtl/wrr_arbiter.v:69$968.
-  creating $alu model for $macc $sub$rtl/wrr_arbiter.v:66$967.
-  creating $alu model for $macc $flatten\u_hi.$add$rtl/prio_lsb.v:12$977.
-  creating $alu model for $macc $flatten\u_any.$add$rtl/prio_lsb.v:12$977.
-  creating $alu cell for $flatten\u_any.$add$rtl/prio_lsb.v:12$977: $auto$alumacc.cc:485:replace_alu$1009
-  creating $alu cell for $flatten\u_hi.$add$rtl/prio_lsb.v:12$977: $auto$alumacc.cc:485:replace_alu$1012
-  creating $alu cell for $sub$rtl/wrr_arbiter.v:66$967: $auto$alumacc.cc:485:replace_alu$1015
-  creating $alu cell for $sub$rtl/wrr_arbiter.v:69$968: $auto$alumacc.cc:485:replace_alu$1018
-  creating $alu cell for $sub$rtl/wrr_arbiter.v:70$972: $auto$alumacc.cc:485:replace_alu$1021
+  creating $macc model for $flatten\u_any.$add$rtl/prio_lsb.v:12$954 ($add).
+  creating $macc model for $flatten\u_hi.$add$rtl/prio_lsb.v:12$954 ($add).
+  creating $macc model for $sub$rtl/wrr_arbiter.v:66$944 ($sub).
+  creating $macc model for $sub$rtl/wrr_arbiter.v:69$945 ($sub).
+  creating $macc model for $sub$rtl/wrr_arbiter.v:70$949 ($sub).
+  creating $alu model for $macc $sub$rtl/wrr_arbiter.v:70$949.
+  creating $alu model for $macc $sub$rtl/wrr_arbiter.v:69$945.
+  creating $alu model for $macc $sub$rtl/wrr_arbiter.v:66$944.
+  creating $alu model for $macc $flatten\u_hi.$add$rtl/prio_lsb.v:12$954.
+  creating $alu model for $macc $flatten\u_any.$add$rtl/prio_lsb.v:12$954.
+  creating $alu cell for $flatten\u_any.$add$rtl/prio_lsb.v:12$954: $auto$alumacc.cc:485:replace_alu$986
+  creating $alu cell for $flatten\u_hi.$add$rtl/prio_lsb.v:12$954: $auto$alumacc.cc:485:replace_alu$989
+  creating $alu cell for $sub$rtl/wrr_arbiter.v:66$944: $auto$alumacc.cc:485:replace_alu$992
+  creating $alu cell for $sub$rtl/wrr_arbiter.v:69$945: $auto$alumacc.cc:485:replace_alu$995
+  creating $alu cell for $sub$rtl/wrr_arbiter.v:70$949: $auto$alumacc.cc:485:replace_alu$998
   created 5 $alu and 0 $macc cells.
 
 20.14. Executing SHARE pass (SAT-based resource sharing).
@@ -1699,21 +1698,21 @@ Successfully finished Verilog frontend.
 
 20.21.2. Continuing TECHMAP pass.
 Using extmapper simplemap for cells of type $reduce_or.
-Using extmapper simplemap for cells of type $or.
 Using extmapper simplemap for cells of type $and.
 Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $or.
 Using extmapper simplemap for cells of type $mux.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $logic_and.
-Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
 Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $not.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $adff.
-Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $reduce_and.
 Using extmapper simplemap for cells of type $xor.
 Using extmapper simplemap for cells of type $pos.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
 No more expansions possible.
 <suppressed ~478 debug messages>
 
@@ -1728,7 +1727,7 @@ Finding identical cells in module `\wrr_arbiter'.
 Removed a total of 0 cells.
 
 20.22.3. Executing OPT_DFF pass (perform DFF optimizations).
-Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1233 ($_DFFE_PN0P_) from module wrr_arbiter.
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1095 ($_DFFE_PN0P_) from module wrr_arbiter.
 
 20.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \wrr_arbiter..
@@ -1849,6 +1848,6 @@ Found and reported 0 problems.
 Checking module wrr_arbiter...
 Found and reported 0 problems.
 
-End of script. Logfile hash: e42f0f8faa, CPU: user 0.39s system 0.01s, MEM: 15.12 MB peak
+End of script. Logfile hash: 30a8e89f07, CPU: user 0.55s system 0.01s, MEM: 14.90 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 32% 3x abc (0 sec), 18% 62x opt_expr (0 sec), ...
+Time spent: 31% 3x abc (0 sec), 18% 62x opt_expr (0 sec), ...

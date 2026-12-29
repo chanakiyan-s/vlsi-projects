@@ -33,7 +33,7 @@ bug "RR: hold not released after the transfer"    $M "held <= accept ? {N{1'b0}}
 bug "RR: grant held after request withdrawn"      $M '(|(req & held))' '(|held)'
 bug "RR: gnt_valid looks at the masked requests"  $M 'gnt_valid = |req;' 'gnt_valid = |req_hi;'
 bug "RR: reset is not asynchronous"               $M 'or negedge rst_n' ''
-bug "Rotate: pointer wrong when N is not 2^k"     $R "(gnt_idx == LAST) ? {IDX_W{1'b0}} : gnt_idx + INC" 'gnt_idx + INC'
+bug "Rotate: requests below the pointer not seen" $R '{req, req} >> ptr' "{{N{1'b0}}, req} >> ptr"
 bug "Rotate: wrapped half is lost"                $R 'back_hi | back_lo' 'back_lo'
 bug "WRR: one transfer too many per turn"         $Q '? win_weight - WONE' '? win_weight'
 bug "WRR: weight 0 underflows"                    $Q "(|win_weight) ? win_weight - WONE : {W{1'b0}}" 'win_weight - WONE'

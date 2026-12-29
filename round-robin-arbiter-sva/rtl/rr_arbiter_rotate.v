@@ -14,9 +14,7 @@ module rr_arbiter_rotate #(
     output wire [IDX_W-1:0] gnt_idx,
     output wire             gnt_valid
 );
-    localparam integer       LAST_I = N - 1;
-    localparam [IDX_W-1:0]   LAST   = LAST_I[IDX_W-1:0];
-    localparam [IDX_W-1:0]   INC    = 1;
+    localparam [IDX_W-1:0] INC = 1;
 
     reg  [IDX_W-1:0] ptr;               // requester with the best priority
 
@@ -46,7 +44,10 @@ module rr_arbiter_rotate #(
         end else begin
             held <= accept ? {N{1'b0}} : gnt;
             if (gnt_valid && accept)
-                ptr <= (gnt_idx == LAST) ? {IDX_W{1'b0}} : gnt_idx + INC;
+                // No "wrap to 0 after N-1" is needed. If N is a power of two the
+                // adder wraps by itself. If not, ptr = N shifts by one whole
+                // copy, which is the same as ptr = 0.
+                ptr <= gnt_idx + INC;
         end
     end
 
