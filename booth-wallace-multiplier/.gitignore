@@ -1,0 +1,3 @@
+sim/*.txt
+obj_dir/
+*.aig
