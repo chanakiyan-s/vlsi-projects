@@ -1,0 +1,4 @@
+XY only                                   224 channels,  388 dependencies: no cycle, cannot deadlock
+YX only                                   224 channels,  388 dependencies: no cycle, cannot deadlock
+XY and YX mixed, shared VCs               224 channels,  584 dependencies: CYCLE, e.g. (0,0) > (0,1) > (1,1) > (1,0) > (0,0)
+XY and YX mixed, separate VCs (O1TURN)    448 channels,  776 dependencies: no cycle, cannot deadlock

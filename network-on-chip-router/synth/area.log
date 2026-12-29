@@ -1,0 +1,8 @@
+== V=1 D=5 O1TURN=0
+5522 cells, 1185 of them flip-flops
+== V=2 D=5 O1TURN=0
+9531 cells, 2185 of them flip-flops
+== V=2 D=5 O1TURN=1
+9737 cells, 2185 of them flip-flops
+== V=4 D=5 O1TURN=0
+18573 cells, 4210 of them flip-flops

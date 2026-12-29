@@ -15,7 +15,7 @@ def run(v, o, pat, load, order, seed=1):
         sys.exit("flit check failed: " + out.stdout)
     return out.stdout.strip().split(",")
 
-LOADS = [0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.33, 0.36, 0.4, 0.45, 0.5, 0.6, 0.9]
+LOADS = [0.02, 0.05, 0.1, 0.12, 0.15, 0.17, 0.2, 0.22, 0.25, 0.28, 0.3, 0.33, 0.36, 0.4, 0.45, 0.5, 0.6, 0.9]
 CONF = [(1, 0, "xy", "1 VC, XY"), (2, 0, "xy", "2 VCs, XY"), (4, 0, "xy", "4 VCs, XY"),
         (2, 1, "mix", "2 VCs, O1TURN"), (4, 1, "mix", "4 VCs, O1TURN")]
 PATS = ["uniform", "transpose", "tornado", "hotspot"]
@@ -54,9 +54,13 @@ for ax, pat in zip(axes, ("uniform", "transpose")):
     for (v, o, r, name), col in zip(((1, 0, "xy", "1 VC, XY"), (2, 0, "xy", "2 VCs, XY"),
                                      (4, 0, "xy", "4 VCs, XY"), (4, 1, "mix", "4 VCs, O1TURN")),
                                     ("#257de0", "#f47230", "#00b894", "#f2a600")):
-        # Only points below saturation have a latency that means anything.
-        pts = [(l, float(res[v, o, pat, l, r][7])) for l in LOADS
-               if float(res[v, o, pat, l, r][7]) < 200]
+        # Above saturation the queues grow without end and the latency depends only
+        # on the length of the run. So the line stops at the first such point, which
+        # is off the top of the chart.
+        pts = []
+        for l in LOADS:
+            pts.append((l, float(res[v, o, pat, l, r][7])))
+            if pts[-1][1] > 200: break
         ax.plot(*zip(*pts), color=col, lw=2, marker="o", ms=6, label=name)
     ax.set_title({"uniform": "Uniform random destinations", "transpose": "Transpose: (x, y) sends to (y, x)"}[pat],
                  color=INK, fontsize=11, loc="left")

@@ -1,0 +1,1890 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/flit_fifo.v rtl/input_port.v rtl/noc_mesh.v rtl/noc_router.v rtl/output_port.v rtl/route_compute.v rtl/rr_arb.v; synth -flatten -top noc_router; check -assert; stat; write_verilog -noattr synth/noc_router_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/flit_fifo.v
+Parsing Verilog input from `rtl/flit_fifo.v' to AST representation.
+Generating RTLIL representation for module `\flit_fifo'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/input_port.v
+Parsing Verilog input from `rtl/input_port.v' to AST representation.
+Generating RTLIL representation for module `\input_port'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/noc_mesh.v
+Parsing Verilog input from `rtl/noc_mesh.v' to AST representation.
+Generating RTLIL representation for module `\noc_mesh'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/noc_router.v
+Parsing Verilog input from `rtl/noc_router.v' to AST representation.
+Generating RTLIL representation for module `\noc_router'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/output_port.v
+Parsing Verilog input from `rtl/output_port.v' to AST representation.
+Generating RTLIL representation for module `\output_port'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/route_compute.v
+Parsing Verilog input from `rtl/route_compute.v' to AST representation.
+Generating RTLIL representation for module `\route_compute'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/rr_arb.v
+Parsing Verilog input from `rtl/rr_arb.v' to AST representation.
+Generating RTLIL representation for module `\rr_arb'.
+Successfully finished Verilog frontend.
+
+8. Executing SYNTH pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \noc_router
+Used module:     \output_port
+Used module:         \rr_arb
+Used module:     \input_port
+Used module:         \route_compute
+Used module:         \flit_fifo
+Parameter \XW = 2
+Parameter \YW = 2
+
+8.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\route_compute'.
+Parameter \XW = 2
+Parameter \YW = 2
+Generating RTLIL representation for module `$paramod$3723bb01f306ab4036d9b6536ada818696256118\route_compute'.
+Parameter \W = 34
+Parameter \DEPTH = 4
+
+8.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\flit_fifo'.
+Parameter \W = 34
+Parameter \DEPTH = 4
+Generating RTLIL representation for module `$paramod$307b1034114dc446a360b29898685b8368c1da11\flit_fifo'.
+Parameter \XW = 2
+Parameter \YW = 2
+Found cached RTLIL representation for module `$paramod$3723bb01f306ab4036d9b6536ada818696256118\route_compute'.
+Parameter \W = 34
+Parameter \DEPTH = 4
+Found cached RTLIL representation for module `$paramod$307b1034114dc446a360b29898685b8368c1da11\flit_fifo'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \SPLIT = 0
+
+8.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\output_port'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \SPLIT = 0
+Generating RTLIL representation for module `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \SPLIT = 0
+Found cached RTLIL representation for module `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \SPLIT = 0
+Found cached RTLIL representation for module `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \SPLIT = 0
+Found cached RTLIL representation for module `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \SPLIT = 0
+Found cached RTLIL representation for module `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port'.
+Parameter \N = 2
+
+8.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\rr_arb'.
+Parameter \N = 2
+Generating RTLIL representation for module `$paramod\rr_arb\N=s32'00000000000000000000000000000010'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \XW = 2
+Parameter \YW = 2
+
+8.1.6. Executing AST frontend in derive mode using pre-parsed AST for module `\input_port'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \XW = 2
+Parameter \YW = 2
+Generating RTLIL representation for module `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port'.
+Parameter \N = 2
+Found cached RTLIL representation for module `$paramod\rr_arb\N=s32'00000000000000000000000000000010'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \XW = 2
+Parameter \YW = 2
+Found cached RTLIL representation for module `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port'.
+Parameter \N = 2
+Found cached RTLIL representation for module `$paramod\rr_arb\N=s32'00000000000000000000000000000010'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \XW = 2
+Parameter \YW = 2
+Found cached RTLIL representation for module `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port'.
+Parameter \N = 2
+Found cached RTLIL representation for module `$paramod\rr_arb\N=s32'00000000000000000000000000000010'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \XW = 2
+Parameter \YW = 2
+Found cached RTLIL representation for module `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port'.
+Parameter \N = 2
+Found cached RTLIL representation for module `$paramod\rr_arb\N=s32'00000000000000000000000000000010'.
+Parameter \V = 2
+Parameter \D = 5
+Parameter \DW = 32
+Parameter \XW = 2
+Parameter \YW = 2
+Found cached RTLIL representation for module `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port'.
+Parameter \N = 5
+
+8.1.7. Executing AST frontend in derive mode using pre-parsed AST for module `\rr_arb'.
+Parameter \N = 5
+Generating RTLIL representation for module `$paramod\rr_arb\N=s32'00000000000000000000000000000101'.
+Parameter \N = 10
+
+8.1.8. Executing AST frontend in derive mode using pre-parsed AST for module `\rr_arb'.
+Parameter \N = 10
+Generating RTLIL representation for module `$paramod\rr_arb\N=s32'00000000000000000000000000001010'.
+
+8.1.9. Analyzing design hierarchy..
+Top module:  \noc_router
+Used module:     $paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port
+Used module:         \rr_arb
+Used module:     $paramod\rr_arb\N=s32'00000000000000000000000000000010
+Used module:     $paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port
+Used module:         \route_compute
+Used module:         \flit_fifo
+Parameter \N = 5
+Found cached RTLIL representation for module `$paramod\rr_arb\N=s32'00000000000000000000000000000101'.
+Parameter \N = 10
+Found cached RTLIL representation for module `$paramod\rr_arb\N=s32'00000000000000000000000000001010'.
+Parameter \XW = 2
+Parameter \YW = 2
+Found cached RTLIL representation for module `$paramod$3723bb01f306ab4036d9b6536ada818696256118\route_compute'.
+Parameter \W = 34
+Parameter \DEPTH = 5
+
+8.1.10. Executing AST frontend in derive mode using pre-parsed AST for module `\flit_fifo'.
+Parameter \W = 34
+Parameter \DEPTH = 5
+Generating RTLIL representation for module `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo'.
+Parameter \XW = 2
+Parameter \YW = 2
+Found cached RTLIL representation for module `$paramod$3723bb01f306ab4036d9b6536ada818696256118\route_compute'.
+Parameter \W = 34
+Parameter \DEPTH = 5
+Found cached RTLIL representation for module `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo'.
+
+8.1.11. Analyzing design hierarchy..
+Top module:  \noc_router
+Used module:     $paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port
+Used module:         $paramod\rr_arb\N=s32'00000000000000000000000000000101
+Used module:         $paramod\rr_arb\N=s32'00000000000000000000000000001010
+Used module:     $paramod\rr_arb\N=s32'00000000000000000000000000000010
+Used module:     $paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port
+Used module:         $paramod$3723bb01f306ab4036d9b6536ada818696256118\route_compute
+Used module:         $paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo
+
+8.1.12. Analyzing design hierarchy..
+Top module:  \noc_router
+Used module:     $paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port
+Used module:         $paramod\rr_arb\N=s32'00000000000000000000000000000101
+Used module:         $paramod\rr_arb\N=s32'00000000000000000000000000001010
+Used module:     $paramod\rr_arb\N=s32'00000000000000000000000000000010
+Used module:     $paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port
+Used module:         $paramod$3723bb01f306ab4036d9b6536ada818696256118\route_compute
+Used module:         $paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo
+Removing unused module `$paramod$307b1034114dc446a360b29898685b8368c1da11\flit_fifo'.
+Removing unused module `\rr_arb'.
+Removing unused module `\route_compute'.
+Removing unused module `\output_port'.
+Removing unused module `\noc_mesh'.
+Removing unused module `\input_port'.
+Removing unused module `\flit_fifo'.
+Removed 7 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/rr_arb.v:19$698 in module $paramod\rr_arb\N=s32'00000000000000000000000000001010.
+Marked 1 switch rules as full_case in process $proc$rtl/rr_arb.v:19$685 in module $paramod\rr_arb\N=s32'00000000000000000000000000000101.
+Marked 2 switch rules as full_case in process $proc$rtl/input_port.v:73$676 in module $paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.
+Marked 2 switch rules as full_case in process $proc$rtl/input_port.v:73$662 in module $paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.
+Marked 1 switch rules as full_case in process $proc$rtl/rr_arb.v:19$639 in module $paramod\rr_arb\N=s32'00000000000000000000000000000010.
+Marked 3 switch rules as full_case in process $proc$rtl/output_port.v:80$629 in module $paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.
+Marked 3 switch rules as full_case in process $proc$rtl/output_port.v:80$624 in module $paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.
+Marked 1 switch rules as full_case in process $proc$rtl/output_port.v:103$619 in module $paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.
+Marked 2 switch rules as full_case in process $proc$rtl/output_port.v:97$616 in module $paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.
+Marked 2 switch rules as full_case in process $proc$rtl/flit_fifo.v:34$718 in module $paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.
+Marked 1 switch rules as full_case in process $proc$rtl/flit_fifo.v:31$711 in module $paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.
+Removed a total of 0 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 25 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod\rr_arb\N=s32'00000000000000000000000000001010.$proc$rtl/rr_arb.v:19$698'.
+Found async reset \rst_n in `$paramod\rr_arb\N=s32'00000000000000000000000000000101.$proc$rtl/rr_arb.v:19$685'.
+Found async reset \rst_n in `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$676'.
+Found async reset \rst_n in `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$662'.
+Found async reset \rst_n in `$paramod\rr_arb\N=s32'00000000000000000000000000000010.$proc$rtl/rr_arb.v:19$639'.
+Found async reset \rst_n in `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$629'.
+Found async reset \rst_n in `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$624'.
+Found async reset \rst_n in `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:103$619'.
+Found async reset \rst_n in `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:34$718'.
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~20 debug messages>
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\rr_arb\N=s32'00000000000000000000000000001010.$proc$rtl/rr_arb.v:19$698'.
+     1/1: $0\mask[9:0]
+Creating decoders for process `$paramod\rr_arb\N=s32'00000000000000000000000000000101.$proc$rtl/rr_arb.v:19$685'.
+     1/1: $0\mask[4:0]
+Creating decoders for process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$676'.
+     1/4: $0\in_credit[1:1]
+     2/4: $0\vc[1].ovc_q[1:0]
+     3/4: $0\vc[1].port_q[4:0]
+     4/4: $0\vc[1].active[0:0]
+Creating decoders for process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$662'.
+     1/4: $0\in_credit[0:0]
+     2/4: $0\vc[0].ovc_q[1:0]
+     3/4: $0\vc[0].port_q[4:0]
+     4/4: $0\vc[0].active[0:0]
+Creating decoders for process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:92$646'.
+Creating decoders for process `\noc_router.$proc$rtl/noc_router.v:102$385'.
+Creating decoders for process `\noc_router.$proc$rtl/noc_router.v:102$317'.
+Creating decoders for process `\noc_router.$proc$rtl/noc_router.v:102$249'.
+Creating decoders for process `\noc_router.$proc$rtl/noc_router.v:102$181'.
+Creating decoders for process `\noc_router.$proc$rtl/noc_router.v:102$113'.
+Creating decoders for process `$paramod\rr_arb\N=s32'00000000000000000000000000000010.$proc$rtl/rr_arb.v:19$639'.
+     1/1: $0\mask[1:0]
+Creating decoders for process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$629'.
+     1/2: $0\st[1].credit[2:0]
+     2/2: $0\busy[1:1]
+Creating decoders for process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$624'.
+     1/2: $0\st[0].credit[2:0]
+     2/2: $0\busy[0:0]
+Creating decoders for process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:103$619'.
+     1/3: $0\out_valid[0:0]
+     2/3: $0\out_flit[33:0]
+     3/3: $0\out_vc[0:0]
+Creating decoders for process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:97$616'.
+     1/2: $2\send_idx[0:0]
+     2/2: $1\send_idx[0:0]
+Creating decoders for process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:65$594'.
+Creating decoders for process `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:34$718'.
+     1/3: $0\cnt[2:0]
+     2/3: $0\rp[2:0]
+     3/3: $0\wp[2:0]
+Creating decoders for process `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:31$711'.
+     1/3: $1$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$717
+     2/3: $1$memwr$\mem$rtl/flit_fifo.v:32$705_DATA[33:0]$716
+     3/3: $1$memwr$\mem$rtl/flit_fifo.v:32$705_ADDR[2:0]$715
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.\sa_flit' from process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:92$646'.
+No latch inferred for signal `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.\k' from process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:92$646'.
+No latch inferred for signal `\noc_router.\in[4].cp' from process `\noc_router.$proc$rtl/noc_router.v:102$385'.
+No latch inferred for signal `\noc_router.\in[4].cv' from process `\noc_router.$proc$rtl/noc_router.v:102$385'.
+No latch inferred for signal `\noc_router.\in[4].k' from process `\noc_router.$proc$rtl/noc_router.v:102$385'.
+No latch inferred for signal `\noc_router.\in[3].cp' from process `\noc_router.$proc$rtl/noc_router.v:102$317'.
+No latch inferred for signal `\noc_router.\in[3].cv' from process `\noc_router.$proc$rtl/noc_router.v:102$317'.
+No latch inferred for signal `\noc_router.\in[3].k' from process `\noc_router.$proc$rtl/noc_router.v:102$317'.
+No latch inferred for signal `\noc_router.\in[2].cp' from process `\noc_router.$proc$rtl/noc_router.v:102$249'.
+No latch inferred for signal `\noc_router.\in[2].cv' from process `\noc_router.$proc$rtl/noc_router.v:102$249'.
+No latch inferred for signal `\noc_router.\in[2].k' from process `\noc_router.$proc$rtl/noc_router.v:102$249'.
+No latch inferred for signal `\noc_router.\in[1].cp' from process `\noc_router.$proc$rtl/noc_router.v:102$181'.
+No latch inferred for signal `\noc_router.\in[1].cv' from process `\noc_router.$proc$rtl/noc_router.v:102$181'.
+No latch inferred for signal `\noc_router.\in[1].k' from process `\noc_router.$proc$rtl/noc_router.v:102$181'.
+No latch inferred for signal `\noc_router.\in[0].cp' from process `\noc_router.$proc$rtl/noc_router.v:102$113'.
+No latch inferred for signal `\noc_router.\in[0].cv' from process `\noc_router.$proc$rtl/noc_router.v:102$113'.
+No latch inferred for signal `\noc_router.\in[0].k' from process `\noc_router.$proc$rtl/noc_router.v:102$113'.
+No latch inferred for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\i' from process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:97$616'.
+No latch inferred for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\send_idx' from process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:97$616'.
+No latch inferred for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\send_vc' from process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:65$594'.
+No latch inferred for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\flit_mux' from process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:65$594'.
+No latch inferred for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\i' from process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:65$594'.
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\rr_arb\N=s32'00000000000000000000000000001010.\mask' using process `$paramod\rr_arb\N=s32'00000000000000000000000000001010.$proc$rtl/rr_arb.v:19$698'.
+  created $adff cell `$procdff$801' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rr_arb\N=s32'00000000000000000000000000000101.\mask' using process `$paramod\rr_arb\N=s32'00000000000000000000000000000101.$proc$rtl/rr_arb.v:19$685'.
+  created $adff cell `$procdff$802' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.\in_credit [1]' using process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$676'.
+  created $adff cell `$procdff$803' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.\vc[1].active' using process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$676'.
+  created $adff cell `$procdff$804' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.\vc[1].port_q' using process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$676'.
+  created $adff cell `$procdff$805' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.\vc[1].ovc_q' using process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$676'.
+  created $adff cell `$procdff$806' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.\in_credit [0]' using process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$662'.
+  created $adff cell `$procdff$807' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.\vc[0].active' using process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$662'.
+  created $adff cell `$procdff$808' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.\vc[0].port_q' using process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$662'.
+  created $adff cell `$procdff$809' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.\vc[0].ovc_q' using process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$662'.
+  created $adff cell `$procdff$810' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\rr_arb\N=s32'00000000000000000000000000000010.\mask' using process `$paramod\rr_arb\N=s32'00000000000000000000000000000010.$proc$rtl/rr_arb.v:19$639'.
+  created $adff cell `$procdff$811' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\busy [1]' using process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$629'.
+  created $adff cell `$procdff$812' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\st[1].credit' using process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$629'.
+  created $adff cell `$procdff$813' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\busy [0]' using process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$624'.
+  created $adff cell `$procdff$814' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\st[0].credit' using process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$624'.
+  created $adff cell `$procdff$815' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\out_valid' using process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:103$619'.
+  created $adff cell `$procdff$816' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\out_vc' using process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:103$619'.
+  created $adff cell `$procdff$817' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.\out_flit' using process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:103$619'.
+  created $adff cell `$procdff$818' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.\wp' using process `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:34$718'.
+  created $adff cell `$procdff$819' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.\rp' using process `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:34$718'.
+  created $adff cell `$procdff$820' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.\cnt' using process `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:34$718'.
+  created $adff cell `$procdff$821' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$memwr$\mem$rtl/flit_fifo.v:32$705_ADDR' using process `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:31$711'.
+  created $dff cell `$procdff$822' with positive edge clock.
+Creating register for signal `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$memwr$\mem$rtl/flit_fifo.v:32$705_DATA' using process `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:31$711'.
+  created $dff cell `$procdff$823' with positive edge clock.
+Creating register for signal `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$memwr$\mem$rtl/flit_fifo.v:32$705_EN' using process `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:31$711'.
+  created $dff cell `$procdff$824' with positive edge clock.
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod\rr_arb\N=s32'00000000000000000000000000001010.$proc$rtl/rr_arb.v:19$698'.
+Removing empty process `$paramod\rr_arb\N=s32'00000000000000000000000000001010.$proc$rtl/rr_arb.v:19$698'.
+Found and cleaned up 1 empty switch in `$paramod\rr_arb\N=s32'00000000000000000000000000000101.$proc$rtl/rr_arb.v:19$685'.
+Removing empty process `$paramod\rr_arb\N=s32'00000000000000000000000000000101.$proc$rtl/rr_arb.v:19$685'.
+Found and cleaned up 2 empty switches in `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$676'.
+Removing empty process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$676'.
+Found and cleaned up 2 empty switches in `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$662'.
+Removing empty process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:73$662'.
+Removing empty process `$paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.$proc$rtl/input_port.v:92$646'.
+Removing empty process `noc_router.$proc$rtl/noc_router.v:102$385'.
+Removing empty process `noc_router.$proc$rtl/noc_router.v:102$317'.
+Removing empty process `noc_router.$proc$rtl/noc_router.v:102$249'.
+Removing empty process `noc_router.$proc$rtl/noc_router.v:102$181'.
+Removing empty process `noc_router.$proc$rtl/noc_router.v:102$113'.
+Found and cleaned up 1 empty switch in `$paramod\rr_arb\N=s32'00000000000000000000000000000010.$proc$rtl/rr_arb.v:19$639'.
+Removing empty process `$paramod\rr_arb\N=s32'00000000000000000000000000000010.$proc$rtl/rr_arb.v:19$639'.
+Found and cleaned up 3 empty switches in `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$629'.
+Removing empty process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$629'.
+Found and cleaned up 3 empty switches in `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$624'.
+Removing empty process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:80$624'.
+Found and cleaned up 1 empty switch in `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:103$619'.
+Removing empty process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:103$619'.
+Found and cleaned up 2 empty switches in `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:97$616'.
+Removing empty process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:97$616'.
+Removing empty process `$paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.$proc$rtl/output_port.v:65$594'.
+Found and cleaned up 3 empty switches in `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:34$718'.
+Removing empty process `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:34$718'.
+Found and cleaned up 1 empty switch in `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:31$711'.
+Removing empty process `$paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.$proc$rtl/flit_fifo.v:31$711'.
+Cleaned up 20 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$3723bb01f306ab4036d9b6536ada818696256118\route_compute.
+Optimizing module $paramod\rr_arb\N=s32'00000000000000000000000000001010.
+Optimizing module $paramod\rr_arb\N=s32'00000000000000000000000000000101.
+Optimizing module $paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.
+<suppressed ~3 debug messages>
+Optimizing module noc_router.
+<suppressed ~10 debug messages>
+Optimizing module $paramod\rr_arb\N=s32'00000000000000000000000000000010.
+Optimizing module $paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.
+<suppressed ~9 debug messages>
+Optimizing module $paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.
+<suppressed ~1 debug messages>
+
+8.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$3723bb01f306ab4036d9b6536ada818696256118\route_compute.
+Deleting now unused module $paramod\rr_arb\N=s32'00000000000000000000000000001010.
+Deleting now unused module $paramod\rr_arb\N=s32'00000000000000000000000000000101.
+Deleting now unused module $paramod$11703116a8d815e4a76d3aad75709959babe1241\input_port.
+Deleting now unused module $paramod\rr_arb\N=s32'00000000000000000000000000000010.
+Deleting now unused module $paramod$ac750564b419110870caa24494041c3dfbeeba33\output_port.
+Deleting now unused module $paramod$dee1fcce40dc4bcf02bfdd6598bc562fbb14aea9\flit_fifo.
+<suppressed ~21 debug messages>
+
+8.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+<suppressed ~10 debug messages>
+
+8.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+Removed 80 unused cells and 1015 unused wires.
+<suppressed ~81 debug messages>
+
+8.6. Executing CHECK pass (checking for obvious problems).
+Checking module noc_router...
+Found and reported 0 problems.
+
+8.7. Executing OPT pass (performing simple optimizations).
+
+8.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+
+8.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+<suppressed ~147 debug messages>
+Removed a total of 49 cells.
+
+8.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noc_router..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~185 debug messages>
+
+8.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noc_router.
+    Consolidated identical input bits for $mux cell $flatten\in[0].u_in.\vc[0].u_fifo.$procmux$793:
+      Old ports: A=34'0000000000000000000000000000000000, B=34'1111111111111111111111111111111111, Y=$flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714
+      New ports: A=1'0, B=1'1, Y=$flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0]
+      New connections: $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [33:1] = { $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] }
+    Consolidated identical input bits for $mux cell $flatten\in[0].u_in.\vc[1].u_fifo.$procmux$793:
+      Old ports: A=34'0000000000000000000000000000000000, B=34'1111111111111111111111111111111111, Y=$flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714
+      New ports: A=1'0, B=1'1, Y=$flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0]
+      New connections: $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [33:1] = { $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[0].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] }
+    Consolidated identical input bits for $mux cell $flatten\in[1].u_in.\vc[0].u_fifo.$procmux$793:
+      Old ports: A=34'0000000000000000000000000000000000, B=34'1111111111111111111111111111111111, Y=$flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714
+      New ports: A=1'0, B=1'1, Y=$flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0]
+      New connections: $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [33:1] = { $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] }
+    Consolidated identical input bits for $mux cell $flatten\in[1].u_in.\vc[1].u_fifo.$procmux$793:
+      Old ports: A=34'0000000000000000000000000000000000, B=34'1111111111111111111111111111111111, Y=$flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714
+      New ports: A=1'0, B=1'1, Y=$flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0]
+      New connections: $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [33:1] = { $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[1].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] }
+    Consolidated identical input bits for $mux cell $flatten\in[2].u_in.\vc[0].u_fifo.$procmux$793:
+      Old ports: A=34'0000000000000000000000000000000000, B=34'1111111111111111111111111111111111, Y=$flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714
+      New ports: A=1'0, B=1'1, Y=$flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0]
+      New connections: $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [33:1] = { $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] }
+    Consolidated identical input bits for $mux cell $flatten\in[2].u_in.\vc[1].u_fifo.$procmux$793:
+      Old ports: A=34'0000000000000000000000000000000000, B=34'1111111111111111111111111111111111, Y=$flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714
+      New ports: A=1'0, B=1'1, Y=$flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0]
+      New connections: $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [33:1] = { $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[2].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] }
+    Consolidated identical input bits for $mux cell $flatten\in[3].u_in.\vc[0].u_fifo.$procmux$793:
+      Old ports: A=34'0000000000000000000000000000000000, B=34'1111111111111111111111111111111111, Y=$flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714
+      New ports: A=1'0, B=1'1, Y=$flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0]
+      New connections: $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [33:1] = { $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] }
+    Consolidated identical input bits for $mux cell $flatten\in[3].u_in.\vc[1].u_fifo.$procmux$793:
+      Old ports: A=34'0000000000000000000000000000000000, B=34'1111111111111111111111111111111111, Y=$flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714
+      New ports: A=1'0, B=1'1, Y=$flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0]
+      New connections: $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [33:1] = { $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[3].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] }
+    Consolidated identical input bits for $mux cell $flatten\in[4].u_in.\vc[0].u_fifo.$procmux$793:
+      Old ports: A=34'0000000000000000000000000000000000, B=34'1111111111111111111111111111111111, Y=$flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714
+      New ports: A=1'0, B=1'1, Y=$flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0]
+      New connections: $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [33:1] = { $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[0].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] }
+    Consolidated identical input bits for $mux cell $flatten\in[4].u_in.\vc[1].u_fifo.$procmux$793:
+      Old ports: A=34'0000000000000000000000000000000000, B=34'1111111111111111111111111111111111, Y=$flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714
+      New ports: A=1'0, B=1'1, Y=$flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0]
+      New connections: $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [33:1] = { $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] $flatten\in[4].u_in.\vc[1].u_fifo.$0$memwr$\mem$rtl/flit_fifo.v:32$705_EN[33:0]$714 [0] }
+  Optimizing cells in module \noc_router.
+Performed a total of 15 changes.
+
+8.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+Removed 10 unused cells and 54 unused wires.
+<suppressed ~16 debug messages>
+
+8.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+
+8.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noc_router..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~180 debug messages>
+
+8.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noc_router.
+Performed a total of 0 changes.
+
+8.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+
+8.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+
+8.7.16. Finished OPT passes. (There is nothing left to do.)
+
+8.8. Executing FSM pass (extract and optimize FSM).
+
+8.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+8.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+8.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+
+8.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+8.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+8.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+8.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+8.9. Executing OPT pass (performing simple optimizations).
+
+8.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+
+8.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noc_router..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~180 debug messages>
+
+8.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noc_router.
+Performed a total of 0 changes.
+
+8.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\out[4].u_out.\u_va.$procdff$801 ($adff) from module noc_router (D = $flatten\out[4].u_out.\u_va.$not$rtl/rr_arb.v:21$704_Y, Q = \out[4].u_out.u_va.mask).
+Adding EN signal on $flatten\out[4].u_out.\u_sa.$procdff$802 ($adff) from module noc_router (D = $flatten\out[4].u_out.\u_sa.$not$rtl/rr_arb.v:21$691_Y, Q = \out[4].u_out.u_sa.mask).
+Adding EN signal on $flatten\out[4].u_out.$procdff$818 ($adff) from module noc_router (D = \out[4].u_out.flit_mux, Q = \out[4].u_out.out_flit).
+Adding EN signal on $flatten\out[4].u_out.$procdff$817 ($adff) from module noc_router (D = \out[4].u_out.send_idx, Q = \out[4].u_out.out_vc).
+Adding EN signal on $flatten\out[4].u_out.$procdff$815 ($adff) from module noc_router (D = $flatten\out[4].u_out.$0\st[0].credit[2:0], Q = \out[4].u_out.st[0].credit).
+Adding EN signal on $flatten\out[4].u_out.$procdff$814 ($adff) from module noc_router (D = $flatten\out[4].u_out.$0\busy[0:0], Q = \out[4].u_out.busy [0]).
+Adding EN signal on $flatten\out[4].u_out.$procdff$813 ($adff) from module noc_router (D = $flatten\out[4].u_out.$0\st[1].credit[2:0], Q = \out[4].u_out.st[1].credit).
+Adding EN signal on $flatten\out[4].u_out.$procdff$812 ($adff) from module noc_router (D = $flatten\out[4].u_out.$0\busy[1:1], Q = \out[4].u_out.busy [1]).
+Adding EN signal on $flatten\out[3].u_out.\u_va.$procdff$801 ($adff) from module noc_router (D = $flatten\out[3].u_out.\u_va.$not$rtl/rr_arb.v:21$704_Y, Q = \out[3].u_out.u_va.mask).
+Adding EN signal on $flatten\out[3].u_out.\u_sa.$procdff$802 ($adff) from module noc_router (D = $flatten\out[3].u_out.\u_sa.$not$rtl/rr_arb.v:21$691_Y, Q = \out[3].u_out.u_sa.mask).
+Adding EN signal on $flatten\out[3].u_out.$procdff$818 ($adff) from module noc_router (D = \out[3].u_out.flit_mux, Q = \out[3].u_out.out_flit).
+Adding EN signal on $flatten\out[3].u_out.$procdff$817 ($adff) from module noc_router (D = \out[3].u_out.send_idx, Q = \out[3].u_out.out_vc).
+Adding EN signal on $flatten\out[3].u_out.$procdff$815 ($adff) from module noc_router (D = $flatten\out[3].u_out.$0\st[0].credit[2:0], Q = \out[3].u_out.st[0].credit).
+Adding EN signal on $flatten\out[3].u_out.$procdff$814 ($adff) from module noc_router (D = $flatten\out[3].u_out.$0\busy[0:0], Q = \out[3].u_out.busy [0]).
+Adding EN signal on $flatten\out[3].u_out.$procdff$813 ($adff) from module noc_router (D = $flatten\out[3].u_out.$0\st[1].credit[2:0], Q = \out[3].u_out.st[1].credit).
+Adding EN signal on $flatten\out[3].u_out.$procdff$812 ($adff) from module noc_router (D = $flatten\out[3].u_out.$0\busy[1:1], Q = \out[3].u_out.busy [1]).
+Adding EN signal on $flatten\out[2].u_out.\u_va.$procdff$801 ($adff) from module noc_router (D = $flatten\out[2].u_out.\u_va.$not$rtl/rr_arb.v:21$704_Y, Q = \out[2].u_out.u_va.mask).
+Adding EN signal on $flatten\out[2].u_out.\u_sa.$procdff$802 ($adff) from module noc_router (D = $flatten\out[2].u_out.\u_sa.$not$rtl/rr_arb.v:21$691_Y, Q = \out[2].u_out.u_sa.mask).
+Adding EN signal on $flatten\out[2].u_out.$procdff$818 ($adff) from module noc_router (D = \out[2].u_out.flit_mux, Q = \out[2].u_out.out_flit).
+Adding EN signal on $flatten\out[2].u_out.$procdff$817 ($adff) from module noc_router (D = \out[2].u_out.send_idx, Q = \out[2].u_out.out_vc).
+Adding EN signal on $flatten\out[2].u_out.$procdff$815 ($adff) from module noc_router (D = $flatten\out[2].u_out.$0\st[0].credit[2:0], Q = \out[2].u_out.st[0].credit).
+Adding EN signal on $flatten\out[2].u_out.$procdff$814 ($adff) from module noc_router (D = $flatten\out[2].u_out.$0\busy[0:0], Q = \out[2].u_out.busy [0]).
+Adding EN signal on $flatten\out[2].u_out.$procdff$813 ($adff) from module noc_router (D = $flatten\out[2].u_out.$0\st[1].credit[2:0], Q = \out[2].u_out.st[1].credit).
+Adding EN signal on $flatten\out[2].u_out.$procdff$812 ($adff) from module noc_router (D = $flatten\out[2].u_out.$0\busy[1:1], Q = \out[2].u_out.busy [1]).
+Adding EN signal on $flatten\out[1].u_out.\u_va.$procdff$801 ($adff) from module noc_router (D = $flatten\out[1].u_out.\u_va.$not$rtl/rr_arb.v:21$704_Y, Q = \out[1].u_out.u_va.mask).
+Adding EN signal on $flatten\out[1].u_out.\u_sa.$procdff$802 ($adff) from module noc_router (D = $flatten\out[1].u_out.\u_sa.$not$rtl/rr_arb.v:21$691_Y, Q = \out[1].u_out.u_sa.mask).
+Adding EN signal on $flatten\out[1].u_out.$procdff$818 ($adff) from module noc_router (D = \out[1].u_out.flit_mux, Q = \out[1].u_out.out_flit).
+Adding EN signal on $flatten\out[1].u_out.$procdff$817 ($adff) from module noc_router (D = \out[1].u_out.send_idx, Q = \out[1].u_out.out_vc).
+Adding EN signal on $flatten\out[1].u_out.$procdff$815 ($adff) from module noc_router (D = $flatten\out[1].u_out.$0\st[0].credit[2:0], Q = \out[1].u_out.st[0].credit).
+Adding EN signal on $flatten\out[1].u_out.$procdff$814 ($adff) from module noc_router (D = $flatten\out[1].u_out.$0\busy[0:0], Q = \out[1].u_out.busy [0]).
+Adding EN signal on $flatten\out[1].u_out.$procdff$813 ($adff) from module noc_router (D = $flatten\out[1].u_out.$0\st[1].credit[2:0], Q = \out[1].u_out.st[1].credit).
+Adding EN signal on $flatten\out[1].u_out.$procdff$812 ($adff) from module noc_router (D = $flatten\out[1].u_out.$0\busy[1:1], Q = \out[1].u_out.busy [1]).
+Adding EN signal on $flatten\out[0].u_out.\u_va.$procdff$801 ($adff) from module noc_router (D = $flatten\out[0].u_out.\u_va.$not$rtl/rr_arb.v:21$704_Y, Q = \out[0].u_out.u_va.mask).
+Adding EN signal on $flatten\out[0].u_out.\u_sa.$procdff$802 ($adff) from module noc_router (D = $flatten\out[0].u_out.\u_sa.$not$rtl/rr_arb.v:21$691_Y, Q = \out[0].u_out.u_sa.mask).
+Adding EN signal on $flatten\out[0].u_out.$procdff$818 ($adff) from module noc_router (D = \out[0].u_out.flit_mux, Q = \out[0].u_out.out_flit).
+Adding EN signal on $flatten\out[0].u_out.$procdff$817 ($adff) from module noc_router (D = \out[0].u_out.send_idx, Q = \out[0].u_out.out_vc).
+Adding EN signal on $flatten\out[0].u_out.$procdff$815 ($adff) from module noc_router (D = $flatten\out[0].u_out.$0\st[0].credit[2:0], Q = \out[0].u_out.st[0].credit).
+Adding EN signal on $flatten\out[0].u_out.$procdff$814 ($adff) from module noc_router (D = $flatten\out[0].u_out.$0\busy[0:0], Q = \out[0].u_out.busy [0]).
+Adding EN signal on $flatten\out[0].u_out.$procdff$813 ($adff) from module noc_router (D = $flatten\out[0].u_out.$0\st[1].credit[2:0], Q = \out[0].u_out.st[1].credit).
+Adding EN signal on $flatten\out[0].u_out.$procdff$812 ($adff) from module noc_router (D = $flatten\out[0].u_out.$0\busy[1:1], Q = \out[0].u_out.busy [1]).
+Adding EN signal on $flatten\in[4].u_sa1.$procdff$811 ($adff) from module noc_router (D = $flatten\in[4].u_sa1.$not$rtl/rr_arb.v:21$645_Y, Q = \in[4].u_sa1.mask).
+Adding EN signal on $flatten\in[4].u_in.\vc[1].u_fifo.$procdff$821 ($adff) from module noc_router (D = $flatten\in[4].u_in.\vc[1].u_fifo.$0\cnt[2:0], Q = \in[4].u_in.vc[1].u_fifo.cnt).
+Adding EN signal on $flatten\in[4].u_in.\vc[1].u_fifo.$procdff$820 ($adff) from module noc_router (D = $flatten\in[4].u_in.\vc[1].u_fifo.$ternary$rtl/flit_fifo.v:40$725_Y, Q = \in[4].u_in.vc[1].u_fifo.rp).
+Adding EN signal on $flatten\in[4].u_in.\vc[1].u_fifo.$procdff$819 ($adff) from module noc_router (D = $flatten\in[4].u_in.\vc[1].u_fifo.$ternary$rtl/flit_fifo.v:39$722_Y, Q = \in[4].u_in.vc[1].u_fifo.wp).
+Adding EN signal on $flatten\in[4].u_in.\vc[0].u_fifo.$procdff$821 ($adff) from module noc_router (D = $flatten\in[4].u_in.\vc[0].u_fifo.$0\cnt[2:0], Q = \in[4].u_in.vc[0].u_fifo.cnt).
+Adding EN signal on $flatten\in[4].u_in.\vc[0].u_fifo.$procdff$820 ($adff) from module noc_router (D = $flatten\in[4].u_in.\vc[0].u_fifo.$ternary$rtl/flit_fifo.v:40$725_Y, Q = \in[4].u_in.vc[0].u_fifo.rp).
+Adding EN signal on $flatten\in[4].u_in.\vc[0].u_fifo.$procdff$819 ($adff) from module noc_router (D = $flatten\in[4].u_in.\vc[0].u_fifo.$ternary$rtl/flit_fifo.v:39$722_Y, Q = \in[4].u_in.vc[0].u_fifo.wp).
+Adding EN signal on $flatten\in[4].u_in.$procdff$810 ($adff) from module noc_router (D = \in[4].u_in.va_out_vc [1:0], Q = \in[4].u_in.vc[0].ovc_q).
+Adding EN signal on $flatten\in[4].u_in.$procdff$809 ($adff) from module noc_router (D = \in[4].u_in.va_port [4:0], Q = \in[4].u_in.vc[0].port_q).
+Adding EN signal on $flatten\in[4].u_in.$procdff$808 ($adff) from module noc_router (D = $flatten\in[4].u_in.$0\vc[0].active[0:0], Q = \in[4].u_in.vc[0].active).
+Adding EN signal on $flatten\in[4].u_in.$procdff$806 ($adff) from module noc_router (D = \in[4].u_in.va_out_vc [3:2], Q = \in[4].u_in.vc[1].ovc_q).
+Adding EN signal on $flatten\in[4].u_in.$procdff$805 ($adff) from module noc_router (D = \in[4].u_in.va_port [9:5], Q = \in[4].u_in.vc[1].port_q).
+Adding EN signal on $flatten\in[4].u_in.$procdff$804 ($adff) from module noc_router (D = $flatten\in[4].u_in.$0\vc[1].active[0:0], Q = \in[4].u_in.vc[1].active).
+Adding EN signal on $flatten\in[3].u_sa1.$procdff$811 ($adff) from module noc_router (D = $flatten\in[3].u_sa1.$not$rtl/rr_arb.v:21$645_Y, Q = \in[3].u_sa1.mask).
+Adding EN signal on $flatten\in[3].u_in.\vc[1].u_fifo.$procdff$821 ($adff) from module noc_router (D = $flatten\in[3].u_in.\vc[1].u_fifo.$0\cnt[2:0], Q = \in[3].u_in.vc[1].u_fifo.cnt).
+Adding EN signal on $flatten\in[3].u_in.\vc[1].u_fifo.$procdff$820 ($adff) from module noc_router (D = $flatten\in[3].u_in.\vc[1].u_fifo.$ternary$rtl/flit_fifo.v:40$725_Y, Q = \in[3].u_in.vc[1].u_fifo.rp).
+Adding EN signal on $flatten\in[3].u_in.\vc[1].u_fifo.$procdff$819 ($adff) from module noc_router (D = $flatten\in[3].u_in.\vc[1].u_fifo.$ternary$rtl/flit_fifo.v:39$722_Y, Q = \in[3].u_in.vc[1].u_fifo.wp).
+Adding EN signal on $flatten\in[3].u_in.\vc[0].u_fifo.$procdff$821 ($adff) from module noc_router (D = $flatten\in[3].u_in.\vc[0].u_fifo.$0\cnt[2:0], Q = \in[3].u_in.vc[0].u_fifo.cnt).
+Adding EN signal on $flatten\in[3].u_in.\vc[0].u_fifo.$procdff$820 ($adff) from module noc_router (D = $flatten\in[3].u_in.\vc[0].u_fifo.$ternary$rtl/flit_fifo.v:40$725_Y, Q = \in[3].u_in.vc[0].u_fifo.rp).
+Adding EN signal on $flatten\in[3].u_in.\vc[0].u_fifo.$procdff$819 ($adff) from module noc_router (D = $flatten\in[3].u_in.\vc[0].u_fifo.$ternary$rtl/flit_fifo.v:39$722_Y, Q = \in[3].u_in.vc[0].u_fifo.wp).
+Adding EN signal on $flatten\in[3].u_in.$procdff$810 ($adff) from module noc_router (D = \in[3].u_in.va_out_vc [1:0], Q = \in[3].u_in.vc[0].ovc_q).
+Adding EN signal on $flatten\in[3].u_in.$procdff$809 ($adff) from module noc_router (D = \in[3].u_in.va_port [4:0], Q = \in[3].u_in.vc[0].port_q).
+Adding EN signal on $flatten\in[3].u_in.$procdff$808 ($adff) from module noc_router (D = $flatten\in[3].u_in.$0\vc[0].active[0:0], Q = \in[3].u_in.vc[0].active).
+Adding EN signal on $flatten\in[3].u_in.$procdff$806 ($adff) from module noc_router (D = \in[3].u_in.va_out_vc [3:2], Q = \in[3].u_in.vc[1].ovc_q).
+Adding EN signal on $flatten\in[3].u_in.$procdff$805 ($adff) from module noc_router (D = \in[3].u_in.va_port [9:5], Q = \in[3].u_in.vc[1].port_q).
+Adding EN signal on $flatten\in[3].u_in.$procdff$804 ($adff) from module noc_router (D = $flatten\in[3].u_in.$0\vc[1].active[0:0], Q = \in[3].u_in.vc[1].active).
+Adding EN signal on $flatten\in[2].u_sa1.$procdff$811 ($adff) from module noc_router (D = $flatten\in[2].u_sa1.$not$rtl/rr_arb.v:21$645_Y, Q = \in[2].u_sa1.mask).
+Adding EN signal on $flatten\in[2].u_in.\vc[1].u_fifo.$procdff$821 ($adff) from module noc_router (D = $flatten\in[2].u_in.\vc[1].u_fifo.$0\cnt[2:0], Q = \in[2].u_in.vc[1].u_fifo.cnt).
+Adding EN signal on $flatten\in[2].u_in.\vc[1].u_fifo.$procdff$820 ($adff) from module noc_router (D = $flatten\in[2].u_in.\vc[1].u_fifo.$ternary$rtl/flit_fifo.v:40$725_Y, Q = \in[2].u_in.vc[1].u_fifo.rp).
+Adding EN signal on $flatten\in[2].u_in.\vc[1].u_fifo.$procdff$819 ($adff) from module noc_router (D = $flatten\in[2].u_in.\vc[1].u_fifo.$ternary$rtl/flit_fifo.v:39$722_Y, Q = \in[2].u_in.vc[1].u_fifo.wp).
+Adding EN signal on $flatten\in[2].u_in.\vc[0].u_fifo.$procdff$821 ($adff) from module noc_router (D = $flatten\in[2].u_in.\vc[0].u_fifo.$0\cnt[2:0], Q = \in[2].u_in.vc[0].u_fifo.cnt).
+Adding EN signal on $flatten\in[2].u_in.\vc[0].u_fifo.$procdff$820 ($adff) from module noc_router (D = $flatten\in[2].u_in.\vc[0].u_fifo.$ternary$rtl/flit_fifo.v:40$725_Y, Q = \in[2].u_in.vc[0].u_fifo.rp).
+Adding EN signal on $flatten\in[2].u_in.\vc[0].u_fifo.$procdff$819 ($adff) from module noc_router (D = $flatten\in[2].u_in.\vc[0].u_fifo.$ternary$rtl/flit_fifo.v:39$722_Y, Q = \in[2].u_in.vc[0].u_fifo.wp).
+Adding EN signal on $flatten\in[2].u_in.$procdff$810 ($adff) from module noc_router (D = \in[2].u_in.va_out_vc [1:0], Q = \in[2].u_in.vc[0].ovc_q).
+Adding EN signal on $flatten\in[2].u_in.$procdff$809 ($adff) from module noc_router (D = \in[2].u_in.va_port [4:0], Q = \in[2].u_in.vc[0].port_q).
+Adding EN signal on $flatten\in[2].u_in.$procdff$808 ($adff) from module noc_router (D = $flatten\in[2].u_in.$0\vc[0].active[0:0], Q = \in[2].u_in.vc[0].active).
+Adding EN signal on $flatten\in[2].u_in.$procdff$806 ($adff) from module noc_router (D = \in[2].u_in.va_out_vc [3:2], Q = \in[2].u_in.vc[1].ovc_q).
+Adding EN signal on $flatten\in[2].u_in.$procdff$805 ($adff) from module noc_router (D = \in[2].u_in.va_port [9:5], Q = \in[2].u_in.vc[1].port_q).
+Adding EN signal on $flatten\in[2].u_in.$procdff$804 ($adff) from module noc_router (D = $flatten\in[2].u_in.$0\vc[1].active[0:0], Q = \in[2].u_in.vc[1].active).
+Adding EN signal on $flatten\in[1].u_sa1.$procdff$811 ($adff) from module noc_router (D = $flatten\in[1].u_sa1.$not$rtl/rr_arb.v:21$645_Y, Q = \in[1].u_sa1.mask).
+Adding EN signal on $flatten\in[1].u_in.\vc[1].u_fifo.$procdff$821 ($adff) from module noc_router (D = $flatten\in[1].u_in.\vc[1].u_fifo.$0\cnt[2:0], Q = \in[1].u_in.vc[1].u_fifo.cnt).
+Adding EN signal on $flatten\in[1].u_in.\vc[1].u_fifo.$procdff$820 ($adff) from module noc_router (D = $flatten\in[1].u_in.\vc[1].u_fifo.$ternary$rtl/flit_fifo.v:40$725_Y, Q = \in[1].u_in.vc[1].u_fifo.rp).
+Adding EN signal on $flatten\in[1].u_in.\vc[1].u_fifo.$procdff$819 ($adff) from module noc_router (D = $flatten\in[1].u_in.\vc[1].u_fifo.$ternary$rtl/flit_fifo.v:39$722_Y, Q = \in[1].u_in.vc[1].u_fifo.wp).
+Adding EN signal on $flatten\in[1].u_in.\vc[0].u_fifo.$procdff$821 ($adff) from module noc_router (D = $flatten\in[1].u_in.\vc[0].u_fifo.$0\cnt[2:0], Q = \in[1].u_in.vc[0].u_fifo.cnt).
+Adding EN signal on $flatten\in[1].u_in.\vc[0].u_fifo.$procdff$820 ($adff) from module noc_router (D = $flatten\in[1].u_in.\vc[0].u_fifo.$ternary$rtl/flit_fifo.v:40$725_Y, Q = \in[1].u_in.vc[0].u_fifo.rp).
+Adding EN signal on $flatten\in[1].u_in.\vc[0].u_fifo.$procdff$819 ($adff) from module noc_router (D = $flatten\in[1].u_in.\vc[0].u_fifo.$ternary$rtl/flit_fifo.v:39$722_Y, Q = \in[1].u_in.vc[0].u_fifo.wp).
+Adding EN signal on $flatten\in[1].u_in.$procdff$810 ($adff) from module noc_router (D = \in[1].u_in.va_out_vc [1:0], Q = \in[1].u_in.vc[0].ovc_q).
+Adding EN signal on $flatten\in[1].u_in.$procdff$809 ($adff) from module noc_router (D = \in[1].u_in.va_port [4:0], Q = \in[1].u_in.vc[0].port_q).
+Adding EN signal on $flatten\in[1].u_in.$procdff$808 ($adff) from module noc_router (D = $flatten\in[1].u_in.$0\vc[0].active[0:0], Q = \in[1].u_in.vc[0].active).
+Adding EN signal on $flatten\in[1].u_in.$procdff$806 ($adff) from module noc_router (D = \in[1].u_in.va_out_vc [3:2], Q = \in[1].u_in.vc[1].ovc_q).
+Adding EN signal on $flatten\in[1].u_in.$procdff$805 ($adff) from module noc_router (D = \in[1].u_in.va_port [9:5], Q = \in[1].u_in.vc[1].port_q).
+Adding EN signal on $flatten\in[1].u_in.$procdff$804 ($adff) from module noc_router (D = $flatten\in[1].u_in.$0\vc[1].active[0:0], Q = \in[1].u_in.vc[1].active).
+Adding EN signal on $flatten\in[0].u_sa1.$procdff$811 ($adff) from module noc_router (D = $flatten\in[0].u_sa1.$not$rtl/rr_arb.v:21$645_Y, Q = \in[0].u_sa1.mask).
+Adding EN signal on $flatten\in[0].u_in.\vc[1].u_fifo.$procdff$821 ($adff) from module noc_router (D = $flatten\in[0].u_in.\vc[1].u_fifo.$0\cnt[2:0], Q = \in[0].u_in.vc[1].u_fifo.cnt).
+Adding EN signal on $flatten\in[0].u_in.\vc[1].u_fifo.$procdff$820 ($adff) from module noc_router (D = $flatten\in[0].u_in.\vc[1].u_fifo.$ternary$rtl/flit_fifo.v:40$725_Y, Q = \in[0].u_in.vc[1].u_fifo.rp).
+Adding EN signal on $flatten\in[0].u_in.\vc[1].u_fifo.$procdff$819 ($adff) from module noc_router (D = $flatten\in[0].u_in.\vc[1].u_fifo.$ternary$rtl/flit_fifo.v:39$722_Y, Q = \in[0].u_in.vc[1].u_fifo.wp).
+Adding EN signal on $flatten\in[0].u_in.\vc[0].u_fifo.$procdff$821 ($adff) from module noc_router (D = $flatten\in[0].u_in.\vc[0].u_fifo.$0\cnt[2:0], Q = \in[0].u_in.vc[0].u_fifo.cnt).
+Adding EN signal on $flatten\in[0].u_in.\vc[0].u_fifo.$procdff$820 ($adff) from module noc_router (D = $flatten\in[0].u_in.\vc[0].u_fifo.$ternary$rtl/flit_fifo.v:40$725_Y, Q = \in[0].u_in.vc[0].u_fifo.rp).
+Adding EN signal on $flatten\in[0].u_in.\vc[0].u_fifo.$procdff$819 ($adff) from module noc_router (D = $flatten\in[0].u_in.\vc[0].u_fifo.$ternary$rtl/flit_fifo.v:39$722_Y, Q = \in[0].u_in.vc[0].u_fifo.wp).
+Adding EN signal on $flatten\in[0].u_in.$procdff$810 ($adff) from module noc_router (D = \in[0].u_in.va_out_vc [1:0], Q = \in[0].u_in.vc[0].ovc_q).
+Adding EN signal on $flatten\in[0].u_in.$procdff$809 ($adff) from module noc_router (D = \in[0].u_in.va_port [4:0], Q = \in[0].u_in.vc[0].port_q).
+Adding EN signal on $flatten\in[0].u_in.$procdff$808 ($adff) from module noc_router (D = $flatten\in[0].u_in.$0\vc[0].active[0:0], Q = \in[0].u_in.vc[0].active).
+Adding EN signal on $flatten\in[0].u_in.$procdff$806 ($adff) from module noc_router (D = \in[0].u_in.va_out_vc [3:2], Q = \in[0].u_in.vc[1].ovc_q).
+Adding EN signal on $flatten\in[0].u_in.$procdff$805 ($adff) from module noc_router (D = \in[0].u_in.va_port [9:5], Q = \in[0].u_in.vc[1].port_q).
+Adding EN signal on $flatten\in[0].u_in.$procdff$804 ($adff) from module noc_router (D = $flatten\in[0].u_in.$0\vc[1].active[0:0], Q = \in[0].u_in.vc[1].active).
+
+8.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+Removed 65 unused cells and 65 unused wires.
+<suppressed ~66 debug messages>
+
+8.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+<suppressed ~40 debug messages>
+
+8.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noc_router..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~140 debug messages>
+
+8.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noc_router.
+Performed a total of 0 changes.
+
+8.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+
+8.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+
+8.9.16. Finished OPT passes. (There is nothing left to do.)
+
+8.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[0].u_in.\vc[1].u_fifo.$procmux$786_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[0].u_in.\vc[0].u_fifo.$procmux$786_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[0].u_sa1.$sub$rtl/rr_arb.v:21$643 ($sub).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[0].u_sa1.$add$rtl/rr_arb.v:17$637 ($add).
+Removed top 4 bits (of 5) from port B of cell noc_router.$flatten\out[4].u_out.\u_sa.$add$rtl/rr_arb.v:17$683 ($add).
+Removed top 4 bits (of 5) from port B of cell noc_router.$flatten\out[4].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689 ($sub).
+Removed top 9 bits (of 10) from port B of cell noc_router.$flatten\out[4].u_out.\u_va.$add$rtl/rr_arb.v:17$696 ($add).
+Removed top 9 bits (of 10) from port B of cell noc_router.$flatten\out[4].u_out.\u_va.$sub$rtl/rr_arb.v:21$702 ($sub).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[4].u_out.$procmux$767_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[4].u_out.$procmux$758_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[4].u_out.$add$rtl/output_port.v:56$590 ($add).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[1].u_in.\vc[1].u_fifo.$procmux$786_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[1].u_in.\vc[0].u_fifo.$procmux$786_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[1].u_sa1.$sub$rtl/rr_arb.v:21$643 ($sub).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[1].u_sa1.$add$rtl/rr_arb.v:17$637 ($add).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[2].u_in.\vc[1].u_fifo.$procmux$786_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[2].u_in.\vc[0].u_fifo.$procmux$786_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[2].u_sa1.$sub$rtl/rr_arb.v:21$643 ($sub).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[2].u_sa1.$add$rtl/rr_arb.v:17$637 ($add).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[3].u_in.\vc[1].u_fifo.$procmux$786_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[3].u_in.\vc[0].u_fifo.$procmux$786_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[3].u_sa1.$sub$rtl/rr_arb.v:21$643 ($sub).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[3].u_sa1.$add$rtl/rr_arb.v:17$637 ($add).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[4].u_in.\vc[1].u_fifo.$procmux$786_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[4].u_in.\vc[0].u_fifo.$procmux$786_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[4].u_sa1.$sub$rtl/rr_arb.v:21$643 ($sub).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\in[4].u_sa1.$add$rtl/rr_arb.v:17$637 ($add).
+Removed top 4 bits (of 5) from port B of cell noc_router.$flatten\out[0].u_out.\u_sa.$add$rtl/rr_arb.v:17$683 ($add).
+Removed top 4 bits (of 5) from port B of cell noc_router.$flatten\out[0].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689 ($sub).
+Removed top 9 bits (of 10) from port B of cell noc_router.$flatten\out[0].u_out.\u_va.$add$rtl/rr_arb.v:17$696 ($add).
+Removed top 9 bits (of 10) from port B of cell noc_router.$flatten\out[0].u_out.\u_va.$sub$rtl/rr_arb.v:21$702 ($sub).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[0].u_out.$procmux$767_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[0].u_out.$procmux$758_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[0].u_out.$add$rtl/output_port.v:56$590 ($add).
+Removed top 4 bits (of 5) from port B of cell noc_router.$flatten\out[1].u_out.\u_sa.$add$rtl/rr_arb.v:17$683 ($add).
+Removed top 4 bits (of 5) from port B of cell noc_router.$flatten\out[1].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689 ($sub).
+Removed top 9 bits (of 10) from port B of cell noc_router.$flatten\out[1].u_out.\u_va.$add$rtl/rr_arb.v:17$696 ($add).
+Removed top 9 bits (of 10) from port B of cell noc_router.$flatten\out[1].u_out.\u_va.$sub$rtl/rr_arb.v:21$702 ($sub).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[1].u_out.$procmux$767_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[1].u_out.$procmux$758_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[1].u_out.$add$rtl/output_port.v:56$590 ($add).
+Removed top 4 bits (of 5) from port B of cell noc_router.$flatten\out[2].u_out.\u_sa.$add$rtl/rr_arb.v:17$683 ($add).
+Removed top 4 bits (of 5) from port B of cell noc_router.$flatten\out[2].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689 ($sub).
+Removed top 9 bits (of 10) from port B of cell noc_router.$flatten\out[2].u_out.\u_va.$add$rtl/rr_arb.v:17$696 ($add).
+Removed top 9 bits (of 10) from port B of cell noc_router.$flatten\out[2].u_out.\u_va.$sub$rtl/rr_arb.v:21$702 ($sub).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[2].u_out.$procmux$767_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[2].u_out.$procmux$758_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[2].u_out.$add$rtl/output_port.v:56$590 ($add).
+Removed top 4 bits (of 5) from port B of cell noc_router.$flatten\out[3].u_out.\u_sa.$add$rtl/rr_arb.v:17$683 ($add).
+Removed top 4 bits (of 5) from port B of cell noc_router.$flatten\out[3].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689 ($sub).
+Removed top 9 bits (of 10) from port B of cell noc_router.$flatten\out[3].u_out.\u_va.$add$rtl/rr_arb.v:17$696 ($add).
+Removed top 9 bits (of 10) from port B of cell noc_router.$flatten\out[3].u_out.\u_va.$sub$rtl/rr_arb.v:21$702 ($sub).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[3].u_out.$procmux$767_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[3].u_out.$procmux$758_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell noc_router.$flatten\out[3].u_out.$add$rtl/output_port.v:56$590 ($add).
+
+8.11. Executing PEEPOPT pass (run peephole optimizers).
+
+8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+
+8.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module noc_router:
+  creating $macc model for $flatten\in[0].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721 ($add).
+  creating $macc model for $flatten\in[0].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724 ($add).
+  creating $macc model for $flatten\in[0].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726 ($add).
+  creating $macc model for $flatten\in[0].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727 ($sub).
+  creating $macc model for $flatten\in[0].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721 ($add).
+  creating $macc model for $flatten\in[0].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724 ($add).
+  creating $macc model for $flatten\in[0].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726 ($add).
+  creating $macc model for $flatten\in[0].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727 ($sub).
+  creating $macc model for $flatten\in[0].u_sa1.$add$rtl/rr_arb.v:17$637 ($add).
+  creating $macc model for $flatten\in[0].u_sa1.$sub$rtl/rr_arb.v:21$643 ($sub).
+  creating $macc model for $flatten\in[1].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721 ($add).
+  creating $macc model for $flatten\in[1].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724 ($add).
+  creating $macc model for $flatten\in[1].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726 ($add).
+  creating $macc model for $flatten\in[1].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727 ($sub).
+  creating $macc model for $flatten\in[1].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721 ($add).
+  creating $macc model for $flatten\in[1].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724 ($add).
+  creating $macc model for $flatten\in[1].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726 ($add).
+  creating $macc model for $flatten\in[1].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727 ($sub).
+  creating $macc model for $flatten\in[1].u_sa1.$add$rtl/rr_arb.v:17$637 ($add).
+  creating $macc model for $flatten\in[1].u_sa1.$sub$rtl/rr_arb.v:21$643 ($sub).
+  creating $macc model for $flatten\in[2].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721 ($add).
+  creating $macc model for $flatten\in[2].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724 ($add).
+  creating $macc model for $flatten\in[2].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726 ($add).
+  creating $macc model for $flatten\in[2].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727 ($sub).
+  creating $macc model for $flatten\in[2].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721 ($add).
+  creating $macc model for $flatten\in[2].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724 ($add).
+  creating $macc model for $flatten\in[2].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726 ($add).
+  creating $macc model for $flatten\in[2].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727 ($sub).
+  creating $macc model for $flatten\in[2].u_sa1.$add$rtl/rr_arb.v:17$637 ($add).
+  creating $macc model for $flatten\in[2].u_sa1.$sub$rtl/rr_arb.v:21$643 ($sub).
+  creating $macc model for $flatten\in[3].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721 ($add).
+  creating $macc model for $flatten\in[3].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724 ($add).
+  creating $macc model for $flatten\in[3].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726 ($add).
+  creating $macc model for $flatten\in[3].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727 ($sub).
+  creating $macc model for $flatten\in[3].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721 ($add).
+  creating $macc model for $flatten\in[3].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724 ($add).
+  creating $macc model for $flatten\in[3].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726 ($add).
+  creating $macc model for $flatten\in[3].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727 ($sub).
+  creating $macc model for $flatten\in[3].u_sa1.$add$rtl/rr_arb.v:17$637 ($add).
+  creating $macc model for $flatten\in[3].u_sa1.$sub$rtl/rr_arb.v:21$643 ($sub).
+  creating $macc model for $flatten\in[4].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721 ($add).
+  creating $macc model for $flatten\in[4].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724 ($add).
+  creating $macc model for $flatten\in[4].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726 ($add).
+  creating $macc model for $flatten\in[4].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727 ($sub).
+  creating $macc model for $flatten\in[4].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721 ($add).
+  creating $macc model for $flatten\in[4].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724 ($add).
+  creating $macc model for $flatten\in[4].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726 ($add).
+  creating $macc model for $flatten\in[4].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727 ($sub).
+  creating $macc model for $flatten\in[4].u_sa1.$add$rtl/rr_arb.v:17$637 ($add).
+  creating $macc model for $flatten\in[4].u_sa1.$sub$rtl/rr_arb.v:21$643 ($sub).
+  creating $macc model for $flatten\out[0].u_out.$add$rtl/output_port.v:56$590 ($add).
+  creating $macc model for $flatten\out[0].u_out.$add$rtl/output_port.v:86$626 ($add).
+  creating $macc model for $flatten\out[0].u_out.$add$rtl/output_port.v:86$631 ($add).
+  creating $macc model for $flatten\out[0].u_out.$sub$rtl/output_port.v:87$627 ($sub).
+  creating $macc model for $flatten\out[0].u_out.$sub$rtl/output_port.v:87$632 ($sub).
+  creating $macc model for $flatten\out[0].u_out.\u_sa.$add$rtl/rr_arb.v:17$683 ($add).
+  creating $macc model for $flatten\out[0].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689 ($sub).
+  creating $macc model for $flatten\out[0].u_out.\u_va.$add$rtl/rr_arb.v:17$696 ($add).
+  creating $macc model for $flatten\out[0].u_out.\u_va.$sub$rtl/rr_arb.v:21$702 ($sub).
+  creating $macc model for $flatten\out[1].u_out.$add$rtl/output_port.v:56$590 ($add).
+  creating $macc model for $flatten\out[1].u_out.$add$rtl/output_port.v:86$626 ($add).
+  creating $macc model for $flatten\out[1].u_out.$add$rtl/output_port.v:86$631 ($add).
+  creating $macc model for $flatten\out[1].u_out.$sub$rtl/output_port.v:87$627 ($sub).
+  creating $macc model for $flatten\out[1].u_out.$sub$rtl/output_port.v:87$632 ($sub).
+  creating $macc model for $flatten\out[1].u_out.\u_sa.$add$rtl/rr_arb.v:17$683 ($add).
+  creating $macc model for $flatten\out[1].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689 ($sub).
+  creating $macc model for $flatten\out[1].u_out.\u_va.$add$rtl/rr_arb.v:17$696 ($add).
+  creating $macc model for $flatten\out[1].u_out.\u_va.$sub$rtl/rr_arb.v:21$702 ($sub).
+  creating $macc model for $flatten\out[2].u_out.$add$rtl/output_port.v:56$590 ($add).
+  creating $macc model for $flatten\out[2].u_out.$add$rtl/output_port.v:86$626 ($add).
+  creating $macc model for $flatten\out[2].u_out.$add$rtl/output_port.v:86$631 ($add).
+  creating $macc model for $flatten\out[2].u_out.$sub$rtl/output_port.v:87$627 ($sub).
+  creating $macc model for $flatten\out[2].u_out.$sub$rtl/output_port.v:87$632 ($sub).
+  creating $macc model for $flatten\out[2].u_out.\u_sa.$add$rtl/rr_arb.v:17$683 ($add).
+  creating $macc model for $flatten\out[2].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689 ($sub).
+  creating $macc model for $flatten\out[2].u_out.\u_va.$add$rtl/rr_arb.v:17$696 ($add).
+  creating $macc model for $flatten\out[2].u_out.\u_va.$sub$rtl/rr_arb.v:21$702 ($sub).
+  creating $macc model for $flatten\out[3].u_out.$add$rtl/output_port.v:56$590 ($add).
+  creating $macc model for $flatten\out[3].u_out.$add$rtl/output_port.v:86$626 ($add).
+  creating $macc model for $flatten\out[3].u_out.$add$rtl/output_port.v:86$631 ($add).
+  creating $macc model for $flatten\out[3].u_out.$sub$rtl/output_port.v:87$627 ($sub).
+  creating $macc model for $flatten\out[3].u_out.$sub$rtl/output_port.v:87$632 ($sub).
+  creating $macc model for $flatten\out[3].u_out.\u_sa.$add$rtl/rr_arb.v:17$683 ($add).
+  creating $macc model for $flatten\out[3].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689 ($sub).
+  creating $macc model for $flatten\out[3].u_out.\u_va.$add$rtl/rr_arb.v:17$696 ($add).
+  creating $macc model for $flatten\out[3].u_out.\u_va.$sub$rtl/rr_arb.v:21$702 ($sub).
+  creating $macc model for $flatten\out[4].u_out.$add$rtl/output_port.v:56$590 ($add).
+  creating $macc model for $flatten\out[4].u_out.$add$rtl/output_port.v:86$626 ($add).
+  creating $macc model for $flatten\out[4].u_out.$add$rtl/output_port.v:86$631 ($add).
+  creating $macc model for $flatten\out[4].u_out.$sub$rtl/output_port.v:87$627 ($sub).
+  creating $macc model for $flatten\out[4].u_out.$sub$rtl/output_port.v:87$632 ($sub).
+  creating $macc model for $flatten\out[4].u_out.\u_sa.$add$rtl/rr_arb.v:17$683 ($add).
+  creating $macc model for $flatten\out[4].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689 ($sub).
+  creating $macc model for $flatten\out[4].u_out.\u_va.$add$rtl/rr_arb.v:17$696 ($add).
+  creating $macc model for $flatten\out[4].u_out.\u_va.$sub$rtl/rr_arb.v:21$702 ($sub).
+  creating $alu model for $macc $flatten\out[4].u_out.\u_va.$sub$rtl/rr_arb.v:21$702.
+  creating $alu model for $macc $flatten\out[4].u_out.\u_va.$add$rtl/rr_arb.v:17$696.
+  creating $alu model for $macc $flatten\out[4].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689.
+  creating $alu model for $macc $flatten\out[4].u_out.\u_sa.$add$rtl/rr_arb.v:17$683.
+  creating $alu model for $macc $flatten\out[4].u_out.$sub$rtl/output_port.v:87$632.
+  creating $alu model for $macc $flatten\out[4].u_out.$sub$rtl/output_port.v:87$627.
+  creating $alu model for $macc $flatten\out[4].u_out.$add$rtl/output_port.v:86$631.
+  creating $alu model for $macc $flatten\out[4].u_out.$add$rtl/output_port.v:86$626.
+  creating $alu model for $macc $flatten\out[4].u_out.$add$rtl/output_port.v:56$590.
+  creating $alu model for $macc $flatten\out[3].u_out.\u_va.$sub$rtl/rr_arb.v:21$702.
+  creating $alu model for $macc $flatten\out[3].u_out.\u_va.$add$rtl/rr_arb.v:17$696.
+  creating $alu model for $macc $flatten\out[3].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689.
+  creating $alu model for $macc $flatten\out[3].u_out.\u_sa.$add$rtl/rr_arb.v:17$683.
+  creating $alu model for $macc $flatten\out[3].u_out.$sub$rtl/output_port.v:87$632.
+  creating $alu model for $macc $flatten\out[3].u_out.$sub$rtl/output_port.v:87$627.
+  creating $alu model for $macc $flatten\out[3].u_out.$add$rtl/output_port.v:86$631.
+  creating $alu model for $macc $flatten\out[3].u_out.$add$rtl/output_port.v:86$626.
+  creating $alu model for $macc $flatten\out[3].u_out.$add$rtl/output_port.v:56$590.
+  creating $alu model for $macc $flatten\out[2].u_out.\u_va.$sub$rtl/rr_arb.v:21$702.
+  creating $alu model for $macc $flatten\out[2].u_out.\u_va.$add$rtl/rr_arb.v:17$696.
+  creating $alu model for $macc $flatten\out[2].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689.
+  creating $alu model for $macc $flatten\out[2].u_out.\u_sa.$add$rtl/rr_arb.v:17$683.
+  creating $alu model for $macc $flatten\out[2].u_out.$sub$rtl/output_port.v:87$632.
+  creating $alu model for $macc $flatten\out[2].u_out.$sub$rtl/output_port.v:87$627.
+  creating $alu model for $macc $flatten\out[2].u_out.$add$rtl/output_port.v:86$631.
+  creating $alu model for $macc $flatten\out[2].u_out.$add$rtl/output_port.v:86$626.
+  creating $alu model for $macc $flatten\out[2].u_out.$add$rtl/output_port.v:56$590.
+  creating $alu model for $macc $flatten\out[1].u_out.\u_va.$sub$rtl/rr_arb.v:21$702.
+  creating $alu model for $macc $flatten\out[1].u_out.\u_va.$add$rtl/rr_arb.v:17$696.
+  creating $alu model for $macc $flatten\out[1].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689.
+  creating $alu model for $macc $flatten\out[1].u_out.\u_sa.$add$rtl/rr_arb.v:17$683.
+  creating $alu model for $macc $flatten\out[1].u_out.$sub$rtl/output_port.v:87$632.
+  creating $alu model for $macc $flatten\out[1].u_out.$sub$rtl/output_port.v:87$627.
+  creating $alu model for $macc $flatten\out[1].u_out.$add$rtl/output_port.v:86$631.
+  creating $alu model for $macc $flatten\out[1].u_out.$add$rtl/output_port.v:86$626.
+  creating $alu model for $macc $flatten\out[1].u_out.$add$rtl/output_port.v:56$590.
+  creating $alu model for $macc $flatten\out[0].u_out.\u_va.$sub$rtl/rr_arb.v:21$702.
+  creating $alu model for $macc $flatten\out[0].u_out.\u_va.$add$rtl/rr_arb.v:17$696.
+  creating $alu model for $macc $flatten\out[0].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689.
+  creating $alu model for $macc $flatten\out[0].u_out.\u_sa.$add$rtl/rr_arb.v:17$683.
+  creating $alu model for $macc $flatten\out[0].u_out.$sub$rtl/output_port.v:87$632.
+  creating $alu model for $macc $flatten\out[0].u_out.$sub$rtl/output_port.v:87$627.
+  creating $alu model for $macc $flatten\out[0].u_out.$add$rtl/output_port.v:86$631.
+  creating $alu model for $macc $flatten\out[0].u_out.$add$rtl/output_port.v:86$626.
+  creating $alu model for $macc $flatten\out[0].u_out.$add$rtl/output_port.v:56$590.
+  creating $alu model for $macc $flatten\in[4].u_sa1.$sub$rtl/rr_arb.v:21$643.
+  creating $alu model for $macc $flatten\in[4].u_sa1.$add$rtl/rr_arb.v:17$637.
+  creating $alu model for $macc $flatten\in[4].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727.
+  creating $alu model for $macc $flatten\in[4].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726.
+  creating $alu model for $macc $flatten\in[4].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724.
+  creating $alu model for $macc $flatten\in[4].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721.
+  creating $alu model for $macc $flatten\in[4].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727.
+  creating $alu model for $macc $flatten\in[4].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726.
+  creating $alu model for $macc $flatten\in[4].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724.
+  creating $alu model for $macc $flatten\in[4].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721.
+  creating $alu model for $macc $flatten\in[3].u_sa1.$sub$rtl/rr_arb.v:21$643.
+  creating $alu model for $macc $flatten\in[3].u_sa1.$add$rtl/rr_arb.v:17$637.
+  creating $alu model for $macc $flatten\in[3].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727.
+  creating $alu model for $macc $flatten\in[3].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726.
+  creating $alu model for $macc $flatten\in[3].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724.
+  creating $alu model for $macc $flatten\in[3].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721.
+  creating $alu model for $macc $flatten\in[3].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727.
+  creating $alu model for $macc $flatten\in[3].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726.
+  creating $alu model for $macc $flatten\in[3].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724.
+  creating $alu model for $macc $flatten\in[3].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721.
+  creating $alu model for $macc $flatten\in[2].u_sa1.$sub$rtl/rr_arb.v:21$643.
+  creating $alu model for $macc $flatten\in[2].u_sa1.$add$rtl/rr_arb.v:17$637.
+  creating $alu model for $macc $flatten\in[2].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727.
+  creating $alu model for $macc $flatten\in[2].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726.
+  creating $alu model for $macc $flatten\in[2].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724.
+  creating $alu model for $macc $flatten\in[2].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721.
+  creating $alu model for $macc $flatten\in[2].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727.
+  creating $alu model for $macc $flatten\in[2].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726.
+  creating $alu model for $macc $flatten\in[2].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724.
+  creating $alu model for $macc $flatten\in[2].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721.
+  creating $alu model for $macc $flatten\in[1].u_sa1.$sub$rtl/rr_arb.v:21$643.
+  creating $alu model for $macc $flatten\in[1].u_sa1.$add$rtl/rr_arb.v:17$637.
+  creating $alu model for $macc $flatten\in[1].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727.
+  creating $alu model for $macc $flatten\in[1].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726.
+  creating $alu model for $macc $flatten\in[1].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724.
+  creating $alu model for $macc $flatten\in[1].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721.
+  creating $alu model for $macc $flatten\in[1].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727.
+  creating $alu model for $macc $flatten\in[1].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726.
+  creating $alu model for $macc $flatten\in[1].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724.
+  creating $alu model for $macc $flatten\in[1].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721.
+  creating $alu model for $macc $flatten\in[0].u_sa1.$sub$rtl/rr_arb.v:21$643.
+  creating $alu model for $macc $flatten\in[0].u_sa1.$add$rtl/rr_arb.v:17$637.
+  creating $alu model for $macc $flatten\in[0].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727.
+  creating $alu model for $macc $flatten\in[0].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726.
+  creating $alu model for $macc $flatten\in[0].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724.
+  creating $alu model for $macc $flatten\in[0].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721.
+  creating $alu model for $macc $flatten\in[0].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727.
+  creating $alu model for $macc $flatten\in[0].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726.
+  creating $alu model for $macc $flatten\in[0].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724.
+  creating $alu model for $macc $flatten\in[0].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721.
+  creating $alu model for $flatten\in[0].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537 ($gt): new $alu
+  creating $alu model for $flatten\in[0].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539 ($gt): new $alu
+  creating $alu model for $flatten\in[0].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:16$538 ($lt): merged with $flatten\in[0].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537.
+  creating $alu model for $flatten\in[0].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:18$540 ($lt): merged with $flatten\in[0].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539.
+  creating $alu model for $flatten\in[0].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537 ($gt): new $alu
+  creating $alu model for $flatten\in[0].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539 ($gt): new $alu
+  creating $alu model for $flatten\in[0].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:16$538 ($lt): merged with $flatten\in[0].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537.
+  creating $alu model for $flatten\in[0].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:18$540 ($lt): merged with $flatten\in[0].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539.
+  creating $alu model for $flatten\in[1].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537 ($gt): new $alu
+  creating $alu model for $flatten\in[1].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539 ($gt): new $alu
+  creating $alu model for $flatten\in[1].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:16$538 ($lt): merged with $flatten\in[1].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537.
+  creating $alu model for $flatten\in[1].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:18$540 ($lt): merged with $flatten\in[1].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539.
+  creating $alu model for $flatten\in[1].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537 ($gt): new $alu
+  creating $alu model for $flatten\in[1].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539 ($gt): new $alu
+  creating $alu model for $flatten\in[1].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:16$538 ($lt): merged with $flatten\in[1].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537.
+  creating $alu model for $flatten\in[1].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:18$540 ($lt): merged with $flatten\in[1].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539.
+  creating $alu model for $flatten\in[2].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537 ($gt): new $alu
+  creating $alu model for $flatten\in[2].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539 ($gt): new $alu
+  creating $alu model for $flatten\in[2].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:16$538 ($lt): merged with $flatten\in[2].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537.
+  creating $alu model for $flatten\in[2].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:18$540 ($lt): merged with $flatten\in[2].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539.
+  creating $alu model for $flatten\in[2].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537 ($gt): new $alu
+  creating $alu model for $flatten\in[2].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539 ($gt): new $alu
+  creating $alu model for $flatten\in[2].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:16$538 ($lt): merged with $flatten\in[2].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537.
+  creating $alu model for $flatten\in[2].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:18$540 ($lt): merged with $flatten\in[2].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539.
+  creating $alu model for $flatten\in[3].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537 ($gt): new $alu
+  creating $alu model for $flatten\in[3].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539 ($gt): new $alu
+  creating $alu model for $flatten\in[3].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:16$538 ($lt): merged with $flatten\in[3].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537.
+  creating $alu model for $flatten\in[3].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:18$540 ($lt): merged with $flatten\in[3].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539.
+  creating $alu model for $flatten\in[3].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537 ($gt): new $alu
+  creating $alu model for $flatten\in[3].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539 ($gt): new $alu
+  creating $alu model for $flatten\in[3].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:16$538 ($lt): merged with $flatten\in[3].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537.
+  creating $alu model for $flatten\in[3].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:18$540 ($lt): merged with $flatten\in[3].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539.
+  creating $alu model for $flatten\in[4].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537 ($gt): new $alu
+  creating $alu model for $flatten\in[4].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539 ($gt): new $alu
+  creating $alu model for $flatten\in[4].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:16$538 ($lt): merged with $flatten\in[4].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537.
+  creating $alu model for $flatten\in[4].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:18$540 ($lt): merged with $flatten\in[4].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539.
+  creating $alu model for $flatten\in[4].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537 ($gt): new $alu
+  creating $alu model for $flatten\in[4].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539 ($gt): new $alu
+  creating $alu model for $flatten\in[4].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:16$538 ($lt): merged with $flatten\in[4].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537.
+  creating $alu model for $flatten\in[4].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:18$540 ($lt): merged with $flatten\in[4].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539.
+  creating $alu cell for $flatten\in[4].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539, $flatten\in[4].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:18$540: $auto$alumacc.cc:485:replace_alu$1031
+  creating $alu cell for $flatten\in[4].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537, $flatten\in[4].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:16$538: $auto$alumacc.cc:485:replace_alu$1042
+  creating $alu cell for $flatten\in[4].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539, $flatten\in[4].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:18$540: $auto$alumacc.cc:485:replace_alu$1053
+  creating $alu cell for $flatten\in[4].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537, $flatten\in[4].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:16$538: $auto$alumacc.cc:485:replace_alu$1064
+  creating $alu cell for $flatten\in[3].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539, $flatten\in[3].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:18$540: $auto$alumacc.cc:485:replace_alu$1075
+  creating $alu cell for $flatten\in[3].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537, $flatten\in[3].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:16$538: $auto$alumacc.cc:485:replace_alu$1086
+  creating $alu cell for $flatten\in[3].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539, $flatten\in[3].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:18$540: $auto$alumacc.cc:485:replace_alu$1097
+  creating $alu cell for $flatten\in[3].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537, $flatten\in[3].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:16$538: $auto$alumacc.cc:485:replace_alu$1108
+  creating $alu cell for $flatten\in[2].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539, $flatten\in[2].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:18$540: $auto$alumacc.cc:485:replace_alu$1119
+  creating $alu cell for $flatten\in[2].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537, $flatten\in[2].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:16$538: $auto$alumacc.cc:485:replace_alu$1130
+  creating $alu cell for $flatten\in[2].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539, $flatten\in[2].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:18$540: $auto$alumacc.cc:485:replace_alu$1141
+  creating $alu cell for $flatten\in[2].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537, $flatten\in[2].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:16$538: $auto$alumacc.cc:485:replace_alu$1152
+  creating $alu cell for $flatten\in[1].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539, $flatten\in[1].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:18$540: $auto$alumacc.cc:485:replace_alu$1163
+  creating $alu cell for $flatten\in[1].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537, $flatten\in[1].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:16$538: $auto$alumacc.cc:485:replace_alu$1174
+  creating $alu cell for $flatten\in[1].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539, $flatten\in[1].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:18$540: $auto$alumacc.cc:485:replace_alu$1185
+  creating $alu cell for $flatten\in[1].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537, $flatten\in[1].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:16$538: $auto$alumacc.cc:485:replace_alu$1196
+  creating $alu cell for $flatten\in[0].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:17$539, $flatten\in[0].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:18$540: $auto$alumacc.cc:485:replace_alu$1207
+  creating $alu cell for $flatten\in[0].u_in.\vc[1].u_rc.$gt$rtl/route_compute.v:15$537, $flatten\in[0].u_in.\vc[1].u_rc.$lt$rtl/route_compute.v:16$538: $auto$alumacc.cc:485:replace_alu$1218
+  creating $alu cell for $flatten\in[0].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:17$539, $flatten\in[0].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:18$540: $auto$alumacc.cc:485:replace_alu$1229
+  creating $alu cell for $flatten\in[0].u_in.\vc[0].u_rc.$gt$rtl/route_compute.v:15$537, $flatten\in[0].u_in.\vc[0].u_rc.$lt$rtl/route_compute.v:16$538: $auto$alumacc.cc:485:replace_alu$1240
+  creating $alu cell for $flatten\in[0].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721: $auto$alumacc.cc:485:replace_alu$1251
+  creating $alu cell for $flatten\in[0].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724: $auto$alumacc.cc:485:replace_alu$1254
+  creating $alu cell for $flatten\in[0].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726: $auto$alumacc.cc:485:replace_alu$1257
+  creating $alu cell for $flatten\in[0].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727: $auto$alumacc.cc:485:replace_alu$1260
+  creating $alu cell for $flatten\in[0].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721: $auto$alumacc.cc:485:replace_alu$1263
+  creating $alu cell for $flatten\in[0].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724: $auto$alumacc.cc:485:replace_alu$1266
+  creating $alu cell for $flatten\in[0].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726: $auto$alumacc.cc:485:replace_alu$1269
+  creating $alu cell for $flatten\in[0].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727: $auto$alumacc.cc:485:replace_alu$1272
+  creating $alu cell for $flatten\in[0].u_sa1.$add$rtl/rr_arb.v:17$637: $auto$alumacc.cc:485:replace_alu$1275
+  creating $alu cell for $flatten\in[0].u_sa1.$sub$rtl/rr_arb.v:21$643: $auto$alumacc.cc:485:replace_alu$1278
+  creating $alu cell for $flatten\in[1].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721: $auto$alumacc.cc:485:replace_alu$1281
+  creating $alu cell for $flatten\in[1].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724: $auto$alumacc.cc:485:replace_alu$1284
+  creating $alu cell for $flatten\in[1].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726: $auto$alumacc.cc:485:replace_alu$1287
+  creating $alu cell for $flatten\in[1].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727: $auto$alumacc.cc:485:replace_alu$1290
+  creating $alu cell for $flatten\in[1].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721: $auto$alumacc.cc:485:replace_alu$1293
+  creating $alu cell for $flatten\in[1].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724: $auto$alumacc.cc:485:replace_alu$1296
+  creating $alu cell for $flatten\in[1].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726: $auto$alumacc.cc:485:replace_alu$1299
+  creating $alu cell for $flatten\in[1].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727: $auto$alumacc.cc:485:replace_alu$1302
+  creating $alu cell for $flatten\in[1].u_sa1.$add$rtl/rr_arb.v:17$637: $auto$alumacc.cc:485:replace_alu$1305
+  creating $alu cell for $flatten\in[1].u_sa1.$sub$rtl/rr_arb.v:21$643: $auto$alumacc.cc:485:replace_alu$1308
+  creating $alu cell for $flatten\in[2].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721: $auto$alumacc.cc:485:replace_alu$1311
+  creating $alu cell for $flatten\in[2].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724: $auto$alumacc.cc:485:replace_alu$1314
+  creating $alu cell for $flatten\in[2].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726: $auto$alumacc.cc:485:replace_alu$1317
+  creating $alu cell for $flatten\in[2].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727: $auto$alumacc.cc:485:replace_alu$1320
+  creating $alu cell for $flatten\in[2].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721: $auto$alumacc.cc:485:replace_alu$1323
+  creating $alu cell for $flatten\in[2].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724: $auto$alumacc.cc:485:replace_alu$1326
+  creating $alu cell for $flatten\in[2].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726: $auto$alumacc.cc:485:replace_alu$1329
+  creating $alu cell for $flatten\in[2].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727: $auto$alumacc.cc:485:replace_alu$1332
+  creating $alu cell for $flatten\in[2].u_sa1.$add$rtl/rr_arb.v:17$637: $auto$alumacc.cc:485:replace_alu$1335
+  creating $alu cell for $flatten\in[2].u_sa1.$sub$rtl/rr_arb.v:21$643: $auto$alumacc.cc:485:replace_alu$1338
+  creating $alu cell for $flatten\in[3].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721: $auto$alumacc.cc:485:replace_alu$1341
+  creating $alu cell for $flatten\in[3].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724: $auto$alumacc.cc:485:replace_alu$1344
+  creating $alu cell for $flatten\in[3].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726: $auto$alumacc.cc:485:replace_alu$1347
+  creating $alu cell for $flatten\in[3].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727: $auto$alumacc.cc:485:replace_alu$1350
+  creating $alu cell for $flatten\in[3].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721: $auto$alumacc.cc:485:replace_alu$1353
+  creating $alu cell for $flatten\in[3].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724: $auto$alumacc.cc:485:replace_alu$1356
+  creating $alu cell for $flatten\in[3].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726: $auto$alumacc.cc:485:replace_alu$1359
+  creating $alu cell for $flatten\in[3].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727: $auto$alumacc.cc:485:replace_alu$1362
+  creating $alu cell for $flatten\in[3].u_sa1.$add$rtl/rr_arb.v:17$637: $auto$alumacc.cc:485:replace_alu$1365
+  creating $alu cell for $flatten\in[3].u_sa1.$sub$rtl/rr_arb.v:21$643: $auto$alumacc.cc:485:replace_alu$1368
+  creating $alu cell for $flatten\in[4].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:39$721: $auto$alumacc.cc:485:replace_alu$1371
+  creating $alu cell for $flatten\in[4].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:40$724: $auto$alumacc.cc:485:replace_alu$1374
+  creating $alu cell for $flatten\in[4].u_in.\vc[0].u_fifo.$add$rtl/flit_fifo.v:42$726: $auto$alumacc.cc:485:replace_alu$1377
+  creating $alu cell for $flatten\in[4].u_in.\vc[0].u_fifo.$sub$rtl/flit_fifo.v:43$727: $auto$alumacc.cc:485:replace_alu$1380
+  creating $alu cell for $flatten\in[4].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:39$721: $auto$alumacc.cc:485:replace_alu$1383
+  creating $alu cell for $flatten\in[4].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:40$724: $auto$alumacc.cc:485:replace_alu$1386
+  creating $alu cell for $flatten\in[4].u_in.\vc[1].u_fifo.$add$rtl/flit_fifo.v:42$726: $auto$alumacc.cc:485:replace_alu$1389
+  creating $alu cell for $flatten\in[4].u_in.\vc[1].u_fifo.$sub$rtl/flit_fifo.v:43$727: $auto$alumacc.cc:485:replace_alu$1392
+  creating $alu cell for $flatten\in[4].u_sa1.$add$rtl/rr_arb.v:17$637: $auto$alumacc.cc:485:replace_alu$1395
+  creating $alu cell for $flatten\in[4].u_sa1.$sub$rtl/rr_arb.v:21$643: $auto$alumacc.cc:485:replace_alu$1398
+  creating $alu cell for $flatten\out[0].u_out.$add$rtl/output_port.v:56$590: $auto$alumacc.cc:485:replace_alu$1401
+  creating $alu cell for $flatten\out[0].u_out.$add$rtl/output_port.v:86$626: $auto$alumacc.cc:485:replace_alu$1404
+  creating $alu cell for $flatten\out[0].u_out.$add$rtl/output_port.v:86$631: $auto$alumacc.cc:485:replace_alu$1407
+  creating $alu cell for $flatten\out[0].u_out.$sub$rtl/output_port.v:87$627: $auto$alumacc.cc:485:replace_alu$1410
+  creating $alu cell for $flatten\out[0].u_out.$sub$rtl/output_port.v:87$632: $auto$alumacc.cc:485:replace_alu$1413
+  creating $alu cell for $flatten\out[0].u_out.\u_sa.$add$rtl/rr_arb.v:17$683: $auto$alumacc.cc:485:replace_alu$1416
+  creating $alu cell for $flatten\out[0].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689: $auto$alumacc.cc:485:replace_alu$1419
+  creating $alu cell for $flatten\out[0].u_out.\u_va.$add$rtl/rr_arb.v:17$696: $auto$alumacc.cc:485:replace_alu$1422
+  creating $alu cell for $flatten\out[0].u_out.\u_va.$sub$rtl/rr_arb.v:21$702: $auto$alumacc.cc:485:replace_alu$1425
+  creating $alu cell for $flatten\out[1].u_out.$add$rtl/output_port.v:56$590: $auto$alumacc.cc:485:replace_alu$1428
+  creating $alu cell for $flatten\out[1].u_out.$add$rtl/output_port.v:86$626: $auto$alumacc.cc:485:replace_alu$1431
+  creating $alu cell for $flatten\out[1].u_out.$add$rtl/output_port.v:86$631: $auto$alumacc.cc:485:replace_alu$1434
+  creating $alu cell for $flatten\out[1].u_out.$sub$rtl/output_port.v:87$627: $auto$alumacc.cc:485:replace_alu$1437
+  creating $alu cell for $flatten\out[1].u_out.$sub$rtl/output_port.v:87$632: $auto$alumacc.cc:485:replace_alu$1440
+  creating $alu cell for $flatten\out[1].u_out.\u_sa.$add$rtl/rr_arb.v:17$683: $auto$alumacc.cc:485:replace_alu$1443
+  creating $alu cell for $flatten\out[1].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689: $auto$alumacc.cc:485:replace_alu$1446
+  creating $alu cell for $flatten\out[1].u_out.\u_va.$add$rtl/rr_arb.v:17$696: $auto$alumacc.cc:485:replace_alu$1449
+  creating $alu cell for $flatten\out[1].u_out.\u_va.$sub$rtl/rr_arb.v:21$702: $auto$alumacc.cc:485:replace_alu$1452
+  creating $alu cell for $flatten\out[2].u_out.$add$rtl/output_port.v:56$590: $auto$alumacc.cc:485:replace_alu$1455
+  creating $alu cell for $flatten\out[2].u_out.$add$rtl/output_port.v:86$626: $auto$alumacc.cc:485:replace_alu$1458
+  creating $alu cell for $flatten\out[2].u_out.$add$rtl/output_port.v:86$631: $auto$alumacc.cc:485:replace_alu$1461
+  creating $alu cell for $flatten\out[2].u_out.$sub$rtl/output_port.v:87$627: $auto$alumacc.cc:485:replace_alu$1464
+  creating $alu cell for $flatten\out[2].u_out.$sub$rtl/output_port.v:87$632: $auto$alumacc.cc:485:replace_alu$1467
+  creating $alu cell for $flatten\out[2].u_out.\u_sa.$add$rtl/rr_arb.v:17$683: $auto$alumacc.cc:485:replace_alu$1470
+  creating $alu cell for $flatten\out[2].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689: $auto$alumacc.cc:485:replace_alu$1473
+  creating $alu cell for $flatten\out[2].u_out.\u_va.$add$rtl/rr_arb.v:17$696: $auto$alumacc.cc:485:replace_alu$1476
+  creating $alu cell for $flatten\out[2].u_out.\u_va.$sub$rtl/rr_arb.v:21$702: $auto$alumacc.cc:485:replace_alu$1479
+  creating $alu cell for $flatten\out[3].u_out.$add$rtl/output_port.v:56$590: $auto$alumacc.cc:485:replace_alu$1482
+  creating $alu cell for $flatten\out[3].u_out.$add$rtl/output_port.v:86$626: $auto$alumacc.cc:485:replace_alu$1485
+  creating $alu cell for $flatten\out[3].u_out.$add$rtl/output_port.v:86$631: $auto$alumacc.cc:485:replace_alu$1488
+  creating $alu cell for $flatten\out[3].u_out.$sub$rtl/output_port.v:87$627: $auto$alumacc.cc:485:replace_alu$1491
+  creating $alu cell for $flatten\out[3].u_out.$sub$rtl/output_port.v:87$632: $auto$alumacc.cc:485:replace_alu$1494
+  creating $alu cell for $flatten\out[3].u_out.\u_sa.$add$rtl/rr_arb.v:17$683: $auto$alumacc.cc:485:replace_alu$1497
+  creating $alu cell for $flatten\out[3].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689: $auto$alumacc.cc:485:replace_alu$1500
+  creating $alu cell for $flatten\out[3].u_out.\u_va.$add$rtl/rr_arb.v:17$696: $auto$alumacc.cc:485:replace_alu$1503
+  creating $alu cell for $flatten\out[3].u_out.\u_va.$sub$rtl/rr_arb.v:21$702: $auto$alumacc.cc:485:replace_alu$1506
+  creating $alu cell for $flatten\out[4].u_out.$add$rtl/output_port.v:56$590: $auto$alumacc.cc:485:replace_alu$1509
+  creating $alu cell for $flatten\out[4].u_out.$add$rtl/output_port.v:86$626: $auto$alumacc.cc:485:replace_alu$1512
+  creating $alu cell for $flatten\out[4].u_out.$add$rtl/output_port.v:86$631: $auto$alumacc.cc:485:replace_alu$1515
+  creating $alu cell for $flatten\out[4].u_out.$sub$rtl/output_port.v:87$627: $auto$alumacc.cc:485:replace_alu$1518
+  creating $alu cell for $flatten\out[4].u_out.$sub$rtl/output_port.v:87$632: $auto$alumacc.cc:485:replace_alu$1521
+  creating $alu cell for $flatten\out[4].u_out.\u_sa.$add$rtl/rr_arb.v:17$683: $auto$alumacc.cc:485:replace_alu$1524
+  creating $alu cell for $flatten\out[4].u_out.\u_sa.$sub$rtl/rr_arb.v:21$689: $auto$alumacc.cc:485:replace_alu$1527
+  creating $alu cell for $flatten\out[4].u_out.\u_va.$add$rtl/rr_arb.v:17$696: $auto$alumacc.cc:485:replace_alu$1530
+  creating $alu cell for $flatten\out[4].u_out.\u_va.$sub$rtl/rr_arb.v:21$702: $auto$alumacc.cc:485:replace_alu$1533
+  created 115 $alu and 0 $macc cells.
+
+8.14. Executing SHARE pass (SAT-based resource sharing).
+
+8.15. Executing OPT pass (performing simple optimizations).
+
+8.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+
+8.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noc_router..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~140 debug messages>
+
+8.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noc_router.
+Performed a total of 0 changes.
+
+8.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+Removed 0 unused cells and 40 unused wires.
+<suppressed ~1 debug messages>
+
+8.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+
+8.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noc_router..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~140 debug messages>
+
+8.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noc_router.
+Performed a total of 0 changes.
+
+8.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+
+8.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+
+8.15.16. Finished OPT passes. (There is nothing left to do.)
+
+8.16. Executing MEMORY pass.
+
+8.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing noc_router.in[0].u_in.vc[0].u_fifo.mem write port 0.
+  Analyzing noc_router.in[0].u_in.vc[1].u_fifo.mem write port 0.
+  Analyzing noc_router.in[1].u_in.vc[0].u_fifo.mem write port 0.
+  Analyzing noc_router.in[1].u_in.vc[1].u_fifo.mem write port 0.
+  Analyzing noc_router.in[2].u_in.vc[0].u_fifo.mem write port 0.
+  Analyzing noc_router.in[2].u_in.vc[1].u_fifo.mem write port 0.
+  Analyzing noc_router.in[3].u_in.vc[0].u_fifo.mem write port 0.
+  Analyzing noc_router.in[3].u_in.vc[1].u_fifo.mem write port 0.
+  Analyzing noc_router.in[4].u_in.vc[0].u_fifo.mem write port 0.
+  Analyzing noc_router.in[4].u_in.vc[1].u_fifo.mem write port 0.
+
+8.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\in[0].u_in.vc[0].u_fifo.mem'[0] in module `\noc_router': no output FF found.
+Checking read port `\in[0].u_in.vc[1].u_fifo.mem'[0] in module `\noc_router': no output FF found.
+Checking read port `\in[1].u_in.vc[0].u_fifo.mem'[0] in module `\noc_router': no output FF found.
+Checking read port `\in[1].u_in.vc[1].u_fifo.mem'[0] in module `\noc_router': no output FF found.
+Checking read port `\in[2].u_in.vc[0].u_fifo.mem'[0] in module `\noc_router': no output FF found.
+Checking read port `\in[2].u_in.vc[1].u_fifo.mem'[0] in module `\noc_router': no output FF found.
+Checking read port `\in[3].u_in.vc[0].u_fifo.mem'[0] in module `\noc_router': no output FF found.
+Checking read port `\in[3].u_in.vc[1].u_fifo.mem'[0] in module `\noc_router': no output FF found.
+Checking read port `\in[4].u_in.vc[0].u_fifo.mem'[0] in module `\noc_router': no output FF found.
+Checking read port `\in[4].u_in.vc[1].u_fifo.mem'[0] in module `\noc_router': no output FF found.
+Checking read port address `\in[0].u_in.vc[0].u_fifo.mem'[0] in module `\noc_router': address FF has async set and/or reset, not supported.
+Checking read port address `\in[0].u_in.vc[1].u_fifo.mem'[0] in module `\noc_router': address FF has async set and/or reset, not supported.
+Checking read port address `\in[1].u_in.vc[0].u_fifo.mem'[0] in module `\noc_router': address FF has async set and/or reset, not supported.
+Checking read port address `\in[1].u_in.vc[1].u_fifo.mem'[0] in module `\noc_router': address FF has async set and/or reset, not supported.
+Checking read port address `\in[2].u_in.vc[0].u_fifo.mem'[0] in module `\noc_router': address FF has async set and/or reset, not supported.
+Checking read port address `\in[2].u_in.vc[1].u_fifo.mem'[0] in module `\noc_router': address FF has async set and/or reset, not supported.
+Checking read port address `\in[3].u_in.vc[0].u_fifo.mem'[0] in module `\noc_router': address FF has async set and/or reset, not supported.
+Checking read port address `\in[3].u_in.vc[1].u_fifo.mem'[0] in module `\noc_router': address FF has async set and/or reset, not supported.
+Checking read port address `\in[4].u_in.vc[0].u_fifo.mem'[0] in module `\noc_router': address FF has async set and/or reset, not supported.
+Checking read port address `\in[4].u_in.vc[1].u_fifo.mem'[0] in module `\noc_router': address FF has async set and/or reset, not supported.
+
+8.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+
+8.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+
+8.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+
+8.18. Executing OPT pass (performing simple optimizations).
+
+8.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+<suppressed ~125 debug messages>
+
+8.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+Removed 0 unused cells and 70 unused wires.
+<suppressed ~1 debug messages>
+
+8.18.5. Finished fast OPT passes.
+
+8.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \in[0].u_in.vc[0].u_fifo.mem in module \noc_router:
+  created 5 $dff cells and 0 static cells of width 34.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 5 write mux blocks.
+Mapping memory \in[0].u_in.vc[1].u_fifo.mem in module \noc_router:
+  created 5 $dff cells and 0 static cells of width 34.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 5 write mux blocks.
+Mapping memory \in[1].u_in.vc[0].u_fifo.mem in module \noc_router:
+  created 5 $dff cells and 0 static cells of width 34.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 5 write mux blocks.
+Mapping memory \in[1].u_in.vc[1].u_fifo.mem in module \noc_router:
+  created 5 $dff cells and 0 static cells of width 34.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 5 write mux blocks.
+Mapping memory \in[2].u_in.vc[0].u_fifo.mem in module \noc_router:
+  created 5 $dff cells and 0 static cells of width 34.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 5 write mux blocks.
+Mapping memory \in[2].u_in.vc[1].u_fifo.mem in module \noc_router:
+  created 5 $dff cells and 0 static cells of width 34.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 5 write mux blocks.
+Mapping memory \in[3].u_in.vc[0].u_fifo.mem in module \noc_router:
+  created 5 $dff cells and 0 static cells of width 34.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 5 write mux blocks.
+Mapping memory \in[3].u_in.vc[1].u_fifo.mem in module \noc_router:
+  created 5 $dff cells and 0 static cells of width 34.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 5 write mux blocks.
+Mapping memory \in[4].u_in.vc[0].u_fifo.mem in module \noc_router:
+  created 5 $dff cells and 0 static cells of width 34.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 5 write mux blocks.
+Mapping memory \in[4].u_in.vc[1].u_fifo.mem in module \noc_router:
+  created 5 $dff cells and 0 static cells of width 34.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 5 write mux blocks.
+
+8.20. Executing OPT pass (performing simple optimizations).
+
+8.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+<suppressed ~292 debug messages>
+
+8.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noc_router..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~135 debug messages>
+
+8.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noc_router.
+Performed a total of 0 changes.
+
+8.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $flatten\in[0].u_in.\vc[0].u_fifo.$procmux$785 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1260
+        $auto$alumacc.cc:485:replace_alu$1257
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\in[0].u_in.\vc[1].u_fifo.$procmux$785 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1272
+        $auto$alumacc.cc:485:replace_alu$1269
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\in[1].u_in.\vc[0].u_fifo.$procmux$785 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1290
+        $auto$alumacc.cc:485:replace_alu$1287
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\in[1].u_in.\vc[1].u_fifo.$procmux$785 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1302
+        $auto$alumacc.cc:485:replace_alu$1299
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\in[2].u_in.\vc[0].u_fifo.$procmux$785 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1320
+        $auto$alumacc.cc:485:replace_alu$1317
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\in[2].u_in.\vc[1].u_fifo.$procmux$785 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1332
+        $auto$alumacc.cc:485:replace_alu$1329
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\in[3].u_in.\vc[0].u_fifo.$procmux$785 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1350
+        $auto$alumacc.cc:485:replace_alu$1347
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\in[3].u_in.\vc[1].u_fifo.$procmux$785 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1362
+        $auto$alumacc.cc:485:replace_alu$1359
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\in[4].u_in.\vc[0].u_fifo.$procmux$785 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1380
+        $auto$alumacc.cc:485:replace_alu$1377
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\in[4].u_in.\vc[1].u_fifo.$procmux$785 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1392
+        $auto$alumacc.cc:485:replace_alu$1389
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\out[0].u_out.$procmux$757 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1413
+        $auto$alumacc.cc:485:replace_alu$1407
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\out[0].u_out.$procmux$766 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1410
+        $auto$alumacc.cc:485:replace_alu$1404
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\out[1].u_out.$procmux$757 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1440
+        $auto$alumacc.cc:485:replace_alu$1434
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\out[1].u_out.$procmux$766 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1437
+        $auto$alumacc.cc:485:replace_alu$1431
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\out[2].u_out.$procmux$757 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1467
+        $auto$alumacc.cc:485:replace_alu$1461
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\out[2].u_out.$procmux$766 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1464
+        $auto$alumacc.cc:485:replace_alu$1458
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\out[3].u_out.$procmux$757 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1494
+        $auto$alumacc.cc:485:replace_alu$1488
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\out[3].u_out.$procmux$766 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1491
+        $auto$alumacc.cc:485:replace_alu$1485
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\out[4].u_out.$procmux$757 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1521
+        $auto$alumacc.cc:485:replace_alu$1515
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\out[4].u_out.$procmux$766 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1518
+        $auto$alumacc.cc:485:replace_alu$1512
+
+8.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+Removed 0 unused cells and 290 unused wires.
+<suppressed ~1 debug messages>
+
+8.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+<suppressed ~60 debug messages>
+
+8.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noc_router..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~135 debug messages>
+
+8.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noc_router.
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2349:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2350
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2350 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2350 [2] $auto$rtlil.cc:2498:Mux$2350 [0] } = { $auto$rtlil.cc:2498:Mux$2350 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2356:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2357
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2357 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2357 [2] $auto$rtlil.cc:2498:Mux$2357 [0] } = { $auto$rtlil.cc:2498:Mux$2357 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2363:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2364
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2364 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2364 [2] $auto$rtlil.cc:2498:Mux$2364 [0] } = { $auto$rtlil.cc:2498:Mux$2364 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2370:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2371
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2371 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2371 [2] $auto$rtlil.cc:2498:Mux$2371 [0] } = { $auto$rtlil.cc:2498:Mux$2371 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2377:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2378
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2378 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2378 [2] $auto$rtlil.cc:2498:Mux$2378 [0] } = { $auto$rtlil.cc:2498:Mux$2378 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2384:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2385
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2385 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2385 [2] $auto$rtlil.cc:2498:Mux$2385 [0] } = { $auto$rtlil.cc:2498:Mux$2385 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2391:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2392
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2392 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2392 [2] $auto$rtlil.cc:2498:Mux$2392 [0] } = { $auto$rtlil.cc:2498:Mux$2392 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2398:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2399
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2399 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2399 [2] $auto$rtlil.cc:2498:Mux$2399 [0] } = { $auto$rtlil.cc:2498:Mux$2399 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2405:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2406
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2406 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2406 [2] $auto$rtlil.cc:2498:Mux$2406 [0] } = { $auto$rtlil.cc:2498:Mux$2406 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2412:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2413
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2413 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2413 [2] $auto$rtlil.cc:2498:Mux$2413 [0] } = { $auto$rtlil.cc:2498:Mux$2413 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2419:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2420
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2420 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2420 [2] $auto$rtlil.cc:2498:Mux$2420 [0] } = { $auto$rtlil.cc:2498:Mux$2420 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2426:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2427
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2427 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2427 [2] $auto$rtlil.cc:2498:Mux$2427 [0] } = { $auto$rtlil.cc:2498:Mux$2427 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2433:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2434
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2434 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2434 [2] $auto$rtlil.cc:2498:Mux$2434 [0] } = { $auto$rtlil.cc:2498:Mux$2434 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2440:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2441
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2441 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2441 [2] $auto$rtlil.cc:2498:Mux$2441 [0] } = { $auto$rtlil.cc:2498:Mux$2441 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2447:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2448
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2448 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2448 [2] $auto$rtlil.cc:2498:Mux$2448 [0] } = { $auto$rtlil.cc:2498:Mux$2448 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2454:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2455
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2455 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2455 [2] $auto$rtlil.cc:2498:Mux$2455 [0] } = { $auto$rtlil.cc:2498:Mux$2455 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2461:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2462
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2462 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2462 [2] $auto$rtlil.cc:2498:Mux$2462 [0] } = { $auto$rtlil.cc:2498:Mux$2462 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2468:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2469
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2469 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2469 [2] $auto$rtlil.cc:2498:Mux$2469 [0] } = { $auto$rtlil.cc:2498:Mux$2469 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2475:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2476
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2476 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2476 [2] $auto$rtlil.cc:2498:Mux$2476 [0] } = { $auto$rtlil.cc:2498:Mux$2476 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$2482:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$2483
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$2483 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$2483 [2] $auto$rtlil.cc:2498:Mux$2483 [0] } = { $auto$rtlil.cc:2498:Mux$2483 [1] 1'1 }
+  Optimizing cells in module \noc_router.
+Performed a total of 20 changes.
+
+8.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.20.14. Executing OPT_SHARE pass.
+
+8.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\in[4].u_in.vc[1].u_fifo.mem[4]$2275 ($dff) from module noc_router (D = \in_flit [169:136], Q = \in[4].u_in.vc[1].u_fifo.mem[4]).
+Adding EN signal on $memory\in[4].u_in.vc[1].u_fifo.mem[3]$2273 ($dff) from module noc_router (D = \in_flit [169:136], Q = \in[4].u_in.vc[1].u_fifo.mem[3]).
+Adding EN signal on $memory\in[4].u_in.vc[1].u_fifo.mem[2]$2271 ($dff) from module noc_router (D = \in_flit [169:136], Q = \in[4].u_in.vc[1].u_fifo.mem[2]).
+Adding EN signal on $memory\in[4].u_in.vc[1].u_fifo.mem[1]$2269 ($dff) from module noc_router (D = \in_flit [169:136], Q = \in[4].u_in.vc[1].u_fifo.mem[1]).
+Adding EN signal on $memory\in[4].u_in.vc[1].u_fifo.mem[0]$2267 ($dff) from module noc_router (D = \in_flit [169:136], Q = \in[4].u_in.vc[1].u_fifo.mem[0]).
+Adding EN signal on $memory\in[4].u_in.vc[0].u_fifo.mem[4]$2196 ($dff) from module noc_router (D = \in_flit [169:136], Q = \in[4].u_in.vc[0].u_fifo.mem[4]).
+Adding EN signal on $memory\in[4].u_in.vc[0].u_fifo.mem[3]$2194 ($dff) from module noc_router (D = \in_flit [169:136], Q = \in[4].u_in.vc[0].u_fifo.mem[3]).
+Adding EN signal on $memory\in[4].u_in.vc[0].u_fifo.mem[2]$2192 ($dff) from module noc_router (D = \in_flit [169:136], Q = \in[4].u_in.vc[0].u_fifo.mem[2]).
+Adding EN signal on $memory\in[4].u_in.vc[0].u_fifo.mem[1]$2190 ($dff) from module noc_router (D = \in_flit [169:136], Q = \in[4].u_in.vc[0].u_fifo.mem[1]).
+Adding EN signal on $memory\in[4].u_in.vc[0].u_fifo.mem[0]$2188 ($dff) from module noc_router (D = \in_flit [169:136], Q = \in[4].u_in.vc[0].u_fifo.mem[0]).
+Adding EN signal on $memory\in[3].u_in.vc[1].u_fifo.mem[4]$2117 ($dff) from module noc_router (D = \in_flit [135:102], Q = \in[3].u_in.vc[1].u_fifo.mem[4]).
+Adding EN signal on $memory\in[3].u_in.vc[1].u_fifo.mem[3]$2115 ($dff) from module noc_router (D = \in_flit [135:102], Q = \in[3].u_in.vc[1].u_fifo.mem[3]).
+Adding EN signal on $memory\in[3].u_in.vc[1].u_fifo.mem[2]$2113 ($dff) from module noc_router (D = \in_flit [135:102], Q = \in[3].u_in.vc[1].u_fifo.mem[2]).
+Adding EN signal on $memory\in[3].u_in.vc[1].u_fifo.mem[1]$2111 ($dff) from module noc_router (D = \in_flit [135:102], Q = \in[3].u_in.vc[1].u_fifo.mem[1]).
+Adding EN signal on $memory\in[3].u_in.vc[1].u_fifo.mem[0]$2109 ($dff) from module noc_router (D = \in_flit [135:102], Q = \in[3].u_in.vc[1].u_fifo.mem[0]).
+Adding EN signal on $memory\in[3].u_in.vc[0].u_fifo.mem[4]$2038 ($dff) from module noc_router (D = \in_flit [135:102], Q = \in[3].u_in.vc[0].u_fifo.mem[4]).
+Adding EN signal on $memory\in[3].u_in.vc[0].u_fifo.mem[3]$2036 ($dff) from module noc_router (D = \in_flit [135:102], Q = \in[3].u_in.vc[0].u_fifo.mem[3]).
+Adding EN signal on $memory\in[3].u_in.vc[0].u_fifo.mem[2]$2034 ($dff) from module noc_router (D = \in_flit [135:102], Q = \in[3].u_in.vc[0].u_fifo.mem[2]).
+Adding EN signal on $memory\in[3].u_in.vc[0].u_fifo.mem[1]$2032 ($dff) from module noc_router (D = \in_flit [135:102], Q = \in[3].u_in.vc[0].u_fifo.mem[1]).
+Adding EN signal on $memory\in[3].u_in.vc[0].u_fifo.mem[0]$2030 ($dff) from module noc_router (D = \in_flit [135:102], Q = \in[3].u_in.vc[0].u_fifo.mem[0]).
+Adding EN signal on $memory\in[2].u_in.vc[1].u_fifo.mem[4]$1959 ($dff) from module noc_router (D = \in_flit [101:68], Q = \in[2].u_in.vc[1].u_fifo.mem[4]).
+Adding EN signal on $memory\in[2].u_in.vc[1].u_fifo.mem[3]$1957 ($dff) from module noc_router (D = \in_flit [101:68], Q = \in[2].u_in.vc[1].u_fifo.mem[3]).
+Adding EN signal on $memory\in[2].u_in.vc[1].u_fifo.mem[2]$1955 ($dff) from module noc_router (D = \in_flit [101:68], Q = \in[2].u_in.vc[1].u_fifo.mem[2]).
+Adding EN signal on $memory\in[2].u_in.vc[1].u_fifo.mem[1]$1953 ($dff) from module noc_router (D = \in_flit [101:68], Q = \in[2].u_in.vc[1].u_fifo.mem[1]).
+Adding EN signal on $memory\in[2].u_in.vc[1].u_fifo.mem[0]$1951 ($dff) from module noc_router (D = \in_flit [101:68], Q = \in[2].u_in.vc[1].u_fifo.mem[0]).
+Adding EN signal on $memory\in[2].u_in.vc[0].u_fifo.mem[4]$1880 ($dff) from module noc_router (D = \in_flit [101:68], Q = \in[2].u_in.vc[0].u_fifo.mem[4]).
+Adding EN signal on $memory\in[2].u_in.vc[0].u_fifo.mem[3]$1878 ($dff) from module noc_router (D = \in_flit [101:68], Q = \in[2].u_in.vc[0].u_fifo.mem[3]).
+Adding EN signal on $memory\in[2].u_in.vc[0].u_fifo.mem[2]$1876 ($dff) from module noc_router (D = \in_flit [101:68], Q = \in[2].u_in.vc[0].u_fifo.mem[2]).
+Adding EN signal on $memory\in[2].u_in.vc[0].u_fifo.mem[1]$1874 ($dff) from module noc_router (D = \in_flit [101:68], Q = \in[2].u_in.vc[0].u_fifo.mem[1]).
+Adding EN signal on $memory\in[2].u_in.vc[0].u_fifo.mem[0]$1872 ($dff) from module noc_router (D = \in_flit [101:68], Q = \in[2].u_in.vc[0].u_fifo.mem[0]).
+Adding EN signal on $memory\in[1].u_in.vc[1].u_fifo.mem[4]$1801 ($dff) from module noc_router (D = \in_flit [67:34], Q = \in[1].u_in.vc[1].u_fifo.mem[4]).
+Adding EN signal on $memory\in[1].u_in.vc[1].u_fifo.mem[3]$1799 ($dff) from module noc_router (D = \in_flit [67:34], Q = \in[1].u_in.vc[1].u_fifo.mem[3]).
+Adding EN signal on $memory\in[1].u_in.vc[1].u_fifo.mem[2]$1797 ($dff) from module noc_router (D = \in_flit [67:34], Q = \in[1].u_in.vc[1].u_fifo.mem[2]).
+Adding EN signal on $memory\in[1].u_in.vc[1].u_fifo.mem[1]$1795 ($dff) from module noc_router (D = \in_flit [67:34], Q = \in[1].u_in.vc[1].u_fifo.mem[1]).
+Adding EN signal on $memory\in[1].u_in.vc[1].u_fifo.mem[0]$1793 ($dff) from module noc_router (D = \in_flit [67:34], Q = \in[1].u_in.vc[1].u_fifo.mem[0]).
+Adding EN signal on $memory\in[1].u_in.vc[0].u_fifo.mem[4]$1722 ($dff) from module noc_router (D = \in_flit [67:34], Q = \in[1].u_in.vc[0].u_fifo.mem[4]).
+Adding EN signal on $memory\in[1].u_in.vc[0].u_fifo.mem[3]$1720 ($dff) from module noc_router (D = \in_flit [67:34], Q = \in[1].u_in.vc[0].u_fifo.mem[3]).
+Adding EN signal on $memory\in[1].u_in.vc[0].u_fifo.mem[2]$1718 ($dff) from module noc_router (D = \in_flit [67:34], Q = \in[1].u_in.vc[0].u_fifo.mem[2]).
+Adding EN signal on $memory\in[1].u_in.vc[0].u_fifo.mem[1]$1716 ($dff) from module noc_router (D = \in_flit [67:34], Q = \in[1].u_in.vc[0].u_fifo.mem[1]).
+Adding EN signal on $memory\in[1].u_in.vc[0].u_fifo.mem[0]$1714 ($dff) from module noc_router (D = \in_flit [67:34], Q = \in[1].u_in.vc[0].u_fifo.mem[0]).
+Adding EN signal on $memory\in[0].u_in.vc[1].u_fifo.mem[4]$1643 ($dff) from module noc_router (D = \in_flit [33:0], Q = \in[0].u_in.vc[1].u_fifo.mem[4]).
+Adding EN signal on $memory\in[0].u_in.vc[1].u_fifo.mem[3]$1641 ($dff) from module noc_router (D = \in_flit [33:0], Q = \in[0].u_in.vc[1].u_fifo.mem[3]).
+Adding EN signal on $memory\in[0].u_in.vc[1].u_fifo.mem[2]$1639 ($dff) from module noc_router (D = \in_flit [33:0], Q = \in[0].u_in.vc[1].u_fifo.mem[2]).
+Adding EN signal on $memory\in[0].u_in.vc[1].u_fifo.mem[1]$1637 ($dff) from module noc_router (D = \in_flit [33:0], Q = \in[0].u_in.vc[1].u_fifo.mem[1]).
+Adding EN signal on $memory\in[0].u_in.vc[1].u_fifo.mem[0]$1635 ($dff) from module noc_router (D = \in_flit [33:0], Q = \in[0].u_in.vc[1].u_fifo.mem[0]).
+Adding EN signal on $memory\in[0].u_in.vc[0].u_fifo.mem[4]$1564 ($dff) from module noc_router (D = \in_flit [33:0], Q = \in[0].u_in.vc[0].u_fifo.mem[4]).
+Adding EN signal on $memory\in[0].u_in.vc[0].u_fifo.mem[3]$1562 ($dff) from module noc_router (D = \in_flit [33:0], Q = \in[0].u_in.vc[0].u_fifo.mem[3]).
+Adding EN signal on $memory\in[0].u_in.vc[0].u_fifo.mem[2]$1560 ($dff) from module noc_router (D = \in_flit [33:0], Q = \in[0].u_in.vc[0].u_fifo.mem[2]).
+Adding EN signal on $memory\in[0].u_in.vc[0].u_fifo.mem[1]$1558 ($dff) from module noc_router (D = \in_flit [33:0], Q = \in[0].u_in.vc[0].u_fifo.mem[1]).
+Adding EN signal on $memory\in[0].u_in.vc[0].u_fifo.mem[0]$1556 ($dff) from module noc_router (D = \in_flit [33:0], Q = \in[0].u_in.vc[0].u_fifo.mem[0]).
+
+8.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+Removed 50 unused cells and 110 unused wires.
+<suppressed ~51 debug messages>
+
+8.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+<suppressed ~20 debug messages>
+
+8.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \noc_router..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~65 debug messages>
+
+8.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \noc_router.
+Performed a total of 0 changes.
+
+8.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+Removed a total of 0 cells.
+
+8.20.22. Executing OPT_SHARE pass.
+
+8.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+
+8.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+
+8.20.26. Finished OPT passes. (There is nothing left to do.)
+
+8.21. Executing TECHMAP pass (map to technology primitives).
+
+8.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$7e708ae28ab761f11d0fb59d3ffc72f6a4baf5d9\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$754650b284649a026620fc6856e5b6886cbfe794\_90_alu for cells of type $alu.
+Using template $paramod$1eb759649286d7485bd82f4dfc30385bade4b4b3\_90_alu for cells of type $alu.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3900 debug messages>
+
+8.22. Executing OPT pass (performing simple optimizations).
+
+8.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+<suppressed ~1905 debug messages>
+
+8.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+<suppressed ~492 debug messages>
+Removed a total of 164 cells.
+
+8.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+Removed 220 unused cells and 3272 unused wires.
+<suppressed ~221 debug messages>
+
+8.22.5. Finished fast OPT passes.
+
+8.23. Executing ABC pass (technology mapping using ABC).
+
+8.23.1. Extracting gate netlist of module `\noc_router' to `<abc-temp-dir>/input.blif'..
+Extracted 6691 gates and 8712 wires to a netlist network with 2019 inputs and 590 outputs.
+
+8.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOR cells:      184
+ABC RESULTS:               MUX cells:     1447
+ABC RESULTS:               AND cells:      173
+ABC RESULTS:              XNOR cells:       40
+ABC RESULTS:              NAND cells:       66
+ABC RESULTS:               XOR cells:      140
+ABC RESULTS:               NOT cells:     1658
+ABC RESULTS:             ORNOT cells:      195
+ABC RESULTS:            ANDNOT cells:     2163
+ABC RESULTS:                OR cells:     1382
+ABC RESULTS:        internal signals:     6103
+ABC RESULTS:           input signals:     2019
+ABC RESULTS:          output signals:      590
+Removing temp directory.
+
+8.24. Executing OPT pass (performing simple optimizations).
+
+8.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module noc_router.
+<suppressed ~920 debug messages>
+
+8.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\noc_router'.
+<suppressed ~273 debug messages>
+Removed a total of 91 cells.
+
+8.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \noc_router..
+Removed 20 unused cells and 4336 unused wires.
+<suppressed ~348 debug messages>
+
+8.24.5. Finished fast OPT passes.
+
+8.25. Executing HIERARCHY pass (managing design hierarchy).
+
+8.25.1. Analyzing design hierarchy..
+Top module:  \noc_router
+
+8.25.2. Analyzing design hierarchy..
+Top module:  \noc_router
+Removed 0 unused modules.
+
+8.26. Printing statistics.
+
+=== noc_router ===
+
+   Number of wires:               7533
+   Number of wire bits:          13053
+   Number of public wires:         531
+   Number of public wire bits:    6011
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9522
+     $_ANDNOT_                    2153
+     $_AND_                        128
+     $_DFFE_PN0P_                  365
+     $_DFFE_PN1P_                  105
+     $_DFFE_PP_                   1700
+     $_DFF_PN0_                     15
+     $_MUX_                       1445
+     $_NAND_                        66
+     $_NOR_                        184
+     $_NOT_                       1638
+     $_ORNOT_                      193
+     $_OR_                        1350
+     $_XNOR_                        40
+     $_XOR_                        140
+
+8.27. Executing CHECK pass (checking for obvious problems).
+Checking module noc_router...
+Found and reported 0 problems.
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module noc_router...
+Found and reported 0 problems.
+
+10. Printing statistics.
+
+=== noc_router ===
+
+   Number of wires:               7533
+   Number of wire bits:          13053
+   Number of public wires:         531
+   Number of public wire bits:    6011
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9522
+     $_ANDNOT_                    2153
+     $_AND_                        128
+     $_DFFE_PN0P_                  365
+     $_DFFE_PN1P_                  105
+     $_DFFE_PP_                   1700
+     $_DFF_PN0_                     15
+     $_MUX_                       1445
+     $_NAND_                        66
+     $_NOR_                        184
+     $_NOT_                       1638
+     $_ORNOT_                      193
+     $_OR_                        1350
+     $_XNOR_                        40
+     $_XOR_                        140
+
+11. Executing Verilog backend.
+
+11.1. Executing BMUXMAP pass.
+
+11.2. Executing DEMUXMAP pass.
+Dumping module `\noc_router'.
+
+End of script. Logfile hash: 8ae8500d29, CPU: user 4.79s system 0.02s, MEM: 63.68 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 31% 26x opt_expr (1 sec), 19% 22x opt_clean (0 sec), ...

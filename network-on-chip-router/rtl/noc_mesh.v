@@ -5,7 +5,7 @@ module noc_mesh #(
     parameter NX = 4,
     parameter NY = 4,
     parameter V  = 2,
-    parameter D  = 4,
+    parameter D  = 5,
     parameter DW = 32,
     parameter O1TURN = 0,
     parameter XW  = (NX > 1) ? $clog2(NX) : 1,

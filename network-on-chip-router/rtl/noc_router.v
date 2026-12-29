@@ -16,7 +16,7 @@
 //             half, so both kinds can be mixed safely. Needs V >= 2.
 module noc_router #(
     parameter V  = 2,               // virtual channels per port
-    parameter D  = 4,               // flits of buffer per virtual channel
+    parameter D  = 5,               // flits of buffer per VC (5 covers the credit loop)
     parameter DW = 32,
     parameter XW = 2,
     parameter YW = 2,
