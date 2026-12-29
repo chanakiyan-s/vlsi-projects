@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.." || exit 1
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 bug() {   # number | description | file | original text | broken text
-    local p="$W/$1" i; mkdir -p "$p"; cp -r rtl tb "$p/"; rm -f "$p/tb/tb_perf.v"
+    local p="$W/$1" i; mkdir -p "$p"; cp -r rtl tb "$p/"; rm -f "$p/tb/tb_perf.v" "$p/tb/tb_wave.v"
     python3 - "$p/rtl/$3" "$4" "$5" <<'P' || { echo "PATTERN NOT FOUND: $2" > "$p/res"; return; }
 import sys
 p, a, b = sys.argv[1:]

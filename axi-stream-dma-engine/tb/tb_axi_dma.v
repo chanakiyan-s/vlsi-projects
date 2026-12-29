@@ -23,11 +23,6 @@ module tb_axi_dma;
     initial begin
         only = -1;
         if ($value$plusargs("only=%d", only)) ;
-        if ($test$plusargs("wave")) begin
-            $dumpfile("sim/axi_dma.vcd");
-            $dumpvars(1, c0); $dumpvars(0, c0.dut);
-            $dumpoff;
-        end
         checks = 0; errors = 0;
         if (only == -1 || only == 0) begin c0.run_all; checks = checks + c0.checks; errors = errors + c0.errors; end
         if (only == -1 || only == 1) begin c1.run_all; checks = checks + c1.checks; errors = errors + c1.errors; end

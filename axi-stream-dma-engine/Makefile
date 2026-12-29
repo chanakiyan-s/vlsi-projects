@@ -61,11 +61,14 @@ synth:
 
 fpga:
 	@mkdir -p synth
-	yosys -q -l synth/fpga.log -p "read_verilog -sv $(RTL); synth_xilinx -flatten -top $(TOP); tee -o synth/fpga.log stat"
+	yosys -q -p "read_verilog -sv $(RTL); synth_xilinx -flatten -top $(TOP); tee -o synth/fpga.log stat"
 
 png:
-	vvp sim/$(TB).vvp +only=0 +wave > /dev/null
-	python3 tools/vcd2png.py sim/axi_dma.vcd docs/waveform.png T0 T1 aclk
+	@mkdir -p sim
+	iverilog -g2012 $(WARN) -s tb_wave -o sim/tb_wave.vvp $(RTL) $(ENV) tb/tb_wave.v
+	vvp sim/tb_wave.vvp
+	python3 tools/vcd2png.py sim/axi_dma.vcd docs/waveform.png 305 535 clk arvalid araddr arlen rvalid rdata \
+	  tvalid tdata tkeep tlast awvalid awaddr awlen wvalid wdata wstrb wlast bvalid irq_s2mm
 
 wave:
 	gtkwave sim/*.vcd &
