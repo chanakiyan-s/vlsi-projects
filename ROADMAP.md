@@ -8,7 +8,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] spi-master-slave-all-modes
 - [x] axi4-lite-slave-regfile
 - [x] async-fifo-cdc
-- [ ] apb-slave-timer-gpio
+- [~] apb-slave-timer-gpio (started 2026-12-29 19:38 IST)
 - [ ] i2c-master
 - [ ] set-associative-cache-controller
 - [ ] round-robin-arbiter-sva
