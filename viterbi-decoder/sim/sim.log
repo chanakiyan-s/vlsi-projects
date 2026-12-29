@@ -1,0 +1,14 @@
+T1 802.11a worked example, rate 1/2 and 3/4: encoded and decoded
+T2 encoder and puncturer: 18252 checks
+T3 clean channel, all rates: 113 frames
+T4 up to 4 hard errors in a frame: all corrected
+T5 first bit out 460 clocks after the first value (expected 460)
+T5 back-to-back frames: 1024 values taken in 1024 clocks
+T6 noise, gaps and stalls: 261 frames, 4691 stalled clocks
+T7 brute force: 41 frames are the best of all possible messages
+T8 reset inside a frame: clean restart
+T9 frames with a lost last value: decoded, next frame in step
+T10 frames without data: ignored
+frames 315, data bits 19140, bits lost to heavy noise 2824 (same as reference), largest metric spread 63
+RESULT: PASS  K=7 SW=3 D=64 TRACE=1 BEST=1  153639 checks, 0 errors
+tb/tb_viterbi.v:488: $finish called at 715896000 (1ps)

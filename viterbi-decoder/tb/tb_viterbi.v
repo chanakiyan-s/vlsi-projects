@@ -17,6 +17,10 @@ module tb_viterbi;
     localparam FULL = (1 << SW) - 1;
     localparam LAT  = TRACE ? 4*D + 1 : D;
     localparam DFREE = (K == 3) ? 5 : (K == 5) ? 7 : (K == 7) ? 10 : 12;
+    // With a survivor memory of about K steps no decoder can promise the right
+    // answer, even on a clean channel (at rate 5/6 the paths need far longer to
+    // separate). There, only the bit-exact comparison with ref_decoder counts.
+    localparam DEEP = (D >= 5*(K-1));
     localparam MAXN = 4096;
 
     reg clk = 0, rst_n = 0;
@@ -180,7 +184,7 @@ module tb_viterbi;
                 if (sent_q.size() == 0) check(0, "more bits out than sent");
                 else begin
                     sb = sent_q.pop_front(); mb = must_q.pop_front();
-                    if (mb) check(rx_bit === sb, "decoded bit against sent data");
+                    if (mb && DEEP) check(rx_bit === sb, "decoded bit against sent data");
                     else if (rx_bit !== sb) wrong_allowed = wrong_allowed + 1;
                 end
                 if (got_n == 0) first_out_cycle = cycle;
@@ -213,7 +217,8 @@ module tb_viterbi;
         end
     endfunction
 
-    integer drive_first, drive_last;
+    integer drive_first;
+    reg     cut = 0;                           // lose the last value of the frame
     task drive_soft(input integer n, input integer rate, input integer gap_pct, input must);
         integer i, t, idx;
         reg [2*SW+2:0] p;
@@ -222,7 +227,7 @@ module tb_viterbi;
                 sent_q.push_back(dbits[i]);
                 must_q.push_back(must);
             end
-            len_q.push_back(n);
+            if (n > 0) len_q.push_back(n);
             idx = 0;
             for (t = 0; t < n + K - 1; t = t + 1) begin
                 p = 0;
@@ -233,7 +238,13 @@ module tb_viterbi;
                 if (keep(rate, 1, t)) begin p[2*SW-1:SW] = rx[idx]; idx = idx + 1; end
                 pair_exp.push_back(p);
             end
-            frames = frames + 1;
+            if (cut) begin                     // the last B is missing: erased
+                p = pair_exp.pop_back();
+                p[2*SW+1] = 1'b1;
+                pair_exp.push_back(p);
+                ncoded = ncoded - 1;
+            end
+            if (n > 0) frames = frames + 1;
             for (i = 0; i < ncoded; i = i + 1) begin
                 while (rnd(100) < gap_pct) begin
                     soft_valid = 0; rx_rate = rnd(4); soft_data = rnd(FULL+1); soft_last = rnd(2);
@@ -246,7 +257,6 @@ module tb_viterbi;
                 @(negedge clk); while (!soft_ready) @(negedge clk);
                 @(posedge clk); #1;
             end
-            drive_last = cycle;
             soft_valid = 0; soft_last = 0;
         end
     endtask
@@ -301,8 +311,10 @@ module tb_viterbi;
                 for (i = 0; i < n && got[i] === m[i]; i = i + 1) ;
                 if (i == n) dut_c = c;
             end
-            check(dut_c == best_c, "brute force found a better message");
-            brute = brute + 1;
+            if (DEEP) begin
+                check(dut_c == best_c, "brute force found a better message");
+                brute = brute + 1;
+            end
         end
     endtask
 
@@ -376,7 +388,7 @@ module tb_viterbi;
             drive_soft(j, 0, 0, 1);
         end
         drain;
-        $display("T4 up to %0d hard errors in a frame: all corrected", w);
+        $display("T4 up to %0d hard errors in a frame%0s", w, DEEP ? ": all corrected" : "");
 
         // T5: latency and throughput
         repeat (3*LAT) @(posedge clk);
@@ -455,6 +467,25 @@ module tb_viterbi;
         drain;
         $display("T8 reset inside a frame: clean restart");
 
+        // T9: the receiver loses the last value of a frame (rate 1/2, a B value).
+        // The frame still ends, and the next one is not shifted.
+        for (i = 0; i < 6; i = i + 1) begin
+            cut = (i % 2 == 0);
+            rand_data(20 + i, 0); rx_frame(20 + i, 0, 0, 0, 1);
+        end
+        cut = 0;
+        drain;
+        $display("T9 frames with a lost last value: decoded, next frame in step");
+
+        // T10: frames shorter than K steps hold no data and must give no output,
+        // and must not disturb the frames around them
+        for (i = 1; i < K; i = i + 1) begin
+            rx_frame(i - (K-1), i % 4, 0, 0, 1);
+            if (i % 2) begin rand_data(5 + i, 0); rx_frame(5 + i, 3, 0, 0, 1); end
+        end
+        drain;
+        $display("T10 frames without data: ignored");
+
         check(frames_out == frames, "frame count");
         $display("frames %0d, data bits %0d, bits lost to heavy noise %0d (same as reference), largest metric spread %0d",
                  frames, data_bits, wrong_allowed, model.max_spread);
@@ -463,8 +494,21 @@ module tb_viterbi;
         $finish;
     end
 
+    // Stop at once if nothing moves on any port for far longer than the latency
+    integer idle = 0;
+    always @(posedge clk) begin
+        idle = idle + 1;
+        if (!rst_n || (tx_valid && tx_ready) || (code_valid && code_ready) ||
+            (soft_valid && soft_ready) || (rx_valid && rx_ready)) idle = 0;
+        if (idle > 5000 + 10*LAT) begin
+            $display("ERROR %0t: nothing moves, the design hangs", $time);
+            $display("RESULT: FAIL (hang)");
+            $finish;
+        end
+    end
+
     initial begin
-        #200_000_000;
+        #2_000_000_000;
         $display("RESULT: FAIL (timeout)");
         $finish;
     end

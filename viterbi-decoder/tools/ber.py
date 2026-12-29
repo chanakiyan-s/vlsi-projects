@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 BUILD = sys.argv[1]
-ERR, BITS = 400, 40_000_000
+ERR, BITS = 1500, 40_000_000
 log = open("sim/ber.log", "w")
 
 

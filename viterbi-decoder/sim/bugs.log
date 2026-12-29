@@ -1,0 +1,36 @@
+ 1. encoder ignores the oldest bit in A                     caught   coded bit
+ 2. one tail bit too few                                    caught   coded bit
+ 3. wrong 5/6 pattern                                       caught   coded bit
+ 4. 3/4 pattern one step too long                           caught   coded bit
+ 5. puncturing pattern not restarted for a new frame        caught   coded bit
+ 6. transmit rate not held during the frame                 caught   coded bit
+ 7. receive rate not held during the frame                  caught   depunctured pair
+ 8. frame that ends on a lone A value never finishes        caught   depunctured pair
+ 9. punctured A not marked as erased                        caught   depunctured pair
+10. erased B still costs something if 1 is expected         caught   decoded bit against reference
+11. wrong cost when A = 1                                   caught   decoded bit against reference
+12. generator B read in the wrong bit order                 caught   decoded bit against reference
+13. metrics compared without wrap-around                    caught   decoded bit against reference
+14. wrong wiring for one of 64 states                       caught   decoded bit against reference
+15. select ignores the comparison                           caught   decoded bit against reference
+16. best-state tree wrong in one node                       caught   decoded bit against reference
+17. path metrics three bits too narrow                      caught   decoded bit against reference
+18. other start states hardly handicapped                   caught   decoded bit against reference
+19. metrics not restarted between frames                    caught   decoded bit against reference
+20. padding inserted in the middle of a frame               caught   decoded bit against sent data
+21. one padding step too few                                caught   nothing moves, the design hangs
+22. last flag one step early                                caught   rx_last against reference
+23. tail bits not removed                                   caught   decoded bit against reference
+24. frames without data give output                         caught   decoded bit against reference
+25. output ignores back-pressure                            caught   output changed while waiting
+26. survivor memory runs while the rest waits               caught   decoded bit against reference
+27. trace starts from a state one step off                  caught   decoded bit against reference
+28. decoding starts before the trace has settled            caught   decoded bit against reference
+29. decodes the wrong bank                                  caught   decoded bit against reference
+30. reorder buffer address off by one                       caught   decoded bit against reference
+31. reorder buffers swapped                                 caught   decoded bit against reference
+32. register exchange gives the bit one step early          caught   decoded bit against reference
+33. register exchange always reads state 0                  caught   decoded bit against reference
+34. register exchange copies from the wrong state           caught   decoded bit against reference
+35. tags used before the RAM is filled                      caught   rx_valid is X
+35 of 35 bugs caught
