@@ -1,0 +1,10 @@
+read_verilog -Irtl rtl/core.v
+synth -flatten -top core
+dfflegalize -cell $_DFF_PN0_ x
+opt_expr
+opt_clean
+abc -g AND,OR,NAND,NOR,XOR,XNOR
+opt_clean -purge
+check -assert
+stat
+write_json netlist/core_gates.json

@@ -1,0 +1,4 @@
+build/
+sim/*.vvp
+sim/*.vcd
+synth/*_netlist.v
