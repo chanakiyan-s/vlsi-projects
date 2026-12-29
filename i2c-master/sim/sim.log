@@ -1,0 +1,12 @@
+VCD info: dumpfile sim/i2c.vcd opened for output.
+[T1] fastest SCL: Standard 95 kHz, Fast 370 kHz, Fast-mode Plus 943 kHz
+[T2] refused bytes and wrong commands reported correctly
+[T3] 119 clock stretches, timeouts checked
+[T4] arbitration lost in 8 data bits, NACK, repeated START and STOP
+[T5] 19 cut transfers, slave was holding SDA low in 13 of them, all freed
+[T6] 19941 glitches, no effect
+[T7] 640 random transfers in three speeds, 1940 stretches
+[T8] 600 transfers from two masters, arbitration lost 142 times by A, 231 by B
+7852 checks, 2128 STARTs and 1448 STOPs on the bus, 0 timing violations
+*** ALL TESTS PASSED ***
+tb/tb_i2c_master.v:324: $finish called at 236430731000 (1ps)
