@@ -1,0 +1,35 @@
+VCD info: dumpfile sim/apb_timer_gpio.vcd opened for output.
+--- 16 pins, 0 wait states
+[T1] reset values, every register bit and all 16 byte-strobe patterns
+[T2] all 4096 addresses probed, 8164 error responses, no side effects
+[T3] 9 PWM settings: high time exact, including 0% and 100% duty
+[T4] 40 one-shot delays and 10 periodic interrupts, exact to the clock
+[T5] clear against expiry, and restart against auto-stop, at every offset
+[T6] set/clear registers, 16 pins x 4 interrupt modes, 3-clock latency
+[T7] 20000 random transfers with asynchronous pin changes and 5 mid-transfer resets
+[COV] expiries 1624, one-shot stops 190; same-clock cases: clear/expiry 6, restart/stop 2, stop/expiry 3, GPIO clear/event 94
+[COV] partial strobes 1953, bus errors 10971, back-to-back transfers 21179
+--- 32 pins, 3 wait states
+[T1] reset values, every register bit and all 16 byte-strobe patterns
+[T2] all 4096 addresses probed, 8164 error responses, no side effects
+[T3] 9 PWM settings: high time exact, including 0% and 100% duty
+[T4] 40 one-shot delays and 10 periodic interrupts, exact to the clock
+[T5] clear against expiry, and restart against auto-stop, at every offset
+[T6] set/clear registers, 32 pins x 4 interrupt modes, 3-clock latency
+[T7] 20000 random transfers with asynchronous pin changes and 5 mid-transfer resets
+[COV] expiries 2834, one-shot stops 202; same-clock cases: clear/expiry 10, restart/stop 1, stop/expiry 6, GPIO clear/event 154
+[COV] partial strobes 1821, bus errors 10925, back-to-back transfers 21862
+--- 5 pins, 1 wait state
+[T1] reset values, every register bit and all 16 byte-strobe patterns
+[T2] all 4096 addresses probed, 8164 error responses, no side effects
+[T3] 9 PWM settings: high time exact, including 0% and 100% duty
+[T4] 40 one-shot delays and 10 periodic interrupts, exact to the clock
+[T5] clear against expiry, and restart against auto-stop, at every offset
+[T6] set/clear registers, 5 pins x 4 interrupt modes, 3-clock latency
+[T7] 20000 random transfers with asynchronous pin changes and 5 mid-transfer resets
+[COV] expiries 2657, one-shot stops 172; same-clock cases: clear/expiry 12, restart/stop 2, stop/expiry 5, GPIO clear/event 23
+[COV] partial strobes 1883, bus errors 11115, back-to-back transfers 20633
+
+*** TEST PASSED : 89796 transfers, 7598248 checks, 0 errors ***
+
+tb/tb_apb_timer_gpio.v:27: $finish called at 4454726000 (1ps)

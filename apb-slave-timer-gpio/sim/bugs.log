@@ -1,0 +1,10 @@
+CAUGHT  write strobe ignores PREADY |  TEST FAILED : 90722 errors 
+CAUGHT  write to a read-only register gives no PSLVERR |  TEST FAILED : 3762 errors 
+CAUGHT  unaligned addresses accepted |  TEST FAILED : 161546 errors 
+CAUGHT  software clear beats timer expiry |  TEST FAILED : 207 errors 
+CAUGHT  restart lost when it meets the auto-stop |  TEST FAILED : 13 errors 
+CAUGHT  expiry one count too early |  TEST FAILED : 15245 errors 
+CAUGHT  clear loses a GPIO event in the same clock |  TEST FAILED : 480 errors 
+CAUGHT  one-flop GPIO synchroniser |  TEST FAILED : 1305 errors 
+PATTERN NOT FOUND: byte strobes ignored by GPIO SET
+8 of 9 bugs caught

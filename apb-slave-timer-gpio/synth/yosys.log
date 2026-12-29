@@ -1,0 +1,913 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -Irtl rtl/apb_gpio.v rtl/apb_slave_if.v rtl/apb_timer.v rtl/apb_timer_gpio.v; synth -flatten -top apb_timer_gpio; stat; write_verilog -noattr synth/apb_timer_gpio_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/apb_gpio.v
+Parsing Verilog input from `rtl/apb_gpio.v' to AST representation.
+Generating RTLIL representation for module `\apb_gpio'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/apb_slave_if.v
+Parsing Verilog input from `rtl/apb_slave_if.v' to AST representation.
+Generating RTLIL representation for module `\apb_slave_if'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/apb_timer.v
+Parsing Verilog input from `rtl/apb_timer.v' to AST representation.
+Generating RTLIL representation for module `\apb_timer'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/apb_timer_gpio.v
+Parsing Verilog input from `rtl/apb_timer_gpio.v' to AST representation.
+Generating RTLIL representation for module `\apb_timer_gpio'.
+Successfully finished Verilog frontend.
+
+5. Executing SYNTH pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \apb_timer_gpio
+Used module:     \apb_gpio
+Used module:     \apb_timer
+Used module:     \apb_slave_if
+Parameter \N = 16
+
+5.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\apb_gpio'.
+Parameter \N = 16
+Generating RTLIL representation for module `$paramod\apb_gpio\N=s32'00000000000000000000000000010000'.
+Parameter \WAIT_STATES = 0
+
+5.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\apb_slave_if'.
+Parameter \WAIT_STATES = 0
+Generating RTLIL representation for module `$paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000'.
+
+5.1.4. Analyzing design hierarchy..
+Top module:  \apb_timer_gpio
+Used module:     $paramod\apb_gpio\N=s32'00000000000000000000000000010000
+Used module:     \apb_timer
+Used module:     $paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000
+
+5.1.5. Analyzing design hierarchy..
+Top module:  \apb_timer_gpio
+Used module:     $paramod\apb_gpio\N=s32'00000000000000000000000000010000
+Used module:     \apb_timer
+Used module:     $paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000
+Removing unused module `\apb_slave_if'.
+Removing unused module `\apb_gpio'.
+Removed 2 unused modules.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$rtl/apb_timer_gpio.v:83$123 in module apb_timer_gpio.
+Marked 1 switch rules as full_case in process $proc$rtl/apb_timer.v:73$92 in module apb_timer.
+Marked 3 switch rules as full_case in process $proc$rtl/apb_timer.v:62$86 in module apb_timer.
+Marked 2 switch rules as full_case in process $proc$rtl/apb_timer.v:48$76 in module apb_timer.
+Marked 2 switch rules as full_case in process $proc$rtl/apb_slave_if.v:36$161 in module $paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000.
+Marked 1 switch rules as full_case in process $proc$rtl/apb_gpio.v:45$136 in module $paramod\apb_gpio\N=s32'00000000000000000000000000010000.
+Marked 1 switch rules as full_case in process $proc$rtl/apb_gpio.v:41$134 in module $paramod\apb_gpio\N=s32'00000000000000000000000000010000.
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 2 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\apb_timer.$proc$rtl/apb_timer.v:73$92'.
+Found async reset \rst_n in `\apb_timer.$proc$rtl/apb_timer.v:62$86'.
+Found async reset \rst_n in `\apb_timer.$proc$rtl/apb_timer.v:48$76'.
+Found async reset \presetn in `$paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000.$proc$rtl/apb_slave_if.v:36$161'.
+Found async reset \rst_n in `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:45$136'.
+Found async reset \rst_n in `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:41$134'.
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~20 debug messages>
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\apb_timer_gpio.$proc$rtl/apb_timer_gpio.v:83$123'.
+     1/4: $2\rd_data[31:0]
+     2/4: $1\rd_data[31:0] [31:16]
+     3/4: $1\rd_data[31:0] [15:0]
+     4/4: $1\g_rd[15:0]
+Creating decoders for process `\apb_timer.$proc$rtl/apb_timer.v:73$92'.
+     1/1: $0\expired[0:0]
+Creating decoders for process `\apb_timer.$proc$rtl/apb_timer.v:62$86'.
+     1/2: $0\psc_cnt[15:0]
+     2/2: $0\count[31:0]
+Creating decoders for process `\apb_timer.$proc$rtl/apb_timer.v:48$76'.
+     1/6: $0\ie[0:0]
+     2/6: $0\periodic[0:0]
+     3/6: $0\en[0:0]
+     4/6: $0\presc[15:0]
+     5/6: $0\compare[31:0]
+     6/6: $0\load[31:0]
+Creating decoders for process `$paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000.$proc$rtl/apb_slave_if.v:36$161'.
+     1/1: $0\wait_cnt[3:0]
+Creating decoders for process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:45$136'.
+     1/6: $0\irq_stat[15:0]
+     2/6: $0\irq_pol[15:0]
+     3/6: $0\irq_type[15:0]
+     4/6: $0\irq_en[15:0]
+     5/6: $0\dir[15:0]
+     6/6: $0\out[15:0]
+Creating decoders for process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:41$134'.
+     1/3: $0\prev[15:0]
+     2/3: $0\sync[15:0]
+     3/3: $0\meta[15:0]
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\apb_timer_gpio.\rd_data' from process `\apb_timer_gpio.$proc$rtl/apb_timer_gpio.v:83$123'.
+No latch inferred for signal `\apb_timer_gpio.\g_rd' from process `\apb_timer_gpio.$proc$rtl/apb_timer_gpio.v:83$123'.
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\apb_timer.\expired' using process `\apb_timer.$proc$rtl/apb_timer.v:73$92'.
+  created $adff cell `$procdff$253' with positive edge clock and negative level reset.
+Creating register for signal `\apb_timer.\count' using process `\apb_timer.$proc$rtl/apb_timer.v:62$86'.
+  created $adff cell `$procdff$254' with positive edge clock and negative level reset.
+Creating register for signal `\apb_timer.\psc_cnt' using process `\apb_timer.$proc$rtl/apb_timer.v:62$86'.
+  created $adff cell `$procdff$255' with positive edge clock and negative level reset.
+Creating register for signal `\apb_timer.\load' using process `\apb_timer.$proc$rtl/apb_timer.v:48$76'.
+  created $adff cell `$procdff$256' with positive edge clock and negative level reset.
+Creating register for signal `\apb_timer.\compare' using process `\apb_timer.$proc$rtl/apb_timer.v:48$76'.
+  created $adff cell `$procdff$257' with positive edge clock and negative level reset.
+Creating register for signal `\apb_timer.\en' using process `\apb_timer.$proc$rtl/apb_timer.v:48$76'.
+  created $adff cell `$procdff$258' with positive edge clock and negative level reset.
+Creating register for signal `\apb_timer.\periodic' using process `\apb_timer.$proc$rtl/apb_timer.v:48$76'.
+  created $adff cell `$procdff$259' with positive edge clock and negative level reset.
+Creating register for signal `\apb_timer.\ie' using process `\apb_timer.$proc$rtl/apb_timer.v:48$76'.
+  created $adff cell `$procdff$260' with positive edge clock and negative level reset.
+Creating register for signal `\apb_timer.\presc' using process `\apb_timer.$proc$rtl/apb_timer.v:48$76'.
+  created $adff cell `$procdff$261' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000.\wait_cnt' using process `$paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000.$proc$rtl/apb_slave_if.v:36$161'.
+  created $adff cell `$procdff$262' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.\out' using process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:45$136'.
+  created $adff cell `$procdff$263' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.\dir' using process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:45$136'.
+  created $adff cell `$procdff$264' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.\irq_en' using process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:45$136'.
+  created $adff cell `$procdff$265' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.\irq_type' using process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:45$136'.
+  created $adff cell `$procdff$266' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.\irq_pol' using process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:45$136'.
+  created $adff cell `$procdff$267' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.\irq_stat' using process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:45$136'.
+  created $adff cell `$procdff$268' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.\meta' using process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:41$134'.
+  created $adff cell `$procdff$269' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.\sync' using process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:41$134'.
+  created $adff cell `$procdff$270' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.\prev' using process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:41$134'.
+  created $adff cell `$procdff$271' with positive edge clock and negative level reset.
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\apb_timer_gpio.$proc$rtl/apb_timer_gpio.v:83$123'.
+Removing empty process `apb_timer_gpio.$proc$rtl/apb_timer_gpio.v:83$123'.
+Removing empty process `apb_timer.$proc$rtl/apb_timer.v:73$92'.
+Found and cleaned up 4 empty switches in `\apb_timer.$proc$rtl/apb_timer.v:62$86'.
+Removing empty process `apb_timer.$proc$rtl/apb_timer.v:62$86'.
+Found and cleaned up 5 empty switches in `\apb_timer.$proc$rtl/apb_timer.v:48$76'.
+Removing empty process `apb_timer.$proc$rtl/apb_timer.v:48$76'.
+Found and cleaned up 1 empty switch in `$paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000.$proc$rtl/apb_slave_if.v:36$161'.
+Removing empty process `$paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000.$proc$rtl/apb_slave_if.v:36$161'.
+Found and cleaned up 7 empty switches in `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:45$136'.
+Removing empty process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:45$136'.
+Removing empty process `$paramod\apb_gpio\N=s32'00000000000000000000000000010000.$proc$rtl/apb_gpio.v:41$134'.
+Cleaned up 20 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+<suppressed ~4 debug messages>
+Optimizing module apb_timer.
+<suppressed ~2 debug messages>
+Optimizing module $paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\apb_gpio\N=s32'00000000000000000000000000010000.
+
+5.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module apb_timer.
+Deleting now unused module $paramod\apb_slave_if\WAIT_STATES=s32'00000000000000000000000000000000.
+Deleting now unused module $paramod\apb_gpio\N=s32'00000000000000000000000000010000.
+<suppressed ~3 debug messages>
+
+5.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 6 unused cells and 83 unused wires.
+<suppressed ~7 debug messages>
+
+5.6. Executing CHECK pass (checking for obvious problems).
+Checking module apb_timer_gpio...
+Found and reported 0 problems.
+
+5.7. Executing OPT pass (performing simple optimizations).
+
+5.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+<suppressed ~51 debug messages>
+Removed a total of 17 cells.
+
+5.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_timer_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$187.
+Removed 1 multiplexer ports.
+<suppressed ~18 debug messages>
+
+5.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_timer_gpio.
+Performed a total of 0 changes.
+
+5.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 0 unused cells and 18 unused wires.
+<suppressed ~1 debug messages>
+
+5.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_timer_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+5.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_timer_gpio.
+Performed a total of 0 changes.
+
+5.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+
+5.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.7.16. Finished OPT passes. (There is nothing left to do.)
+
+5.8. Executing FSM pass (extract and optimize FSM).
+
+5.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+
+5.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+5.9. Executing OPT pass (performing simple optimizations).
+
+5.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_timer_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~18 debug messages>
+
+5.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_timer_gpio.
+Performed a total of 0 changes.
+
+5.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_timer.$procdff$261 ($adff) from module apb_timer_gpio (D = \u_timer.presc_w [15:0], Q = \u_timer.presc).
+Adding EN signal on $flatten\u_timer.$procdff$260 ($adff) from module apb_timer_gpio (D = \u_timer.ctrl_w [2], Q = \u_timer.ie).
+Adding EN signal on $flatten\u_timer.$procdff$259 ($adff) from module apb_timer_gpio (D = \u_timer.ctrl_w [1], Q = \u_timer.periodic).
+Adding EN signal on $flatten\u_timer.$procdff$258 ($adff) from module apb_timer_gpio (D = $flatten\u_timer.$0\en[0:0], Q = \u_timer.en).
+Adding EN signal on $flatten\u_timer.$procdff$257 ($adff) from module apb_timer_gpio (D = $flatten\u_timer.$or$rtl/apb_timer.v:57$85_Y, Q = \u_timer.compare).
+Adding EN signal on $flatten\u_timer.$procdff$256 ($adff) from module apb_timer_gpio (D = $flatten\u_timer.$or$rtl/apb_timer.v:56$81_Y, Q = \u_timer.load).
+Adding EN signal on $flatten\u_timer.$procdff$255 ($adff) from module apb_timer_gpio (D = $flatten\u_timer.$0\psc_cnt[15:0], Q = \u_timer.psc_cnt).
+Adding EN signal on $flatten\u_timer.$procdff$254 ($adff) from module apb_timer_gpio (D = $flatten\u_timer.$0\count[31:0], Q = \u_timer.count).
+Adding EN signal on $flatten\u_gpio.$procdff$267 ($adff) from module apb_timer_gpio (D = $flatten\u_gpio.$or$rtl/apb_gpio.v:55$149_Y, Q = \u_gpio.irq_pol).
+Adding EN signal on $flatten\u_gpio.$procdff$266 ($adff) from module apb_timer_gpio (D = $flatten\u_gpio.$or$rtl/apb_gpio.v:54$146_Y, Q = \u_gpio.irq_type).
+Adding EN signal on $flatten\u_gpio.$procdff$265 ($adff) from module apb_timer_gpio (D = $flatten\u_gpio.$or$rtl/apb_gpio.v:53$143_Y, Q = \u_gpio.irq_en).
+Adding EN signal on $flatten\u_gpio.$procdff$264 ($adff) from module apb_timer_gpio (D = $flatten\u_gpio.$or$rtl/apb_gpio.v:52$140_Y, Q = \u_gpio.dir).
+Adding EN signal on $flatten\u_gpio.$procdff$263 ($adff) from module apb_timer_gpio (D = $flatten\u_gpio.$0\out[15:0], Q = \u_gpio.out).
+
+5.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 9 unused cells and 9 unused wires.
+<suppressed ~10 debug messages>
+
+5.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+<suppressed ~4 debug messages>
+
+5.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_timer_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+5.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_timer_gpio.
+Performed a total of 0 changes.
+
+5.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_timer_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+5.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_timer_gpio.
+Performed a total of 0 changes.
+
+5.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+
+5.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.9.23. Finished OPT passes. (There is nothing left to do.)
+
+5.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 4) from port B of cell apb_timer_gpio.$procmux$199_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_timer_gpio.$procmux$198_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell apb_timer_gpio.$procmux$184_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell apb_timer_gpio.$procmux$182_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_timer_gpio.$procmux$180_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_timer_gpio.$le$rtl/apb_timer_gpio.v:51$102 ($le).
+Removed top 3 bits (of 6) from port B of cell apb_timer_gpio.$eq$rtl/apb_timer_gpio.v:52$104 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_timer_gpio.$eq$rtl/apb_timer_gpio.v:53$108 ($eq).
+Removed top 2 bits (of 4) from port B of cell apb_timer_gpio.$eq$rtl/apb_timer_gpio.v:53$110 ($eq).
+Removed top 5 bits (of 6) from port A of cell apb_timer_gpio.$shl$rtl/apb_timer_gpio.v:56$118 ($shl).
+Removed top 8 bits (of 9) from port A of cell apb_timer_gpio.$shl$rtl/apb_timer_gpio.v:57$121 ($shl).
+Removed top 3 bits (of 4) from port B of cell apb_timer_gpio.$flatten\u_if.$add$rtl/apb_slave_if.v:38$165 ($add).
+Removed top 31 bits (of 32) from port B of cell apb_timer_gpio.$flatten\u_timer.$sub$rtl/apb_timer.v:70$91 ($sub).
+Removed top 15 bits (of 16) from port B of cell apb_timer_gpio.$flatten\u_timer.$sub$rtl/apb_timer.v:68$88 ($sub).
+Removed top 16 bits (of 32) from port Y of cell apb_timer_gpio.$flatten\u_timer.$or$rtl/apb_timer.v:40$65 ($or).
+Removed top 16 bits (of 32) from port A of cell apb_timer_gpio.$flatten\u_timer.$or$rtl/apb_timer.v:40$65 ($or).
+Removed top 16 bits (of 32) from port B of cell apb_timer_gpio.$flatten\u_timer.$or$rtl/apb_timer.v:40$65 ($or).
+Removed top 16 bits (of 32) from port A of cell apb_timer_gpio.$flatten\u_timer.$and$rtl/apb_timer.v:40$63 ($and).
+Removed top 16 bits (of 32) from port Y of cell apb_timer_gpio.$flatten\u_timer.$and$rtl/apb_timer.v:40$63 ($and).
+Removed top 16 bits (of 32) from port B of cell apb_timer_gpio.$flatten\u_timer.$and$rtl/apb_timer.v:40$63 ($and).
+Removed top 29 bits (of 32) from port Y of cell apb_timer_gpio.$flatten\u_timer.$or$rtl/apb_timer.v:39$61 ($or).
+Removed top 29 bits (of 32) from port A of cell apb_timer_gpio.$flatten\u_timer.$or$rtl/apb_timer.v:39$61 ($or).
+Removed top 29 bits (of 32) from port B of cell apb_timer_gpio.$flatten\u_timer.$or$rtl/apb_timer.v:39$61 ($or).
+Removed top 29 bits (of 32) from port A of cell apb_timer_gpio.$flatten\u_timer.$and$rtl/apb_timer.v:39$59 ($and).
+Removed top 29 bits (of 32) from port Y of cell apb_timer_gpio.$flatten\u_timer.$and$rtl/apb_timer.v:39$59 ($and).
+Removed top 29 bits (of 32) from port B of cell apb_timer_gpio.$flatten\u_timer.$and$rtl/apb_timer.v:39$59 ($and).
+Removed top 29 bits (of 32) from wire apb_timer_gpio.$flatten\u_timer.$and$rtl/apb_timer.v:39$59_Y.
+Removed top 29 bits (of 32) from wire apb_timer_gpio.t_ctrl.
+
+5.11. Executing PEEPOPT pass (run peephole optimizers).
+
+5.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+5.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module apb_timer_gpio:
+  creating $macc model for $flatten\u_if.$add$rtl/apb_slave_if.v:38$165 ($add).
+  creating $macc model for $flatten\u_timer.$sub$rtl/apb_timer.v:68$88 ($sub).
+  creating $macc model for $flatten\u_timer.$sub$rtl/apb_timer.v:70$91 ($sub).
+  creating $alu model for $macc $flatten\u_timer.$sub$rtl/apb_timer.v:70$91.
+  creating $alu model for $macc $flatten\u_timer.$sub$rtl/apb_timer.v:68$88.
+  creating $alu model for $macc $flatten\u_if.$add$rtl/apb_slave_if.v:38$165.
+  creating $alu model for $flatten\u_timer.$lt$rtl/apb_timer.v:36$56 ($lt): new $alu
+  creating $alu model for $le$rtl/apb_timer_gpio.v:51$102 ($le): new $alu
+  creating $alu model for $le$rtl/apb_timer_gpio.v:52$106 ($le): new $alu
+  creating $alu model for $procmux$180_CMP0 ($eq): merged with $le$rtl/apb_timer_gpio.v:51$102.
+  creating $alu model for $procmux$197_CMP0 ($eq): merged with $le$rtl/apb_timer_gpio.v:52$106.
+  creating $alu cell for $le$rtl/apb_timer_gpio.v:52$106, $procmux$197_CMP0: $auto$alumacc.cc:485:replace_alu$302
+  creating $alu cell for $le$rtl/apb_timer_gpio.v:51$102, $procmux$180_CMP0: $auto$alumacc.cc:485:replace_alu$311
+  creating $alu cell for $flatten\u_timer.$lt$rtl/apb_timer.v:36$56: $auto$alumacc.cc:485:replace_alu$324
+  creating $alu cell for $flatten\u_if.$add$rtl/apb_slave_if.v:38$165: $auto$alumacc.cc:485:replace_alu$329
+  creating $alu cell for $flatten\u_timer.$sub$rtl/apb_timer.v:68$88: $auto$alumacc.cc:485:replace_alu$332
+  creating $alu cell for $flatten\u_timer.$sub$rtl/apb_timer.v:70$91: $auto$alumacc.cc:485:replace_alu$335
+  created 6 $alu and 0 $macc cells.
+
+5.14. Executing SHARE pass (SAT-based resource sharing).
+
+5.15. Executing OPT pass (performing simple optimizations).
+
+5.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_timer_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+5.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_timer_gpio.
+Performed a total of 0 changes.
+
+5.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+5.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_timer_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+5.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_timer_gpio.
+Performed a total of 0 changes.
+
+5.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+
+5.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.15.16. Finished OPT passes. (There is nothing left to do.)
+
+5.16. Executing MEMORY pass.
+
+5.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+
+5.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+
+5.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+
+5.18. Executing OPT pass (performing simple optimizations).
+
+5.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+<suppressed ~45 debug messages>
+
+5.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~1 debug messages>
+
+5.18.5. Finished fast OPT passes.
+
+5.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+5.20. Executing OPT pass (performing simple optimizations).
+
+5.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+<suppressed ~1 debug messages>
+
+5.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_timer_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+5.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_timer_gpio.
+Performed a total of 0 changes.
+
+5.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $flatten\u_gpio.$procmux$249 in front of them:
+        $flatten\u_gpio.$or$rtl/apb_gpio.v:57$153
+        $flatten\u_gpio.$or$rtl/apb_gpio.v:56$152
+
+5.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+5.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+<suppressed ~1 debug messages>
+
+5.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_timer_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+5.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_timer_gpio.
+Performed a total of 0 changes.
+
+5.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.20.14. Executing OPT_SHARE pass.
+
+5.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_timer_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+5.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_timer_gpio.
+Performed a total of 0 changes.
+
+5.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+Removed a total of 0 cells.
+
+5.20.22. Executing OPT_SHARE pass.
+
+5.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+
+5.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.20.26. Finished OPT passes. (There is nothing left to do.)
+
+5.21. Executing TECHMAP pass (map to technology primitives).
+
+5.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+5.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$504d7726e493b7d5a8a8ac16f387eb0143f8a853\_90_pmux for cells of type $pmux.
+Using template $paramod$79fc7abbb3333dbd5736999d565fd903198fb1eb\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$c96def1cdcef2eee3c62e5dfb7ba2dd09c9f74dd\_90_pmux for cells of type $pmux.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$constmap:40d1ceb20cf1057a7dd0fc6110087bc5dccfd83a$paramod$ccacb2ed989073ee7aa544c65092258b308219dd\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$constmap:7a8675b3789ac555e6a2748435bf5ddffa62eeab$paramod$2b60f57e01cc8f931c63b4b5f9840e044ca4cb29\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$a1665ef28c749ebcdbe9aecd466e644647b56463\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$c04af8dbf0e5d1d69bbccb2c7bd8a93fc9ef54dc\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1758 debug messages>
+
+5.22. Executing OPT pass (performing simple optimizations).
+
+5.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+<suppressed ~466 debug messages>
+
+5.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+<suppressed ~189 debug messages>
+Removed a total of 63 cells.
+
+5.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 118 unused cells and 512 unused wires.
+<suppressed ~119 debug messages>
+
+5.22.5. Finished fast OPT passes.
+
+5.23. Executing ABC pass (technology mapping using ABC).
+
+5.23.1. Extracting gate netlist of module `\apb_timer_gpio' to `<abc-temp-dir>/input.blif'..
+Extracted 1945 gates and 2261 wires to a netlist network with 315 inputs and 281 outputs.
+
+5.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+5.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:       10
+ABC RESULTS:              NAND cells:       16
+ABC RESULTS:               NOR cells:       56
+ABC RESULTS:               AND cells:       88
+ABC RESULTS:             ORNOT cells:       85
+ABC RESULTS:              XNOR cells:       29
+ABC RESULTS:               XOR cells:       83
+ABC RESULTS:            ANDNOT cells:      597
+ABC RESULTS:                OR cells:      259
+ABC RESULTS:               MUX cells:      291
+ABC RESULTS:        internal signals:     1665
+ABC RESULTS:           input signals:      315
+ABC RESULTS:          output signals:      281
+Removing temp directory.
+
+5.24. Executing OPT pass (performing simple optimizations).
+
+5.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_timer_gpio.
+
+5.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_timer_gpio'.
+<suppressed ~60 debug messages>
+Removed a total of 20 cells.
+
+5.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_timer_gpio..
+Removed 0 unused cells and 863 unused wires.
+<suppressed ~18 debug messages>
+
+5.24.5. Finished fast OPT passes.
+
+5.25. Executing HIERARCHY pass (managing design hierarchy).
+
+5.25.1. Analyzing design hierarchy..
+Top module:  \apb_timer_gpio
+
+5.25.2. Analyzing design hierarchy..
+Top module:  \apb_timer_gpio
+Removed 0 unused modules.
+
+5.26. Printing statistics.
+
+=== apb_timer_gpio ===
+
+   Number of wires:               1519
+   Number of wire bits:           2690
+   Number of public wires:          88
+   Number of public wire bits:    1259
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1774
+     $_ANDNOT_                     597
+     $_AND_                         88
+     $_DFFE_PN0P_                  179
+     $_DFFE_PN1P_                   32
+     $_DFF_PN0_                     69
+     $_MUX_                        291
+     $_NAND_                        16
+     $_NOR_                         36
+     $_NOT_                         10
+     $_ORNOT_                       85
+     $_OR_                         259
+     $_XNOR_                        29
+     $_XOR_                         83
+
+5.27. Executing CHECK pass (checking for obvious problems).
+Checking module apb_timer_gpio...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== apb_timer_gpio ===
+
+   Number of wires:               1519
+   Number of wire bits:           2690
+   Number of public wires:          88
+   Number of public wire bits:    1259
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1774
+     $_ANDNOT_                     597
+     $_AND_                         88
+     $_DFFE_PN0P_                  179
+     $_DFFE_PN1P_                   32
+     $_DFF_PN0_                     69
+     $_MUX_                        291
+     $_NAND_                        16
+     $_NOR_                         36
+     $_NOT_                         10
+     $_ORNOT_                       85
+     $_OR_                         259
+     $_XNOR_                        29
+     $_XOR_                         83
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\apb_timer_gpio'.
+
+End of script. Logfile hash: 1a495743e3, CPU: user 0.84s system 0.01s, MEM: 26.49 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 24% 33x opt_expr (0 sec), 18% 24x opt_clean (0 sec), ...
