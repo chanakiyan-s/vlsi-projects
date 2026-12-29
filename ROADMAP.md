@@ -5,7 +5,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] systolic-array-matmul-accelerator
 - [x] riscv-rv32i-5stage-pipeline
 - [x] uart-transceiver
-- [ ] spi-master-slave-all-modes
+- [x] spi-master-slave-all-modes
 - [ ] axi4-lite-slave-regfile
 - [ ] async-fifo-cdc
 - [ ] apb-slave-timer-gpio

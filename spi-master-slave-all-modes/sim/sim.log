@@ -1,0 +1,11 @@
+VCD info: dumpfile sim/spi.vcd opened for output.
+[T1] RTL master <-> RTL slave   : 1200 words checked
+[T2] RTL master <-> model slave : 400 words checked
+[T3] async model master <-> RTL slave : 400 words checked
+[T5] aborted word dropped, next word correct in all modes
+[T4] 16-word bursts under one chip select : 128 words checked
+[T6] chip-select decode checked
+
+*** TEST PASSED : 6 SPI tests, 2136 word checks, 0 errors ***
+
+tb/tb_spi.v:206: $finish called at 1194345000 (1ps)
