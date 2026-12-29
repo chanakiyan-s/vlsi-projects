@@ -3152,6 +3152,6 @@ Found and reported 0 problems.
 15.2. Executing DEMUXMAP pass.
 Dumping module `\vga_controller'.
 
-End of script. Logfile hash: a8da283007, CPU: user 3.27s system 0.03s, MEM: 51.54 MB peak
+End of script. Logfile hash: a8da283007, CPU: user 3.60s system 0.02s, MEM: 51.55 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 20% 42x opt_expr (0 sec), 16% 1x abc (0 sec), ...
+Time spent: 21% 42x opt_expr (0 sec), 16% 31x opt_clean (0 sec), ...

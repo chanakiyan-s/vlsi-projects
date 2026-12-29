@@ -1,0 +1,10 @@
+mode          clock    line     frame    hsync  vsync  polarity  refresh
+640X480@60    25.175    800     525 l     96    2 l   h- v-   59.940 Hz
+800X600@60    40.000   1056     628 l    128    4 l   h+ v+   60.317 Hz
+1024X768@60   65.000   1344     806 l    136    6 l   h- v-   60.004 Hz
+1280X720@60   74.250   1650     750 l     40    5 l   h+ v+   60.000 Hz
+1280X1024@60 108.000   1688    1066 l    112    3 l   h+ v+   60.020 Hz
+1440X900@60  106.500   1904     934 l    152    6 l   h- v+   59.887 Hz
+1920X1080@60 148.500   2200    1125 l     44    5 l   h+ v+   60.000 Hz
+70 pictures, 71,755,520 pixels compared, 0 problems
+MONITOR CHECK PASSED

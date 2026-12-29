@@ -1,0 +1,42 @@
+caught    vsync changes at the start of the line, not with hsync     sim: sync, enable or frame_start wrong + formal
+caught    hsync one clock too long                                   sim: sync, enable or frame_start wrong + formal
+caught    one line too many                                          sim: sync, enable or frame_start wrong + formal
+caught    last active line missing                                   sim: sync, enable or frame_start wrong + formal
+caught    vsync never ends in a mode with a long pulse               sim: sync, enable or frame_start wrong + formal
+caught    1440x900: vertical sync start wrong                        monitor: colour or de in blanking
+caught    1280x720: wrong sync polarity                              monitor: timing measured {'htot': {1650}, 'hsync': 40, 'vtot': 123750
+caught    1920x1080: line 2 clocks short                             monitor: colour or de in blanking
+caught    settings applied in the middle of a frame                  sim: cfg_busy or cfg_err wrong
+caught    load in the apply clock is lost                            sim: cfg_busy or cfg_err wrong
+caught    illegal timing accepted: sync end = sync start             sim: cfg_busy or cfg_err wrong
+caught    illegal timing accepted: 255 pixels wide                   sim: cfg_busy or cfg_err wrong
+caught    frame number not cleared by new settings                   sim: wrong colour
+caught    frame number: carry from 999 lost                          sim: wrong colour
+caught    box turns one step too late                                sim: wrong colour
+caught    box one pixel too wide                                     sim: wrong colour
+caught    ramp: level changes one pixel late                         sim: wrong colour
+caught    ramp: remainder thrown away at each new level              sim: wrong colour
+caught    colour strips change after the wrong line                  sim: wrong colour
+caught    colour bars: red and green swapped                         sim: wrong colour
+caught    rings: centre one pixel off                                sim: wrong colour
+caught    noise: wrong polynomial tap                                sim: wrong colour
+caught    noise: not restarted in each frame                         sim: wrong colour
+caught    border: last column missing                                sim: wrong colour
+caught    text: rows of a letter shifted by one                      sim: wrong colour
+caught    text: pattern numbers from 10 shown wrong                  sim: wrong colour
+caught    text: last character cut                                   sim: wrong colour
+caught    text: typing error in the name of a mode                   monitor: 1280X1024@60 bars: 168 wrong pixels
+caught    stream: continues after an underflow                       sim: err_underflow or err_sync wrong
+caught    stream: starts without a frame start                       sim: err_underflow or err_sync wrong
+caught    stream: rest of a broken frame is not thrown away          sim: s_ready low although the input register is empty
+caught    stream: wrong last is reported but not acted on            sim: wrong colour
+caught    stream: ready only when empty, half speed                  sim: s_ready low although the input register is empty
+caught    stream: moves without pix_ce                               sim: more than one pixel stored
+caught    hsync leaves one clock early                               sim: sync, enable or frame_start wrong
+caught    colour not black in blanking                               sim: wrong colour
+caught    sync idle level wrong in reset                             sim: outputs wrong in reset
+37 of 37 bugs caught
+
+Note: the first full run also had "ramp: remainder not cleared between lines", which was not caught.
+It cannot change anything (256 * width mod width = 0), so it was replaced by the bug
+"remainder thrown away at each new level", which was run separately and added here.

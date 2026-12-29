@@ -5,7 +5,9 @@
 #   formal   proof of the timing generator, only for bugs in vga_timing.v
 W=obj_dir/bugs; rm -rf $W; mkdir -p $W
 caught=0; total=0
+ONLY=$1                                # optional: run only the bugs whose description contains this text
 bug() { # description, file, sed expression
+  [[ "$1" == *"$ONLY"* ]] || return
   local d=$W/$total; total=$((total+1)); mkdir -p $d/rtl
   cp rtl/*.v $d/rtl/; sed -i "$3" $d/rtl/$2
   if cmp -s rtl/$2 $d/rtl/$2; then echo "BAD SED   $1"; return; fi
@@ -37,7 +39,9 @@ bug "frame number: carry from 999 lost"                          vga_config.v  "
 bug "box turns one step too late"                                vga_pattern.v 's/>= {1.b0, room})/> {1'"'"'b0, room} + STEP[12:0])/'
 bug "box one pixel too wide"                                     vga_pattern.v 's/{1.b0, x1} < bx_end/{1'"'"'b0, x1} <= bx_end/'
 bug "ramp: level changes one pixel late"                         vga_pattern.v "s/lcar = !ldif\[12\]/lcar = !ldif[12] \&\& ldif != 0/"
-bug "ramp: remainder not cleared between lines"                  vga_pattern.v "s/level <= 8'd0; lacc <= 12'd0;\$/level <= 8'd0;/"
+# Not in the list: "remainder not cleared between lines". It changes nothing, because
+# after a whole line the remainder is 256 * width mod width = 0. No test can see it.
+bug "ramp: remainder thrown away at each new level"              vga_pattern.v "s/lcar ? ldif\[11:0\]/lcar ? 12'd0/"
 bug "colour strips change after the wrong line"                  vga_pattern.v "s/sstep   <= 13'd4/sstep   <= 13'd5/"
 bug "colour bars: red and green swapped"                         vga_pattern.v 's/{8{~level\[6\]}}, {8{~level\[7\]}}/{8{~level[7]}}, {8{~level[6]}}/'
 bug "rings: centre one pixel off"                                vga_pattern.v "s/hinc  <= 12'd1 - /hinc  <= 12'd3 - /"
