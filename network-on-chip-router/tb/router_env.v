@@ -19,7 +19,7 @@
 // =============================================================================
 module router_env #(
     parameter V = 2, parameter D = 4, parameter DW = 32, parameter O1TURN = 0,
-    parameter ID = 0, parameter DUMP = 0, parameter PK = 400
+    parameter ID = 0, parameter PK = 400
 ) (input wire go, output reg finished);
     localparam FW = DW + 2, VCW = (V > 1) ? $clog2(V) : 1;
     localparam MAXP = 65536, MAXL = 16;
@@ -40,7 +40,8 @@ module router_env #(
     task chk(input ok, input [8*56-1:0] m); begin
         checks = checks + 1;
         if (ok !== 1'b1) begin errors = errors + 1;
-            if (errors <= 10) $display("  [ERR] cfg %0d V=%0d D=%0d: %0s, t=%0t", ID, V, D, m, $time); end
+            if (errors <= 10) $display("  [ERR] cfg %0d V=%0d D=%0d: %0s, t=%0t", ID, V, D, m, $time);
+            if ($test$plusargs("stop")) $finish; end
     end endtask
 
     // ------------------------------- traffic knobs ------------------------------
@@ -200,7 +201,6 @@ module router_env #(
     integer sc [0:4];
     initial begin
         finished = 0; wait (go);
-        if (DUMP) begin $dumpfile("sim/noc_router.vcd"); $dumpvars(0, dut); end
         do_reset;
         // T1: every input to every output, one flit alone: exactly 3 clocks.
         mode = 1; inj_pct = 100; len_lo = 1; len_hi = 1; t0 = checks;
@@ -213,7 +213,6 @@ module router_env #(
         end
         port_on = 5'h1f; vc_on = {V{1'b1}};
 
-        if (DUMP) $dumpoff;
 
         // T2: all five ports busy, input i to output (i+k) mod 5, no conflicts.
         // One VC loses a clock per packet (the next head must wait for the tail).

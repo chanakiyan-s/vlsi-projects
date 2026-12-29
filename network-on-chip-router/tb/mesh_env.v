@@ -40,7 +40,8 @@ module mesh_env #(
     task chk(input ok, input [8*56-1:0] m); begin
         checks = checks + 1;
         if (ok !== 1'b1) begin errors = errors + 1;
-            if (errors <= 10) $display("  [ERR] mesh %0d %0dx%0d V=%0d D=%0d: %0s, t=%0t", ID, NX, NY, V, D, m, $time); end
+            if (errors <= 10) $display("  [ERR] mesh %0d %0dx%0d V=%0d D=%0d: %0s, t=%0t", ID, NX, NY, V, D, m, $time);
+            if ($test$plusargs("stop")) $finish; end
     end endtask
 
     // ----------------------------- white-box monitors ---------------------------

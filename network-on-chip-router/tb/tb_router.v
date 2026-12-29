@@ -2,7 +2,7 @@
 // Runs router_env in seven configurations, one after the other.
 module tb_router #(parameter PK = 400);
     reg [7:0] go = 0; wire [6:0] fin;
-    router_env #(.PK(PK), .V(2), .D(4),             .ID(0), .DUMP(1)) e0 (.go(go[0]), .finished(fin[0]));
+    router_env #(.PK(PK), .V(2), .D(4),             .ID(0)) e0 (.go(go[0]), .finished(fin[0]));
     router_env #(.PK(PK), .V(1), .D(4),             .ID(1)) e1 (.go(go[1]), .finished(fin[1]));
     router_env #(.PK(PK), .V(1), .D(5), .DW(64),    .ID(2)) e2 (.go(go[2]), .finished(fin[2]));
     router_env #(.PK(PK), .V(2), .D(2), .O1TURN(1), .ID(3)) e3 (.go(go[3]), .finished(fin[3]));
