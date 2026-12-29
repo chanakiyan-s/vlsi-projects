@@ -13,6 +13,13 @@ module tb_axi_dma;
     dma_env #( 64,   8,  3,  8,  4, 16, 32'h4000_0000, 250) c5 (clk);   // smallest legal buffer
     dma_env #(256,  16,  5,  4,  2, 20, 32'h5000_0000, 200) c6 (clk);
     dma_env #( 64,   2,  4,  5,  1, 14, 32'h6000_0000, 200) c7 (clk);
+    // +stop ends the run at the first error (used by the bug injection)
+    wire integer now = c0.errors + c0.bus.total + c1.errors + c1.bus.total + c2.errors + c2.bus.total
+        + c3.errors + c3.bus.total + c4.errors + c4.bus.total + c5.errors + c5.bus.total
+        + c6.errors + c6.bus.total + c7.errors + c7.bus.total;
+    always @(now) if (now > 0 && $test$plusargs("stop")) begin
+        $display("TEST FAILED"); $finish;
+    end
     initial begin
         only = -1;
         if ($value$plusargs("only=%d", only)) ;

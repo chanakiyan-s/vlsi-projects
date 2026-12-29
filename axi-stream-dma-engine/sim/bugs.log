@@ -1,0 +1,35 @@
+CAUGHT  MM2S: word count forgets the start offset                  | payload has X
+CAUGHT  MM2S: bursts ignore the boundary                           | burst crosses 4 KB
+CAUGHT  MM2S: ARLEN is the number of words                         | stream data or TKEEP
+CAUGHT  MM2S: buffer space is not reserved                         | stream data or TKEEP
+CAUGHT  MM2S: too many bursts in flight                            | too many bursts in flight
+CAUGHT  MM2S: request changes while it waits for ARREADY           | changed while waiting for ready
+CAUGHT  MM2S: stop bit does not stop new bursts                    | bus is quiet
+CAUGHT  MM2S: last word is not flushed out                         | TLAST
+CAUGHT  MM2S: TKEEP always full                                    | stream data or TKEEP
+CAUGHT  MM2S: TLAST after every transfer                           | TLAST
+CAUGHT  MM2S: stream changes while it waits for TREADY             | changed while waiting for ready
+CAUGHT  MM2S: error of the first word is forgotten                 | TUSER
+CAUGHT  MM2S: error of an earlier piece is not in TUSER            | TUSER
+CAUGHT  MM2S: completion before the stream took the data           | MM2S completion
+CAUGHT  S2MM: burst does not end at the boundary                   | burst crosses 4 KB
+CAUGHT  S2MM: bytes that spill over are lost                       | nothing moves any more
+CAUGHT  S2MM: old strobes stay for the next packet                 | number of written bytes
+CAUGHT  S2MM: buffer size is ignored                               | stream accepted without a buffer
+CAUGHT  S2MM: takes data although the buffer is full               | changed while waiting for ready
+CAUGHT  S2MM: burst queue overflows                                | WLAST position
+CAUGHT  S2MM: address changes while it waits for AWREADY           | changed while waiting for ready
+CAUGHT  S2MM: write data starts before the burst is complete       | bus is quiet
+CAUGHT  S2MM: completion does not wait for the last response       | S2MM completion
+CAUGHT  S2MM: only the last response is checked                    | S2MM completion
+CAUGHT  S2MM: error sticks to the next transfer                    | S2MM completion
+CAUGHT  S2MM: a hole in TKEEP is not reported                      | S2MM completion
+CAUGHT  S2MM: received length forgets the last beat                | S2MM completion
+CAUGHT  REGS: AW and W must arrive together                        | CTRL bits
+CAUGHT  REGS: too many commands are accepted                       | MM2S command without a place
+CAUGHT  REGS: place is free before the completion is read          | completions keep their places
+CAUGHT  REGS: a transfer may run past the last address             | refused command
+CAUGHT  REGS: interrupt ignores the threshold                      | interrupt too early
+CAUGHT  REGS: clearing one error bit clears both                   | clearing another bit keeps the error
+CAUGHT  REGS: reading takes a completion of the other channel      | nothing moves any more
+34 of 34 bugs caught

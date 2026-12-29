@@ -123,10 +123,13 @@ module dma_mm2s #(
     // Space was reserved, so the bus never has to wait for the stream.
     assign m_rready = 1'b1;
     wire              f_empty, f_err;
+    /* verilator lint_off UNUSEDSIGNAL */
+    wire [FIFO_AW:0]  f_level;               // only the formal proof looks at it
+    /* verilator lint_on UNUSEDSIGNAL */
     wire [DATA_W-1:0] f_data;
     sync_fifo #(.W(DATA_W+1), .AW(FIFO_AW)) u_buf (
         .clk(clk), .rst_n(rst_n), .wr(m_rvalid), .wdata({m_rresp[1], m_rdata}),
-        .rd(pop), .rdata({f_err, f_data}), .empty(f_empty), .full());
+        .rd(pop), .rdata({f_err, f_data}), .empty(f_empty), .full(), .level(f_level));
 
     // -------------------------------------- transfers waiting for the realigner
     wire             i_empty, i_eop, load;
@@ -134,7 +137,7 @@ module dma_mm2s #(
     wire [LEN_W-1:0] i_len;
     sync_fifo #(.W(BW+LEN_W+1), .AW(Q_AW)) u_info (
         .clk(clk), .rst_n(rst_n), .wr(take), .wdata({cmd_addr[BW-1:0], cmd_len, cmd_eop}),
-        .rd(load), .rdata({i_off, i_len, i_eop}), .empty(i_empty), .full());
+        .rd(load), .rdata({i_off, i_len, i_eop}), .empty(i_empty), .full(), .level());
 
     // --------------------------------------------------------------- realigner
     reg              act, primed, a_eop, a_err, pkt_err;
@@ -213,4 +216,42 @@ module dma_mm2s #(
     assign cpl_len   = o_len;
     assign cpl_eop   = o_eop;
     assign cpl_err   = o_err;
+
+`ifdef FORMAL
+    // Proof for any memory and any stream partner (make formal).
+    // Two assumptions: the memory sends only words that were requested, and a
+    // command is never empty (dma_regs refuses those).
+    reg  [31:0] owed = 0;                   // words that the memory still has to send
+    reg  [31:0] have = 0;                   // words in the buffer
+    reg         past = 0;
+    wire [31:0] asked = m_arvalid ? {24'd0, m_arlen} + 32'd1 : 32'd0;
+    always @(posedge clk) begin
+        past <= 1'b1;
+        if (!rst_n) begin
+            owed <= 0;
+            have <= 0;
+        end else begin
+            owed <= owed + ((m_arvalid && m_arready) ? asked : 32'd0) - {31'd0, m_rvalid};
+            have <= have + {31'd0, m_rvalid} - {31'd0, pop};
+        end
+    end
+    always @* begin
+        if (!past) assume (!rst_n);
+        if (owed == 0) assume (!m_rvalid);
+        if (cmd_valid) assume (cmd_len != 0);
+    end
+    always @(posedge clk) if (past && rst_n) begin
+        a_count:    assert ({{(31-FIFO_AW){1'b0}}, used} == have + owed + asked);
+        a_fits:     assert (used <= (1 << FIFO_AW));
+        a_small:    assert (have <= (1 << FIFO_AW) && owed <= (1 << FIFO_AW));
+        a_overflow: assert (!(m_rvalid && have == (1 << FIFO_AW)));
+        a_empty:    assert (f_empty == (have == 0));
+        a_model:    assert (have[FIFO_AW:0] == f_level);
+        a_work:     assert (!busy || left != 0);
+        a_align:    assert (addr[BW-1:0] == 0 || !busy);
+        a_4k:       assert (!m_arvalid || (m_araddr[BW-1:0] == 0 && m_araddr[31:12]
+                            == ((m_araddr + ({24'd0, m_arlen} << BW) + B - 1) >> 12)));
+        c_full:     cover (have == (1 << FIFO_AW));
+    end
+`endif
 endmodule

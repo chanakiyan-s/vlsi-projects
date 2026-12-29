@@ -1,0 +1,20 @@
+Percent of one word per clock: MM2S S2MM, for memory latencies of 2, 20, 50 and 100 clocks
+burst | open |    2    |   20    |   50    |  100
+   16 |    1 |  80  80 |  42  42 |  24  24 |  14  14 
+   16 |    2 | 100 100 |  84  84 |  47  47 |  27  27 
+   16 |    4 | 100 100 | 100  99 |  94  93 |  55  54 
+   16 |    8 | 100 100 | 100  99 | 100  98 | 100  97 
+   64 |    1 |  94  93 |  75  74 |  56  55 |  39  38 
+   64 |    2 | 100  98 | 100  98 | 100  97 |  77  75 
+    4 |    8 | 100 100 | 100  99 |  57  57 |  30  30 
+
+8 packets from the queue, burst 16, 4 open, latency 20: MM2S S2MM
+bytes | address on a word | address 3 bytes further
+    8 |      30  16       |      26  14
+   64 |     100  68       |      90  62
+   65 |      90  63       |      82  63
+  256 |     100  87       |      97  85
+ 1500 |     100  97       |      99  97
+ 4000 |     100  99       |     100  99
+ALL RESULTS CORRECT
+tb/tb_perf.v:39: $finish called at 2259445000 (1ps)

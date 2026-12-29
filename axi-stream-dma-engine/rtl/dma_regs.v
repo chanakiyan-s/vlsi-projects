@@ -134,7 +134,7 @@ module dma_regs #(
                 .clk(clk), .rst_n(rst_n), .wr(start), .wdata({wd[31], wd[LEN_W-1:0], r_addr}),
                 .rd(cmd_valid[c] && cmd_ready[c]),
                 .rdata({cmd_eop[c], cmd_len[c*LEN_W +: LEN_W], cmd_addr[c*ADDR_W +: ADDR_W]}),
-                .empty(q_empty), .full());
+                .empty(q_empty), .full(), .level());
             assign cmd_valid[c] = !q_empty;
             assign run[c]       = r_run;
 
@@ -144,7 +144,7 @@ module dma_regs #(
             sync_fifo #(.W(LEN_W+4), .AW(Q_AW)) u_cpl (
                 .clk(clk), .rst_n(rst_n), .wr(cpl_valid[c]),
                 .wdata({cpl_flags[4*c +: 4], cpl_len[c*LEN_W +: LEN_W]}),
-                .rd(take), .rdata(d_out), .empty(d_empty), .full());
+                .rd(take), .rdata(d_out), .empty(d_empty), .full(), .level());
 
             wire new_err = cpl_valid[c] && (cpl_flags[4*c+1] || cpl_flags[4*c+2]);
             always @(posedge clk)

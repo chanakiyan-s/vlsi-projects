@@ -162,7 +162,7 @@ module dma_s2mm #(
     assign m_wvalid = (n_rel != 0);
     sync_fifo #(.W(DATA_W+B+1), .AW(FIFO_AW)) u_buf (
         .clk(clk), .rst_n(rst_n), .wr(push), .wdata({close, p_strb, p_data}),
-        .rd(w_hs), .rdata({m_wlast, m_wstrb, m_wdata}), .empty(), .full(f_full));
+        .rd(w_hs), .rdata({m_wlast, m_wstrb, m_wdata}), .empty(), .full(f_full), .level());
 
     // --------------------------------------------- finished bursts, AW channel
     wire              q_fin;
@@ -173,7 +173,7 @@ module dma_s2mm #(
     sync_fifo #(.W(ADDR_W+9), .AW(2)) u_bq (
         .clk(clk), .rst_n(rst_n), .wr(close),
         .wdata({fin, bcnt, (bcnt == 0) ? waddr : baddr}),
-        .rd(issue), .rdata({q_fin, q_len, q_addr}), .empty(bq_empty), .full(bq_full));
+        .rd(issue), .rdata({q_fin, q_len, q_addr}), .empty(bq_empty), .full(bq_full), .level());
 
     wire b_hs = m_bvalid && m_bready;
     assign quiet = !m_awvalid && (n_out == 0);
@@ -203,7 +203,7 @@ module dma_s2mm #(
     reg  berr;
     sync_fifo #(.W(1), .AW(OQ)) u_oq (
         .clk(clk), .rst_n(rst_n), .wr(issue), .wdata(q_fin),
-        .rd(b_hs), .rdata(b_fin), .empty(), .full());
+        .rd(b_hs), .rdata(b_fin), .empty(), .full(), .level());
 
     wire [LEN_W-1:0] i_len = flush ? bytes  : bytes_n;
     wire             i_eop = flush ? f_eop  : s_tlast;
@@ -211,7 +211,7 @@ module dma_s2mm #(
     wire             i_usr = flush ? f_user : (s_tlast && s_tuser);
     sync_fifo #(.W(LEN_W+3), .AW(Q_AW)) u_info (
         .clk(clk), .rst_n(rst_n), .wr(fin), .wdata({i_usr, i_ker, i_eop, i_len}),
-        .rd(cpl_valid), .rdata({cpl_user, cpl_kerr, cpl_eop, cpl_len}), .empty(), .full());
+        .rd(cpl_valid), .rdata({cpl_user, cpl_kerr, cpl_eop, cpl_len}), .empty(), .full(), .level());
 
     assign cpl_valid = b_hs && b_fin;
     assign cpl_err   = berr || m_bresp[1];

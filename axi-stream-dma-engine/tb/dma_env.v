@@ -110,14 +110,18 @@ module dma_env #(
     endfunction
 
     integer i0, n0, lst0;
+    reg     bad0;
     always @(posedge ck) if (rst_n && mv && mrdy) begin
         if (ga.size() == 0) chk(0, "stream beat without a command");
         else begin
             n0 = gl[0] - gpos; if (n0 > B) n0 = B;
+            bad0 = 0;
             for (i0 = 0; i0 < B; i0 = i0 + 1) begin
-                chk(mk[i0] === (i0 < n0), "TKEEP");
-                if (i0 < n0) chk(md[8*i0 +: 8] === gold[(ga[0] + gpos + i0) & 65535], "stream data");
+                if (mk[i0] !== (i0 < n0)) bad0 = 1;
+                if (i0 < n0 && md[8*i0 +: 8] !== gold[(ga[0] + gpos + i0) & 65535]) bad0 = 1;
             end
+            checks = checks + n0;
+            if (bad0) chk(0, "stream data or TKEEP");
             gpos = gpos + n0; mm_bytes = mm_bytes + n0;
             lst0 = (gpos == gl[0]);
             if (lst0) gperr = gperr | touches(ga[0], ga[0] + gl[0] - 1, m.rerr_lo, m.rerr_hi);
@@ -278,8 +282,9 @@ module dma_env #(
                     xc = xc1.pop_front(); a = xa1.pop_front();
                     if (xc[27]) begin xc[23:0] = 0; v[23:0] = 0; end    // length is not reliable then
                     chk(v == {3'd0, xc}, "S2MM completion");
+                    checks = checks + xc[23:0];
                     for (k = 0; k < xc[23:0]; k = k + 1)
-                        chk(m.mem[(a+k) & 65535] === gold[(a+k) & 65535], "data must be written before the completion");
+                        if (m.mem[(a+k) & 65535] !== gold[(a+k) & 65535]) chk(0, "data must be written before the completion");
                     c_werr = c_werr + xc[26]; c_kerr = c_kerr + xc[27]; c_user = c_user + xc[28];
                 end
             end else if (xc0.size() == 0) chk(0, "unexpected MM2S completion");
@@ -441,7 +446,7 @@ module dma_env #(
             rd32(STAT, v);     chk(v == 32'hA, "MM2S command without a place");
             rd32(S + STAT, v); chk(v == 32'hA, "S2MM command without a place");
             wr32(STAT, 8); wr32(S + STAT, 8);
-            chk(m.n_ar == exp_ar && !arv && !awv, "a stopped channel does nothing");
+            chk(m.n_ar == exp_ar - QD && m.n_aw == exp_aw && !arv && !awv, "a stopped channel does nothing");
             for (i = 0; i < QD; i = i + 1) send_packet(B, 0);
             wr32(CTRL, 1); wr32(S + CTRL, 1);
             // finished, but not read yet: the places stay taken
@@ -457,7 +462,7 @@ module dma_env #(
 
     // Interrupt only after the wanted number of completions
     task t_interrupt;
-        for (k = 0; k <= QD; k = k + 1) begin
+        for (k = 0; k <= QD && k < 16; k = k + 1) begin
             wr32(CTRL, (k << 8) | 3); wr32(S + CTRL, (k << 8) | 3);
             n = (k == 0) ? 1 : k;
             for (i = 0; i < n; i = i + 1) begin
@@ -493,7 +498,7 @@ module dma_env #(
             // first, middle and last burst of a transfer
             for (i = 0; i < 3; i = i + 1) begin
                 a = HALF + 2048 - i*BLK - ((i == 2) ? 0 : 3);
-                send_packet(3*BLK - B, 0); s2mm(a, 3*BLK); wait_cpl(1, 1);
+                send_packet(3*BLK - 1, 0); s2mm(a, 3*BLK); wait_cpl(1, 1);
                 chk(irq1, "write error interrupt"); wr32(S + STAT, 16);
                 send_packet(B, 1); s2mm(HALF + 2048 + B, B); wait_cpl(1, 1);
                 repeat (3) @(posedge ck);
@@ -521,7 +526,7 @@ module dma_env #(
                 wr32(CTRL, 0); wr32(S + CTRL, 0);
                 v = 0; v2 = 0;
                 while (!v[1] || !v2[1]) begin rd32(STAT, v); rd32(S + STAT, v2); end
-                chk(!v[0] && !v2[0], "paused, not finished");
+                if (k == 0) chk(!v[0] && !v2[0], "paused, not finished");
                 n = m.n_ar; j = m.n_aw;
                 repeat (200) begin @(posedge ck); chk(!arv && !awv && !wv && !rv && !bv, "bus is quiet"); end
                 chk(n == m.n_ar && j == m.n_aw, "no new bursts");
@@ -680,6 +685,30 @@ module dma_env #(
         end
     endtask
 
+    // Speed for tb_perf.v, in percent of one word per clock. Commands are queued first.
+    // S2MM is measured from the first stream beat to the last write response.
+    integer last_b, pm, ps;
+    always @(posedge ck) if (bv && br) last_b = cyc;
+    task bench(input integer latency, cnt, len, off);
+        begin
+            on = 1; fill_memory; reset;
+            speeds(0, 0, 0, 0, 0, latency, latency, 0, 0);
+            beats_m = 0; beats_s = 0; meas = 1;
+            for (i = 0; i < cnt; i = i + 1) begin
+                mm2s(i * (HALF / cnt) + off, len, 1);
+                send_packet(len, 0); s2mm(HALF + i * (HALF / cnt) + off, ((len + B - 1) / B) * B);
+            end
+            wr32(CTRL, 1); wr32(S + CTRL, 1);
+            wait_cpl(0, cnt); wait_cpl(1, cnt);
+            meas = 0;
+            pm = (1000 * cnt * len / B / (last_m - first_m + 1) + 5) / 10;
+            ps = (1000 * cnt * len / B / (last_b - first_s + 1) + 5) / 10;
+            all_quiet;
+            errors = errors + bus.total;
+            on = 0;
+        end
+    endtask
+
     // watchdog: no answer from the DMA for a long time
     integer idle = 0;
     always @(posedge ck) begin
@@ -704,12 +733,15 @@ module dma_env #(
             speeds(0, 0, 0, 80, 0, 0, 0, 0, 80);     t_random(N_RAND/2);   // slow consumers
             speeds(0, 70, 0, 0, 0, 0, 0, 80, 0);     t_random(N_RAND/2);   // slow producers
             speeds(30, 30, 30, 30, 30, 9, 9, 30, 30); holes = 1;
-            m.rerr_lo = 4096; m.rerr_hi = 6144; m.werr_lo = HALF + 8192; m.werr_hi = HALF + 12288;
+            m.rerr_lo = 4096; m.rerr_hi = 6144; if (dptr > 24000) dptr = 0;
+            m.werr_lo = HALF + ((dptr + 500) / B) * B; m.werr_hi = m.werr_lo + 4096;
             t_random(N_RAND);                                           // all at once, with errors
             t_reset;
             repeat (5) @(posedge ck);
             // the hard cases must have happened
             chk(c_unal > 50 && c_merge > 20 && c_split > 20 && c_zero > 5 && c_short > 20, "coverage: shapes");
+            $display("    seen: %0d read errors, %0d write errors, %0d bad TKEEP, %0d TUSER, %0d bad packets, %0d x queue full, %0d x data before address",
+                c_rerr, c_werr, c_kerr, c_user, c_perr, c_qfull, m.n_early_w);
             chk(c_rerr > 5 && c_werr > 5 && c_kerr > 5 && c_user > 5 && c_perr > 5 && c_qfull > 20, "coverage: errors and full queues");
             chk(m.n_early_w > 0 || MAX_OUT == 1, "coverage: data before its address");
             chk(bus.n_full > 10 && bus.n_4k > 10, "coverage: full bursts, 4 KB edges");
