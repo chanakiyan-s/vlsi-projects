@@ -36,7 +36,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] ahb-lite-to-apb-bridge
 - [x] axi4-full-memory-slave-bursts
 - [x] weight-stationary-tpu-int8-requantise
-- [~] riscv-m-extension-multiplier-divider (started 2026-12-30 04:21 IST)
+- [x] riscv-m-extension-multiplier-divider
 - [x] interrupt-controller-plic
 - [~] clock-divider-glitch-free-mux (started 2026-12-30 04:41 IST)
 - [~] cdc-handshake-synchroniser-library (started 2026-12-30 04:59 IST)

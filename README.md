@@ -39,6 +39,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 33 | [AXI4 memory slave with bursts and exclusive access](axi4-full-memory-slave-bursts) | SoC bus, atomic access, formal | 2,546,440 checks over 8 configurations, 8 to 1024 bits, 12,000 transfers matched with cocotbext-axi, burst addresses formally proved for all legal bursts, 47 injected bugs caught |
 | 34 | [Weight-stationary TPU with INT8 requantisation](weight-stationary-tpu-int8-requantise) | AI hardware, INT8 inference, formal | 8,106,787 checks over 6 configurations, exact clock counts, 295,519 outputs matched with ONNX Runtime, rounding formally proved, digit network on the RTL, 43 injected bugs caught |
 | 35 | [RISC-V interrupt controller (PLIC)](interrupt-controller-plic) | SoC peripheral, interrupts, formal | 1,012,281 checks over 10 configurations up to 1,023 sources, matched with QEMU, formally proved against a specification model, longest path cut from 151 to 28 gates, 35 injected bugs caught |
+| 36 | [RISC-V M extension: multiply and divide unit](riscv-m-extension-multiplier-divider) | Processor design, computer arithmetic, formal | 55,314,006 checks over 144 configurations, 8,110,080 results matched with a RISC-V emulator, runs C programs inside the 5-stage pipeline, small widths formally proved for all operation orders, 39 injected bugs caught |
 
 ## Run a project
 
