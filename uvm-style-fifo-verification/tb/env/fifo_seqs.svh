@@ -169,6 +169,7 @@ class boundary_vseq extends fifo_vseq;
   endfunction
   virtual task body();
     for (int k = 0; k < 4; k++) begin
+      drain();                             // else the polite writer below could wait forever
       wr(cfg.depth, 0, 1);
       fork
         wr(60);

@@ -56,4 +56,8 @@ module tb_top;
         mu_root::run_test(test, 64'(v) * 1000);
         $finish;
     end
+
+`ifdef CODECOV                             // set by tools/code_coverage.sh only
+    final $c("Verilated::threadContextp()->coveragep()->write(\"build/codecov.dat\");");
+`endif
 endmodule

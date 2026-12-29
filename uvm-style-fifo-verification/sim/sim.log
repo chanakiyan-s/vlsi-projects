@@ -1,0 +1,145 @@
+=== Mini-UVM library self-test
+LIBRARY PASSED errors=0 checks=36
+=== d16_std: DW=8 DEPTH=16 AF=14 AE=2 FWFT=0
+  seed 1 smoke_test PASSED errors=0 clocks=127 writes=80 reads=80 overflows=0 underflows=0 words=80 checks=1223 cov=28/64
+  seed 1 fill_drain_test PASSED errors=0 clocks=323 writes=101 reads=101 overflows=17 underflows=17 words=101 checks=3008 cov=34/64
+  seed 1 streaming_test PASSED errors=0 clocks=1252 writes=730 reads=730 overflows=1 underflows=1 words=730 checks=11998 cov=33/64
+  seed 1 boundary_test PASSED errors=0 clocks=795 writes=224 reads=224 overflows=160 underflows=160 words=224 checks=7379 cov=37/64
+  seed 1 flush_test PASSED errors=0 clocks=568 writes=222 reads=62 overflows=0 underflows=16 words=62 checks=5174 cov=49/64
+  seed 1 reset_test PASSED errors=0 clocks=568 writes=222 reads=62 overflows=0 underflows=16 words=62 checks=5174 cov=33/64
+  seed 1 random_test PASSED errors=0 clocks=116911 writes=6927 reads=5392 overflows=2598 underflows=4447 words=5380 checks=1057579 cov=63/64
+  seed 2 random_test PASSED errors=0 clocks=117060 writes=6877 reads=5332 overflows=2778 underflows=4315 words=5323 checks=1058863 cov=62/64
+  seed 3 random_test PASSED errors=0 clocks=116012 writes=6787 reads=5210 overflows=2757 underflows=4548 words=5204 checks=1049312 cov=63/64
+  seed 4 random_test PASSED errors=0 clocks=115775 writes=6921 reads=5431 overflows=2807 underflows=4187 words=5425 checks=1047400 cov=63/64
+  seed 5 random_test PASSED errors=0 clocks=117045 writes=6919 reads=5539 overflows=2635 underflows=4237 words=5531 checks=1058936 cov=64/64
+  seed 1 override_test PASSED errors=0 clocks=123592 writes=6799 reads=5319 overflows=2695 underflows=4527 words=5305 checks=1117633 cov=63/64
+  seed 2 override_test PASSED errors=0 clocks=112004 writes=6778 reads=5087 overflows=2844 underflows=4636 words=5076 checks=1013112 cov=62/64
+  seed 3 override_test PASSED errors=0 clocks=111685 writes=6722 reads=5244 overflows=2525 underflows=4798 words=5230 checks=1010395 cov=63/64
+  seed 4 override_test PASSED errors=0 clocks=113936 writes=6802 reads=5207 overflows=2833 underflows=4474 words=5193 checks=1030617 cov=64/64
+  seed 5 override_test PASSED errors=0 clocks=121333 writes=6556 reads=5174 overflows=3011 underflows=4590 words=5168 checks=1097165 cov=64/64
+  seed 1 uniform_test PASSED errors=0 clocks=20157 writes=9712 reads=8461 overflows=121 underflows=1393 words=8431 checks=189844 cov=55/64
+  seed 2 uniform_test PASSED errors=0 clocks=20702 writes=9840 reads=8592 overflows=15 underflows=1264 words=8566 checks=194884 cov=55/64
+  seed 3 uniform_test PASSED errors=0 clocks=20069 writes=9750 reads=8512 overflows=89 underflows=1345 words=8477 checks=189098 cov=55/64
+  seed 4 uniform_test PASSED errors=0 clocks=20399 writes=9825 reads=8547 overflows=28 underflows=1296 words=8509 checks=192100 cov=56/64
+  seed 5 uniform_test PASSED errors=0 clocks=20750 writes=9838 reads=8524 overflows=16 underflows=1350 words=8485 checks=195235 cov=57/64
+=== d16_fwft: DW=8 DEPTH=16 AF=12 AE=4 FWFT=1
+  seed 1 smoke_test PASSED errors=0 clocks=127 writes=80 reads=80 overflows=0 underflows=0 words=80 checks=1210 cov=28/64
+  seed 1 fill_drain_test PASSED errors=0 clocks=323 writes=101 reads=101 overflows=17 underflows=17 words=101 checks=2959 cov=34/64
+  seed 1 streaming_test PASSED errors=0 clocks=1252 writes=730 reads=730 overflows=1 underflows=1 words=730 checks=11885 cov=33/64
+  seed 1 boundary_test PASSED errors=0 clocks=795 writes=224 reads=224 overflows=160 underflows=160 words=224 checks=7160 cov=37/64
+  seed 1 flush_test PASSED errors=0 clocks=568 writes=222 reads=62 overflows=0 underflows=16 words=62 checks=4988 cov=49/64
+  seed 1 reset_test PASSED errors=0 clocks=568 writes=222 reads=62 overflows=0 underflows=16 words=62 checks=4972 cov=33/64
+  seed 1 random_test PASSED errors=0 clocks=116911 writes=6927 reads=5392 overflows=2598 underflows=4447 words=5392 checks=1022798 cov=63/64
+  seed 2 random_test PASSED errors=0 clocks=117060 writes=6877 reads=5332 overflows=2778 underflows=4315 words=5332 checks=1025482 cov=62/64
+  seed 3 random_test PASSED errors=0 clocks=116012 writes=6787 reads=5210 overflows=2757 underflows=4548 words=5210 checks=1015289 cov=63/64
+  seed 4 random_test PASSED errors=0 clocks=115775 writes=6921 reads=5431 overflows=2807 underflows=4187 words=5431 checks=1018721 cov=63/64
+  seed 5 random_test PASSED errors=0 clocks=117045 writes=6919 reads=5539 overflows=2635 underflows=4237 words=5539 checks=1026390 cov=64/64
+  seed 1 override_test PASSED errors=0 clocks=123592 writes=6799 reads=5319 overflows=2695 underflows=4527 words=5319 checks=1081130 cov=63/64
+  seed 2 override_test PASSED errors=0 clocks=112004 writes=6778 reads=5087 overflows=2844 underflows=4636 words=5087 checks=981928 cov=62/64
+  seed 3 override_test PASSED errors=0 clocks=111685 writes=6722 reads=5244 overflows=2525 underflows=4798 words=5244 checks=977864 cov=63/64
+  seed 4 override_test PASSED errors=0 clocks=113936 writes=6802 reads=5207 overflows=2833 underflows=4474 words=5207 checks=995974 cov=64/64
+  seed 5 override_test PASSED errors=0 clocks=121333 writes=6556 reads=5174 overflows=3011 underflows=4590 words=5174 checks=1057370 cov=64/64
+  seed 1 uniform_test PASSED errors=0 clocks=20157 writes=9712 reads=8461 overflows=121 underflows=1393 words=8461 checks=187061 cov=55/64
+  seed 2 uniform_test PASSED errors=0 clocks=20702 writes=9840 reads=8592 overflows=15 underflows=1264 words=8592 checks=191434 cov=55/64
+  seed 3 uniform_test PASSED errors=0 clocks=20069 writes=9750 reads=8512 overflows=89 underflows=1345 words=8512 checks=186372 cov=55/64
+  seed 4 uniform_test PASSED errors=0 clocks=20399 writes=9825 reads=8547 overflows=28 underflows=1296 words=8547 checks=189050 cov=56/64
+  seed 5 uniform_test PASSED errors=0 clocks=20750 writes=9838 reads=8524 overflows=16 underflows=1350 words=8524 checks=191905 cov=57/64
+=== d5_std: DW=32 DEPTH=5 AF=4 AE=1 FWFT=0
+  seed 1 smoke_test PASSED errors=0 clocks=55 writes=25 reads=25 overflows=0 underflows=0 words=25 checks=520 cov=27/64
+  seed 1 fill_drain_test PASSED errors=0 clocks=155 writes=35 reads=35 overflows=17 underflows=17 words=35 checks=1430 cov=34/64
+  seed 1 streaming_test PASSED errors=0 clocks=185 writes=92 reads=92 overflows=1 underflows=1 words=92 checks=1757 cov=33/64
+  seed 1 boundary_test PASSED errors=0 clocks=619 writes=180 reads=180 overflows=160 underflows=160 words=180 checks=5751 cov=38/64
+  seed 1 flush_test PASSED errors=0 clocks=456 writes=110 reads=62 overflows=0 underflows=16 words=62 checks=4166 cov=52/64
+  seed 1 reset_test PASSED errors=0 clocks=456 writes=110 reads=62 overflows=0 underflows=16 words=62 checks=4166 cov=37/64
+  seed 1 random_test PASSED errors=0 clocks=112227 writes=5513 reads=4338 overflows=3612 underflows=4946 words=4318 checks=1014361 cov=64/64
+  seed 2 random_test PASSED errors=0 clocks=114863 writes=5427 reads=4357 overflows=3800 underflows=4856 words=4337 checks=1038104 cov=63/64
+  seed 3 random_test PASSED errors=0 clocks=116642 writes=5481 reads=4397 overflows=3762 underflows=4799 words=4377 checks=1054155 cov=64/64
+  seed 4 random_test PASSED errors=0 clocks=110800 writes=5504 reads=4435 overflows=3550 underflows=4934 words=4402 checks=1001602 cov=64/64
+  seed 5 random_test PASSED errors=0 clocks=113863 writes=5494 reads=4448 overflows=3727 underflows=4773 words=4421 checks=1029188 cov=64/64
+  seed 1 override_test PASSED errors=0 clocks=111372 writes=5564 reads=4435 overflows=3577 underflows=4875 words=4412 checks=1006760 cov=64/64
+  seed 2 override_test PASSED errors=0 clocks=112616 writes=5592 reads=4428 overflows=3462 underflows=4912 words=4409 checks=1017953 cov=64/64
+  seed 3 override_test PASSED errors=0 clocks=113361 writes=5531 reads=4416 overflows=3713 underflows=4808 words=4387 checks=1024636 cov=64/64
+  seed 4 override_test PASSED errors=0 clocks=115461 writes=5461 reads=4331 overflows=3827 underflows=4823 words=4307 checks=1043456 cov=64/64
+  seed 5 override_test PASSED errors=0 clocks=114169 writes=5519 reads=4422 overflows=3615 underflows=4863 words=4398 checks=1031919 cov=64/64
+  seed 1 uniform_test PASSED errors=0 clocks=20124 writes=8993 reads=8266 overflows=840 underflows=1577 words=8236 checks=189352 cov=64/64
+  seed 2 uniform_test PASSED errors=0 clocks=20702 writes=9107 reads=8419 overflows=748 underflows=1437 words=8393 checks=194711 cov=64/64
+  seed 3 uniform_test PASSED errors=0 clocks=20036 writes=9066 reads=8343 overflows=773 underflows=1503 words=8310 checks=188634 cov=64/64
+  seed 4 uniform_test PASSED errors=0 clocks=20399 writes=9103 reads=8392 overflows=750 underflows=1451 words=8354 checks=191945 cov=64/64
+  seed 5 uniform_test PASSED errors=0 clocks=20750 writes=9033 reads=8355 overflows=821 underflows=1519 words=8318 checks=195068 cov=64/64
+=== d7_fwft: DW=13 DEPTH=7 AF=6 AE=1 FWFT=1
+  seed 1 smoke_test PASSED errors=0 clocks=69 writes=35 reads=35 overflows=0 underflows=0 words=35 checks=643 cov=28/64
+  seed 1 fill_drain_test PASSED errors=0 clocks=186 writes=47 reads=47 overflows=17 underflows=17 words=47 checks=1669 cov=33/64
+  seed 1 streaming_test PASSED errors=0 clocks=307 writes=163 reads=163 overflows=1 underflows=1 words=163 checks=2867 cov=33/64
+  seed 1 boundary_test PASSED errors=0 clocks=651 writes=188 reads=188 overflows=160 underflows=160 words=188 checks=5828 cov=37/64
+  seed 1 flush_test PASSED errors=0 clocks=476 writes=130 reads=62 overflows=0 underflows=16 words=62 checks=4160 cov=49/64
+  seed 1 reset_test PASSED errors=0 clocks=476 writes=130 reads=62 overflows=0 underflows=16 words=62 checks=4144 cov=33/64
+  seed 1 random_test PASSED errors=0 clocks=116431 writes=5973 reads=4702 overflows=3395 underflows=4647 words=4702 checks=1013674 cov=64/64
+  seed 2 random_test PASSED errors=0 clocks=115968 writes=5944 reads=4690 overflows=3605 underflows=4509 words=4690 checks=1013760 cov=64/64
+  seed 3 random_test PASSED errors=0 clocks=109588 writes=6113 reads=4907 overflows=3341 underflows=4396 words=4907 checks=956712 cov=64/64
+  seed 4 random_test PASSED errors=0 clocks=118545 writes=5949 reads=4727 overflows=3179 underflows=4910 words=4727 checks=1032409 cov=64/64
+  seed 5 random_test PASSED errors=0 clocks=111207 writes=6074 reads=4921 overflows=2983 underflows=4770 words=4921 checks=970322 cov=64/64
+  seed 1 override_test PASSED errors=0 clocks=113221 writes=6013 reads=4832 overflows=3352 underflows=4593 words=4832 checks=987677 cov=64/64
+  seed 2 override_test PASSED errors=0 clocks=112781 writes=6046 reads=4762 overflows=3251 underflows=4690 words=4762 checks=982400 cov=64/64
+  seed 3 override_test PASSED errors=0 clocks=118968 writes=5812 reads=4652 overflows=3456 underflows=4812 words=4652 checks=1036115 cov=64/64
+  seed 4 override_test PASSED errors=0 clocks=111076 writes=6016 reads=4733 overflows=3268 underflows=4674 words=4733 checks=969631 cov=64/64
+  seed 5 override_test PASSED errors=0 clocks=118031 writes=5970 reads=4761 overflows=3263 underflows=4812 words=4761 checks=1027808 cov=63/64
+  seed 1 uniform_test PASSED errors=0 clocks=20130 writes=9353 reads=8405 overflows=480 underflows=1440 words=8405 checks=186668 cov=64/64
+  seed 2 uniform_test PASSED errors=0 clocks=20702 writes=9436 reads=8548 overflows=419 underflows=1308 words=8548 checks=191315 cov=64/64
+  seed 3 uniform_test PASSED errors=0 clocks=20042 writes=9390 reads=8456 overflows=449 underflows=1392 words=8456 checks=185990 cov=64/64
+  seed 4 uniform_test PASSED errors=0 clocks=20399 writes=9427 reads=8513 overflows=426 underflows=1330 words=8513 checks=188945 cov=64/64
+  seed 5 uniform_test PASSED errors=0 clocks=20750 writes=9376 reads=8483 overflows=478 underflows=1391 words=8483 checks=191771 cov=64/64
+=== d2_fwft: DW=1 DEPTH=2 AF=1 AE=1 FWFT=1
+  seed 1 smoke_test PASSED errors=0 clocks=33 writes=10 reads=10 overflows=0 underflows=0 words=10 checks=293 cov=19/43
+  seed 1 fill_drain_test PASSED errors=0 clocks=112 writes=17 reads=17 overflows=17 underflows=17 words=17 checks=973 cov=25/43
+  seed 1 streaming_test PASSED errors=0 clocks=62 writes=23 reads=23 overflows=1 underflows=1 words=23 checks=552 cov=22/43
+  seed 1 boundary_test PASSED errors=0 clocks=568 writes=167 reads=167 overflows=161 underflows=160 words=167 checks=5060 cov=28/43
+  seed 1 flush_test PASSED errors=0 clocks=380 writes=66 reads=46 overflows=16 underflows=16 words=46 checks=3280 cov=39/43
+  seed 1 reset_test PASSED errors=0 clocks=380 writes=66 reads=46 overflows=16 underflows=16 words=46 checks=3264 cov=30/43
+  seed 1 random_test PASSED errors=0 clocks=114066 writes=4019 reads=3357 overflows=4698 underflows=5473 words=3357 checks=977675 cov=43/43
+  seed 2 random_test PASSED errors=0 clocks=117379 writes=3974 reads=3297 overflows=4897 underflows=5374 words=3297 checks=1010255 cov=43/43
+  seed 3 random_test PASSED errors=0 clocks=112500 writes=4050 reads=3373 overflows=4821 underflows=5407 words=3373 checks=966790 cov=43/43
+  seed 4 random_test PASSED errors=0 clocks=109745 writes=4086 reads=3452 overflows=4531 underflows=5512 words=3452 checks=942636 cov=43/43
+  seed 5 random_test PASSED errors=0 clocks=114987 writes=4093 reads=3436 overflows=4625 underflows=5426 words=3436 checks=988699 cov=43/43
+  seed 1 override_test PASSED errors=0 clocks=115617 writes=4104 reads=3502 overflows=4744 underflows=5326 words=3502 checks=995176 cov=43/43
+  seed 2 override_test PASSED errors=0 clocks=109594 writes=4074 reads=3416 overflows=4630 underflows=5438 words=3416 checks=943444 cov=43/43
+  seed 3 override_test PASSED errors=0 clocks=113508 writes=4039 reads=3381 overflows=4669 underflows=5478 words=3381 checks=974982 cov=43/43
+  seed 4 override_test PASSED errors=0 clocks=112648 writes=3974 reads=3266 overflows=4738 underflows=5582 words=3266 checks=967233 cov=43/43
+  seed 5 override_test PASSED errors=0 clocks=112708 writes=3985 reads=3362 overflows=4638 underflows=5606 words=3362 checks=967055 cov=43/43
+  seed 1 uniform_test PASSED errors=0 clocks=20115 writes=7376 reads=7070 overflows=2457 underflows=2770 words=7070 checks=182588 cov=43/43
+  seed 2 uniform_test PASSED errors=0 clocks=20702 writes=7493 reads=7202 overflows=2362 underflows=2654 words=7202 checks=187264 cov=43/43
+  seed 3 uniform_test PASSED errors=0 clocks=20027 writes=7453 reads=7145 overflows=2386 underflows=2698 words=7145 checks=181905 cov=43/43
+  seed 4 uniform_test PASSED errors=0 clocks=20399 writes=7508 reads=7191 overflows=2345 underflows=2652 words=7191 checks=184992 cov=43/43
+  seed 5 uniform_test PASSED errors=0 clocks=20750 writes=7437 reads=7164 overflows=2417 underflows=2710 words=7164 checks=187782 cov=43/43
+=== d64_std: DW=16 DEPTH=64 AF=60 AE=4 FWFT=0
+  seed 1 smoke_test PASSED errors=0 clocks=470 writes=320 reads=320 overflows=0 underflows=0 words=320 checks=4550 cov=27/64
+  seed 1 fill_drain_test PASSED errors=0 clocks=1007 writes=389 reads=389 overflows=17 underflows=17 words=389 checks=9452 cov=34/64
+  seed 1 streaming_test PASSED errors=0 clocks=17236 writes=10594 reads=10594 overflows=1 underflows=1 words=10594 checks=165718 cov=33/64
+  seed 1 boundary_test PASSED errors=0 clocks=1563 writes=416 reads=416 overflows=160 underflows=160 words=416 checks=14483 cov=37/64
+  seed 1 flush_test PASSED errors=0 clocks=1048 writes=702 reads=62 overflows=0 underflows=16 words=62 checks=9494 cov=49/64
+  seed 1 reset_test PASSED errors=0 clocks=1048 writes=702 reads=62 overflows=0 underflows=16 words=62 checks=9494 cov=33/64
+  seed 1 random_test PASSED errors=0 clocks=121443 writes=7494 reads=5663 overflows=2013 underflows=4648 words=5656 checks=1098643 cov=57/64
+  seed 2 random_test PASSED errors=0 clocks=121777 writes=7551 reads=5983 overflows=1993 underflows=4343 words=5980 checks=1101973 cov=57/64
+  seed 3 random_test PASSED errors=0 clocks=117175 writes=7751 reads=6076 overflows=2641 underflows=3458 words=6070 checks=1060645 cov=57/64
+  seed 4 random_test PASSED errors=0 clocks=133413 writes=7462 reads=5811 overflows=2076 underflows=4544 words=5808 checks=1206525 cov=57/64
+  seed 5 random_test PASSED errors=0 clocks=115915 writes=7696 reads=6117 overflows=2728 underflows=3452 words=6114 checks=1049349 cov=58/64
+  seed 1 override_test PASSED errors=0 clocks=123400 writes=7558 reads=5735 overflows=2078 underflows=4591 words=5729 checks=1116329 cov=60/64
+  seed 2 override_test PASSED errors=0 clocks=126938 writes=7533 reads=6063 overflows=2778 underflows=3527 words=6061 checks=1148503 cov=57/64
+  seed 3 override_test PASSED errors=0 clocks=113623 writes=7685 reads=5966 overflows=2074 underflows=4145 words=5963 checks=1028570 cov=59/64
+  seed 4 override_test PASSED errors=0 clocks=119014 writes=8163 reads=6246 overflows=2239 underflows=3282 words=6242 checks=1077368 cov=59/64
+  seed 5 override_test PASSED errors=0 clocks=120523 writes=7669 reads=5811 overflows=1895 underflows=4532 words=5804 checks=1090511 cov=57/64
+  seed 1 uniform_test PASSED errors=0 clocks=20301 writes=9778 reads=8512 overflows=55 underflows=1390 words=8482 checks=191191 cov=50/64
+  seed 2 uniform_test PASSED errors=0 clocks=20702 writes=9855 reads=8592 overflows=0 underflows=1264 words=8566 checks=194884 cov=40/64
+  seed 3 uniform_test PASSED errors=0 clocks=20213 writes=9809 reads=8560 overflows=30 underflows=1345 words=8525 checks=190442 cov=50/64
+  seed 4 uniform_test PASSED errors=0 clocks=20399 writes=9853 reads=8547 overflows=0 underflows=1296 words=8509 checks=192100 cov=40/64
+  seed 5 uniform_test PASSED errors=0 clocks=20750 writes=9854 reads=8524 overflows=0 underflows=1350 words=8485 checks=195235 cov=40/64
+=== Functional coverage
+  config      bins     smoke fill_drain streaming  boundary     flush     reset    random  override   uniform | directed      all
+  d16_fwft      64       44%       53%       52%       58%       77%       52%      100%      100%       94% |     100%     100%
+  d16_std       64       44%       53%       52%       58%       77%       52%      100%      100%       94% |     100%     100%
+  d2_fwft       43       44%       58%       51%       65%       91%       70%      100%      100%      100% |     100%     100%
+  d5_std        64       47%       53%       52%       59%       81%       58%      100%      100%      100% |     100%     100%
+  d64_std       64       44%       53%       52%       58%       77%       52%       97%       98%       78% |     100%     100%
+  d7_fwft       64       47%       53%       52%       59%       77%       52%      100%      100%      100% |     100%     100%
+  coverage goal reached: 100% in every configuration
+Total: 810 runs, 810 passed, 8277376 clocks, 851488 words compared, 74040250 checks, 0 errors
+REGRESSION PASSED

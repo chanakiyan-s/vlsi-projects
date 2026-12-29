@@ -3,11 +3,12 @@
 for c in "d16_std 8 16 14 2 0" "d16_fwft 8 16 12 4 1"; do
   set -- $c
   D=build/cc_$1; rm -rf $D; mkdir -p $D
-  tools/build.sh $D rtl/sync_fifo.v $2 $3 $4 $5 $6 0 --coverage || exit 1
+  tools/build.sh $D rtl/sync_fifo.v $2 $3 $4 $5 $6 0 "--coverage -DCODECOV" || exit 1
   for t in smoke fill_drain streaming boundary flush reset random override uniform; do
-    ./$D/Vtb_top +TEST=${t}_test +N=20000 +verilator+coverage+file+$D/$t.dat | grep -q PASSED || { echo "FAILED $t"; exit 1; }
+    ./$D/Vtb_top +TEST=${t}_test +N=20000 +verilator+seed+1 | grep -q PASSED || { echo "FAILED $t"; exit 1; }
+    mv build/codecov.dat $D/cov_$t.dat
   done
-  verilator_coverage --write $D/all.dat $D/*.dat > /dev/null
+  verilator_coverage --write $D/all.dat $D/cov_*.dat > /dev/null
   python3 - $D/all.dat $1 <<'P'
 import re, sys
 n = {}
