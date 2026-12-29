@@ -27,7 +27,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [~] axi-stream-dma-engine (started 2026-12-30 01:48 IST)
 - [~] sha256-core (started 2026-12-30 02:00 IST)
 - [~] uvm-style-fifo-verification (started 2026-12-30 02:02 IST)
-- [ ] cocotb-verification-suite
+- [~] cocotb-verification-suite (started 2026-12-30 02:08 IST)
 - [ ] vga-controller-pattern-generator
 - [ ] ethernet-mac-crc32
 - [ ] viterbi-decoder
