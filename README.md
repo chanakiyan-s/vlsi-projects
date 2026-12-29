@@ -20,6 +20,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 14 | [IEEE 754 floating-point adder](ieee754-fp-adder) | Floating-point arithmetic, formal | 7,643,120 checks over 14 configurations, 400 million results matched with a real FPU, float16 formally proved for all inputs, 24 injected bugs caught |
 | 15 | [Streaming Sobel edge detector](sobel-edge-detector) | Image processing, video streaming | 361,419 checks over 5 configurations, 715,362 pixels matched with OpenCV, all 4,165,681 gradient pairs checked, 30 injected bugs caught |
 | 16 | [Branch predictor with BTB and return stack](branch-predictor-bht-btb) | Processor design, branch prediction | 5,657,125 checks over 8 configurations, 4,482,376 CPU instructions matched with a simulator, CPI 1.547 to 1.138, 31 injected bugs caught |
+| 17 | [SDRAM controller with bank look-ahead](sdram-controller) | Memory controller | 1,013,800 checks over 12 configurations, chip model with 20 timing rules, 99% bus use in sequential traffic, 28 injected bugs caught |
 
 ## Run a project
 
