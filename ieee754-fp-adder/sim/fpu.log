@@ -1,1 +1,4 @@
-DUAL=0 
+DUAL=0 float32: 100000000 operations equal to the FPU, 0 different | FPU flags: 729128 invalid, 56648 overflow, 0 underflow, 66516103 inexact
+DUAL=1 float32: 100000000 operations equal to the FPU, 0 different | FPU flags: 729128 invalid, 56648 overflow, 0 underflow, 66516103 inexact
+DUAL=0 float64: 100000000 operations equal to the FPU, 0 different | FPU flags: 157165 invalid, 6851 overflow, 0 underflow, 68266616 inexact
+DUAL=1 float64: 100000000 operations equal to the FPU, 0 different | FPU flags: 157165 invalid, 6851 overflow, 0 underflow, 68266616 inexact

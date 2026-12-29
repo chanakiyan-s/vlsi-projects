@@ -17,6 +17,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 11 | [AES-128 core with ECB, CBC and CTR](aes128-crypto-core) | Cryptography hardware | 479,396 checks over 4 configurations, NIST vectors, 9,391 blocks matched with OpenSSL, 20 injected bugs caught |
 | 12 | [CORDIC sine and cosine generator](cordic-sin-cos) | Fixed-point arithmetic, DSP | 5,270,310 checks over 9 test setups, all 65,536 angles within 0.81 LSB, bit-exact with a Python model, 18 injected bugs caught |
 | 13 | [FIR filter in four architectures](pipelined-fir-filter) | DSP, pipelining, fixed-point | 2,829,756 checks over 16 configurations, 61,137 results matched with numpy, measured frequency response, 23 injected bugs caught |
+| 14 | [IEEE 754 floating-point adder](ieee754-fp-adder) | Floating-point arithmetic, formal | 7,643,120 checks over 14 configurations, 400 million results matched with a real FPU, float16 formally proved for all inputs, 24 injected bugs caught |
 
 ## Run a project
 

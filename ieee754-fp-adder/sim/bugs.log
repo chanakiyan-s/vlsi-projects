@@ -20,3 +20,6 @@ CAUGHT  dual: sticky lost when the sum carries             | EW=8 FW=23 DUAL=1 f
 CAUGHT  dual: near path also used for difference 2         | known case DUAL=1: 41200000 - 40400000 rm=0 gives 41600000 flags 00000, expected 40e00000 flags 00000
 CAUGHT  dual: far path does not shift left after borrow    | EW=11 FW=52 DUAL=1 result: 7a40000000000000 - 15e00000003fffff rm=3 gives 0010000000000000 flags 00001, expected 7a40000000000000 flags 00001
 CAUGHT  dual: one-place alignment missing                  | EW=5 FW=10 DUAL=1 result: 8f80 - 9020 rm=1 gives 10a0 flags 00000, expected 0300 flags 00000
+CAUGHT  handshake: ready ignores a waiting result          | EW=11 FW=52 DUAL=1 in_ready: efd0000000000000 + 6fd0000000000000 rm=6 gives 0000000000000000 flags 00000, expected 0000000000000000 flags 00000
+CAUGHT  handshake: a register ignores the stall            | EW=11 FW=52 DUAL=1 result: efd0000000000000 + 6fd0000000000000 rm=6 gives 76b630f903a8f857 flags 00001, expected 0000000000000000 flags 00000
+24 of 24 bugs caught

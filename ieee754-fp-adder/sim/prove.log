@@ -1,1 +1,12 @@
 -- adder = specification
+PROVED  FP8 E5M2, dual path (6 s)
+PROVED  FP8 E5M2, single path (7 s)
+PROVED  float16, dual path: 1024 of 1024 cases (72 s)
+-- dual path = single path
+PROVED  float16 (2 s)
+PROVED  bfloat16 (1 s)
+PROVED  float32 (3 s)
+PROVED  float64 (9 s)
+-- the method must be able to fail: sticky bit damaged in a copy
+FOUND   float32, a difference exists
+8 of 8 as expected
