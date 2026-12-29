@@ -1,0 +1,3 @@
+|Gx|+|Gy|  : strength error +0.0% to +41.4%, mean 29.6% | direction differs from atan2 in 608 of 4165681 pairs, never by more than 0.007 degrees
+max formula: strength error -3.4% to +2.1%, mean 1.0% | direction differs from atan2 in 608 of 4165681 pairs, never by more than 0.007 degrees
+8331362 results checked, 0 wrong

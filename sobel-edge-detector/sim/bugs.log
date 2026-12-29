@@ -1,0 +1,32 @@
+CONTROL the unchanged design passes the same quick test
+CAUGHT  filter: centre row weight 1 instead of 2             | [env 3] wrong output pixel, t=215000
+CAUGHT  filter: Gx has the wrong sign                        | [env 3] wrong output pixel, t=205000
+CAUGHT  border: top row not replicated                       | [env 4] wrong output pixel, t=165000
+CAUGHT  border: bottom row uses the next frame               | [env 4] wrong output pixel, t=225000
+CAUGHT  border: left column uses the line before             | [env 4] wrong output pixel, t=165000
+CAUGHT  border: right column uses the next line              | [env 4] wrong output pixel, t=235000
+CAUGHT  window: last pixel of a line waits for the next line | [env 4] output pixels missing, t=16900000
+CAUGHT  window: bubble shifts the window                     | [env 4] more output pixels than expected, t=5605000
+CAUGHT  window: cut line still produces a pixel              | [env 4] wrong output pixel, t=8545000
+CAUGHT  line buffer: write before read                       | [env 3] wrong output pixel, t=205000
+CAUGHT  line buffer: line 2 gets the new pixel               | [env 3] wrong output pixel, t=265000
+CAUGHT  stall: line buffer 2 ignores it                      | [env 4] wrong output pixel, t=9975000
+CAUGHT  control: last line never flushed                     | [env 4] output pixels missing, t=16900000
+CAUGHT  control: size change does not wait for the flush     | [env 4] wrong output pixel, t=5545000
+CAUGHT  control: cut in row 0 damages the frame before       | [env 4] wrong output pixel, t=8325000
+CAUGHT  control: last row uses the next frame's settings     | [env 4] wrong output pixel, t=6695000
+CAUGHT  control: first last-row pixel uses old-old settings  | [env 3] wrong output pixel, t=1395000
+CAUGHT  control: flush after a cut uses the wrong settings   | [env 4] wrong output pixel, t=8315000
+CAUGHT  control: one-line images                             | [env 4] wrong output pixel, t=6175000
+CAUGHT  control: one-pixel-wide images                       | [env 3] wrong output pixel, t=12725000
+CAUGHT  control: illegal width accepted                      | [env 4] early start of frame: wrong error count, t=135220000
+CAUGHT  control: settings read in every line                 | [env 3] wrong output pixel, t=205000
+CAUGHT  control: line error not reported                     | [env 4] line length: wrong error count, t=135220000
+CAUGHT  strength: saturation missing                         | [env 3] wrong output pixel, t=215000
+CAUGHT  strength: estimate used when it is too small         | [env 4] wrong output pixel, t=1085000
+CAUGHT  strength: threshold is > instead of >=               | [env 4] wrong output pixel, t=895000
+CAUGHT  direction: the two diagonals swapped                 | [env 3] wrong output pixel, t=205000
+CAUGHT  direction: sector limit at 26.6 degrees (1/2)        | [env 3] wrong output pixel, t=215000
+CAUGHT  handshake: output changes while waiting              | [env 4] output changed while it was waiting, t=9845000
+CAUGHT  handshake: ready ignores a waiting output            | [env 4] output changed while it was waiting, t=9765000
+30 of 30 bugs caught

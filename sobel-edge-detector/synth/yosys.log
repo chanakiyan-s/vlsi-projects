@@ -1,0 +1,1126 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -lib rtl/line_buffer.v; read_verilog rtl/sobel_ctrl.v rtl/sobel_edge.v rtl/sobel_mag.v rtl/sobel_window.v; synth -flatten -top sobel_edge; check -assert; stat; write_verilog -noattr synth/sobel_edge_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/line_buffer.v
+Parsing Verilog input from `rtl/line_buffer.v' to AST representation.
+Generating RTLIL representation for module `\line_buffer'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/sobel_ctrl.v
+Parsing Verilog input from `rtl/sobel_ctrl.v' to AST representation.
+Generating RTLIL representation for module `\sobel_ctrl'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/sobel_edge.v
+Parsing Verilog input from `rtl/sobel_edge.v' to AST representation.
+Generating RTLIL representation for module `\sobel_edge'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/sobel_mag.v
+Parsing Verilog input from `rtl/sobel_mag.v' to AST representation.
+Generating RTLIL representation for module `\sobel_mag'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/sobel_window.v
+Parsing Verilog input from `rtl/sobel_window.v' to AST representation.
+Generating RTLIL representation for module `\sobel_window'.
+Successfully finished Verilog frontend.
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \sobel_edge
+Used module:     \sobel_mag
+Used module:     \sobel_window
+Used module:     \sobel_ctrl
+Parameter \DW = 8
+Parameter \CW = 15
+
+6.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\sobel_mag'.
+Parameter \DW = 8
+Parameter \CW = 15
+Generating RTLIL representation for module `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag'.
+Parameter \DW = 8
+Parameter \MAXW = 640
+Parameter \XW = 10
+Parameter \CW = 15
+
+6.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\sobel_window'.
+Parameter \DW = 8
+Parameter \MAXW = 640
+Parameter \XW = 10
+Parameter \CW = 15
+Generating RTLIL representation for module `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window'.
+Parameter \MAXW = 640
+Parameter \XW = 10
+Parameter \YW = 12
+Parameter \CW = 15
+
+6.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\sobel_ctrl'.
+Parameter \MAXW = 640
+Parameter \XW = 10
+Parameter \YW = 12
+Parameter \CW = 15
+Generating RTLIL representation for module `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl'.
+
+6.1.5. Analyzing design hierarchy..
+Top module:  \sobel_edge
+Used module:     $paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag
+Used module:     $paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window
+Used module:     $paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl
+
+6.1.6. Analyzing design hierarchy..
+Top module:  \sobel_edge
+Used module:     $paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag
+Used module:     $paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window
+Used module:     $paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl
+Removing unused module `\sobel_window'.
+Removing unused module `\sobel_mag'.
+Removing unused module `\sobel_ctrl'.
+Removed 3 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/sobel_ctrl.v:70$273 in module $paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.
+Marked 2 switch rules as full_case in process $proc$rtl/sobel_window.v:56$190 in module $paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.
+Marked 1 switch rules as full_case in process $proc$rtl/sobel_mag.v:36$159 in module $paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 0 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+Found async reset \rst_n in `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:56$190'.
+Found async reset \rst_n in `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:36$159'.
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~17 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+     1/15: $0\err[2:0] [2]
+     2/15: $0\err[2:0] [1]
+     3/15: $0\err[2:0] [0]
+     4/15: $0\flush_prev[0:0]
+     5/15: $0\flush[0:0]
+     6/15: $0\tail[0:0]
+     7/15: $0\active[0:0]
+     8/15: $0\misc_prev[14:0]
+     9/15: $0\misc[14:0]
+    10/15: $0\h_m1[11:0]
+    11/15: $0\h[11:0]
+    12/15: $0\y[11:0]
+    13/15: $0\w_m1[9:0]
+    14/15: $0\w[9:0]
+    15/15: $0\x[9:0]
+Creating decoders for process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+     1/22: $0\dl[8:0]
+     2/22: $0\dc[8:0]
+     3/22: $0\dn[8:0]
+     4/22: $0\sl[9:0]
+     5/22: $0\sc[9:0]
+     6/22: $0\sn[9:0]
+     7/22: $0\fc[17:0]
+     8/22: $0\fn[17:0]
+     9/22: $0\f2[18:0]
+    10/22: $0\f1[18:0]
+    11/22: $0\mid2[7:0]
+    12/22: $0\p2[7:0]
+    13/22: $0\p1[7:0]
+    14/22: $0\x1[9:0]
+    15/22: $0\c2[0:0]
+    16/22: $0\c1[0:0]
+    17/22: $0\we1[0:0]
+    18/22: $0\gy[10:0]
+    19/22: $0\gx[10:0]
+    20/22: $0\g_last[0:0]
+    21/22: $0\g_user[0:0]
+    22/22: $0\g_misc[14:0]
+Creating decoders for process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:56$190'.
+     1/5: $0\vc[0:0]
+     2/5: $0\vn[0:0]
+     3/5: $0\v2[0:0]
+     4/5: $0\v1[0:0]
+     5/5: $0\g_valid[0:0]
+Creating decoders for process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+     1/23: $0\dir[1:0]
+     2/23: $0\mag[10:0]
+     3/23: $0\b[9:0]
+     4/23: $0\a[9:0]
+     5/23: $0\ay[9:0]
+     6/23: $0\ax[9:0]
+     7/23: $0\m3[14:0]
+     8/23: $0\m2[14:0]
+     9/23: $0\m1[14:0]
+    10/23: $0\y_big[0:0]
+    11/23: $0\neg2[0:0]
+    12/23: $0\neg1[0:0]
+    13/23: $0\e3[0:0]
+    14/23: $0\e2[0:0]
+    15/23: $0\e1[0:0]
+    16/23: $0\u3[0:0]
+    17/23: $0\u2[0:0]
+    18/23: $0\u1[0:0]
+    19/23: $0\out_edge[0:0]
+    20/23: $0\out_dir[1:0]
+    21/23: $0\out_data[7:0]
+    22/23: $0\out_last[0:0]
+    23/23: $0\out_user[0:0]
+Creating decoders for process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:36$159'.
+     1/4: $0\v3[0:0]
+     2/4: $0\v2[0:0]
+     3/4: $0\v1[0:0]
+     4/4: $0\out_valid[0:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\err' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$522' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\x' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$523' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\w' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$524' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\w_m1' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$525' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\y' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$526' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\h' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$527' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\h_m1' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$528' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\misc' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$529' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\misc_prev' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$530' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\active' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$531' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\tail' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$532' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\flush' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$533' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.\flush_prev' using process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+  created $adff cell `$procdff$534' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\g_misc' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$535' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\g_user' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$536' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\g_last' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$537' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\gx' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$538' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\gy' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$539' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\we1' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$540' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\c1' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$541' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\c2' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$542' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\x1' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$543' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\p1' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$544' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\p2' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$545' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\mid2' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$546' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\f1' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$547' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\f2' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$548' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\fn' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$549' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\fc' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$550' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\sn' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$551' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\sc' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$552' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\sl' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$553' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\dn' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$554' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\dc' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$555' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\dl' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+  created $dff cell `$procdff$556' with positive edge clock.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\g_valid' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:56$190'.
+  created $adff cell `$procdff$557' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\v1' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:56$190'.
+  created $adff cell `$procdff$558' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\v2' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:56$190'.
+  created $adff cell `$procdff$559' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\vn' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:56$190'.
+  created $adff cell `$procdff$560' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.\vc' using process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:56$190'.
+  created $adff cell `$procdff$561' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\out_user' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$562' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\out_last' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$563' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\out_data' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$564' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\out_dir' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$565' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\out_edge' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$566' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\u1' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$567' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\u2' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$568' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\u3' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$569' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\e1' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$570' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\e2' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$571' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\e3' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$572' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\neg1' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$573' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\neg2' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$574' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\y_big' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$575' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\m1' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$576' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\m2' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$577' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\m3' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$578' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\ax' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$579' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\ay' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$580' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\a' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$581' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\b' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$582' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\mag' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$583' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\dir' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+  created $dff cell `$procdff$584' with positive edge clock.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\out_valid' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:36$159'.
+  created $adff cell `$procdff$585' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\v1' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:36$159'.
+  created $adff cell `$procdff$586' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\v2' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:36$159'.
+  created $adff cell `$procdff$587' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.\v3' using process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:36$159'.
+  created $adff cell `$procdff$588' with positive edge clock and negative level reset.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 10 empty switches in `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+Removing empty process `$paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.$proc$rtl/sobel_ctrl.v:70$273'.
+Found and cleaned up 2 empty switches in `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+Removing empty process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:65$193'.
+Found and cleaned up 3 empty switches in `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:56$190'.
+Removing empty process `$paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.$proc$rtl/sobel_window.v:56$190'.
+Found and cleaned up 1 empty switch in `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+Removing empty process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:41$163'.
+Found and cleaned up 1 empty switch in `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:36$159'.
+Removing empty process `$paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.$proc$rtl/sobel_mag.v:36$159'.
+Cleaned up 17 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.
+Optimizing module sobel_edge.
+Optimizing module $paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.
+
+6.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$d8e5280ca35fa3a1978f1249b791ceb62bc4752d\sobel_ctrl.
+Deleting now unused module $paramod$7a1a807e2a6207df3f47d192de0724a919622008\sobel_window.
+Deleting now unused module $paramod$3d3aa14abeda8f915d88584d6a238d079ec6c8e0\sobel_mag.
+<suppressed ~3 debug messages>
+
+6.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+Removed 3 unused cells and 218 unused wires.
+<suppressed ~4 debug messages>
+
+6.6. Executing CHECK pass (checking for obvious problems).
+Checking module sobel_edge...
+Found and reported 0 problems.
+
+6.7. Executing OPT pass (performing simple optimizations).
+
+6.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+<suppressed ~42 debug messages>
+Removed a total of 14 cells.
+
+6.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sobel_edge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~82 debug messages>
+
+6.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sobel_edge.
+Performed a total of 0 changes.
+
+6.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+6.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~1 debug messages>
+
+6.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sobel_edge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~83 debug messages>
+
+6.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sobel_edge.
+Performed a total of 0 changes.
+
+6.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+Removed a total of 0 cells.
+
+6.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+
+6.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.7.16. Finished OPT passes. (There is nothing left to do.)
+
+6.8. Executing FSM pass (extract and optimize FSM).
+
+6.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+6.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+
+6.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.9. Executing OPT pass (performing simple optimizations).
+
+6.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+Removed a total of 0 cells.
+
+6.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sobel_edge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~83 debug messages>
+
+6.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sobel_edge.
+Performed a total of 0 changes.
+
+6.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+Removed a total of 0 cells.
+
+6.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_window.$procdff$561 ($adff) from module sobel_edge (D = $flatten\u_window.$procmux$456_Y, Q = \u_window.vc).
+Adding EN signal on $flatten\u_window.$procdff$560 ($adff) from module sobel_edge (D = $flatten\u_window.$logic_and$rtl/sobel_window.v:59$192_Y, Q = \u_window.vn).
+Adding EN signal on $flatten\u_window.$procdff$559 ($adff) from module sobel_edge (D = \u_window.v1, Q = \u_window.v2).
+Adding EN signal on $flatten\u_window.$procdff$558 ($adff) from module sobel_edge (D = \u_window.col_en, Q = \u_window.v1).
+Adding EN signal on $flatten\u_window.$procdff$557 ($adff) from module sobel_edge (D = \u_window.emit, Q = \u_window.g_valid).
+Adding EN signal on $flatten\u_window.$procdff$556 ($dff) from module sobel_edge (D = \u_window.dc, Q = \u_window.dl).
+Adding EN signal on $flatten\u_window.$procdff$555 ($dff) from module sobel_edge (D = \u_window.dn, Q = \u_window.dc).
+Adding EN signal on $flatten\u_window.$procdff$554 ($dff) from module sobel_edge (D = $flatten\u_window.$sub$rtl/sobel_window.v:70$196_Y, Q = \u_window.dn).
+Adding EN signal on $flatten\u_window.$procdff$553 ($dff) from module sobel_edge (D = \u_window.sc, Q = \u_window.sl).
+Adding EN signal on $flatten\u_window.$procdff$552 ($dff) from module sobel_edge (D = \u_window.sn, Q = \u_window.sc).
+Adding EN signal on $flatten\u_window.$procdff$551 ($dff) from module sobel_edge (D = $flatten\u_window.$add$rtl/sobel_window.v:69$195_Y, Q = \u_window.sn).
+Adding EN signal on $flatten\u_window.$procdff$550 ($dff) from module sobel_edge (D = \u_window.fn, Q = \u_window.fc).
+Adding EN signal on $flatten\u_window.$procdff$549 ($dff) from module sobel_edge (D = \u_window.f2 [18:1], Q = \u_window.fn).
+Adding EN signal on $flatten\u_window.$procdff$548 ($dff) from module sobel_edge (D = \u_window.f1, Q = \u_window.f2).
+Adding EN signal on $flatten\u_window.$procdff$547 ($dff) from module sobel_edge (D = { \u_window.col_misc \u_window.col_first \u_ctrl.eol \u_window.col_top \u_ctrl.tail_row }, Q = \u_window.f1).
+Adding EN signal on $flatten\u_window.$procdff$546 ($dff) from module sobel_edge (D = \u_window.q1, Q = \u_window.mid2).
+Adding EN signal on $flatten\u_window.$procdff$545 ($dff) from module sobel_edge (D = \u_window.p1, Q = \u_window.p2).
+Adding EN signal on $flatten\u_window.$procdff$544 ($dff) from module sobel_edge (D = \s_data, Q = \u_window.p1).
+Adding EN signal on $flatten\u_window.$procdff$543 ($dff) from module sobel_edge (D = \u_ctrl.cx, Q = \u_window.x1).
+Adding EN signal on $flatten\u_window.$procdff$542 ($dff) from module sobel_edge (D = \u_window.c1, Q = \u_window.c2).
+Adding EN signal on $flatten\u_window.$procdff$541 ($dff) from module sobel_edge (D = \u_window.col_cval, Q = \u_window.c1).
+Adding EN signal on $flatten\u_window.$procdff$540 ($dff) from module sobel_edge (D = \u_window.col_we, Q = \u_window.we1).
+Adding EN signal on $flatten\u_window.$procdff$539 ($dff) from module sobel_edge (D = $flatten\u_window.$add$rtl/sobel_window.v:77$199_Y, Q = \u_window.gy).
+Adding EN signal on $flatten\u_window.$procdff$538 ($dff) from module sobel_edge (D = $flatten\u_window.$sub$rtl/sobel_window.v:76$197_Y, Q = \u_window.gx).
+Adding EN signal on $flatten\u_window.$procdff$537 ($dff) from module sobel_edge (D = \u_window.fc [1], Q = \u_window.g_last).
+Adding EN signal on $flatten\u_window.$procdff$536 ($dff) from module sobel_edge (D = $flatten\u_window.$logic_and$rtl/sobel_window.v:78$200_Y, Q = \u_window.g_user).
+Adding EN signal on $flatten\u_window.$procdff$535 ($dff) from module sobel_edge (D = \u_window.fc [17:3], Q = \u_window.g_misc).
+Adding EN signal on $flatten\u_mag.$procdff$588 ($adff) from module sobel_edge (D = \u_mag.v2, Q = \u_mag.v3).
+Adding EN signal on $flatten\u_mag.$procdff$587 ($adff) from module sobel_edge (D = \u_mag.v1, Q = \u_mag.v2).
+Adding EN signal on $flatten\u_mag.$procdff$586 ($adff) from module sobel_edge (D = \u_window.g_valid, Q = \u_mag.v1).
+Adding EN signal on $flatten\u_mag.$procdff$585 ($adff) from module sobel_edge (D = \u_mag.v3, Q = \u_mag.out_valid).
+Adding EN signal on $flatten\u_mag.$procdff$584 ($dff) from module sobel_edge (D = $flatten\u_mag.$ternary$rtl/sobel_mag.v:55$174_Y, Q = \u_mag.dir).
+Adding EN signal on $flatten\u_mag.$procdff$583 ($dff) from module sobel_edge (D = $flatten\u_mag.$ternary$rtl/sobel_mag.v:54$173_Y, Q = \u_mag.mag).
+Adding EN signal on $flatten\u_mag.$procdff$582 ($dff) from module sobel_edge (D = $flatten\u_mag.$ternary$rtl/sobel_mag.v:50$171_Y, Q = \u_mag.b).
+Adding EN signal on $flatten\u_mag.$procdff$581 ($dff) from module sobel_edge (D = $flatten\u_mag.$ternary$rtl/sobel_mag.v:49$169_Y, Q = \u_mag.a).
+Adding EN signal on $flatten\u_mag.$procdff$580 ($dff) from module sobel_edge (D = $flatten\u_mag.$ternary$rtl/sobel_mag.v:44$165_Y, Q = \u_mag.ay).
+Adding EN signal on $flatten\u_mag.$procdff$579 ($dff) from module sobel_edge (D = $flatten\u_mag.$ternary$rtl/sobel_mag.v:43$164_Y, Q = \u_mag.ax).
+Adding EN signal on $flatten\u_mag.$procdff$578 ($dff) from module sobel_edge (D = \u_mag.m2, Q = \u_mag.m3).
+Adding EN signal on $flatten\u_mag.$procdff$577 ($dff) from module sobel_edge (D = \u_mag.m1, Q = \u_mag.m2).
+Adding EN signal on $flatten\u_mag.$procdff$576 ($dff) from module sobel_edge (D = \u_window.g_misc, Q = \u_mag.m1).
+Adding EN signal on $flatten\u_mag.$procdff$575 ($dff) from module sobel_edge (D = $flatten\u_mag.$gt$rtl/sobel_mag.v:48$167_Y, Q = \u_mag.y_big).
+Adding EN signal on $flatten\u_mag.$procdff$574 ($dff) from module sobel_edge (D = \u_mag.neg1, Q = \u_mag.neg2).
+Adding EN signal on $flatten\u_mag.$procdff$573 ($dff) from module sobel_edge (D = $flatten\u_mag.$xor$rtl/sobel_mag.v:45$166_Y, Q = \u_mag.neg1).
+Adding EN signal on $flatten\u_mag.$procdff$572 ($dff) from module sobel_edge (D = \u_mag.e2, Q = \u_mag.e3).
+Adding EN signal on $flatten\u_mag.$procdff$571 ($dff) from module sobel_edge (D = \u_mag.e1, Q = \u_mag.e2).
+Adding EN signal on $flatten\u_mag.$procdff$570 ($dff) from module sobel_edge (D = \u_window.g_last, Q = \u_mag.e1).
+Adding EN signal on $flatten\u_mag.$procdff$569 ($dff) from module sobel_edge (D = \u_mag.u2, Q = \u_mag.u3).
+Adding EN signal on $flatten\u_mag.$procdff$568 ($dff) from module sobel_edge (D = \u_mag.u1, Q = \u_mag.u2).
+Adding EN signal on $flatten\u_mag.$procdff$567 ($dff) from module sobel_edge (D = \u_window.g_user, Q = \u_mag.u1).
+Adding EN signal on $flatten\u_mag.$procdff$566 ($dff) from module sobel_edge (D = \u_mag.is_edge, Q = \u_mag.out_edge).
+Adding EN signal on $flatten\u_mag.$procdff$565 ($dff) from module sobel_edge (D = \u_mag.dir, Q = \u_mag.out_dir).
+Adding EN signal on $flatten\u_mag.$procdff$564 ($dff) from module sobel_edge (D = $flatten\u_mag.$ternary$rtl/sobel_mag.v:58$177_Y, Q = \u_mag.out_data).
+Adding EN signal on $flatten\u_mag.$procdff$563 ($dff) from module sobel_edge (D = \u_mag.e3, Q = \u_mag.out_last).
+Adding EN signal on $flatten\u_mag.$procdff$562 ($dff) from module sobel_edge (D = \u_mag.u3, Q = \u_mag.out_user).
+Adding EN signal on $flatten\u_ctrl.$procdff$534 ($adff) from module sobel_edge (D = \u_ctrl.cut, Q = \u_ctrl.flush_prev).
+Adding EN signal on $flatten\u_ctrl.$procdff$533 ($adff) from module sobel_edge (D = $flatten\u_ctrl.$logic_not$rtl/sobel_ctrl.v:78$277_Y, Q = \u_ctrl.flush).
+Adding EN signal on $flatten\u_ctrl.$procdff$532 ($adff) from module sobel_edge (D = $flatten\u_ctrl.$0\tail[0:0], Q = \u_ctrl.tail).
+Adding EN signal on $flatten\u_ctrl.$procdff$530 ($adff) from module sobel_edge (D = \u_ctrl.misc, Q = \u_ctrl.misc_prev).
+Adding EN signal on $flatten\u_ctrl.$procdff$529 ($adff) from module sobel_edge (D = { \cfg_bin \cfg_l1 \cfg_shift \cfg_thr }, Q = \u_ctrl.misc).
+Adding EN signal on $flatten\u_ctrl.$procdff$528 ($adff) from module sobel_edge (D = $flatten\u_ctrl.$sub$rtl/sobel_ctrl.v:85$282_Y, Q = \u_ctrl.h_m1).
+Adding EN signal on $flatten\u_ctrl.$procdff$527 ($adff) from module sobel_edge (D = \cfg_h, Q = \u_ctrl.h).
+Adding EN signal on $flatten\u_ctrl.$procdff$526 ($adff) from module sobel_edge (D = $flatten\u_ctrl.$ternary$rtl/sobel_ctrl.v:91$286_Y, Q = \u_ctrl.y).
+Adding EN signal on $flatten\u_ctrl.$procdff$525 ($adff) from module sobel_edge (D = $flatten\u_ctrl.$sub$rtl/sobel_ctrl.v:85$281_Y, Q = \u_ctrl.w_m1).
+Adding EN signal on $flatten\u_ctrl.$procdff$524 ($adff) from module sobel_edge (D = \cfg_w, Q = \u_ctrl.w).
+Adding EN signal on $flatten\u_ctrl.$procdff$523 ($adff) from module sobel_edge (D = $flatten\u_ctrl.$0\x[9:0], Q = \u_ctrl.x).
+
+6.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+Removed 82 unused cells and 82 unused wires.
+<suppressed ~83 debug messages>
+
+6.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+<suppressed ~3 debug messages>
+
+6.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sobel_edge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+6.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sobel_edge.
+Performed a total of 0 changes.
+
+6.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+<suppressed ~48 debug messages>
+Removed a total of 16 cells.
+
+6.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+6.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sobel_edge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+6.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sobel_edge.
+Performed a total of 0 changes.
+
+6.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+Removed a total of 0 cells.
+
+6.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+
+6.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.9.23. Finished OPT passes. (There is nothing left to do.)
+
+6.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 11 bits (of 12) from port B of cell sobel_edge.$flatten\u_ctrl.$add$rtl/sobel_ctrl.v:91$285 ($add).
+Removed top 11 bits (of 12) from port B of cell sobel_edge.$flatten\u_ctrl.$eq$rtl/sobel_ctrl.v:66$270 ($eq).
+Removed top 11 bits (of 12) from port B of cell sobel_edge.$flatten\u_ctrl.$eq$rtl/sobel_ctrl.v:54$247 ($eq).
+Removed top 9 bits (of 10) from port B of cell sobel_edge.$flatten\u_ctrl.$eq$rtl/sobel_ctrl.v:53$242 ($eq).
+Removed top 1 bits (of 4) from port B of cell sobel_edge.$auto$opt_dff.cc:195:make_patterns_logic$663 ($ne).
+Removed top 2 bits (of 11) from port B of cell sobel_edge.$flatten\u_window.$add$rtl/sobel_window.v:77$199 ($add).
+Removed top 2 bits (of 11) from port A of cell sobel_edge.$flatten\u_window.$add$rtl/sobel_window.v:77$198 ($add).
+Removed top 1 bits (of 11) from port B of cell sobel_edge.$flatten\u_window.$add$rtl/sobel_window.v:77$198 ($add).
+Converting cell sobel_edge.$flatten\u_window.$sub$rtl/sobel_window.v:76$197 ($sub) from signed to unsigned.
+Removed top 1 bits (of 11) from port A of cell sobel_edge.$flatten\u_window.$sub$rtl/sobel_window.v:76$197 ($sub).
+Removed top 1 bits (of 11) from port B of cell sobel_edge.$flatten\u_window.$sub$rtl/sobel_window.v:76$197 ($sub).
+Converting cell sobel_edge.$flatten\u_window.$sub$rtl/sobel_window.v:70$196 ($sub) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell sobel_edge.$flatten\u_window.$sub$rtl/sobel_window.v:70$196 ($sub).
+Removed top 1 bits (of 9) from port B of cell sobel_edge.$flatten\u_window.$sub$rtl/sobel_window.v:70$196 ($sub).
+Removed top 2 bits (of 10) from port B of cell sobel_edge.$flatten\u_window.$add$rtl/sobel_window.v:69$195 ($add).
+Removed top 2 bits (of 10) from port A of cell sobel_edge.$flatten\u_window.$add$rtl/sobel_window.v:69$194 ($add).
+Removed top 1 bits (of 10) from port B of cell sobel_edge.$flatten\u_window.$add$rtl/sobel_window.v:69$194 ($add).
+Removed top 7 bits (of 17) from port B of cell sobel_edge.$flatten\u_mag.$add$rtl/sobel_mag.v:29$155 ($add).
+Removed top 5 bits (of 17) from port B of cell sobel_edge.$flatten\u_mag.$add$rtl/sobel_mag.v:29$154 ($add).
+Removed top 2 bits (of 17) from port A of cell sobel_edge.$flatten\u_mag.$add$rtl/sobel_mag.v:29$153 ($add).
+Removed top 3 bits (of 17) from port B of cell sobel_edge.$flatten\u_mag.$add$rtl/sobel_mag.v:29$153 ($add).
+Removed top 1 bits (of 17) from port Y of cell sobel_edge.$flatten\u_mag.$add$rtl/sobel_mag.v:29$153 ($add).
+Removed top 2 bits (of 9) from port B of cell sobel_edge.$flatten\u_mag.$gt$rtl/sobel_mag.v:28$152 ($gt).
+Removed top 2 bits (of 11) from port B of cell sobel_edge.$flatten\u_mag.$add$rtl/sobel_mag.v:27$151 ($add).
+Removed top 1 bits (of 11) from port A of cell sobel_edge.$flatten\u_mag.$sub$rtl/sobel_mag.v:27$150 ($sub).
+Removed top 4 bits (of 11) from port B of cell sobel_edge.$flatten\u_mag.$sub$rtl/sobel_mag.v:27$150 ($sub).
+Removed top 1 bits (of 11) from port A of cell sobel_edge.$flatten\u_mag.$add$rtl/sobel_mag.v:26$149 ($add).
+Removed top 1 bits (of 11) from port B of cell sobel_edge.$flatten\u_mag.$add$rtl/sobel_mag.v:26$149 ($add).
+Removed top 1 bits (of 17) from wire sobel_edge.$flatten\u_mag.$add$rtl/sobel_mag.v:29$153_Y.
+
+6.11. Executing PEEPOPT pass (run peephole optimizers).
+
+6.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module sobel_edge:
+  creating $macc model for $flatten\u_ctrl.$add$rtl/sobel_ctrl.v:77$275 ($add).
+  creating $macc model for $flatten\u_ctrl.$add$rtl/sobel_ctrl.v:91$285 ($add).
+  creating $macc model for $flatten\u_ctrl.$sub$rtl/sobel_ctrl.v:85$281 ($sub).
+  creating $macc model for $flatten\u_ctrl.$sub$rtl/sobel_ctrl.v:85$282 ($sub).
+  creating $macc model for $flatten\u_mag.$add$rtl/sobel_mag.v:26$149 ($add).
+  creating $macc model for $flatten\u_mag.$add$rtl/sobel_mag.v:27$151 ($add).
+  creating $macc model for $flatten\u_mag.$add$rtl/sobel_mag.v:29$153 ($add).
+  creating $macc model for $flatten\u_mag.$add$rtl/sobel_mag.v:29$154 ($add).
+  creating $macc model for $flatten\u_mag.$add$rtl/sobel_mag.v:29$155 ($add).
+  creating $macc model for $flatten\u_mag.$neg$rtl/sobel_mag.v:40$161 ($neg).
+  creating $macc model for $flatten\u_mag.$neg$rtl/sobel_mag.v:40$162 ($neg).
+  creating $macc model for $flatten\u_mag.$sub$rtl/sobel_mag.v:27$150 ($sub).
+  creating $macc model for $flatten\u_window.$add$rtl/sobel_window.v:69$194 ($add).
+  creating $macc model for $flatten\u_window.$add$rtl/sobel_window.v:69$195 ($add).
+  creating $macc model for $flatten\u_window.$add$rtl/sobel_window.v:77$198 ($add).
+  creating $macc model for $flatten\u_window.$add$rtl/sobel_window.v:77$199 ($add).
+  creating $macc model for $flatten\u_window.$sub$rtl/sobel_window.v:70$196 ($sub).
+  creating $macc model for $flatten\u_window.$sub$rtl/sobel_window.v:76$197 ($sub).
+  merging $macc model for $flatten\u_window.$add$rtl/sobel_window.v:77$198 into $flatten\u_window.$add$rtl/sobel_window.v:77$199.
+  merging $macc model for $flatten\u_window.$add$rtl/sobel_window.v:69$194 into $flatten\u_window.$add$rtl/sobel_window.v:69$195.
+  merging $macc model for $flatten\u_mag.$add$rtl/sobel_mag.v:29$154 into $flatten\u_mag.$add$rtl/sobel_mag.v:29$155.
+  merging $macc model for $flatten\u_mag.$sub$rtl/sobel_mag.v:27$150 into $flatten\u_mag.$add$rtl/sobel_mag.v:27$151.
+  creating $alu model for $macc $flatten\u_window.$sub$rtl/sobel_window.v:76$197.
+  creating $alu model for $macc $flatten\u_mag.$neg$rtl/sobel_mag.v:40$162.
+  creating $alu model for $macc $flatten\u_mag.$neg$rtl/sobel_mag.v:40$161.
+  creating $alu model for $macc $flatten\u_window.$sub$rtl/sobel_window.v:70$196.
+  creating $alu model for $macc $flatten\u_mag.$add$rtl/sobel_mag.v:29$153.
+  creating $alu model for $macc $flatten\u_mag.$add$rtl/sobel_mag.v:26$149.
+  creating $alu model for $macc $flatten\u_ctrl.$sub$rtl/sobel_ctrl.v:85$282.
+  creating $alu model for $macc $flatten\u_ctrl.$sub$rtl/sobel_ctrl.v:85$281.
+  creating $alu model for $macc $flatten\u_ctrl.$add$rtl/sobel_ctrl.v:91$285.
+  creating $alu model for $macc $flatten\u_ctrl.$add$rtl/sobel_ctrl.v:77$275.
+  creating $macc cell for $flatten\u_mag.$add$rtl/sobel_mag.v:27$151: $auto$alumacc.cc:365:replace_macc$709
+  creating $macc cell for $flatten\u_mag.$add$rtl/sobel_mag.v:29$155: $auto$alumacc.cc:365:replace_macc$710
+  creating $macc cell for $flatten\u_window.$add$rtl/sobel_window.v:77$199: $auto$alumacc.cc:365:replace_macc$711
+  creating $macc cell for $flatten\u_window.$add$rtl/sobel_window.v:69$195: $auto$alumacc.cc:365:replace_macc$712
+  creating $alu model for $flatten\u_ctrl.$le$rtl/sobel_ctrl.v:33$202 ($le): new $alu
+  creating $alu model for $flatten\u_mag.$ge$rtl/sobel_mag.v:34$158 ($ge): new $alu
+  creating $alu model for $flatten\u_mag.$gt$rtl/sobel_mag.v:28$152 ($gt): new $alu
+  creating $alu model for $flatten\u_mag.$gt$rtl/sobel_mag.v:48$167 ($gt): new $alu
+  creating $alu model for $flatten\u_mag.$le$rtl/sobel_mag.v:30$156 ($le): new $alu
+  creating $alu cell for $flatten\u_mag.$le$rtl/sobel_mag.v:30$156: $auto$alumacc.cc:485:replace_alu$718
+  creating $alu cell for $flatten\u_mag.$gt$rtl/sobel_mag.v:48$167: $auto$alumacc.cc:485:replace_alu$731
+  creating $alu cell for $flatten\u_mag.$gt$rtl/sobel_mag.v:28$152: $auto$alumacc.cc:485:replace_alu$736
+  creating $alu cell for $flatten\u_mag.$ge$rtl/sobel_mag.v:34$158: $auto$alumacc.cc:485:replace_alu$741
+  creating $alu cell for $flatten\u_ctrl.$le$rtl/sobel_ctrl.v:33$202: $auto$alumacc.cc:485:replace_alu$750
+  creating $alu cell for $flatten\u_ctrl.$add$rtl/sobel_ctrl.v:77$275: $auto$alumacc.cc:485:replace_alu$759
+  creating $alu cell for $flatten\u_ctrl.$add$rtl/sobel_ctrl.v:91$285: $auto$alumacc.cc:485:replace_alu$762
+  creating $alu cell for $flatten\u_ctrl.$sub$rtl/sobel_ctrl.v:85$281: $auto$alumacc.cc:485:replace_alu$765
+  creating $alu cell for $flatten\u_ctrl.$sub$rtl/sobel_ctrl.v:85$282: $auto$alumacc.cc:485:replace_alu$768
+  creating $alu cell for $flatten\u_mag.$add$rtl/sobel_mag.v:26$149: $auto$alumacc.cc:485:replace_alu$771
+  creating $alu cell for $flatten\u_mag.$add$rtl/sobel_mag.v:29$153: $auto$alumacc.cc:485:replace_alu$774
+  creating $alu cell for $flatten\u_window.$sub$rtl/sobel_window.v:70$196: $auto$alumacc.cc:485:replace_alu$777
+  creating $alu cell for $flatten\u_mag.$neg$rtl/sobel_mag.v:40$161: $auto$alumacc.cc:485:replace_alu$780
+  creating $alu cell for $flatten\u_mag.$neg$rtl/sobel_mag.v:40$162: $auto$alumacc.cc:485:replace_alu$783
+  creating $alu cell for $flatten\u_window.$sub$rtl/sobel_window.v:76$197: $auto$alumacc.cc:485:replace_alu$786
+  created 15 $alu and 4 $macc cells.
+
+6.14. Executing SHARE pass (SAT-based resource sharing).
+
+6.15. Executing OPT pass (performing simple optimizations).
+
+6.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+<suppressed ~3 debug messages>
+
+6.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+Removed a total of 0 cells.
+
+6.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sobel_edge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+6.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sobel_edge.
+Performed a total of 0 changes.
+
+6.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+Removed a total of 0 cells.
+
+6.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+Removed 5 unused cells and 10 unused wires.
+<suppressed ~7 debug messages>
+
+6.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sobel_edge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+6.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sobel_edge.
+Performed a total of 0 changes.
+
+6.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+Removed a total of 0 cells.
+
+6.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+
+6.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.15.16. Finished OPT passes. (There is nothing left to do.)
+
+6.16. Executing MEMORY pass.
+
+6.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+
+6.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+
+6.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+
+6.18. Executing OPT pass (performing simple optimizations).
+
+6.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+<suppressed ~18 debug messages>
+
+6.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+Removed a total of 0 cells.
+
+6.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+Removed 0 unused cells and 23 unused wires.
+<suppressed ~1 debug messages>
+
+6.18.5. Finished fast OPT passes.
+
+6.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.20. Executing OPT pass (performing simple optimizations).
+
+6.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+Removed a total of 0 cells.
+
+6.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sobel_edge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+6.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sobel_edge.
+Performed a total of 0 changes.
+
+6.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+Removed a total of 0 cells.
+
+6.20.6. Executing OPT_SHARE pass.
+
+6.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+
+6.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+
+6.20.10. Finished OPT passes. (There is nothing left to do.)
+
+6.21. Executing TECHMAP pass (map to technology primitives).
+
+6.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+6.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$1eb759649286d7485bd82f4dfc30385bade4b4b3\_90_alu for cells of type $alu.
+Using template $paramod$5de5fbe7c1e0726c07e3a4cebe563a6a1315b736\_90_alu for cells of type $alu.
+Using template $paramod$6831557730818fb92b11a295f9eb33ff8fa62af1\_90_alu for cells of type $alu.
+Using template $paramod$8f780356cb6cdb52f6a744190131b65634639c4e\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$754650b284649a026620fc6856e5b6886cbfe794\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper maccmap for cells of type $macc.
+  add \u_window.pt (8 bits, unsigned)
+  add \u_window.pb (8 bits, unsigned)
+  add { \u_window.mid2 1'0 } (9 bits, unsigned)
+Using template $paramod$bd91b1311a7e26328ec7b35acb363a89aa87e033\_90_alu for cells of type $alu.
+  add \u_mag.a (10 bits, unsigned)
+  add \u_mag.b [9:1] (9 bits, unsigned)
+  sub \u_mag.a [9:3] (7 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+Using template $paramod$484d51534650924b7ed4c69e46eed3a56904771f\_90_alu for cells of type $alu.
+Using template $paramod$ea139abf5d9f33c5a8f110be2ae0a1d01adc5fd6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$constmap:e04c0839cfb891ee63d85ef5b98aaf32086f6b8f$paramod$c8f42c19665776e5d27e47fff366704bb7695386\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+  add \u_window.d_l (9 bits, signed)
+  add \u_window.d_r (9 bits, signed)
+  add { \u_window.dc 1'0 } (10 bits, signed)
+Using template $paramod$4ccbe221165818e15f326ddee3d1183c7924e12f\_90_alu for cells of type $alu.
+Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_90_alu for cells of type $alu.
+  add { $auto$wreduce.cc:461:run$708 [15:5] \u_mag.a [0] 4'0000 } (16 bits, unsigned)
+  add \u_mag.a (10 bits, unsigned)
+  add { \u_mag.a 2'00 } (12 bits, unsigned)
+Using template $paramod$4a415917893dee803fd6bb4224141297e1541efe\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001001 for cells of type $fa.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$3bb72ad0665cdca279bbc49ed6a39f403f16497f\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2318 debug messages>
+
+6.22. Executing OPT pass (performing simple optimizations).
+
+6.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+<suppressed ~723 debug messages>
+
+6.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+<suppressed ~252 debug messages>
+Removed a total of 84 cells.
+
+6.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+Removed 167 unused cells and 758 unused wires.
+<suppressed ~168 debug messages>
+
+6.22.5. Finished fast OPT passes.
+
+6.23. Executing ABC pass (technology mapping using ABC).
+
+6.23.1. Extracting gate netlist of module `\sobel_edge' to `<abc-temp-dir>/input.blif'..
+Extracted 1604 gates and 1915 wires to a netlist network with 309 inputs and 201 outputs.
+
+6.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.23.1.2. Re-integrating ABC results.
+ABC RESULTS:             ORNOT cells:       84
+ABC RESULTS:               AND cells:       31
+ABC RESULTS:               MUX cells:      168
+ABC RESULTS:              XNOR cells:       72
+ABC RESULTS:               NOT cells:       54
+ABC RESULTS:              NAND cells:       64
+ABC RESULTS:               XOR cells:      273
+ABC RESULTS:            ANDNOT cells:      438
+ABC RESULTS:               NOR cells:      126
+ABC RESULTS:                OR cells:      155
+ABC RESULTS:        internal signals:     1405
+ABC RESULTS:           input signals:      309
+ABC RESULTS:          output signals:      201
+Removing temp directory.
+
+6.24. Executing OPT pass (performing simple optimizations).
+
+6.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sobel_edge.
+<suppressed ~317 debug messages>
+
+6.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sobel_edge'.
+<suppressed ~60 debug messages>
+Removed a total of 20 cells.
+
+6.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sobel_edge..
+Removed 6 unused cells and 1020 unused wires.
+<suppressed ~29 debug messages>
+
+6.24.5. Finished fast OPT passes.
+
+6.25. Executing HIERARCHY pass (managing design hierarchy).
+
+6.25.1. Analyzing design hierarchy..
+Top module:  \sobel_edge
+
+6.25.2. Analyzing design hierarchy..
+Top module:  \sobel_edge
+Removed 0 unused modules.
+
+6.26. Printing statistics.
+
+=== sobel_edge ===
+
+   Number of wires:               1518
+   Number of wire bits:           2258
+   Number of public wires:         161
+   Number of public wire bits:     816
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1879
+     $_ANDNOT_                     438
+     $_AND_                         31
+     $_DFFE_PN0N_                    9
+     $_DFFE_PN0P_                   99
+     $_DFFE_PN_                    266
+     $_DFFE_PP_                     54
+     $_DFF_PN0_                      4
+     $_MUX_                        165
+     $_NAND_                        63
+     $_NOR_                        118
+     $_NOT_                         48
+     $_ORNOT_                       84
+     $_OR_                         155
+     $_XNOR_                        72
+     $_XOR_                        271
+     line_buffer                     2
+
+6.27. Executing CHECK pass (checking for obvious problems).
+Checking module sobel_edge...
+Found and reported 0 problems.
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module sobel_edge...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== sobel_edge ===
+
+   Number of wires:               1518
+   Number of wire bits:           2258
+   Number of public wires:         161
+   Number of public wire bits:     816
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1879
+     $_ANDNOT_                     438
+     $_AND_                         31
+     $_DFFE_PN0N_                    9
+     $_DFFE_PN0P_                   99
+     $_DFFE_PN_                    266
+     $_DFFE_PP_                     54
+     $_DFF_PN0_                      4
+     $_MUX_                        165
+     $_NAND_                        63
+     $_NOR_                        118
+     $_NOT_                         48
+     $_ORNOT_                       84
+     $_OR_                         155
+     $_XNOR_                        72
+     $_XOR_                        271
+     line_buffer                     2
+
+9. Executing Verilog backend.
+
+9.1. Executing BMUXMAP pass.
+
+9.2. Executing DEMUXMAP pass.
+Dumping module `\sobel_edge'.
+
+End of script. Logfile hash: 8d54c2fc4b, CPU: user 0.80s system 0.01s, MEM: 28.58 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 23% 31x opt_expr (0 sec), 15% 23x opt_clean (0 sec), ...

@@ -1,0 +1,20 @@
+VCD info: dumpfile sim/sobel.vcd opened for output.
+[env 4]  2-bit pixels, lines up to   2 :   17971 checks, 0 errors
+        directions 10815/1108/4159/1728, saturated 3163, full scale 1187, strength = threshold 2518
+        frames joined 561, flushed 2006 (991 for a new size, 5 after a cut), cut 354, W=1 1400, H=1 332, stalls 42948
+[env 3] 10-bit pixels, lines up to   5 :   37250 checks, 0 errors
+        directions 24226/5825/4110/3504, saturated 5290, full scale 1343, strength = threshold 4115
+        frames joined 580, flushed 2015 (1009 for a new size, 20 after a cut), cut 418, W=1 495, H=1 384, stalls 87664
+[env 0]  8-bit pixels, lines up to  16 :   80031 checks, 0 errors
+        directions 57816/12000/6253/6531, saturated 9465, full scale 1922, strength = threshold 9643
+        frames joined 573, flushed 1995 (1010 for a new size, 22 after a cut), cut 435, W=1 229, H=1 389, stalls 197215
+[env 2] 12-bit pixels, lines up to  33 :   90523 checks, 0 errors
+        directions 66631/12219/6802/6869, saturated 9903, full scale 1999, strength = threshold 9681
+        frames joined 638, flushed 1933 (971 for a new size, 23 after a cut), cut 446, W=1 217, H=1 381, stalls 222462
+[env 1]  8-bit pixels, lines up to 100 :  135644 checks, 0 errors
+        directions 103045/18222/9181/9586, saturated 11950, full scale 2253, strength = threshold 15703
+        frames joined 604, flushed 1968 (1008 for a new size, 19 after a cut), cut 440, W=1 225, H=1 385, stalls 334756
+
+*** ALL TESTS PASSED : 361419 checks, 0 errors ***
+
+tb/tb_sobel.v:22: $finish called at 7850870000 (1ps)

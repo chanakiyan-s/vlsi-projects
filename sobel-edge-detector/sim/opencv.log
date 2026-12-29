@@ -1,0 +1,13 @@
+drawn scene    320 x 240, l1=0:  76800 pixels, 0 differences
+drawn scene    320 x 240, l1=1:  76800 pixels, 0 differences
+drawn scene    640 x 360, l1=0: 230400 pixels, 0 differences
+drawn scene    640 x 360, l1=1: 230400 pixels, 0 differences
+noise          200 x 120, l1=0:  24000 pixels, 0 differences
+noise          200 x 120, l1=1:  24000 pixels, 0 differences
+scene + noise  333 x  77, l1=0:  25641 pixels, 0 differences
+scene + noise  333 x  77, l1=1:  25641 pixels, 0 differences
+one line       640 x   1, l1=0:    640 pixels, 0 differences
+one line       640 x   1, l1=1:    640 pixels, 0 differences
+one column       1 x 200, l1=0:    200 pixels, 0 differences
+one column       1 x 200, l1=1:    200 pixels, 0 differences
+715362 pixels compared with OpenCV, 0 differences (6 directions on a sector limit skipped)

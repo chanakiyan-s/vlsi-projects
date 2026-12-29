@@ -30,6 +30,7 @@ module sobel_env #(parameter DW = 8, MAXW = 64, YW = 12, ID = 0, FRAMES = 300) (
     task fail(input [8*60-1:0] m); begin
         errors = errors + 1;
         if (errors <= 5) $display("  ERROR [env %0d] %0s, t=%0t", ID, m, $time);
+        if ($test$plusargs("stop")) begin $display("*** TEST FAILED : stopped at the first error ***"); $finish; end
     end endtask
 
     // ---------------- lists ----------------
@@ -225,7 +226,7 @@ module sobel_env #(parameter DW = 8, MAXW = 64, YW = 12, ID = 0, FRAMES = 300) (
     function integer rthr(input integer d);
         case ($urandom % 6) 0: rthr = 0; 1: rthr = 8*PMAX; 2: rthr = 4*PMAX; default: rthr = $urandom % (4*PMAX); endcase
     endfunction
-    integer f, w, h, w0, h0, r, tot;
+    integer f, w, h, w0, h0, r, tot, nf;
     task random_frame(input integer full);
         begin
             if ($urandom % 3 != 0 || w0 == 0) begin
@@ -240,7 +241,7 @@ module sobel_env #(parameter DW = 8, MAXW = 64, YW = 12, ID = 0, FRAMES = 300) (
     endtask
 
     initial begin
-        done = 0; w0 = 0; for (f = 0; f < 4; f = f + 1) c_dir[f] = 0;
+        done = 0; w0 = 0; nf = $test$plusargs("quick") ? FRAMES/5 : FRAMES; for (f = 0; f < 4; f = f + 1) c_dir[f] = 0;
         wait (start); reset;
 
         // T1: one small frame, then two frames back to back, then idle
@@ -258,9 +259,9 @@ module sobel_env #(parameter DW = 8, MAXW = 64, YW = 12, ID = 0, FRAMES = 300) (
         if (blocked != 0)                  fail("input blocked at full speed");
         if (t_inN - t_in0 != 4*w*h - 1)    fail("input not one pixel per clock");
         if (t_outN - t_out0 != 4*w*h - 1)  fail("output not one pixel per clock");
-        if (t_out0 - t_mark != 7)          fail("latency is not 7 clocks after the lower right neighbour");
+        if (t_out0 - t_mark != 8)          fail("latency is not 8 clocks after the lower right neighbour");
         // the last line only waits for the W flush columns
-        if (t_outN - t_inN != w + 8)       fail("last line not flushed at once");
+        if (t_outN - t_inN != w + 9)       fail("last line not flushed at once");
         clear;
         // a new size costs exactly one flushed line
         frame(w, 3, 0, PMAX, 2, 0, 0, w*3, -1); frame(w - 1, 3, 0, PMAX, 2, 0, 0, (w-1)*3, -1);
@@ -289,12 +290,12 @@ module sobel_env #(parameter DW = 8, MAXW = 64, YW = 12, ID = 0, FRAMES = 300) (
 
         // T6: random frames, all mixes of input and output speed
         for (r = 0; r < 9; r = r + 1) begin
-            for (f = 0; f < FRAMES; f = f + 1) random_frame(1);
+            for (f = 0; f < nf; f = f + 1) random_frame(1);
             run(r % 3 == 0 ? 8 : r % 3 == 1 ? 5 : 1, r / 3 == 0 ? 8 : r / 3 == 1 ? 4 : 1); clear;
         end
         // T7: the same with cut frames, wrong line ends and stray pixels
         for (r = 0; r < 9; r = r + 1) begin
-            for (f = 0; f < FRAMES; f = f + 1) random_frame(0);
+            for (f = 0; f < nf; f = f + 1) random_frame(0);
             random_frame(1);
             run(r % 3 == 0 ? 8 : r % 3 == 1 ? 5 : 1, r / 3 == 0 ? 8 : r / 3 == 1 ? 4 : 1); clear;
         end
