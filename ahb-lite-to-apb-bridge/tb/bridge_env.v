@@ -64,6 +64,8 @@ module bridge_env #(
     integer p_cancel = 50;      // percent of ERRORs after which the master cancels
     integer max_ow = 3;
     integer errors = 0, checks = 0, n_xfer = 0, n_apb = 0;
+    reg quiet = 0;              // no garbage on unused signals, only for the waveform picture
+    function [31:0] junk(input integer d); junk = quiet ? 32'd0 : $urandom; endfunction
     function integer pct(input integer p); pct = ($urandom % 100) < p; endfunction
 
     // ------------------------------------------------------------ PCLK enable
@@ -85,7 +87,7 @@ module bridge_env #(
             if (hready) begin
                 dsel   <= hsel;
                 ow     <= (!hsel && htrans[1]) ? $urandom % (max_ow + 1) : 0;
-                hwdata <= (htrans[1] && hwrite) ? a_wd : $urandom;
+                hwdata <= (htrans[1] && hwrite) ? a_wd : junk(0);
             end else if (ow != 0) ow <= ow - 1;
             if (!hready && hresp && htrans != 0 && pct(p_cancel)) begin
                 htrans <= 2'b00; drop = 1; cov[12] = cov[12] + 1;
@@ -97,7 +99,7 @@ module bridge_env #(
                     c = cq.pop_front(); drop = 0;
                     {hsel, htrans, hwrite, hsize, hprot, haddr, a_wd} <= c;
                 end else begin
-                    htrans <= 2'b00; haddr <= $urandom; hsel <= $urandom; hwrite <= $urandom; hsize <= $urandom % 3;
+                    htrans <= 2'b00; haddr <= junk(0); hsel <= junk(0); hwrite <= junk(0); hsize <= junk(0) % 3;
                 end
             end
         end
@@ -197,15 +199,15 @@ module bridge_env #(
                         s_rdy = (s_cnt == 0);
                     end
                     // everything that is not valid is garbage
-                    pready  <= ($urandom & ~({{(NSLV-1){1'b0}}, 1'b1} << si)) | (s_rdy ? ({{(NSLV-1){1'b0}}, 1'b1} << si) : 0);
+                    pready  <= (junk(0) & ~({{(NSLV-1){1'b0}}, 1'b1} << si)) | (s_rdy ? ({{(NSLV-1){1'b0}}, 1'b1} << si) : 0);
                     for (j = 0; j < NSLV; j = j + 1) begin
-                        prdata[32*j +: 32] <= (j == si && s_rdy && !q_slverr[h] && !pwrite) ? mem[{si[3:0], paddr[SLV_AW-1:2]}] : $urandom;
-                        pslverr[j] <= (j == si && s_rdy) ? q_slverr[h] : $urandom;
+                        prdata[32*j +: 32] <= (j == si && s_rdy && !q_slverr[h] && !pwrite) ? mem[{si[3:0], paddr[SLV_AW-1:2]}] : junk(0);
+                        pslverr[j] <= (j == si && s_rdy) ? q_slverr[h] : junk(0);
                     end
                 end
             end else begin
-                pready <= $urandom; pslverr <= $urandom; s_rdy = 0;
-                for (j = 0; j < NSLV; j = j + 1) prdata[32*j +: 32] <= $urandom;
+                pready <= junk(0); pslverr <= junk(0); s_rdy = 0;
+                for (j = 0; j < NSLV; j = j + 1) prdata[32*j +: 32] <= junk(0);
             end
             if (fin_now) begin
                 cov[16 + (q_wait[h] > 2 ? 3 : q_wait[h])] = cov[16 + (q_wait[h] > 2 ? 3 : q_wait[h])] + 1;
@@ -223,7 +225,7 @@ module bridge_env #(
                 if (ai >= NSLV) cov[8] = cov[8] + 1; else if (hsize >= 3) cov[9] = cov[9] + 1; else if (abad) cov[10] = cov[10] + 1;
                 else begin
                     w = wp % 8; d_q = w; wp = wp + 1;
-                    q_addr[w] = haddr; q_write[w] = hwrite; q_idx[w] = ai;
+                    q_addr[w] = haddr - haddr % 4; q_write[w] = hwrite; q_idx[w] = ai;
                     q_strb[w] = 0;
                     if (hwrite) for (j = 0; j < (1 << hsize); j = j + 1) q_strb[w][haddr[1:0] + j] = 1;
                     q_prot[w] = {!hprot[0], 1'b0, hprot[1]};

@@ -1,0 +1,6 @@
+LOW_LATENCY=0: 545 cells, 186 flip-flops, longest path 9 gates
+    inputs with a direct path to any output: none
+    inputs with a direct path to HREADYOUT:  none
+LOW_LATENCY=1: 567 cells, 153 flip-flops, longest path 10 gates
+    inputs with a direct path to any output: pclken prdata pready pslverr 
+    inputs with a direct path to HREADYOUT:  pclken pready pslverr 

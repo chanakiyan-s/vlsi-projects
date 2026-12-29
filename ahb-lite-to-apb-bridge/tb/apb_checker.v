@@ -25,6 +25,7 @@ module apb_checker #(parameter N = 4, parameter MAX_ACC = 0) (
             if ((psel & (psel - 1'b1)) != 0) bad("more than one PSEL");
             if (penable && psel == 0) bad("PENABLE without PSEL");
             if (psel != 0 && !pwrite && pstrb != 0) bad("PSTRB must be 0 for a read");
+            if (psel != 0 && paddr[1:0] != 0) bad("PADDR is not word aligned");
             if (ok) begin
                 if (p_sel == 0 && penable) bad("no setup phase");
                 if (p_sel != 0 && !p_en && !(penable && psel == p_sel)) bad("setup must last one PCLK");

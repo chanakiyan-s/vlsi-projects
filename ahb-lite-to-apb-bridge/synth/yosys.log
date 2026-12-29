@@ -1,0 +1,878 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/ahb_apb_bridge.v rtl/ahb_slave_if.v rtl/apb_master_if.v; synth -flatten -top ahb_apb_bridge; check -assert; stat; write_verilog -noattr synth/ahb_apb_bridge_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/ahb_apb_bridge.v
+Parsing Verilog input from `rtl/ahb_apb_bridge.v' to AST representation.
+Generating RTLIL representation for module `\ahb_apb_bridge'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/ahb_slave_if.v
+Parsing Verilog input from `rtl/ahb_slave_if.v' to AST representation.
+Generating RTLIL representation for module `\ahb_slave_if'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/apb_master_if.v
+Parsing Verilog input from `rtl/apb_master_if.v' to AST representation.
+Generating RTLIL representation for module `\apb_master_if'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \ahb_apb_bridge
+Used module:     \apb_master_if
+Used module:     \ahb_slave_if
+Parameter \NSLV = 4
+Parameter \TIMEOUT = 0
+
+4.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\apb_master_if'.
+Parameter \NSLV = 4
+Parameter \TIMEOUT = 0
+Generating RTLIL representation for module `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if'.
+Parameter \NSLV = 4
+Parameter \SLV_AW = 12
+Parameter \LOW_LATENCY = 0
+Parameter \POSTED = 1
+
+4.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\ahb_slave_if'.
+Parameter \NSLV = 4
+Parameter \SLV_AW = 12
+Parameter \LOW_LATENCY = 0
+Parameter \POSTED = 1
+Generating RTLIL representation for module `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if'.
+
+4.1.4. Analyzing design hierarchy..
+Top module:  \ahb_apb_bridge
+Used module:     $paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if
+Used module:     $paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if
+
+4.1.5. Analyzing design hierarchy..
+Top module:  \ahb_apb_bridge
+Used module:     $paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if
+Used module:     $paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if
+Removing unused module `\apb_master_if'.
+Removing unused module `\ahb_slave_if'.
+Removed 2 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/ahb_slave_if.v:131$191 in module $paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.
+Marked 1 switch rules as full_case in process $proc$rtl/ahb_slave_if.v:118$181 in module $paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.
+Marked 2 switch rules as full_case in process $proc$rtl/ahb_slave_if.v:80$160 in module $paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.
+Marked 2 switch rules as full_case in process $proc$rtl/ahb_slave_if.v:55$142 in module $paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.
+Marked 2 switch rules as full_case in process $proc$rtl/apb_master_if.v:90$126 in module $paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.
+Marked 2 switch rules as full_case in process $proc$rtl/apb_master_if.v:59$121 in module $paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 4 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \hresetn in `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:131$191'.
+Found async reset \hresetn in `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:118$181'.
+Found async reset \hresetn in `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+Found async reset \hresetn in `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:90$126'.
+Found async reset \hresetn in `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~12 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:131$191'.
+     1/2: $0\g_reg.r_data[31:0]
+     2/2: $0\g_reg.r_ok[0:0]
+Creating decoders for process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:118$181'.
+     1/1: { $0\r_err2[0:0] $0\r_err1[0:0] }
+Creating decoders for process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+     1/9: $0\a_prot[2:0]
+     2/9: $0\a_strb[3:0]
+     3/9: $0\a_addr[31:0]
+     4/9: $0\a_sel[3:0]
+     5/9: $0\a_posted[0:0]
+     6/9: $0\a_write[0:0]
+     7/9: $0\a_issued[0:0]
+     8/9: $0\a_bad[0:0]
+     9/9: $0\a_valid[0:0]
+Creating decoders for process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:55$142'.
+     1/2: $2\strb[3:0]
+     2/2: $1\strb[3:0]
+Creating decoders for process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:90$126'.
+     1/2: $0\bwerr_addr[31:0]
+     2/2: $0\bwerr[0:0]
+Creating decoders for process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+     1/8: $0\posted[0:0]
+     2/8: $0\pprot[2:0]
+     3/8: $0\pstrb[3:0]
+     4/8: $0\pwdata[31:0]
+     5/8: $0\pwrite[0:0]
+     6/8: $0\paddr[31:0]
+     7/8: $0\penable[0:0]
+     8/8: $0\psel[3:0]
+Creating decoders for process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:53$111'.
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\sel16' from process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:55$142'.
+No latch inferred for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\strb' from process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:55$142'.
+No latch inferred for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\mux' from process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:53$111'.
+No latch inferred for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\i' from process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:53$111'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\g_reg.r_ok' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:131$191'.
+  created $adff cell `$procdff$284' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\g_reg.r_data' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:131$191'.
+  created $adff cell `$procdff$285' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\r_err1' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:118$181'.
+  created $adff cell `$procdff$286' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\r_err2' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:118$181'.
+  created $adff cell `$procdff$287' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\a_valid' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+  created $adff cell `$procdff$288' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\a_bad' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+  created $adff cell `$procdff$289' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\a_issued' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+  created $adff cell `$procdff$290' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\a_write' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+  created $adff cell `$procdff$291' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\a_posted' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+  created $adff cell `$procdff$292' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\a_sel' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+  created $adff cell `$procdff$293' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\a_addr' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+  created $adff cell `$procdff$294' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\a_strb' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+  created $adff cell `$procdff$295' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.\a_prot' using process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+  created $adff cell `$procdff$296' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\bwerr' using process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:90$126'.
+  created $adff cell `$procdff$297' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\bwerr_addr' using process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:90$126'.
+  created $adff cell `$procdff$298' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\psel' using process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+  created $adff cell `$procdff$299' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\penable' using process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+  created $adff cell `$procdff$300' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\paddr' using process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+  created $adff cell `$procdff$301' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\pwrite' using process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+  created $adff cell `$procdff$302' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\pwdata' using process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+  created $adff cell `$procdff$303' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\pstrb' using process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+  created $adff cell `$procdff$304' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\pprot' using process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+  created $adff cell `$procdff$305' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.\posted' using process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+  created $adff cell `$procdff$306' with positive edge clock and negative level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:131$191'.
+Removing empty process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:118$181'.
+Found and cleaned up 3 empty switches in `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+Removing empty process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:80$160'.
+Found and cleaned up 2 empty switches in `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:55$142'.
+Removing empty process `$paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.$proc$rtl/ahb_slave_if.v:55$142'.
+Found and cleaned up 3 empty switches in `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:90$126'.
+Removing empty process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:90$126'.
+Found and cleaned up 4 empty switches in `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+Removing empty process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:59$121'.
+Removing empty process `$paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.$proc$rtl/apb_master_if.v:53$111'.
+Cleaned up 12 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.
+<suppressed ~10 debug messages>
+Optimizing module $paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.
+<suppressed ~2 debug messages>
+Optimizing module ahb_apb_bridge.
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$882ba92e9e53dbf0d7937d9dc160427a2c682ca1\ahb_slave_if.
+Deleting now unused module $paramod$386627654b22c9be76cf94b438f1c769fa4f6406\apb_master_if.
+<suppressed ~2 debug messages>
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+Removed 9 unused cells and 109 unused wires.
+<suppressed ~10 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module ahb_apb_bridge...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_apb_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:101$166.
+    dead port 2/2 on $mux $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:104$167.
+    dead port 2/2 on $mux $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:107$169.
+    dead port 2/2 on $mux $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:108$170.
+Removed 4 multiplexer ports.
+<suppressed ~21 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_apb_bridge.
+Performed a total of 0 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_apb_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+4.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_apb_bridge.
+Performed a total of 0 changes.
+
+4.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.7.16. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_apb_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_apb_bridge.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_apb.$procdff$306 ($adff) from module ahb_apb_bridge (D = \u_apb.st_posted, Q = \u_apb.posted).
+Adding EN signal on $flatten\u_apb.$procdff$305 ($adff) from module ahb_apb_bridge (D = \u_ahb.a_prot, Q = \u_apb.pprot).
+Adding EN signal on $flatten\u_apb.$procdff$304 ($adff) from module ahb_apb_bridge (D = \u_ahb.a_strb, Q = \u_apb.pstrb).
+Adding EN signal on $flatten\u_apb.$procdff$303 ($adff) from module ahb_apb_bridge (D = \hwdata, Q = \u_apb.pwdata).
+Adding EN signal on $flatten\u_apb.$procdff$302 ($adff) from module ahb_apb_bridge (D = \u_apb.st_write, Q = \u_apb.pwrite).
+Adding EN signal on $flatten\u_apb.$procdff$301 ($adff) from module ahb_apb_bridge (D = \u_ahb.a_addr, Q = \u_apb.paddr).
+Adding EN signal on $flatten\u_apb.$procdff$300 ($adff) from module ahb_apb_bridge (D = $flatten\u_apb.$0\penable[0:0], Q = \u_apb.penable).
+Adding EN signal on $flatten\u_apb.$procdff$299 ($adff) from module ahb_apb_bridge (D = $flatten\u_apb.$ternary$rtl/apb_master_if.v:65$123_Y, Q = \u_apb.psel).
+Adding EN signal on $flatten\u_apb.$procdff$298 ($adff) from module ahb_apb_bridge (D = \u_apb.paddr, Q = \u_apb.bwerr_addr).
+Adding EN signal on $flatten\u_apb.$procdff$297 ($adff) from module ahb_apb_bridge (D = $flatten\u_apb.$0\bwerr[0:0], Q = \u_apb.bwerr).
+Adding EN signal on $flatten\u_ahb.$procdff$296 ($adff) from module ahb_apb_bridge (D = { \u_ahb.prot [2] 1'0 \hprot [1] }, Q = \u_ahb.a_prot).
+Adding EN signal on $flatten\u_ahb.$procdff$295 ($adff) from module ahb_apb_bridge (D = \u_ahb.strb, Q = \u_ahb.a_strb).
+Adding EN signal on $flatten\u_ahb.$procdff$294 ($adff) from module ahb_apb_bridge (D = { \haddr [31:2] 2'00 }, Q = \u_ahb.a_addr).
+Adding EN signal on $flatten\u_ahb.$procdff$293 ($adff) from module ahb_apb_bridge (D = \u_ahb.sel16 [3:0], Q = \u_ahb.a_sel).
+Adding EN signal on $flatten\u_ahb.$procdff$292 ($adff) from module ahb_apb_bridge (D = $flatten\u_ahb.$logic_and$rtl/ahb_slave_if.v:89$164_Y, Q = \u_ahb.a_posted).
+Adding EN signal on $flatten\u_ahb.$procdff$291 ($adff) from module ahb_apb_bridge (D = \hwrite, Q = \u_ahb.a_write).
+Adding EN signal on $flatten\u_ahb.$procdff$290 ($adff) from module ahb_apb_bridge (D = $flatten\u_ahb.$0\a_issued[0:0], Q = \u_ahb.a_issued).
+Adding EN signal on $flatten\u_ahb.$procdff$289 ($adff) from module ahb_apb_bridge (D = \u_ahb.bad, Q = \u_ahb.a_bad).
+Adding EN signal on $flatten\u_ahb.$procdff$288 ($adff) from module ahb_apb_bridge (D = $flatten\u_ahb.$0\a_valid[0:0], Q = \u_ahb.a_valid).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$337 ($adffe) from module ahb_apb_bridge.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$337 ($adffe) from module ahb_apb_bridge.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$335 ($adffe) from module ahb_apb_bridge.
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+Removed 23 unused cells and 23 unused wires.
+<suppressed ~24 debug messages>
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+<suppressed ~4 debug messages>
+
+4.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_apb_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_apb_bridge.
+Performed a total of 0 changes.
+
+4.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$322 ($adffe) from module ahb_apb_bridge.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$322 ($adffe) from module ahb_apb_bridge.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$310 ($adffe) from module ahb_apb_bridge.
+
+4.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+4.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_apb_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_apb_bridge.
+Performed a total of 0 changes.
+
+4.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$329 ($adffe) from module ahb_apb_bridge.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$329 ($adffe) from module ahb_apb_bridge.
+
+4.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.9.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_apb_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.9.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_apb_bridge.
+Performed a total of 0 changes.
+
+4.9.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.9.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.9.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.9.30. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell ahb_apb_bridge.$flatten\u_ahb.$procmux$232_CMP0 ($eq).
+Removed top 3 bits (of 4) from port A of cell ahb_apb_bridge.$flatten\u_ahb.$shl$rtl/ahb_slave_if.v:58$144 ($shl).
+Removed top 15 bits (of 16) from port A of cell ahb_apb_bridge.$flatten\u_ahb.$shl$rtl/ahb_slave_if.v:56$143 ($shl).
+Removed top 12 bits (of 16) from port Y of cell ahb_apb_bridge.$flatten\u_ahb.$shl$rtl/ahb_slave_if.v:56$143 ($shl).
+Removed top 1 bits (of 3) from port B of cell ahb_apb_bridge.$flatten\u_ahb.$eq$rtl/ahb_slave_if.v:50$136 ($eq).
+Removed top 2 bits (of 3) from port B of cell ahb_apb_bridge.$flatten\u_ahb.$eq$rtl/ahb_slave_if.v:50$134 ($eq).
+Removed top 1 bits (of 3) from port B of cell ahb_apb_bridge.$flatten\u_ahb.$gt$rtl/ahb_slave_if.v:49$133 ($gt).
+Removed top 1 bits (of 5) from port A of cell ahb_apb_bridge.$flatten\u_ahb.$ge$rtl/ahb_slave_if.v:48$132 ($ge).
+Removed top 2 bits (of 5) from port B of cell ahb_apb_bridge.$flatten\u_ahb.$ge$rtl/ahb_slave_if.v:48$132 ($ge).
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module ahb_apb_bridge:
+  creating $alu model for $flatten\u_ahb.$ge$rtl/ahb_slave_if.v:48$132 ($ge): new $alu
+  creating $alu model for $flatten\u_ahb.$gt$rtl/ahb_slave_if.v:49$133 ($gt): new $alu
+  creating $alu model for $flatten\u_ahb.$eq$rtl/ahb_slave_if.v:50$136 ($eq): merged with $flatten\u_ahb.$gt$rtl/ahb_slave_if.v:49$133.
+  creating $alu cell for $flatten\u_ahb.$gt$rtl/ahb_slave_if.v:49$133, $flatten\u_ahb.$eq$rtl/ahb_slave_if.v:50$136: $auto$alumacc.cc:485:replace_alu$355
+  creating $alu cell for $flatten\u_ahb.$ge$rtl/ahb_slave_if.v:48$132: $auto$alumacc.cc:485:replace_alu$362
+  created 2 $alu and 0 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_apb_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_apb_bridge.
+Performed a total of 0 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_apb_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+4.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_apb_bridge.
+Performed a total of 0 changes.
+
+4.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.15.16. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+<suppressed ~20 debug messages>
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+<suppressed ~2 debug messages>
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_apb_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_apb_bridge.
+    Consolidated identical input bits for $mux cell $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:59$145:
+      Old ports: A=4'0011, B=4'1100, Y=$flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:59$145_Y
+      New ports: A=2'01, B=2'10, Y={ $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:59$145_Y [2] $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:59$145_Y [0] }
+      New connections: { $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:59$145_Y [3] $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:59$145_Y [1] } = { $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:59$145_Y [2] $flatten\u_ahb.$ternary$rtl/ahb_slave_if.v:59$145_Y [0] }
+  Optimizing cells in module \ahb_apb_bridge.
+Performed a total of 1 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahb_apb_bridge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+4.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahb_apb_bridge.
+Performed a total of 0 changes.
+
+4.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.20.14. Executing OPT_SHARE pass.
+
+4.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+
+4.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.20.18. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$constmap:66d421c313e4e958be776b99540ac2de3b59fdbc$paramod$77562a466236eb4a6d905351a0995599b75075cb\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$bf2533632d512eac76dd186c0da49367e29b8e98\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$79fc7abbb3333dbd5736999d565fd903198fb1eb\_90_alu for cells of type $alu.
+Using template $paramod$constmap:45dd65093308c650ef50140a2b54536f69ddaea7$paramod$92dd53f398275e5f4133e972a42d0da339195878\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$1a3a0c35c4a4896fbfd612699525c057298e72d2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~752 debug messages>
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+<suppressed ~42 debug messages>
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+Removed 7 unused cells and 121 unused wires.
+<suppressed ~8 debug messages>
+
+4.22.5. Finished fast OPT passes.
+
+4.23. Executing ABC pass (technology mapping using ABC).
+
+4.23.1. Extracting gate netlist of module `\ahb_apb_bridge' to `<abc-temp-dir>/input.blif'..
+Extracted 417 gates and 592 wires to a netlist network with 173 inputs and 65 outputs.
+
+4.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOR cells:        7
+ABC RESULTS:              NAND cells:       35
+ABC RESULTS:               AND cells:      109
+ABC RESULTS:             ORNOT cells:        9
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:                OR cells:       61
+ABC RESULTS:            ANDNOT cells:      166
+ABC RESULTS:        internal signals:      354
+ABC RESULTS:           input signals:      173
+ABC RESULTS:          output signals:       65
+Removing temp directory.
+
+4.24. Executing OPT pass (performing simple optimizations).
+
+4.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahb_apb_bridge.
+
+4.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahb_apb_bridge'.
+Removed a total of 0 cells.
+
+4.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahb_apb_bridge..
+Removed 0 unused cells and 299 unused wires.
+<suppressed ~9 debug messages>
+
+4.24.5. Finished fast OPT passes.
+
+4.25. Executing HIERARCHY pass (managing design hierarchy).
+
+4.25.1. Analyzing design hierarchy..
+Top module:  \ahb_apb_bridge
+
+4.25.2. Analyzing design hierarchy..
+Top module:  \ahb_apb_bridge
+Removed 0 unused modules.
+
+4.26. Printing statistics.
+
+=== ahb_apb_bridge ===
+
+   Number of wires:                464
+   Number of wire bits:           1588
+   Number of public wires:         123
+   Number of public wire bits:    1247
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                578
+     $_ANDNOT_                     166
+     $_AND_                        109
+     $_DFFE_PN0P_                  151
+     $_DFF_PN0_                     35
+     $_NAND_                        35
+     $_NOR_                          7
+     $_NOT_                          5
+     $_ORNOT_                        9
+     $_OR_                          61
+
+4.27. Executing CHECK pass (checking for obvious problems).
+Checking module ahb_apb_bridge...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module ahb_apb_bridge...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== ahb_apb_bridge ===
+
+   Number of wires:                464
+   Number of wire bits:           1588
+   Number of public wires:         123
+   Number of public wire bits:    1247
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                578
+     $_ANDNOT_                     166
+     $_AND_                        109
+     $_DFFE_PN0P_                  151
+     $_DFF_PN0_                     35
+     $_NAND_                        35
+     $_NOR_                          7
+     $_NOT_                          5
+     $_ORNOT_                        9
+     $_OR_                          61
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\ahb_apb_bridge'.
+
+End of script. Logfile hash: e328bb2cd1, CPU: user 0.39s system 0.00s, MEM: 16.57 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 21% 27x opt_expr (0 sec), 20% 21x opt_clean (0 sec), ...

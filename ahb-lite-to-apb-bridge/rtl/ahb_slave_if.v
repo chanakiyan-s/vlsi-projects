@@ -88,7 +88,7 @@ module ahb_slave_if #(
             a_write  <= hwrite;
             a_posted <= PW && hwrite && hprot[2];
             a_sel    <= sel16[NSLV-1:0];
-            a_addr   <= haddr;
+            a_addr   <= {haddr[31:2], 2'b00};
             a_strb   <= strb;
             a_prot   <= prot;
         end else begin
@@ -99,7 +99,9 @@ module ahb_slave_if #(
     // HWDATA is valid for the whole data phase, so it needs no register here.
     assign start     = req || bypass;
     assign st_sel    = req ? a_sel  : sel16[NSLV-1:0];
-    assign st_addr   = req ? a_addr : haddr;
+    // APB slaves may do anything with an unaligned PADDR, so it is always word
+    // aligned. PSTRB says which bytes of the word are written.
+    assign st_addr   = req ? a_addr : {haddr[31:2], 2'b00};
     assign st_write  = req && a_write;
     assign st_wdata  = hwdata;
     assign st_strb   = req ? a_strb : 4'd0;
