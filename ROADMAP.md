@@ -20,7 +20,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] booth-wallace-multiplier
 - [x] sobel-edge-detector
 - [x] sdram-controller
-- [~] network-on-chip-router (started 2026-12-30 00:18 IST)
+- [x] network-on-chip-router
 - [x] cnn-convolution-engine
 - [x] low-power-clock-gated-alu
 - [x] dft-scan-chain-lfsr-misr-bist

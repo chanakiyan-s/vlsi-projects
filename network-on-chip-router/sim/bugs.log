@@ -1,0 +1,26 @@
+unchanged RTL passes
+caught  FIFO: pointer wraps one slot late                    router test: cfg 0 V=2 D=4: packet does not start with a head flit
+caught  FIFO: push and pop together lose a flit              router test: cfg 0 V=2 D=4: latency is not 3 clocks
+caught  arbiter: priority never moves                        router test: cfg 0 V=2 D=4: output is not shared fairly
+caught  route: east and west swapped                         router test: cfg 0 V=2 D=4: latency is not 3 clocks
+caught  route: yx bit ignored                                router test: cfg 0 V=2 D=4: wrong output port
+caught  route: Y move allowed before X is finished           router test: cfg 0 V=2 D=4: wrong output port
+caught  input: tail does not end the packet                  router test: cfg 0 V=2 D=4: flit came out too early
+caught  input: every flit ends the packet                    router test: cfg 0 V=2 D=4: packets lost or stuck
+caught  input: orphan flits are not dropped                  router test: cfg 0 V=2 D=4: credit of an orphan flit was not returned
+caught  input: no credit for a dropped flit                  router test: cfg 0 V=2 D=4: credit of an orphan flit was not returned
+caught  output: one credit too many after reset              router test: cfg 0 V=2 D=4: sent without credit: next buffer overflows
+caught  output: one credit missing after reset               router test: cfg 0 V=2 D=4: blocked output: wrong number of flits taken
+caught  output: credits not checked                          router test: cfg 0 V=2 D=4: sent without credit: next buffer overflows
+caught  output: send and return together lose a credit       router test: cfg 0 V=2 D=4: output is not busy on every clock
+caught  output: VC never marked busy                         router test: cfg 0 V=2 D=4: wrong data
+caught  output: VC never released                            router test: cfg 0 V=2 D=4: latency is not 3 clocks
+caught  output: VC released by every flit                    router test: cfg 0 V=2 D=4: wrong data
+caught  output: VC number on the link always 0               router test: cfg 0 V=2 D=4: wrong data
+caught  output: YX packets use the XY half                   router test: cfg 3 V=2 D=2: packet is in the wrong half of the VCs
+caught  O1TURN: both kinds may use all VCs                   router test: cfg 3 V=2 D=2: packet is in the wrong half of the VCs
+caught  switch: input may win although it lost               router test: cfg 0 V=2 D=4: wrong data
+caught  switch: stage 1 looks at the credit of output 0      router test: cfg 0 V=2 D=4: sent without credit: next buffer overflows
+caught  mesh: credit of the north link from wrong port       mesh test: mesh 8 3x2 V=2 D=5: credits or VC reservations left behind
+caught  mesh: east link takes flits from the wrong port      mesh test: mesh 8 3x2 V=2 D=5: credits or VC reservations left behind
+24 of 24 bugs caught

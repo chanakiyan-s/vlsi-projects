@@ -25,6 +25,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 19 | [CNN convolution engine](cnn-convolution-engine) | AI hardware, INT8 inference | 9,630,204 checks over 6 configurations, 1,198,845 outputs matched with ONNX Runtime, 99% of 400 digits recognised on the RTL, 37 injected bugs caught |
 | 20 | [Low-power ALU with clock and power gating](low-power-clock-gated-alu) | Low-power design | 31,833,740 checks over 11 configurations, gated clock pulses and power sequence checked, bounded SAT equivalence proof, switching activity down to 11% in an instruction mix, 25 injected bugs caught |
 | 21 | [Scan chains and logic BIST](dft-scan-chain-lfsr-misr-bist) | Design for test (DFT), fault simulation, ATPG | 953,719 checks, all 2,534 stuck-at faults simulated in the full chip, 1,402 of 1,408 collapsed faults detected and 6 proved untestable, formal equivalence, 29 injected bugs caught |
+| 22 | [Network-on-chip router and mesh](network-on-chip-router) | On-chip networks, flow control | 16,606,520 checks over 16 configurations, 10 million packets measured on an 8x8 mesh, a routing deadlock shown and fixed, 24 injected bugs caught |
 
 ## Run a project
 
