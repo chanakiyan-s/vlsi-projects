@@ -48,7 +48,8 @@ module arb_env #(
     integer held;               // requester with a grant that was not accepted, or -1
     integer exp;                // expected winner, or -1
 
-    integer checks, errors, seed;
+    integer checks, errors;
+    reg [31:0] seed;
     integer count   [0:N-1];    // transfers per requester
     integer waited  [0:N-1];    // transfers by others since this one began to ask
     integer maxwait [0:N-1];
@@ -166,14 +167,23 @@ module arb_env #(
         end
     endtask
 
+    // xorshift32: our own generator, so every simulator sees the same stimulus
+    function [31:0] rnd(input integer dummy);
+        begin
+            seed = seed ^ (seed << 13);
+            seed = seed ^ (seed >> 17);
+            seed = seed ^ (seed << 5);
+            rnd = seed;
+        end
+    endfunction
     function integer pct(input integer p);          // 1 with p percent chance
-        pct = ($unsigned($random(seed)) % 100) < p;
+        pct = (rnd(0) % 100) < p;
     endfunction
 
     task set_weights(input integer mode);           // 0: all 1, 1: 1,2,3.., 2: random
         integer i;
         for (i = 0; i < N; i = i + 1)
-            weight[i*W +: W] = (mode == 0) ? 1 : (mode == 1) ? (i % ((1<<W)-1)) + 1 : $random(seed);
+            weight[i*W +: W] = (mode == 0) ? 1 : (mode == 1) ? (i % ((1<<W)-1)) + 1 : rnd(0);
     endtask
 
     // ------------------------------------------------------------- tests ---
@@ -181,7 +191,7 @@ module arb_env #(
     reg [N-1:0] rr;
 
     initial begin
-        done = 0; rst_n = 0; req = 0; accept = 0; weight = 0; seed = SEED;
+        done = 0; rst_n = 0; req = 0; accept = 0; weight = 0; seed = 32'h1234_5678 + SEED * 32'h9E37_79B1;
         checks = 0; errors = 0; served = 0;
         cv_wrap = 0; cv_hold = 0; cv_drop = 0; cv_lost = 0; cv_cont = 0; cv_idle_acc = 0;
         clear_stats; model_reset; set_weights(1);
@@ -254,8 +264,9 @@ module arb_env #(
         // T6: no rules: requests come and go, weights change at any time, and
         // now and then a reset hits in the middle.
         for (k = 0; k < RAND; k = k + 1) begin
-            if (k % 64 == 0) begin best = $unsigned($random(seed)) % 101; sum = $unsigned($random(seed)) % 101; end
-            if (pct(2)) set_weights(2);
+            if (k % 64 == 0) begin best = rnd(0) % 101; sum = rnd(0) % 101; end
+            // after the rising edge, so DUT and model see the same weight
+            if (pct(2)) begin if (!clk) @(posedge clk); #1 set_weights(2); end
             for (i = 0; i < N; i = i + 1) rr[i] = pct(best);
             cycle(rr, pct(sum) != 0);
             if (k % 401 == 400) begin

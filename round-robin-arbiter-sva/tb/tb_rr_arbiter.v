@@ -1,30 +1,32 @@
 // Runs arb_env for many sizes, one after the other, then the fairness
 // comparison and a short scene for the waveform.
 `timescale 1ns/1ps
-module tb_rr_arbiter;
+module tb_rr_arbiter #(
+    parameter CFGS = 7          // sizes per arbiter; `make sva` uses fewer
+);
     reg clk = 0;
     always #5 clk = ~clk;
 
-    localparam ENVS = 21;
+    localparam ENVS = 3 * CFGS;
     wire [ENVS:0] go;
     reg  go0 = 0;
     assign go[0] = go0;
 
-    // per kind: 7 configurations  (N, LOCK)
+    // per arbiter: 7 configurations of (N, LOCK)
     function integer cfg_n(input integer c);
-        case (c) 0: cfg_n = 1; 1: cfg_n = 2; 2: cfg_n = 3; 3: cfg_n = 4;
-                 4: cfg_n = 4; 5: cfg_n = 8; default: cfg_n = 16; endcase
+        case (c) 0: cfg_n = 4; 1: cfg_n = 4; 2: cfg_n = 3; 3: cfg_n = 8;
+                 4: cfg_n = 1; 5: cfg_n = 2; default: cfg_n = 16; endcase
     endfunction
-    function integer cfg_lock(input integer c); cfg_lock = (c != 3); endfunction
+    function integer cfg_lock(input integer c); cfg_lock = (c != 1); endfunction
 
     integer total_checks = 0, total_errors = 0;
     genvar gk, gc;
     generate
         for (gk = 0; gk < 3; gk = gk + 1) begin : kind
-            for (gc = 0; gc < 7; gc = gc + 1) begin : cfg
+            for (gc = 0; gc < CFGS; gc = gc + 1) begin : cfg
                 arb_env #(.KIND(gk), .N(cfg_n(gc)), .LOCK(cfg_lock(gc)), .SEED(gk*100 + gc + 1))
-                    env (.clk(clk), .start(go[gk*7 + gc]), .done(go[gk*7 + gc + 1]));
-                always @(posedge go[gk*7 + gc + 1]) begin
+                    env (.clk(clk), .start(go[gk*CFGS + gc]), .done(go[gk*CFGS + gc + 1]));
+                always @(posedge go[gk*CFGS + gc + 1]) begin
                     total_checks = total_checks + env.checks;
                     total_errors = total_errors + env.errors;
                 end
@@ -45,8 +47,19 @@ module tb_rr_arbiter;
     wrr_arbiter #(.N(4)) u_wrr (.clk(clk), .rst_n(rst_n), .weight(w4), .req(rw), .accept(1'b1),
                                 .gnt(gw), .gnt_idx(iw), .gnt_valid(vw));
     integer cnt [0:2][0:3], wt [0:2][0:3], mw [0:2][0:3];
-    integer a, i, k, seed;
+    integer a, i, k;
+    reg [31:0] seed;
     reg [3:0] g, q, fresh;
+
+    // xorshift32: our own generator, so every simulator sees the same stimulus
+    function [31:0] rnd(input integer dummy);
+        begin
+            seed = seed ^ (seed << 13);
+            seed = seed ^ (seed >> 17);
+            seed = seed ^ (seed << 5);
+            rnd = seed;
+        end
+    endfunction
 
     task fairness(input integer load);
         begin
@@ -56,7 +69,7 @@ module tb_rr_arbiter;
                 cnt[a][i] = 0; wt[a][i] = 0; mw[a][i] = 0; end
             for (k = 0; k < 8000; k = k + 1) begin
                 @(negedge clk);
-                for (i = 0; i < 4; i = i + 1) fresh[i] = ($unsigned($random(seed)) % 100) < load;
+                for (i = 0; i < 4; i = i + 1) fresh[i] = (rnd(0) % 100) < load;
                 rf = (rf & ~gf_q) | fresh; rq = (rq & ~gr_q) | fresh; rw = (rw & ~gw_q) | fresh;
                 #4;
                 for (a = 0; a < 3; a = a + 1) begin
@@ -115,7 +128,7 @@ module tb_rr_arbiter;
         wait (go[ENVS]);
         #1;
         $display("Fairness, 4 clients, 8000 clocks, receiver always ready:");
-        seed = 7;
+        seed = 32'hC0DE_0007;
         fairness(20); fairness(60); fairness(100);
         // printed numbers are also checked: with full load the split is exact
         for (i = 0; i < 4; i = i + 1) begin
