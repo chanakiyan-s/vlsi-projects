@@ -1,0 +1,2 @@
+reset state is good: PROVED
+every step from a good state gives a good state, all legal 12-bit timings: PROVED

@@ -28,11 +28,33 @@ module vga_pattern #(
     input  wire [23:0] stream_rgb,     // stage 2
     output reg  [23:0] rgb             // stage 3
 );
+    // ------------------------------------------------- constants of one frame
+    // Sums that change only between frames sit in registers, so that no path in
+    // the pixel pipeline has to add first and compare afterwards. They are ready
+    // two clocks after frame_end, in the clock that needs them first.
+    reg  [11:0] rx, ry;                // room for the box to move
+    reg  [12:0] bx_end, by_end;
+    reg  [11:0] hact_m1, vact_m1;
+    reg  [12:0] lstep, sstep;          // 256 - hact and 4 - vact, two's complement
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            rx <= 12'd0; ry <= 12'd0; bx_end <= 13'd0; by_end <= 13'd0;
+            hact_m1 <= 12'd0; vact_m1 <= 12'd0; lstep <= 13'd0; sstep <= 13'd0;
+        end else if (pix_ce) begin
+            rx      <= (hact > BOX[11:0]) ? hact - BOX[11:0] : 12'd0;
+            ry      <= (vact > BOX[11:0]) ? vact - BOX[11:0] : 12'd0;
+            bx_end  <= {1'b0, bx} + BOX[12:0];
+            by_end  <= {1'b0, by} + BOX[12:0];
+            hact_m1 <= hact - 12'd1;
+            vact_m1 <= vact - 12'd1;
+            lstep   <= 13'd256 - {1'b0, hact};
+            sstep   <= 13'd4 - {1'b0, vact};
+        end
+    end
+
     // ------------------------------------------------------------ moving box
     reg  [11:0] bx, by;
     reg         bx_dir, by_dir;        // 1 = towards the top left
-    wire [11:0] rx = (hact > BOX[11:0]) ? hact - BOX[11:0] : 12'd0;   // room to move
-    wire [11:0] ry = (vact > BOX[11:0]) ? vact - BOX[11:0] : 12'd0;
     // one step along one axis; returns {direction, position}
     function [12:0] move(input dir, input [11:0] p, input [11:0] room);
         if (!dir) move = ({1'b0, p} + STEP[12:0] >= {1'b0, room}) ? {1'b1, room} : {1'b0, p + STEP[11:0]};
@@ -72,12 +94,12 @@ module vga_pattern #(
             edge2    <= x1 == 12'd0 || y1 == 12'd0 || last_x || last_y;
             grid2    <= x1[4:0] == 5'd0 || y1[4:0] == 5'd0;
             cross2   <= x1 == {1'b0, hact[11:1]} || y1 == {1'b0, vact[11:1]};
-            box2     <= x1 >= bx && {1'b0, x1} < {1'b0, bx} + BOX[12:0] &&
-                        y1 >= by && {1'b0, y1} < {1'b0, by} + BOX[12:0];
+            box2     <= x1 >= bx && {1'b0, x1} < bx_end &&
+                        y1 >= by && {1'b0, y1} < by_end;
         end
     end
-    wire last_x = (x1 + 12'd1 == hact);
-    wire last_y = (y1 + 12'd1 == vact);
+    wire last_x = (x1 == hact_m1);
+    wire last_y = (y1 == vact_m1);
 
     // ------------------------------------ running values, valid with stage 2
     // They restart while the stage before them is blank. New settings arrive
@@ -88,10 +110,10 @@ module vga_pattern #(
     reg  [11:0] lacc;
     reg  [1:0]  strip;
     reg  [11:0] sacc;
-    wire [12:0] lsum = {1'b0, lacc} + 13'd256;
-    wire [12:0] ssum = {1'b0, sacc} + 13'd4;
-    wire        lcar = lsum >= {1'b0, hact};
-    wire        scar = ssum >= {1'b0, vact};
+    wire [12:0] ldif = {1'b0, lacc} + lstep;               // remainder + 256 - hact
+    wire [12:0] sdif = {1'b0, sacc} + sstep;
+    wire        lcar = !ldif[12];                          // not negative: next level
+    wire        scar = !sdif[12];
 
     // phase = x^2 - hc x + y^2 - vc y, from differences only: (x+1)^2 - x^2 = 2x + 1
     // This is the squared distance to the centre, minus a constant.
@@ -117,10 +139,10 @@ module vga_pattern #(
         end else if (pix_ce) begin
             if (de2) begin
                 level <= level + {7'd0, lcar};
-                lacc  <= lcar ? lsum[11:0] - hact : lsum[11:0];
+                lacc  <= lcar ? ldif[11:0] : lacc + 12'd256;
                 ph    <= ph + hinc;
                 hinc  <= hinc + 12'd2;
-                prbs  <= pn;
+                if (pattern == 4'd8) prbs <= pn;           // stands still when not shown
             end else begin
                 level <= 8'd0; lacc <= 12'd0;
                 ph    <= ph_line;
@@ -133,7 +155,7 @@ module vga_pattern #(
                 prbs    <= {23{1'b1}};                     // every frame is the same
             end else if (eol2) begin
                 strip   <= strip + {1'b0, scar};
-                sacc    <= scar ? ssum[11:0] - vact : ssum[11:0];
+                sacc    <= scar ? sdif[11:0] : sacc + 12'd4;
                 ph_line <= ph_line + vinc;
                 vinc    <= vinc + 12'd2;
             end

@@ -1,0 +1,16 @@
+[T1] after reset: 640x480 colour bars, one full frame, every clock compared
+[T2] patterns 0 to 15, sizes from 256x4 to 460x44, all four sync polarities
+[T3] box reaches and leaves every wall, frame number carries 99, 999 and 9999
+[T4] 8 illegal timings refused, settings change only between frames
+[T5] the same pictures with pix_ce high in 1 of 4 clocks and at random
+[T6] healthy stream: 12 whole frames without a gap
+[T7] 22 broken source frames: 26 frames whole, 24 cut, rest black
+[T7] 5 broken source frames: 14 frames whole, 6 cut, rest black
+[T7] 42 broken source frames: 7 frames whole, 43 cut, rest black
+[T7] 18 broken source frames: 35 frames whole, 15 cut, rest black
+[T8] 25 resets at random moments
+[T9] 20 random settings changes
+clocks compared: 6408647, frames: 546, stream pixels: 505856, underflows: 45, sync errors: 78
+errors: 0
+ALL TESTS PASSED
+tb/tb_vga.v:468: $finish called at 64086960000 (1ps)

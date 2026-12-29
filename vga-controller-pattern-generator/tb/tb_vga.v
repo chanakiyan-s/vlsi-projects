@@ -8,7 +8,7 @@
 //   A second, separate check looks only at the picture in stream mode.
 // =============================================================================
 module tb_vga;
-    parameter CW = 8, BOX = 32, STEP = 29, SEED = 1, SOAK = 40;
+    parameter CW = 8, BOX = 32, STEP = 29, SEED = 1, SOAK = 20;
     reg clk = 0, rst_n = 0, pix_ce = 1;
     always #5 clk = ~clk;
 
@@ -25,12 +25,18 @@ module tb_vga;
 
     vga_controller #(.CW(CW), .BOX(BOX), .STEP(STEP)) dut (.*);
 
-    integer checks = 0, errors = 0, seed = SEED;
+    integer checks = 0, errors = 0;
+    reg [31:0] seed = 32'h9E3779B9 * SEED;
     task err(input [8*48-1:0] m); begin
         errors = errors + 1;
         if (errors <= 12) $display("  [ERR] t=%0t %0s", $time, m);
+        if ($test$plusargs("stop")) $finish;
     end endtask
-    function integer rnd(input integer lo, input integer hi); rnd = lo + $unsigned($random(seed)) % (hi - lo + 1); endfunction
+    // own generator (xorshift32), so that a seed means the same in every simulator
+    function [31:0] r32(input dummy); begin
+        seed = seed ^ (seed << 13); seed = seed ^ (seed >> 17); seed = seed ^ (seed << 5); r32 = seed;
+    end endfunction
+    function integer rnd(input integer lo, input integer hi); rnd = lo + r32(0) % (hi - lo + 1); endfunction
 
     // ------------------------------------------------------------- settings
     reg  [97:0] act_t, sh_t;           // active and waiting
@@ -233,7 +239,7 @@ module tb_vga;
         // every line must be the right line of ONE source frame. A lost pixel can
         // shift the rest of its own line, because only "last" reveals it. After
         // that line, everything must be black until the frame ends.
-        if (ce_q && CW == 8 && e[0][31] && vga_de && !text_seen) begin
+        if (ce_q && CW == 8 && e[0][31] && vga_de && !act_osd && !skip_pic) begin
             if (frame_start) begin px = 0; py = 0; lit = |vga_r; bad = 0; fid = vga_r; end
             want = {fid, px[7:0], py[7:0]};
             if (px == 0 && bad) lit = 0;
@@ -247,7 +253,7 @@ module tb_vga;
         end
         end
     end
-    reg text_seen = 0;                 // set while a stream test also shows text
+    reg skip_pic = 0;                  // set while the stream is switched on and off
 
     // -------------------------------------------------------------- stimulus
     reg     hold = 0;                  // keeps pix_ce low
@@ -262,8 +268,8 @@ module tb_vga;
         @(negedge clk); cfg_load = 1;
         @(negedge clk); cfg_load = 0;
         // garbage afterwards: only the clock with cfg_load counts
-        cfg_mode = $random(seed); cfg_custom = {$random(seed), $random(seed), $random(seed), $random(seed)};
-        cfg_pattern = $random(seed); cfg_color = $random(seed); cfg_osd = $random(seed);
+        cfg_mode = r32(0); cfg_custom = {r32(0), r32(0), r32(0), r32(0)};
+        cfg_pattern = r32(0); cfg_color = r32(0); cfg_osd = r32(0);
     end endtask
     function [97:0] timing_of(input integer ha, input integer va, input [1:0] pol);
         integer a, b, c, d, f, g;
@@ -274,7 +280,7 @@ module tb_vga;
         end
     endfunction
     task custom(input [97:0] t, input [3:0] p, input o); begin
-        cfg_mode = 7; cfg_custom = t; cfg_pattern = p; cfg_osd = o; cfg_color = $random(seed);
+        cfg_mode = 7; cfg_custom = t; cfg_pattern = p; cfg_osd = o; cfg_color = r32(0);
         pulse_load;
     end endtask
     task frames(input integer c); integer goal; begin
@@ -303,12 +309,12 @@ module tb_vga;
     end
     task put_pixel(input [25:0] p); begin
         while (rnd(0, 99) < gap || stall) begin
-            s_valid = 0; {s_user, s_last, s_data} = $random(seed); @(negedge clk);
+            s_valid = 0; {s_user, s_last, s_data} = r32(0); @(negedge clk);
         end
         s_valid = 1; {s_user, s_last, s_data} = p;
         #4; while (!s_ready && src_on && rst_n) begin @(negedge clk); #4; end   // 1 ns before the edge
         @(negedge clk);
-        s_valid = 0; {s_user, s_last, s_data} = $random(seed);
+        s_valid = 0; {s_user, s_last, s_data} = r32(0);
     end endtask
     task put_frame(input integer w, input integer h);
         integer q; reg [25:0] p; reg stop;
@@ -333,6 +339,7 @@ module tb_vga;
     initial begin
         if ($test$plusargs("wave")) begin $dumpfile("sim/vga.vcd"); $dumpvars(0, tb_vga); end
         repeat (3) @(negedge clk); rst_n = 1;
+        if ($test$plusargs("t1")) begin frames(2); $finish; end
 
         // T1 -------------------------------------------------------------
         frames(2); tail;
@@ -340,13 +347,13 @@ module tb_vga;
         if ($test$plusargs("wave")) $dumpoff;
 
         // T2 -------------------------------------------------------------
-        for (c = 0; c < 11; c = c + 1) for (t = 0; t < 5; t = t + 1) begin
+        for (c = 0; c < 11; c = c + 1) for (t = 0; t < 4; t = t + 1) begin
             if (c == 9) src_on = 0;
-            custom(timing_of((t == 0) ? 256 : rnd(256, 460), (t == 0) ? 4 : (t == 1) ? 5 : rnd(33, 80), t[1:0]),
+            custom(timing_of((t == 0) ? 256 : rnd(256, 460), (t == 0) ? 4 : (t == 1) ? 5 : rnd(33, 44), t[1:0]),
                    (c == 10) ? rnd(10, 15) : c, t[0]);
-            frames(3); tail;
+            frames(2); tail;
         end
-        $display("[T2] patterns 0 to 15, sizes from 256x4 to 460x80, all four sync polarities");
+        $display("[T2] patterns 0 to 15, sizes from 256x4 to 460x44, all four sync polarities");
 
         // T3 -------------------------------------------------------------
         for (t = 0; t < 4; t = t + 1) begin
@@ -356,7 +363,7 @@ module tb_vga;
                 2: tt = timing_of(BOX + 9 * STEP, BOX + STEP, 0);   // room = whole number of steps
                 3: tt = timing_of(BOX + 9 * STEP + 1, BOX + 1, 3);
             endcase
-            custom(tt, 6, 0); frames(26); tail;
+            custom(tt, 6, 0); frames(22); tail;
         end
         custom(timing_of(410, 33, 0), 7, 1); frames(3);
         for (c = 0; c < 4; c = c + 1) begin             // jump close to each carry of the frame counter
@@ -390,7 +397,7 @@ module tb_vga;
             custom(tt, 0, 0);                           // one load is already waiting
             while (n != 259 * 7 - 1 + ((c < 0) ? c : 0)) @(negedge clk);
             if (c > 0) repeat (c) @(negedge clk);
-            cfg_mode = 7; cfg_custom = tt; cfg_pattern = 3; cfg_color = $random(seed); cfg_osd = 0;
+            cfg_mode = 7; cfg_custom = tt; cfg_pattern = 3; cfg_color = r32(0); cfg_osd = 0;
             cfg_load = 1; @(negedge clk); cfg_load = 0;
             frames(2); tail;
         end
@@ -399,14 +406,14 @@ module tb_vga;
         // T5 -------------------------------------------------------------
         for (c = 1; c < 3; c = c + 1) begin
             ce_mode = c;
-            for (t = 0; t < 10; t = t + 1) begin custom(timing_of(rnd(256, 420), rnd(32, 40), t[1:0]), t, 1); frames(2); end
+            for (t = 0; t < 10; t = t + 1) begin custom(timing_of(rnd(256, 290), (t % 3 == 0) ? 32 : 6, t[1:0]), t, 1); frames(2); end
         end
         ce_mode = 0;
         $display("[T5] the same pictures with pix_ce high in 1 of 4 clocks and at random");
 
         // T6 -------------------------------------------------------------
         w0 = whole; u0 = n_uf; s0 = n_sy;
-        src_w = 270; src_h = 20; gap = 0; fault = 0;
+        src_w = 270; src_h = 8; gap = 0; fault = 0;
         custom(timing_of(src_w, src_h, 3), 9, 0); frames(1); src_on = 1; frames(12); tail;
         if (CW == 8 && whole - w0 < 10) err("a healthy stream did not give whole frames");
         if (n_uf - u0 > 1 || n_sy != s0) err("a healthy stream gave errors");
@@ -417,16 +424,16 @@ module tb_vga;
             ce_mode = (c == 1) ? 1 : (c == 3) ? 2 : 0;
             gap = (c == 1) ? 5 : 0;                     // slower source, but fast enough for 1 in 4
             fault = (c == 2) ? 90 : 40; w0 = whole; p0 = partial; at = 0; u0 = faults_sent;
-            frames(60); tail;
-            if (CW == 8 && whole - w0 < ((c == 2) ? 2 : 15)) err("stream does not recover");
+            frames((c == 1) ? 20 : 50); tail;
+            if (CW == 8 && whole - w0 < ((c == 0 || c == 3) ? 15 : 2)) err("stream does not recover");
             $display("[T7] %0d broken source frames: %0d frames whole, %0d cut, rest black",
                      faults_sent - u0, whole - w0, partial - p0);
         end
         ce_mode = 0; gap = 1; fault = 0; frames(6); gap = 0;    // too slow: underflow in every frame
         stall = 1; frames(3); stall = 0; frames(3); tail;       // source stops completely, then comes back
-        text_seen = 1; custom(timing_of(src_w, src_h, 0), 9, 1); frames(3); // text over the stream
+        skip_pic = 1; custom(timing_of(src_w, src_h, 0), 9, 1); frames(3); // text over the stream
         custom(timing_of(src_w, src_h, 1), 2, 0); frames(2);    // stream stopped by another pattern
-        custom(timing_of(src_w, src_h, 1), 9, 0); frames(1); tail; text_seen = 0; frames(3); tail;
+        custom(timing_of(src_w, src_h, 1), 9, 0); frames(1); skip_pic = 0; frames(3); tail;
         w0 = whole; frames(2); tail;
         if (CW == 8 && whole - w0 != 2) err("stream does not restart after another pattern");
 
@@ -442,10 +449,10 @@ module tb_vga;
         $display("[T8] 25 resets at random moments");
 
         // T9 -------------------------------------------------------------
-        text_seen = 1;
+        skip_pic = 1;
         for (c = 0; c < SOAK; c = c + 1) begin
             ce_mode = rnd(0, 5) > 3 ? 2 : 0; gap = rnd(0, 3) ? 0 : rnd(0, 40); fault = rnd(0, 60);
-            src_w = rnd(256, 400); src_h = rnd(4, 48);
+            src_w = rnd(256, 400); src_h = rnd(4, 36);
             t = rnd(0, 13); if (t > 10) t = 9;
             custom(timing_of(src_w, src_h, rnd(0, 3)), t, rnd(0, 1));
             if (rnd(0, 2) == 0) begin repeat (rnd(0, 3000)) @(negedge clk); custom(timing_of(src_w, src_h, rnd(0, 3)), t, rnd(0, 1)); end

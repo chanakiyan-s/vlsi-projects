@@ -1,0 +1,20 @@
+== CW=8 BOX=32 STEP=29 SEED=11
+clocks compared: 9775263, frames: 868, stream pixels: 1168039, underflows: 83, sync errors: 111
+errors: 0
+ALL TESTS PASSED
+== CW=8 BOX=64 STEP=4 SEED=12
+clocks compared: 9404411, frames: 852, stream pixels: 969340, underflows: 71, sync errors: 105
+errors: 0
+ALL TESTS PASSED
+== CW=4 BOX=32 STEP=29 SEED=13
+clocks compared: 9965632, frames: 863, stream pixels: 1095260, underflows: 86, sync errors: 117
+errors: 0
+ALL TESTS PASSED
+== CW=5 BOX=33 STEP=1 SEED=14
+clocks compared: 9469614, frames: 852, stream pixels: 1036253, underflows: 87, sync errors: 110
+errors: 0
+ALL TESTS PASSED
+== CW=1 BOX=16 STEP=40 SEED=15
+clocks compared: 10935767, frames: 891, stream pixels: 903077, underflows: 67, sync errors: 98
+errors: 0
+ALL TESTS PASSED
