@@ -26,6 +26,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 20 | [Low-power ALU with clock and power gating](low-power-clock-gated-alu) | Low-power design | 31,833,740 checks over 11 configurations, gated clock pulses and power sequence checked, bounded SAT equivalence proof, switching activity down to 11% in an instruction mix, 25 injected bugs caught |
 | 21 | [Scan chains and logic BIST](dft-scan-chain-lfsr-misr-bist) | Design for test (DFT), fault simulation, ATPG | 953,719 checks, all 2,534 stuck-at faults simulated in the full chip, 1,402 of 1,408 collapsed faults detected and 6 proved untestable, formal equivalence, 29 injected bugs caught |
 | 22 | [Network-on-chip router and mesh](network-on-chip-router) | On-chip networks, flow control | 16,606,520 checks over 16 configurations, 10 million packets measured on an 8x8 mesh, a routing deadlock shown and fixed, 24 injected bugs caught |
+| 23 | [AXI Stream DMA engine](axi-stream-dma-engine) | SoC bus, data movement, formal | 38,135,586 checks over 8 configurations, 2,400 transfers matched with cocotbext-axi, buffer safety formally proved, 34 injected bugs caught |
 
 ## Run a project
 
