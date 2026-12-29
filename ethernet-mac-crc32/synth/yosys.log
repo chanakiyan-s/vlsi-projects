@@ -1,0 +1,2578 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/async_frame_fifo.v rtl/cdc_latest.v rtl/crc32_d8.v rtl/eth_mac.v rtl/eth_mac_rx.v rtl/eth_mac_tx.v rtl/pause_ctrl.v rtl/reset_sync.v rtl/sync_2ff.v; design -save s;   synth -flatten -top crc32_d8; check -assert; stat; ltp -noff; design -load s;   synth -flatten -top eth_mac_tx; check -assert; stat; design -load s;   synth -flatten -top eth_mac_rx; check -assert; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/async_frame_fifo.v
+Parsing Verilog input from `rtl/async_frame_fifo.v' to AST representation.
+Generating RTLIL representation for module `\async_frame_fifo'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/cdc_latest.v
+Parsing Verilog input from `rtl/cdc_latest.v' to AST representation.
+Generating RTLIL representation for module `\cdc_latest'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/crc32_d8.v
+Parsing Verilog input from `rtl/crc32_d8.v' to AST representation.
+Generating RTLIL representation for module `\crc32_d8'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/eth_mac.v
+Parsing Verilog input from `rtl/eth_mac.v' to AST representation.
+Generating RTLIL representation for module `\eth_mac'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/eth_mac_rx.v
+Parsing Verilog input from `rtl/eth_mac_rx.v' to AST representation.
+Generating RTLIL representation for module `\eth_mac_rx'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/eth_mac_tx.v
+Parsing Verilog input from `rtl/eth_mac_tx.v' to AST representation.
+Generating RTLIL representation for module `\eth_mac_tx'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/pause_ctrl.v
+Parsing Verilog input from `rtl/pause_ctrl.v' to AST representation.
+Generating RTLIL representation for module `\pause_ctrl'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/reset_sync.v
+Parsing Verilog input from `rtl/reset_sync.v' to AST representation.
+Generating RTLIL representation for module `\reset_sync'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/sync_2ff.v
+Parsing Verilog input from `rtl/sync_2ff.v' to AST representation.
+Generating RTLIL representation for module `\sync_2ff'.
+Successfully finished Verilog frontend.
+
+10. Executing SYNTH pass.
+
+10.1. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1.1. Analyzing design hierarchy..
+Top module:  \crc32_d8
+
+10.1.2. Analyzing design hierarchy..
+Top module:  \crc32_d8
+Removing unused module `\sync_2ff'.
+Removing unused module `\reset_sync'.
+Removing unused module `\pause_ctrl'.
+Removing unused module `\eth_mac_tx'.
+Removing unused module `\eth_mac_rx'.
+Removing unused module `\eth_mac'.
+Removing unused module `\cdc_latest'.
+Removing unused module `\async_frame_fifo'.
+Removed 8 unused modules.
+
+10.2. Executing PROC pass (convert processes to netlists).
+
+10.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+10.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+10.2.4. Executing PROC_INIT pass (extract init attributes).
+
+10.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+10.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+10.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+
+10.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\crc32_d8.\i' from process `\crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+No latch inferred for signal `\crc32_d8.\crc_out' from process `\crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+
+10.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+10.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+10.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+Cleaned up 0 empty switches.
+
+10.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+<suppressed ~24 debug messages>
+
+10.3. Executing FLATTEN pass (flatten design).
+
+10.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+Removed 0 unused cells and 19 unused wires.
+<suppressed ~1 debug messages>
+
+10.6. Executing CHECK pass (checking for obvious problems).
+Checking module crc32_d8...
+Found and reported 0 problems.
+
+10.7. Executing OPT pass (performing simple optimizations).
+
+10.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \crc32_d8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+10.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \crc32_d8.
+Performed a total of 0 changes.
+
+10.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+
+10.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.7.9. Finished OPT passes. (There is nothing left to do.)
+
+10.8. Executing FSM pass (extract and optimize FSM).
+
+10.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+10.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+10.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+
+10.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+10.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+10.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+10.9. Executing OPT pass (performing simple optimizations).
+
+10.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \crc32_d8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+10.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \crc32_d8.
+Performed a total of 0 changes.
+
+10.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+
+10.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.9.9. Finished OPT passes. (There is nothing left to do.)
+
+10.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 24 bits (of 32) from port B of cell crc32_d8.$xor$rtl/crc32_d8.v:15$71 ($xor).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$221 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$223 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$225 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$227 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$229 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$231 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$233 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$235 ($not).
+Removed top 1 bits (of 32) from wire crc32_d8.$shr$rtl/crc32_d8.v:17$100_Y.
+Removed top 1 bits (of 32) from wire crc32_d8.$shr$rtl/crc32_d8.v:17$72_Y.
+Removed top 1 bits (of 32) from wire crc32_d8.$shr$rtl/crc32_d8.v:17$76_Y.
+Removed top 1 bits (of 32) from wire crc32_d8.$shr$rtl/crc32_d8.v:17$80_Y.
+Removed top 31 bits (of 32) from wire crc32_d8.$xor$rtl/crc32_d8.v:15$71_Y.
+
+10.11. Executing PEEPOPT pass (run peephole optimizers).
+
+10.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+10.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module crc32_d8:
+  created 0 $alu and 0 $macc cells.
+
+10.14. Executing SHARE pass (SAT-based resource sharing).
+
+10.15. Executing OPT pass (performing simple optimizations).
+
+10.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \crc32_d8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+10.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \crc32_d8.
+Performed a total of 0 changes.
+
+10.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+
+10.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.15.9. Finished OPT passes. (There is nothing left to do.)
+
+10.16. Executing MEMORY pass.
+
+10.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+10.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+10.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+10.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+10.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+10.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+
+10.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+10.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+10.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+
+10.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+10.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+
+10.18. Executing OPT pass (performing simple optimizations).
+
+10.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+<suppressed ~53 debug messages>
+
+10.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+Removed 0 unused cells and 19 unused wires.
+<suppressed ~1 debug messages>
+
+10.18.5. Finished fast OPT passes.
+
+10.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+10.20. Executing OPT pass (performing simple optimizations).
+
+10.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \crc32_d8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+10.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \crc32_d8.
+    Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$103:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$237 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$273 [12:11] $auto$wreduce.cc:461:run$237 [28] $auto$opt_expr.cc:205:group_cell_inputs$273 [10:9] $auto$wreduce.cc:461:run$237 [25] $auto$opt_expr.cc:205:group_cell_inputs$273 [8:7] $auto$wreduce.cc:461:run$237 [22] $auto$opt_expr.cc:205:group_cell_inputs$273 [6:4] $auto$wreduce.cc:461:run$237 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$273 [3] $auto$wreduce.cc:461:run$237 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$273 [2:1] $auto$wreduce.cc:461:run$237 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$273 [0] $auto$wreduce.cc:461:run$237 [4:0] }, Y=\crc_out
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$237 [30:29] $auto$wreduce.cc:461:run$237 [27:26] $auto$wreduce.cc:461:run$237 [24:23] $auto$wreduce.cc:461:run$237 [21:19] $auto$wreduce.cc:461:run$237 [15] $auto$wreduce.cc:461:run$237 [9:8] $auto$wreduce.cc:461:run$237 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$273 }, Y={ \crc_out [31:29] \crc_out [27:26] \crc_out [24:23] \crc_out [21:19] \crc_out [15] \crc_out [9:8] \crc_out [5] }
+      New connections: { \crc_out [28] \crc_out [25] \crc_out [22] \crc_out [18:16] \crc_out [14:10] \crc_out [7:6] \crc_out [4:0] } = { $auto$wreduce.cc:461:run$237 [28] $auto$wreduce.cc:461:run$237 [25] $auto$wreduce.cc:461:run$237 [22] $auto$wreduce.cc:461:run$237 [18:16] $auto$wreduce.cc:461:run$237 [14:10] $auto$wreduce.cc:461:run$237 [7:6] $auto$wreduce.cc:461:run$237 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$75:
+      Old ports: A={ 1'0 \crc_in [31:8] $auto$opt_expr.cc:205:group_cell_inputs$242 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$245 [12:11] \crc_in [29] $auto$opt_expr.cc:205:group_cell_inputs$245 [10:9] \crc_in [26] $auto$opt_expr.cc:205:group_cell_inputs$245 [8:7] \crc_in [23] $auto$opt_expr.cc:205:group_cell_inputs$245 [6:4] \crc_in [19:17] $auto$opt_expr.cc:205:group_cell_inputs$245 [3] \crc_in [15:11] $auto$opt_expr.cc:205:group_cell_inputs$245 [2:1] \crc_in [8] $auto$opt_expr.cc:205:group_cell_inputs$242 [7] $auto$opt_expr.cc:205:group_cell_inputs$245 [0] $auto$opt_expr.cc:205:group_cell_inputs$242 [5:1] }, Y={ $auto$wreduce.cc:461:run$239 [30:0] $ternary$rtl/crc32_d8.v:17$75_Y [0] }
+      New ports: A={ 1'0 \crc_in [31:30] \crc_in [28:27] \crc_in [25:24] \crc_in [22:20] \crc_in [16] \crc_in [10:9] $auto$opt_expr.cc:205:group_cell_inputs$242 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$245 }, Y={ $auto$wreduce.cc:461:run$239 [30:28] $auto$wreduce.cc:461:run$239 [26:25] $auto$wreduce.cc:461:run$239 [23:22] $auto$wreduce.cc:461:run$239 [20:18] $auto$wreduce.cc:461:run$239 [14] $auto$wreduce.cc:461:run$239 [8:7] $auto$wreduce.cc:461:run$239 [4] }
+      New connections: { $auto$wreduce.cc:461:run$239 [27] $auto$wreduce.cc:461:run$239 [24] $auto$wreduce.cc:461:run$239 [21] $auto$wreduce.cc:461:run$239 [17:15] $auto$wreduce.cc:461:run$239 [13:9] $auto$wreduce.cc:461:run$239 [6:5] $auto$wreduce.cc:461:run$239 [3:0] $ternary$rtl/crc32_d8.v:17$75_Y [0] } = { \crc_in [29] \crc_in [26] \crc_in [23] \crc_in [19:17] \crc_in [15:11] \crc_in [8] $auto$opt_expr.cc:205:group_cell_inputs$242 [7] $auto$opt_expr.cc:205:group_cell_inputs$242 [5:1] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$79:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$239 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$249 [12:11] $auto$wreduce.cc:461:run$239 [28] $auto$opt_expr.cc:205:group_cell_inputs$249 [10:9] $auto$wreduce.cc:461:run$239 [25] $auto$opt_expr.cc:205:group_cell_inputs$249 [8:7] $auto$wreduce.cc:461:run$239 [22] $auto$opt_expr.cc:205:group_cell_inputs$249 [6:4] $auto$wreduce.cc:461:run$239 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$249 [3] $auto$wreduce.cc:461:run$239 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$249 [2:1] $auto$wreduce.cc:461:run$239 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$249 [0] $auto$wreduce.cc:461:run$239 [4:0] }, Y={ $auto$wreduce.cc:461:run$240 [30:0] $ternary$rtl/crc32_d8.v:17$79_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$239 [30:29] $auto$wreduce.cc:461:run$239 [27:26] $auto$wreduce.cc:461:run$239 [24:23] $auto$wreduce.cc:461:run$239 [21:19] $auto$wreduce.cc:461:run$239 [15] $auto$wreduce.cc:461:run$239 [9:8] $auto$wreduce.cc:461:run$239 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$249 }, Y={ $auto$wreduce.cc:461:run$240 [30:28] $auto$wreduce.cc:461:run$240 [26:25] $auto$wreduce.cc:461:run$240 [23:22] $auto$wreduce.cc:461:run$240 [20:18] $auto$wreduce.cc:461:run$240 [14] $auto$wreduce.cc:461:run$240 [8:7] $auto$wreduce.cc:461:run$240 [4] }
+      New connections: { $auto$wreduce.cc:461:run$240 [27] $auto$wreduce.cc:461:run$240 [24] $auto$wreduce.cc:461:run$240 [21] $auto$wreduce.cc:461:run$240 [17:15] $auto$wreduce.cc:461:run$240 [13:9] $auto$wreduce.cc:461:run$240 [6:5] $auto$wreduce.cc:461:run$240 [3:0] $ternary$rtl/crc32_d8.v:17$79_Y [0] } = { $auto$wreduce.cc:461:run$239 [28] $auto$wreduce.cc:461:run$239 [25] $auto$wreduce.cc:461:run$239 [22] $auto$wreduce.cc:461:run$239 [18:16] $auto$wreduce.cc:461:run$239 [14:10] $auto$wreduce.cc:461:run$239 [7:6] $auto$wreduce.cc:461:run$239 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$83:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$240 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$253 [12:11] $auto$wreduce.cc:461:run$240 [28] $auto$opt_expr.cc:205:group_cell_inputs$253 [10:9] $auto$wreduce.cc:461:run$240 [25] $auto$opt_expr.cc:205:group_cell_inputs$253 [8:7] $auto$wreduce.cc:461:run$240 [22] $auto$opt_expr.cc:205:group_cell_inputs$253 [6:4] $auto$wreduce.cc:461:run$240 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$253 [3] $auto$wreduce.cc:461:run$240 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$253 [2:1] $auto$wreduce.cc:461:run$240 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$253 [0] $auto$wreduce.cc:461:run$240 [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$84_Y [30:0] $ternary$rtl/crc32_d8.v:17$83_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$240 [30:29] $auto$wreduce.cc:461:run$240 [27:26] $auto$wreduce.cc:461:run$240 [24:23] $auto$wreduce.cc:461:run$240 [21:19] $auto$wreduce.cc:461:run$240 [15] $auto$wreduce.cc:461:run$240 [9:8] $auto$wreduce.cc:461:run$240 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$253 }, Y={ $shr$rtl/crc32_d8.v:17$84_Y [30:28] $shr$rtl/crc32_d8.v:17$84_Y [26:25] $shr$rtl/crc32_d8.v:17$84_Y [23:22] $shr$rtl/crc32_d8.v:17$84_Y [20:18] $shr$rtl/crc32_d8.v:17$84_Y [14] $shr$rtl/crc32_d8.v:17$84_Y [8:7] $shr$rtl/crc32_d8.v:17$84_Y [4] }
+      New connections: { $shr$rtl/crc32_d8.v:17$84_Y [27] $shr$rtl/crc32_d8.v:17$84_Y [24] $shr$rtl/crc32_d8.v:17$84_Y [21] $shr$rtl/crc32_d8.v:17$84_Y [17:15] $shr$rtl/crc32_d8.v:17$84_Y [13:9] $shr$rtl/crc32_d8.v:17$84_Y [6:5] $shr$rtl/crc32_d8.v:17$84_Y [3:0] $ternary$rtl/crc32_d8.v:17$83_Y [0] } = { $auto$wreduce.cc:461:run$240 [28] $auto$wreduce.cc:461:run$240 [25] $auto$wreduce.cc:461:run$240 [22] $auto$wreduce.cc:461:run$240 [18:16] $auto$wreduce.cc:461:run$240 [14:10] $auto$wreduce.cc:461:run$240 [7:6] $auto$wreduce.cc:461:run$240 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$87:
+      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$84_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$257 [12:11] $shr$rtl/crc32_d8.v:17$84_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$257 [10:9] $shr$rtl/crc32_d8.v:17$84_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$257 [8:7] $shr$rtl/crc32_d8.v:17$84_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$257 [6:4] $shr$rtl/crc32_d8.v:17$84_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$257 [3] $shr$rtl/crc32_d8.v:17$84_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$257 [2:1] $shr$rtl/crc32_d8.v:17$84_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$257 [0] $shr$rtl/crc32_d8.v:17$84_Y [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$88_Y [30:0] $ternary$rtl/crc32_d8.v:17$87_Y [0] }
+      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$84_Y [30:29] $shr$rtl/crc32_d8.v:17$84_Y [27:26] $shr$rtl/crc32_d8.v:17$84_Y [24:23] $shr$rtl/crc32_d8.v:17$84_Y [21:19] $shr$rtl/crc32_d8.v:17$84_Y [15] $shr$rtl/crc32_d8.v:17$84_Y [9:8] $shr$rtl/crc32_d8.v:17$84_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$257 }, Y={ $shr$rtl/crc32_d8.v:17$88_Y [30:28] $shr$rtl/crc32_d8.v:17$88_Y [26:25] $shr$rtl/crc32_d8.v:17$88_Y [23:22] $shr$rtl/crc32_d8.v:17$88_Y [20:18] $shr$rtl/crc32_d8.v:17$88_Y [14] $shr$rtl/crc32_d8.v:17$88_Y [8:7] $shr$rtl/crc32_d8.v:17$88_Y [4] }
+      New connections: { $shr$rtl/crc32_d8.v:17$88_Y [27] $shr$rtl/crc32_d8.v:17$88_Y [24] $shr$rtl/crc32_d8.v:17$88_Y [21] $shr$rtl/crc32_d8.v:17$88_Y [17:15] $shr$rtl/crc32_d8.v:17$88_Y [13:9] $shr$rtl/crc32_d8.v:17$88_Y [6:5] $shr$rtl/crc32_d8.v:17$88_Y [3:0] $ternary$rtl/crc32_d8.v:17$87_Y [0] } = { $shr$rtl/crc32_d8.v:17$84_Y [28] $shr$rtl/crc32_d8.v:17$84_Y [25] $shr$rtl/crc32_d8.v:17$84_Y [22] $shr$rtl/crc32_d8.v:17$84_Y [18:16] $shr$rtl/crc32_d8.v:17$84_Y [14:10] $shr$rtl/crc32_d8.v:17$84_Y [7:6] $shr$rtl/crc32_d8.v:17$84_Y [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$91:
+      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$88_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$261 [12:11] $shr$rtl/crc32_d8.v:17$88_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$261 [10:9] $shr$rtl/crc32_d8.v:17$88_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$261 [8:7] $shr$rtl/crc32_d8.v:17$88_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$261 [6:4] $shr$rtl/crc32_d8.v:17$88_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$261 [3] $shr$rtl/crc32_d8.v:17$88_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$261 [2:1] $shr$rtl/crc32_d8.v:17$88_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$261 [0] $shr$rtl/crc32_d8.v:17$88_Y [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$92_Y [30:0] $ternary$rtl/crc32_d8.v:17$91_Y [0] }
+      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$88_Y [30:29] $shr$rtl/crc32_d8.v:17$88_Y [27:26] $shr$rtl/crc32_d8.v:17$88_Y [24:23] $shr$rtl/crc32_d8.v:17$88_Y [21:19] $shr$rtl/crc32_d8.v:17$88_Y [15] $shr$rtl/crc32_d8.v:17$88_Y [9:8] $shr$rtl/crc32_d8.v:17$88_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$261 }, Y={ $shr$rtl/crc32_d8.v:17$92_Y [30:28] $shr$rtl/crc32_d8.v:17$92_Y [26:25] $shr$rtl/crc32_d8.v:17$92_Y [23:22] $shr$rtl/crc32_d8.v:17$92_Y [20:18] $shr$rtl/crc32_d8.v:17$92_Y [14] $shr$rtl/crc32_d8.v:17$92_Y [8:7] $shr$rtl/crc32_d8.v:17$92_Y [4] }
+      New connections: { $shr$rtl/crc32_d8.v:17$92_Y [27] $shr$rtl/crc32_d8.v:17$92_Y [24] $shr$rtl/crc32_d8.v:17$92_Y [21] $shr$rtl/crc32_d8.v:17$92_Y [17:15] $shr$rtl/crc32_d8.v:17$92_Y [13:9] $shr$rtl/crc32_d8.v:17$92_Y [6:5] $shr$rtl/crc32_d8.v:17$92_Y [3:0] $ternary$rtl/crc32_d8.v:17$91_Y [0] } = { $shr$rtl/crc32_d8.v:17$88_Y [28] $shr$rtl/crc32_d8.v:17$88_Y [25] $shr$rtl/crc32_d8.v:17$88_Y [22] $shr$rtl/crc32_d8.v:17$88_Y [18:16] $shr$rtl/crc32_d8.v:17$88_Y [14:10] $shr$rtl/crc32_d8.v:17$88_Y [7:6] $shr$rtl/crc32_d8.v:17$88_Y [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$95:
+      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$92_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$265 [12:11] $shr$rtl/crc32_d8.v:17$92_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$265 [10:9] $shr$rtl/crc32_d8.v:17$92_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$265 [8:7] $shr$rtl/crc32_d8.v:17$92_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$265 [6:4] $shr$rtl/crc32_d8.v:17$92_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$265 [3] $shr$rtl/crc32_d8.v:17$92_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$265 [2:1] $shr$rtl/crc32_d8.v:17$92_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$265 [0] $shr$rtl/crc32_d8.v:17$92_Y [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$96_Y [30:0] $ternary$rtl/crc32_d8.v:17$95_Y [0] }
+      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$92_Y [30:29] $shr$rtl/crc32_d8.v:17$92_Y [27:26] $shr$rtl/crc32_d8.v:17$92_Y [24:23] $shr$rtl/crc32_d8.v:17$92_Y [21:19] $shr$rtl/crc32_d8.v:17$92_Y [15] $shr$rtl/crc32_d8.v:17$92_Y [9:8] $shr$rtl/crc32_d8.v:17$92_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$265 }, Y={ $shr$rtl/crc32_d8.v:17$96_Y [30:28] $shr$rtl/crc32_d8.v:17$96_Y [26:25] $shr$rtl/crc32_d8.v:17$96_Y [23:22] $shr$rtl/crc32_d8.v:17$96_Y [20:18] $shr$rtl/crc32_d8.v:17$96_Y [14] $shr$rtl/crc32_d8.v:17$96_Y [8:7] $shr$rtl/crc32_d8.v:17$96_Y [4] }
+      New connections: { $shr$rtl/crc32_d8.v:17$96_Y [27] $shr$rtl/crc32_d8.v:17$96_Y [24] $shr$rtl/crc32_d8.v:17$96_Y [21] $shr$rtl/crc32_d8.v:17$96_Y [17:15] $shr$rtl/crc32_d8.v:17$96_Y [13:9] $shr$rtl/crc32_d8.v:17$96_Y [6:5] $shr$rtl/crc32_d8.v:17$96_Y [3:0] $ternary$rtl/crc32_d8.v:17$95_Y [0] } = { $shr$rtl/crc32_d8.v:17$92_Y [28] $shr$rtl/crc32_d8.v:17$92_Y [25] $shr$rtl/crc32_d8.v:17$92_Y [22] $shr$rtl/crc32_d8.v:17$92_Y [18:16] $shr$rtl/crc32_d8.v:17$92_Y [14:10] $shr$rtl/crc32_d8.v:17$92_Y [7:6] $shr$rtl/crc32_d8.v:17$92_Y [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$99:
+      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$96_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$269 [12:11] $shr$rtl/crc32_d8.v:17$96_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$269 [10:9] $shr$rtl/crc32_d8.v:17$96_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$269 [8:7] $shr$rtl/crc32_d8.v:17$96_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$269 [6:4] $shr$rtl/crc32_d8.v:17$96_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$269 [3] $shr$rtl/crc32_d8.v:17$96_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$269 [2:1] $shr$rtl/crc32_d8.v:17$96_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$269 [0] $shr$rtl/crc32_d8.v:17$96_Y [4:0] }, Y={ $auto$wreduce.cc:461:run$237 [30:0] $ternary$rtl/crc32_d8.v:17$99_Y [0] }
+      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$96_Y [30:29] $shr$rtl/crc32_d8.v:17$96_Y [27:26] $shr$rtl/crc32_d8.v:17$96_Y [24:23] $shr$rtl/crc32_d8.v:17$96_Y [21:19] $shr$rtl/crc32_d8.v:17$96_Y [15] $shr$rtl/crc32_d8.v:17$96_Y [9:8] $shr$rtl/crc32_d8.v:17$96_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$269 }, Y={ $auto$wreduce.cc:461:run$237 [30:28] $auto$wreduce.cc:461:run$237 [26:25] $auto$wreduce.cc:461:run$237 [23:22] $auto$wreduce.cc:461:run$237 [20:18] $auto$wreduce.cc:461:run$237 [14] $auto$wreduce.cc:461:run$237 [8:7] $auto$wreduce.cc:461:run$237 [4] }
+      New connections: { $auto$wreduce.cc:461:run$237 [27] $auto$wreduce.cc:461:run$237 [24] $auto$wreduce.cc:461:run$237 [21] $auto$wreduce.cc:461:run$237 [17:15] $auto$wreduce.cc:461:run$237 [13:9] $auto$wreduce.cc:461:run$237 [6:5] $auto$wreduce.cc:461:run$237 [3:0] $ternary$rtl/crc32_d8.v:17$99_Y [0] } = { $shr$rtl/crc32_d8.v:17$96_Y [28] $shr$rtl/crc32_d8.v:17$96_Y [25] $shr$rtl/crc32_d8.v:17$96_Y [22] $shr$rtl/crc32_d8.v:17$96_Y [18:16] $shr$rtl/crc32_d8.v:17$96_Y [14:10] $shr$rtl/crc32_d8.v:17$96_Y [7:6] $shr$rtl/crc32_d8.v:17$96_Y [4:0] }
+  Optimizing cells in module \crc32_d8.
+Performed a total of 8 changes.
+
+10.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.20.6. Executing OPT_SHARE pass.
+
+10.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+10.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \crc32_d8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~8 debug messages>
+
+10.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \crc32_d8.
+Performed a total of 0 changes.
+
+10.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.20.14. Executing OPT_SHARE pass.
+
+10.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+
+10.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.20.18. Finished OPT passes. (There is nothing left to do.)
+
+10.21. Executing TECHMAP pass (map to technology primitives).
+
+10.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+10.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $not.
+No more expansions possible.
+<suppressed ~90 debug messages>
+
+10.22. Executing OPT pass (performing simple optimizations).
+
+10.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+<suppressed ~8 debug messages>
+
+10.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+
+10.22.5. Finished fast OPT passes.
+
+10.23. Executing ABC pass (technology mapping using ABC).
+
+10.23.1. Extracting gate netlist of module `\crc32_d8' to `<abc-temp-dir>/input.blif'..
+Extracted 216 gates and 256 wires to a netlist network with 40 inputs and 32 outputs.
+
+10.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:              XNOR cells:       12
+ABC RESULTS:               XOR cells:      100
+ABC RESULTS:        internal signals:      184
+ABC RESULTS:           input signals:       40
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+10.24. Executing OPT pass (performing simple optimizations).
+
+10.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_d8.
+
+10.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\crc32_d8'.
+Removed a total of 0 cells.
+
+10.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_d8..
+Removed 0 unused cells and 88 unused wires.
+<suppressed ~1 debug messages>
+
+10.24.5. Finished fast OPT passes.
+
+10.25. Executing HIERARCHY pass (managing design hierarchy).
+
+10.25.1. Analyzing design hierarchy..
+Top module:  \crc32_d8
+
+10.25.2. Analyzing design hierarchy..
+Top module:  \crc32_d8
+Removed 0 unused modules.
+
+10.26. Printing statistics.
+
+=== crc32_d8 ===
+
+   Number of wires:                 89
+   Number of wire bits:            189
+   Number of public wires:           4
+   Number of public wire bits:     104
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                117
+     $_NOT_                          5
+     $_XNOR_                        12
+     $_XOR_                        100
+
+10.27. Executing CHECK pass (checking for obvious problems).
+Checking module crc32_d8...
+Found and reported 0 problems.
+
+11. Executing CHECK pass (checking for obvious problems).
+Checking module crc32_d8...
+Found and reported 0 problems.
+
+12. Printing statistics.
+
+=== crc32_d8 ===
+
+   Number of wires:                 89
+   Number of wire bits:            189
+   Number of public wires:           4
+   Number of public wire bits:     104
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                117
+     $_NOT_                          5
+     $_XNOR_                        12
+     $_XOR_                        100
+
+13. Executing LTP pass (find longest path).
+
+Longest topological path in crc32_d8 (length=7):
+    0: \data [0]
+    1: $abc$578$new_n80_ (via $abc$578$auto$blifparse.cc:386:parse_blif$586)
+    2: $abc$578$new_n169_ (via $abc$578$auto$blifparse.cc:386:parse_blif$675)
+    3: $abc$578$new_n170_ (via $abc$578$auto$blifparse.cc:386:parse_blif$676)
+    4: $abc$578$new_n171_ (via $abc$578$auto$blifparse.cc:386:parse_blif$677)
+    5: $abc$578$new_n172_ (via $abc$578$auto$blifparse.cc:386:parse_blif$678)
+    6: $abc$578$new_n173_ (via $abc$578$auto$blifparse.cc:386:parse_blif$679)
+    7: \crc_out [23] (via $abc$578$auto$blifparse.cc:386:parse_blif$680)
+
+14. Executing SYNTH pass.
+
+14.1. Executing HIERARCHY pass (managing design hierarchy).
+
+14.1.1. Analyzing design hierarchy..
+Top module:  \eth_mac_tx
+Used module:     \crc32_d8
+
+14.1.2. Analyzing design hierarchy..
+Top module:  \eth_mac_tx
+Used module:     \crc32_d8
+Removing unused module `\sync_2ff'.
+Removing unused module `\reset_sync'.
+Removing unused module `\pause_ctrl'.
+Removing unused module `\eth_mac_rx'.
+Removing unused module `\eth_mac'.
+Removing unused module `\cdc_latest'.
+Removing unused module `\async_frame_fifo'.
+Removed 7 unused modules.
+
+14.2. Executing PROC pass (convert processes to netlists).
+
+14.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+14.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $proc$rtl/eth_mac_tx.v:72$173 in module eth_mac_tx.
+Marked 1 switch rules as full_case in process $proc$rtl/eth_mac_tx.v:41$160 in module eth_mac_tx.
+Removed a total of 0 dead cases.
+
+14.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 3 assignments to connections.
+
+14.2.4. Executing PROC_INIT pass (extract init attributes).
+
+14.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+
+14.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+14.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+     1/16: $0\stat_valid[0:0]
+     2/16: $0\gmii_tx_er[0:0]
+     3/16: $0\gmii_tx_en[0:0]
+     4/16: $0\gmii_txd[7:0]
+     5/16: $0\frame_quanta[15:0]
+     6/16: $0\pend_quanta[15:0]
+     7/16: $0\pause_pend[0:0]
+     8/16: $0\drain[0:0]
+     9/16: $0\bad[0:0]
+    10/16: $0\is_pause[0:0]
+    11/16: $0\crc[31:0]
+    12/16: $0\cnt[5:0]
+    13/16: $0\state[2:0]
+    14/16: $0\stat_underrun[0:0]
+    15/16: $0\stat_pause[0:0]
+    16/16: $0\hold[21:0]
+Creating decoders for process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:41$160'.
+     1/1: $1\hdr[7:0]
+Creating decoders for process `\crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+
+14.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\eth_mac_tx.\hdr' from process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:41$160'.
+No latch inferred for signal `\crc32_d8.\i' from process `\crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+No latch inferred for signal `\crc32_d8.\crc_out' from process `\crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+
+14.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\eth_mac_tx.\hold' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$869' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\gmii_txd' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$870' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\gmii_tx_en' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$871' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\gmii_tx_er' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$872' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\stat_valid' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$873' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\stat_pause' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$874' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\stat_underrun' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$875' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\state' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$876' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\cnt' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$877' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\crc' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$878' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\is_pause' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$879' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\bad' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$880' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\drain' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$881' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\pause_pend' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$882' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\pend_quanta' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$883' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\frame_quanta' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+  created $adff cell `$procdff$884' with positive edge clock and negative level reset.
+
+14.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+14.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 15 empty switches in `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Removing empty process `eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Found and cleaned up 1 empty switch in `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:41$160'.
+Removing empty process `eth_mac_tx.$proc$rtl/eth_mac_tx.v:41$160'.
+Removing empty process `crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+Cleaned up 16 empty switches.
+
+14.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+<suppressed ~10 debug messages>
+Optimizing module crc32_d8.
+<suppressed ~24 debug messages>
+
+14.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module crc32_d8.
+<suppressed ~1 debug messages>
+
+14.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+<suppressed ~3 debug messages>
+
+14.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 1 unused cells and 79 unused wires.
+<suppressed ~3 debug messages>
+
+14.6. Executing CHECK pass (checking for obvious problems).
+Checking module eth_mac_tx...
+Found and reported 0 problems.
+
+14.7. Executing OPT pass (performing simple optimizations).
+
+14.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+<suppressed ~111 debug messages>
+Removed a total of 37 cells.
+
+14.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$742: \pause_pend -> 1'0
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~29 debug messages>
+
+14.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_tx.
+    New ctrl vector for $pmux cell $procmux$710: $auto$opt_reduce.cc:134:opt_pmux$902
+    New ctrl vector for $pmux cell $procmux$853: { $procmux$867_CMP $procmux$866_CMP $procmux$864_CMP $eq$rtl/eth_mac_tx.v:107$183_Y $procmux$862_CMP $procmux$861_CMP $eq$rtl/eth_mac_tx.v:150$200_Y $procmux$859_CMP $procmux$858_CMP $procmux$857_CMP $auto$opt_reduce.cc:134:opt_pmux$904 $procmux$855_CMP $eq$rtl/eth_mac_tx.v:63$163_Y }
+  Optimizing cells in module \eth_mac_tx.
+Performed a total of 3 changes.
+
+14.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 0 unused cells and 38 unused wires.
+<suppressed ~1 debug messages>
+
+14.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~29 debug messages>
+
+14.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_tx.
+Performed a total of 0 changes.
+
+14.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+
+14.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.7.16. Finished OPT passes. (There is nothing left to do.)
+
+14.8. Executing FSM pass (extract and optimize FSM).
+
+14.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register eth_mac_tx.state.
+
+14.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\eth_mac_tx'.
+  found $adff cell for state register: $procdff$876
+  root of input selection tree: $0\state[2:0]
+  found reset state: 3'000 (from async reset)
+  found ctrl input: $procmux$700_CMP
+  found ctrl input: $eq$rtl/eth_mac_tx.v:64$165_Y
+  found ctrl input: \in_data
+  found ctrl input: $procmux$714_CMP
+  found ctrl input: $procmux$733_CMP
+  found ctrl input: $eq$rtl/eth_mac_tx.v:150$200_Y
+  found ctrl input: $eq$rtl/eth_mac_tx.v:140$198_Y
+  found state code: 3'101
+  found ctrl input: $eq$rtl/eth_mac_tx.v:134$193_Y
+  found state code: 3'100
+  found ctrl input: \have
+  found ctrl input: \last
+  found ctrl input: $ge$rtl/eth_mac_tx.v:118$191_Y
+  found state code: 3'011
+  found ctrl input: $eq$rtl/eth_mac_tx.v:107$183_Y
+  found state code: 3'010
+  found ctrl input: \pause_pend
+  found ctrl input: $and$rtl/eth_mac_tx.v:100$182_Y
+  found state code: 3'001
+  found ctrl output: \in_data
+  found ctrl output: $eq$rtl/eth_mac_tx.v:64$165_Y
+  found ctrl output: $procmux$733_CMP
+  found ctrl output: $procmux$714_CMP
+  found ctrl output: $procmux$700_CMP
+  ctrl inputs: { $eq$rtl/eth_mac_tx.v:150$200_Y $eq$rtl/eth_mac_tx.v:140$198_Y $eq$rtl/eth_mac_tx.v:134$193_Y $ge$rtl/eth_mac_tx.v:118$191_Y $eq$rtl/eth_mac_tx.v:107$183_Y $and$rtl/eth_mac_tx.v:100$182_Y \last \have \pause_pend }
+  ctrl outputs: { $procmux$700_CMP $procmux$714_CMP $procmux$733_CMP $0\state[2:0] $eq$rtl/eth_mac_tx.v:64$165_Y \in_data }
+  transition:      3'000 9'-----0--0 ->      3'000 8'00100000
+  transition:      3'000 9'-----1--0 ->      3'001 8'00100100
+  transition:      3'000 9'--------1 ->      3'001 8'00100100
+  transition:      3'100 9'-0------- ->      3'100 8'10010000
+  transition:      3'100 9'-1------- ->      3'101 8'10010100
+  transition:      3'010 9'-------0- ->      3'100 8'00010001
+  transition:      3'010 9'------01- ->      3'010 8'00001001
+  transition:      3'010 9'---0--11- ->      3'011 8'00001101
+  transition:      3'010 9'---1--11- ->      3'100 8'00010001
+  transition:      3'001 9'----0---- ->      3'001 8'01000100
+  transition:      3'001 9'----1---- ->      3'010 8'01001000
+  transition:      3'101 9'0-------- ->      3'101 8'00010100
+  transition:      3'101 9'1-------- ->      3'000 8'00000000
+  transition:      3'011 9'--0------ ->      3'011 8'00001110
+  transition:      3'011 9'--1------ ->      3'100 8'00010010
+
+14.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$905' from module `\eth_mac_tx'.
+
+14.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 16 unused cells and 16 unused wires.
+<suppressed ~17 debug messages>
+
+14.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$905' from module `\eth_mac_tx'.
+  Removing unused output signal $0\state[2:0] [0].
+  Removing unused output signal $0\state[2:0] [1].
+  Removing unused output signal $0\state[2:0] [2].
+
+14.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$905' from module `\eth_mac_tx' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> -----1
+  100 -> ----1-
+  010 -> ---1--
+  001 -> --1---
+  101 -> -1----
+  011 -> 1-----
+
+14.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$905' from module `eth_mac_tx':
+-------------------------------------
+
+  Information on FSM $fsm$\state$905 (\state):
+
+  Number of input signals:    9
+  Number of output signals:   5
+  Number of state bits:       6
+
+  Input signals:
+    0: \pause_pend
+    1: \have
+    2: \last
+    3: $and$rtl/eth_mac_tx.v:100$182_Y
+    4: $eq$rtl/eth_mac_tx.v:107$183_Y
+    5: $ge$rtl/eth_mac_tx.v:118$191_Y
+    6: $eq$rtl/eth_mac_tx.v:134$193_Y
+    7: $eq$rtl/eth_mac_tx.v:140$198_Y
+    8: $eq$rtl/eth_mac_tx.v:150$200_Y
+
+  Output signals:
+    0: \in_data
+    1: $eq$rtl/eth_mac_tx.v:64$165_Y
+    2: $procmux$733_CMP
+    3: $procmux$714_CMP
+    4: $procmux$700_CMP
+
+  State encoding:
+    0:   6'-----1  <RESET STATE>
+    1:   6'----1-
+    2:   6'---1--
+    3:   6'--1---
+    4:   6'-1----
+    5:   6'1-----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 9'-----0--0   ->     0 5'00100
+      1:     0 9'-----1--0   ->     3 5'00100
+      2:     0 9'--------1   ->     3 5'00100
+      3:     1 9'-0-------   ->     1 5'10000
+      4:     1 9'-1-------   ->     4 5'10000
+      5:     2 9'-------0-   ->     1 5'00001
+      6:     2 9'---1--11-   ->     1 5'00001
+      7:     2 9'------01-   ->     2 5'00001
+      8:     2 9'---0--11-   ->     5 5'00001
+      9:     3 9'----1----   ->     2 5'01000
+     10:     3 9'----0----   ->     3 5'01000
+     11:     4 9'1--------   ->     0 5'00000
+     12:     4 9'0--------   ->     4 5'00000
+     13:     5 9'--1------   ->     1 5'00010
+     14:     5 9'--0------   ->     5 5'00010
+
+-------------------------------------
+
+14.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$905' from module `\eth_mac_tx'.
+
+14.9. Executing OPT pass (performing simple optimizations).
+
+14.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+<suppressed ~11 debug messages>
+
+14.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+14.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_tx.
+Performed a total of 0 changes.
+
+14.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$884 ($adff) from module eth_mac_tx (D = \pend_quanta, Q = \frame_quanta).
+Adding EN signal on $procdff$883 ($adff) from module eth_mac_tx (D = \send_quanta, Q = \pend_quanta).
+Adding EN signal on $procdff$882 ($adff) from module eth_mac_tx (D = $0\pause_pend[0:0], Q = \pause_pend).
+Adding EN signal on $procdff$880 ($adff) from module eth_mac_tx (D = $0\bad[0:0], Q = \bad).
+Adding EN signal on $procdff$879 ($adff) from module eth_mac_tx (D = $procmux$775_Y, Q = \is_pause).
+Adding EN signal on $procdff$878 ($adff) from module eth_mac_tx (D = $0\crc[31:0], Q = \crc).
+Adding EN signal on $procdff$875 ($adff) from module eth_mac_tx (D = \bad, Q = \stat_underrun).
+Adding EN signal on $procdff$874 ($adff) from module eth_mac_tx (D = \is_pause, Q = \stat_pause).
+Adding EN signal on $procdff$869 ($adff) from module eth_mac_tx (D = $0\hold[21:0], Q = \hold).
+
+14.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 8 unused cells and 20 unused wires.
+<suppressed ~9 debug messages>
+
+14.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+<suppressed ~5 debug messages>
+
+14.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+14.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_tx.
+Performed a total of 0 changes.
+
+14.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+14.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+14.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+14.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_tx.
+Performed a total of 0 changes.
+
+14.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+
+14.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.9.23. Finished OPT passes. (There is nothing left to do.)
+
+14.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:63$163 ($eq).
+Removed top 3 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:107$183 ($eq).
+Removed top 26 bits (of 32) from port B of cell eth_mac_tx.$shiftx$rtl/eth_mac_tx.v:0$196 ($shiftx).
+Removed top 4 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:140$198 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:150$200 ($eq).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$889 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$895 ($not).
+Removed top 1 bits (of 2) from port B of cell eth_mac_tx.$auto$opt_dff.cc:195:make_patterns_logic$1005 ($ne).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$893 ($not).
+Removed top 1 bits (of 2) from port B of cell eth_mac_tx.$auto$fsm_map.cc:77:implement_pattern_cache$943 ($eq).
+Removed top 5 bits (of 6) from port B of cell eth_mac_tx.$procmux$867_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell eth_mac_tx.$procmux$865_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell eth_mac_tx.$procmux$864_CMP0 ($eq).
+Removed top 4 bits (of 6) from port B of cell eth_mac_tx.$procmux$866_CMP0 ($eq).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$891 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$897 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$885 ($not).
+Removed top 24 bits (of 32) from port B of cell eth_mac_tx.$flatten\u_crc.$xor$rtl/crc32_d8.v:15$71 ($xor).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$887 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$899 ($not).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$862_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$861_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$859_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$858_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$857_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$856_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell eth_mac_tx.$procmux$855_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell eth_mac_tx.$auto$fsm_map.cc:77:implement_pattern_cache$974 ($eq).
+Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$100_Y.
+Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$72_Y.
+Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$76_Y.
+Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$80_Y.
+Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$84_Y.
+Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y.
+Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y.
+Removed top 12 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$96_Y.
+Removed top 31 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99_Y.
+
+14.11. Executing PEEPOPT pass (run peephole optimizers).
+
+14.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+14.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module eth_mac_tx:
+  creating $macc model for $add$rtl/eth_mac_tx.v:108$186 ($add).
+  creating $macc model for $sub$rtl/eth_mac_tx.v:86$176 ($sub).
+  creating $alu model for $macc $sub$rtl/eth_mac_tx.v:86$176.
+  creating $alu model for $macc $add$rtl/eth_mac_tx.v:108$186.
+  creating $alu model for $ge$rtl/eth_mac_tx.v:118$191 ($ge): new $alu
+  creating $alu model for $eq$rtl/eth_mac_tx.v:134$193 ($eq): merged with $ge$rtl/eth_mac_tx.v:118$191.
+  creating $alu cell for $ge$rtl/eth_mac_tx.v:118$191, $eq$rtl/eth_mac_tx.v:134$193: $auto$alumacc.cc:485:replace_alu$1027
+  creating $alu cell for $add$rtl/eth_mac_tx.v:108$186: $auto$alumacc.cc:485:replace_alu$1036
+  creating $alu cell for $sub$rtl/eth_mac_tx.v:86$176: $auto$alumacc.cc:485:replace_alu$1039
+  created 3 $alu and 0 $macc cells.
+
+14.14. Executing SHARE pass (SAT-based resource sharing).
+
+14.15. Executing OPT pass (performing simple optimizations).
+
+14.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+14.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_tx.
+Performed a total of 0 changes.
+
+14.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+14.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+14.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_tx.
+Performed a total of 0 changes.
+
+14.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+
+14.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.15.16. Finished OPT passes. (There is nothing left to do.)
+
+14.16. Executing MEMORY pass.
+
+14.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+14.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+14.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+14.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+14.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+14.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+
+14.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+14.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+14.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+
+14.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+14.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+
+14.18. Executing OPT pass (performing simple optimizations).
+
+14.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+<suppressed ~72 debug messages>
+
+14.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+14.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 2 unused cells and 34 unused wires.
+<suppressed ~3 debug messages>
+
+14.18.5. Finished fast OPT passes.
+
+14.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+14.20. Executing OPT pass (performing simple optimizations).
+
+14.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+14.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_tx.
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$103:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1017 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1077 [12:11] $auto$wreduce.cc:461:run$1017 [28] $auto$opt_expr.cc:205:group_cell_inputs$1077 [10:9] $auto$wreduce.cc:461:run$1017 [25] $auto$opt_expr.cc:205:group_cell_inputs$1077 [8:7] $auto$wreduce.cc:461:run$1017 [22] $auto$opt_expr.cc:205:group_cell_inputs$1077 [6:4] $auto$wreduce.cc:461:run$1017 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1077 [3] $auto$wreduce.cc:461:run$1017 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1077 [2:1] $auto$wreduce.cc:461:run$1017 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1077 [0] $auto$wreduce.cc:461:run$1017 [4:0] }, Y=\crc_next
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1017 [30:29] $auto$wreduce.cc:461:run$1017 [27:26] $auto$wreduce.cc:461:run$1017 [24:23] $auto$wreduce.cc:461:run$1017 [21:19] $auto$wreduce.cc:461:run$1017 [15] $auto$wreduce.cc:461:run$1017 [9:8] $auto$wreduce.cc:461:run$1017 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1077 }, Y={ \crc_next [31:29] \crc_next [27:26] \crc_next [24:23] \crc_next [21:19] \crc_next [15] \crc_next [9:8] \crc_next [5] }
+      New connections: { \crc_next [28] \crc_next [25] \crc_next [22] \crc_next [18:16] \crc_next [14:10] \crc_next [7:6] \crc_next [4:0] } = { $auto$wreduce.cc:461:run$1017 [28] $auto$wreduce.cc:461:run$1017 [25] $auto$wreduce.cc:461:run$1017 [22] $auto$wreduce.cc:461:run$1017 [18:16] $auto$wreduce.cc:461:run$1017 [14:10] $auto$wreduce.cc:461:run$1017 [7:6] $auto$wreduce.cc:461:run$1017 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75:
+      Old ports: A={ 1'0 \crc [31:8] $auto$opt_expr.cc:205:group_cell_inputs$1046 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1049 [12:11] \crc [29] $auto$opt_expr.cc:205:group_cell_inputs$1049 [10:9] \crc [26] $auto$opt_expr.cc:205:group_cell_inputs$1049 [8:7] \crc [23] $auto$opt_expr.cc:205:group_cell_inputs$1049 [6:4] \crc [19:17] $auto$opt_expr.cc:205:group_cell_inputs$1049 [3] \crc [15:11] $auto$opt_expr.cc:205:group_cell_inputs$1049 [2:1] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$1046 [7] $auto$opt_expr.cc:205:group_cell_inputs$1049 [0] $auto$opt_expr.cc:205:group_cell_inputs$1046 [5:1] }, Y={ $auto$wreduce.cc:461:run$1019 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] }
+      New ports: A={ 1'0 \crc [31:30] \crc [28:27] \crc [25:24] \crc [22:20] \crc [16] \crc [10:9] $auto$opt_expr.cc:205:group_cell_inputs$1046 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1049 }, Y={ $auto$wreduce.cc:461:run$1019 [30:28] $auto$wreduce.cc:461:run$1019 [26:25] $auto$wreduce.cc:461:run$1019 [23:22] $auto$wreduce.cc:461:run$1019 [20:18] $auto$wreduce.cc:461:run$1019 [14] $auto$wreduce.cc:461:run$1019 [8:7] $auto$wreduce.cc:461:run$1019 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1019 [27] $auto$wreduce.cc:461:run$1019 [24] $auto$wreduce.cc:461:run$1019 [21] $auto$wreduce.cc:461:run$1019 [17:15] $auto$wreduce.cc:461:run$1019 [13:9] $auto$wreduce.cc:461:run$1019 [6:5] $auto$wreduce.cc:461:run$1019 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] } = { \crc [29] \crc [26] \crc [23] \crc [19:17] \crc [15:11] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$1046 [7] $auto$opt_expr.cc:205:group_cell_inputs$1046 [5:1] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1019 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1053 [12:11] $auto$wreduce.cc:461:run$1019 [28] $auto$opt_expr.cc:205:group_cell_inputs$1053 [10:9] $auto$wreduce.cc:461:run$1019 [25] $auto$opt_expr.cc:205:group_cell_inputs$1053 [8:7] $auto$wreduce.cc:461:run$1019 [22] $auto$opt_expr.cc:205:group_cell_inputs$1053 [6:4] $auto$wreduce.cc:461:run$1019 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1053 [3] $auto$wreduce.cc:461:run$1019 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1053 [2:1] $auto$wreduce.cc:461:run$1019 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1053 [0] $auto$wreduce.cc:461:run$1019 [4:0] }, Y={ $auto$wreduce.cc:461:run$1020 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1019 [30:29] $auto$wreduce.cc:461:run$1019 [27:26] $auto$wreduce.cc:461:run$1019 [24:23] $auto$wreduce.cc:461:run$1019 [21:19] $auto$wreduce.cc:461:run$1019 [15] $auto$wreduce.cc:461:run$1019 [9:8] $auto$wreduce.cc:461:run$1019 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1053 }, Y={ $auto$wreduce.cc:461:run$1020 [30:28] $auto$wreduce.cc:461:run$1020 [26:25] $auto$wreduce.cc:461:run$1020 [23:22] $auto$wreduce.cc:461:run$1020 [20:18] $auto$wreduce.cc:461:run$1020 [14] $auto$wreduce.cc:461:run$1020 [8:7] $auto$wreduce.cc:461:run$1020 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1020 [27] $auto$wreduce.cc:461:run$1020 [24] $auto$wreduce.cc:461:run$1020 [21] $auto$wreduce.cc:461:run$1020 [17:15] $auto$wreduce.cc:461:run$1020 [13:9] $auto$wreduce.cc:461:run$1020 [6:5] $auto$wreduce.cc:461:run$1020 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y [0] } = { $auto$wreduce.cc:461:run$1019 [28] $auto$wreduce.cc:461:run$1019 [25] $auto$wreduce.cc:461:run$1019 [22] $auto$wreduce.cc:461:run$1019 [18:16] $auto$wreduce.cc:461:run$1019 [14:10] $auto$wreduce.cc:461:run$1019 [7:6] $auto$wreduce.cc:461:run$1019 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1020 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1057 [12:11] $auto$wreduce.cc:461:run$1020 [28] $auto$opt_expr.cc:205:group_cell_inputs$1057 [10:9] $auto$wreduce.cc:461:run$1020 [25] $auto$opt_expr.cc:205:group_cell_inputs$1057 [8:7] $auto$wreduce.cc:461:run$1020 [22] $auto$opt_expr.cc:205:group_cell_inputs$1057 [6:4] $auto$wreduce.cc:461:run$1020 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1057 [3] $auto$wreduce.cc:461:run$1020 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1057 [2:1] $auto$wreduce.cc:461:run$1020 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1057 [0] $auto$wreduce.cc:461:run$1020 [4:0] }, Y={ $auto$wreduce.cc:461:run$1021 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1020 [30:29] $auto$wreduce.cc:461:run$1020 [27:26] $auto$wreduce.cc:461:run$1020 [24:23] $auto$wreduce.cc:461:run$1020 [21:19] $auto$wreduce.cc:461:run$1020 [15] $auto$wreduce.cc:461:run$1020 [9:8] $auto$wreduce.cc:461:run$1020 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1057 }, Y={ $auto$wreduce.cc:461:run$1021 [30:28] $auto$wreduce.cc:461:run$1021 [26:25] $auto$wreduce.cc:461:run$1021 [23:22] $auto$wreduce.cc:461:run$1021 [20:18] $auto$wreduce.cc:461:run$1021 [14] $auto$wreduce.cc:461:run$1021 [8:7] $auto$wreduce.cc:461:run$1021 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1021 [27] $auto$wreduce.cc:461:run$1021 [24] $auto$wreduce.cc:461:run$1021 [21] $auto$wreduce.cc:461:run$1021 [17:15] $auto$wreduce.cc:461:run$1021 [13:9] $auto$wreduce.cc:461:run$1021 [6:5] $auto$wreduce.cc:461:run$1021 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83_Y [0] } = { $auto$wreduce.cc:461:run$1020 [28] $auto$wreduce.cc:461:run$1020 [25] $auto$wreduce.cc:461:run$1020 [22] $auto$wreduce.cc:461:run$1020 [18:16] $auto$wreduce.cc:461:run$1020 [14:10] $auto$wreduce.cc:461:run$1020 [7:6] $auto$wreduce.cc:461:run$1020 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1021 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1061 [12:11] $auto$wreduce.cc:461:run$1021 [28] $auto$opt_expr.cc:205:group_cell_inputs$1061 [10:9] $auto$wreduce.cc:461:run$1021 [25] $auto$opt_expr.cc:205:group_cell_inputs$1061 [8:7] $auto$wreduce.cc:461:run$1021 [22] $auto$opt_expr.cc:205:group_cell_inputs$1061 [6:4] $auto$wreduce.cc:461:run$1021 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1061 [3] $auto$wreduce.cc:461:run$1021 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1061 [2:1] $auto$wreduce.cc:461:run$1021 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1061 [0] $auto$wreduce.cc:461:run$1021 [4:0] }, Y={ $auto$wreduce.cc:461:run$1022 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1021 [30:29] $auto$wreduce.cc:461:run$1021 [27:26] $auto$wreduce.cc:461:run$1021 [24:23] $auto$wreduce.cc:461:run$1021 [21:19] $auto$wreduce.cc:461:run$1021 [15] $auto$wreduce.cc:461:run$1021 [9:8] $auto$wreduce.cc:461:run$1021 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1061 }, Y={ $auto$wreduce.cc:461:run$1022 [30:28] $auto$wreduce.cc:461:run$1022 [26:25] $auto$wreduce.cc:461:run$1022 [23:22] $auto$wreduce.cc:461:run$1022 [20:18] $auto$wreduce.cc:461:run$1022 [14] $auto$wreduce.cc:461:run$1022 [8:7] $auto$wreduce.cc:461:run$1022 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1022 [27] $auto$wreduce.cc:461:run$1022 [24] $auto$wreduce.cc:461:run$1022 [21] $auto$wreduce.cc:461:run$1022 [17:15] $auto$wreduce.cc:461:run$1022 [13:9] $auto$wreduce.cc:461:run$1022 [6:5] $auto$wreduce.cc:461:run$1022 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] } = { $auto$wreduce.cc:461:run$1021 [28] $auto$wreduce.cc:461:run$1021 [25] $auto$wreduce.cc:461:run$1021 [22] $auto$wreduce.cc:461:run$1021 [18:16] $auto$wreduce.cc:461:run$1021 [14:10] $auto$wreduce.cc:461:run$1021 [7:6] $auto$wreduce.cc:461:run$1021 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1022 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1065 [12:11] $auto$wreduce.cc:461:run$1022 [28] $auto$opt_expr.cc:205:group_cell_inputs$1065 [10:9] $auto$wreduce.cc:461:run$1022 [25] $auto$opt_expr.cc:205:group_cell_inputs$1065 [8:7] $auto$wreduce.cc:461:run$1022 [22] $auto$opt_expr.cc:205:group_cell_inputs$1065 [6:4] $auto$wreduce.cc:461:run$1022 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1065 [3] $auto$wreduce.cc:461:run$1022 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1065 [2:1] $auto$wreduce.cc:461:run$1022 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1065 [0] $auto$wreduce.cc:461:run$1022 [4:0] }, Y={ $auto$wreduce.cc:461:run$1023 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1022 [30:29] $auto$wreduce.cc:461:run$1022 [27:26] $auto$wreduce.cc:461:run$1022 [24:23] $auto$wreduce.cc:461:run$1022 [21:19] $auto$wreduce.cc:461:run$1022 [15] $auto$wreduce.cc:461:run$1022 [9:8] $auto$wreduce.cc:461:run$1022 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1065 }, Y={ $auto$wreduce.cc:461:run$1023 [30:28] $auto$wreduce.cc:461:run$1023 [26:25] $auto$wreduce.cc:461:run$1023 [23:22] $auto$wreduce.cc:461:run$1023 [20:18] $auto$wreduce.cc:461:run$1023 [14] $auto$wreduce.cc:461:run$1023 [8:7] $auto$wreduce.cc:461:run$1023 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1023 [27] $auto$wreduce.cc:461:run$1023 [24] $auto$wreduce.cc:461:run$1023 [21] $auto$wreduce.cc:461:run$1023 [17:15] $auto$wreduce.cc:461:run$1023 [13:9] $auto$wreduce.cc:461:run$1023 [6:5] $auto$wreduce.cc:461:run$1023 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y [0] } = { $auto$wreduce.cc:461:run$1022 [28] $auto$wreduce.cc:461:run$1022 [25] $auto$wreduce.cc:461:run$1022 [22] $auto$wreduce.cc:461:run$1022 [18:16] $auto$wreduce.cc:461:run$1022 [14:10] $auto$wreduce.cc:461:run$1022 [7:6] $auto$wreduce.cc:461:run$1022 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1023 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1069 [12:11] $auto$wreduce.cc:461:run$1023 [28] $auto$opt_expr.cc:205:group_cell_inputs$1069 [10:9] $auto$wreduce.cc:461:run$1023 [25] $auto$opt_expr.cc:205:group_cell_inputs$1069 [8:7] $auto$wreduce.cc:461:run$1023 [22] $auto$opt_expr.cc:205:group_cell_inputs$1069 [6:4] $auto$wreduce.cc:461:run$1023 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1069 [3] $auto$wreduce.cc:461:run$1023 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1069 [2:1] $auto$wreduce.cc:461:run$1023 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1069 [0] $auto$wreduce.cc:461:run$1023 [4:0] }, Y={ $auto$wreduce.cc:461:run$1024 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1023 [30:29] $auto$wreduce.cc:461:run$1023 [27:26] $auto$wreduce.cc:461:run$1023 [24:23] $auto$wreduce.cc:461:run$1023 [21:19] $auto$wreduce.cc:461:run$1023 [15] $auto$wreduce.cc:461:run$1023 [9:8] $auto$wreduce.cc:461:run$1023 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1069 }, Y={ $auto$wreduce.cc:461:run$1024 [30:28] $auto$wreduce.cc:461:run$1024 [26:25] $auto$wreduce.cc:461:run$1024 [23:22] $auto$wreduce.cc:461:run$1024 [20:18] $auto$wreduce.cc:461:run$1024 [14] $auto$wreduce.cc:461:run$1024 [8:7] $auto$wreduce.cc:461:run$1024 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1024 [27] $auto$wreduce.cc:461:run$1024 [24] $auto$wreduce.cc:461:run$1024 [21] $auto$wreduce.cc:461:run$1024 [17:15] $auto$wreduce.cc:461:run$1024 [13:9] $auto$wreduce.cc:461:run$1024 [6:5] $auto$wreduce.cc:461:run$1024 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] } = { $auto$wreduce.cc:461:run$1023 [28] $auto$wreduce.cc:461:run$1023 [25] $auto$wreduce.cc:461:run$1023 [22] $auto$wreduce.cc:461:run$1023 [18:16] $auto$wreduce.cc:461:run$1023 [14:10] $auto$wreduce.cc:461:run$1023 [7:6] $auto$wreduce.cc:461:run$1023 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1024 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1073 [12:11] $auto$wreduce.cc:461:run$1024 [28] $auto$opt_expr.cc:205:group_cell_inputs$1073 [10:9] $auto$wreduce.cc:461:run$1024 [25] $auto$opt_expr.cc:205:group_cell_inputs$1073 [8:7] $auto$wreduce.cc:461:run$1024 [22] $auto$opt_expr.cc:205:group_cell_inputs$1073 [6:4] $auto$wreduce.cc:461:run$1024 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1073 [3] $auto$wreduce.cc:461:run$1024 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1073 [2:1] $auto$wreduce.cc:461:run$1024 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1073 [0] $auto$wreduce.cc:461:run$1024 [4:0] }, Y={ $auto$wreduce.cc:461:run$1017 [30:0] $auto$wreduce.cc:461:run$1025 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1024 [30:29] $auto$wreduce.cc:461:run$1024 [27:26] $auto$wreduce.cc:461:run$1024 [24:23] $auto$wreduce.cc:461:run$1024 [21:19] $auto$wreduce.cc:461:run$1024 [15] $auto$wreduce.cc:461:run$1024 [9:8] $auto$wreduce.cc:461:run$1024 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1073 }, Y={ $auto$wreduce.cc:461:run$1017 [30:28] $auto$wreduce.cc:461:run$1017 [26:25] $auto$wreduce.cc:461:run$1017 [23:22] $auto$wreduce.cc:461:run$1017 [20:18] $auto$wreduce.cc:461:run$1017 [14] $auto$wreduce.cc:461:run$1017 [8:7] $auto$wreduce.cc:461:run$1017 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1017 [27] $auto$wreduce.cc:461:run$1017 [24] $auto$wreduce.cc:461:run$1017 [21] $auto$wreduce.cc:461:run$1017 [17:15] $auto$wreduce.cc:461:run$1017 [13:9] $auto$wreduce.cc:461:run$1017 [6:5] $auto$wreduce.cc:461:run$1017 [3:0] $auto$wreduce.cc:461:run$1025 [0] } = { $auto$wreduce.cc:461:run$1024 [28] $auto$wreduce.cc:461:run$1024 [25] $auto$wreduce.cc:461:run$1024 [22] $auto$wreduce.cc:461:run$1024 [18:16] $auto$wreduce.cc:461:run$1024 [14:10] $auto$wreduce.cc:461:run$1024 [7:6] $auto$wreduce.cc:461:run$1024 [4:0] }
+    New ctrl vector for $pmux cell $procmux$781: $auto$opt_reduce.cc:134:opt_pmux$1082
+    Consolidated identical input bits for $mux cell $ternary$rtl/eth_mac_tx.v:107$184:
+      Old ports: A=8'01010101, B=8'11010101, Y=$ternary$rtl/eth_mac_tx.v:107$184_Y
+      New ports: A=1'0, B=1'1, Y=$ternary$rtl/eth_mac_tx.v:107$184_Y [7]
+      New connections: $ternary$rtl/eth_mac_tx.v:107$184_Y [6:0] = 7'1010101
+  Optimizing cells in module \eth_mac_tx.
+Performed a total of 10 changes.
+
+14.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.20.6. Executing OPT_SHARE pass.
+
+14.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+14.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+<suppressed ~1 debug messages>
+
+14.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+14.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_tx.
+Performed a total of 0 changes.
+
+14.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.20.14. Executing OPT_SHARE pass.
+
+14.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+14.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_tx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+14.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_tx.
+Performed a total of 0 changes.
+
+14.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+Removed a total of 0 cells.
+
+14.20.22. Executing OPT_SHARE pass.
+
+14.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+
+14.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+
+14.20.26. Finished OPT passes. (There is nothing left to do.)
+
+14.21. Executing TECHMAP pass (map to technology primitives).
+
+14.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+14.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$constmap:37b3cc4e06391b7a7ef418215dc52e2abb59f048$paramod$282e2f6c0b1116d84b8f8102ddacd7ff760b6794\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$ee721315a7b0169d82611b9aea01747035b97792\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$4f9ddb8bcc47f1c63c5307c488aaf2e8cb141a6c\_90_pmux for cells of type $pmux.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using template $paramod$336b1fb79b1d6be5a93bb9daed6b253aadd9b6ea\_90_alu for cells of type $alu.
+Using template $paramod$90ef9d3919151a0ff7c15c5c14550fb560f421a1\_90_pmux for cells of type $pmux.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1000 debug messages>
+
+14.22. Executing OPT pass (performing simple optimizations).
+
+14.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+<suppressed ~434 debug messages>
+
+14.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+<suppressed ~441 debug messages>
+Removed a total of 147 cells.
+
+14.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 51 unused cells and 395 unused wires.
+<suppressed ~52 debug messages>
+
+14.22.5. Finished fast OPT passes.
+
+14.23. Executing ABC pass (technology mapping using ABC).
+
+14.23.1. Extracting gate netlist of module `\eth_mac_tx' to `<abc-temp-dir>/input.blif'..
+Extracted 954 gates and 1118 wires to a netlist network with 162 inputs and 85 outputs.
+
+14.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+14.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOR cells:       29
+ABC RESULTS:              XNOR cells:       11
+ABC RESULTS:               AND cells:       15
+ABC RESULTS:              NAND cells:       16
+ABC RESULTS:               XOR cells:      161
+ABC RESULTS:               NOT cells:       32
+ABC RESULTS:             ORNOT cells:       30
+ABC RESULTS:               MUX cells:       68
+ABC RESULTS:            ANDNOT cells:      227
+ABC RESULTS:                OR cells:      182
+ABC RESULTS:        internal signals:      871
+ABC RESULTS:           input signals:      162
+ABC RESULTS:          output signals:       85
+Removing temp directory.
+
+14.24. Executing OPT pass (performing simple optimizations).
+
+14.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_tx.
+<suppressed ~35 debug messages>
+
+14.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_tx'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+14.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_tx..
+Removed 1 unused cells and 506 unused wires.
+<suppressed ~6 debug messages>
+
+14.24.5. Finished fast OPT passes.
+
+14.25. Executing HIERARCHY pass (managing design hierarchy).
+
+14.25.1. Analyzing design hierarchy..
+Top module:  \eth_mac_tx
+
+14.25.2. Analyzing design hierarchy..
+Top module:  \eth_mac_tx
+Removed 0 unused modules.
+
+14.26. Printing statistics.
+
+=== eth_mac_tx ===
+
+   Number of wires:                728
+   Number of wire bits:           1113
+   Number of public wires:          34
+   Number of public wire bits:     355
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                874
+     $_ANDNOT_                     227
+     $_AND_                         14
+     $_DFFE_PN0P_                   59
+     $_DFFE_PN1P_                   32
+     $_DFF_PN0_                     23
+     $_DFF_PN1_                      1
+     $_MUX_                         68
+     $_NAND_                        16
+     $_NOR_                         19
+     $_NOT_                         31
+     $_ORNOT_                       30
+     $_OR_                         182
+     $_XNOR_                        11
+     $_XOR_                        161
+
+14.27. Executing CHECK pass (checking for obvious problems).
+Checking module eth_mac_tx...
+Found and reported 0 problems.
+
+15. Executing CHECK pass (checking for obvious problems).
+Checking module eth_mac_tx...
+Found and reported 0 problems.
+
+16. Printing statistics.
+
+=== eth_mac_tx ===
+
+   Number of wires:                728
+   Number of wire bits:           1113
+   Number of public wires:          34
+   Number of public wire bits:     355
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                874
+     $_ANDNOT_                     227
+     $_AND_                         14
+     $_DFFE_PN0P_                   59
+     $_DFFE_PN1P_                   32
+     $_DFF_PN0_                     23
+     $_DFF_PN1_                      1
+     $_MUX_                         68
+     $_NAND_                        16
+     $_NOR_                         19
+     $_NOT_                         31
+     $_ORNOT_                       30
+     $_OR_                         182
+     $_XNOR_                        11
+     $_XOR_                        161
+
+17. Executing SYNTH pass.
+
+17.1. Executing HIERARCHY pass (managing design hierarchy).
+
+17.1.1. Analyzing design hierarchy..
+Top module:  \eth_mac_rx
+Used module:     \crc32_d8
+
+17.1.2. Analyzing design hierarchy..
+Top module:  \eth_mac_rx
+Used module:     \crc32_d8
+Removing unused module `\sync_2ff'.
+Removing unused module `\reset_sync'.
+Removing unused module `\pause_ctrl'.
+Removing unused module `\eth_mac_tx'.
+Removing unused module `\eth_mac'.
+Removing unused module `\cdc_latest'.
+Removing unused module `\async_frame_fifo'.
+Removed 7 unused modules.
+
+17.2. Executing PROC pass (convert processes to netlists).
+
+17.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+17.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$rtl/eth_mac_rx.v:62$127 in module eth_mac_rx.
+Marked 1 switch rules as full_case in process $proc$rtl/eth_mac_rx.v:34$104 in module eth_mac_rx.
+Removed a total of 0 dead cases.
+
+17.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 2 assignments to connections.
+
+17.2.4. Executing PROC_INIT pass (extract init attributes).
+
+17.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+Found async reset \rst_n in `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:34$104'.
+
+17.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~15 debug messages>
+
+17.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+     1/20: $0\quanta[15:0] [15:8]
+     2/20: $0\quanta[15:0] [7:0]
+     3/20: $0\got_pause[0:0]
+     4/20: $0\m_tdrop[0:0]
+     5/20: $0\m_tlast[0:0]
+     6/20: $0\m_tvalid[0:0]
+     7/20: $0\is_ctrl[0:0]
+     8/20: $0\da_pause[0:0]
+     9/20: $0\da_mc[0:0]
+    10/20: $0\da_bc[0:0]
+    11/20: $0\da_me[0:0]
+    12/20: $0\err[0:0]
+    13/20: $0\pipe[39:0]
+    14/20: $0\crc[31:0]
+    15/20: $0\cnt[13:0]
+    16/20: $0\state[1:0]
+    17/20: $0\stat_valid[0:0]
+    18/20: $0\stat_flags[5:0]
+    19/20: $0\got_quanta[15:0]
+    20/20: $0\m_tdata[7:0]
+Creating decoders for process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:34$104'.
+     1/3: $0\er[0:0]
+     2/3: $0\dv[0:0]
+     3/3: $0\d[7:0]
+Creating decoders for process `\crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+
+17.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\crc32_d8.\i' from process `\crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+No latch inferred for signal `\crc32_d8.\crc_out' from process `\crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+
+17.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\eth_mac_rx.\m_tdata' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4391' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\m_tvalid' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4392' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\m_tlast' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4393' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\got_pause' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4394' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\got_quanta' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4395' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\stat_valid' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4396' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\m_tdrop' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4397' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\stat_flags' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4398' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\quanta' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4399' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\state' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4400' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\cnt' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4401' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\crc' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4402' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\pipe' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4403' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\err' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4404' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\da_me' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4405' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\da_bc' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4406' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\da_mc' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4407' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\da_pause' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4408' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\is_ctrl' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+  created $adff cell `$procdff$4409' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\d' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:34$104'.
+  created $adff cell `$procdff$4410' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\dv' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:34$104'.
+  created $adff cell `$procdff$4411' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_rx.\er' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:34$104'.
+  created $adff cell `$procdff$4412' with positive edge clock and negative level reset.
+
+17.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+17.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 15 empty switches in `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+Removing empty process `eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
+Removing empty process `eth_mac_rx.$proc$rtl/eth_mac_rx.v:34$104'.
+Removing empty process `crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
+Cleaned up 15 empty switches.
+
+17.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+<suppressed ~3 debug messages>
+Optimizing module crc32_d8.
+<suppressed ~24 debug messages>
+
+17.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module crc32_d8.
+<suppressed ~1 debug messages>
+
+17.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+<suppressed ~2 debug messages>
+
+17.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 3 unused cells and 90 unused wires.
+<suppressed ~6 debug messages>
+
+17.6. Executing CHECK pass (checking for obvious problems).
+Checking module eth_mac_rx...
+Found and reported 0 problems.
+
+17.7. Executing OPT pass (performing simple optimizations).
+
+17.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+
+17.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+17.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~27 debug messages>
+
+17.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_rx.
+  Optimizing cells in module \eth_mac_rx.
+Performed a total of 1 changes.
+
+17.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+17.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 0 unused cells and 35 unused wires.
+<suppressed ~1 debug messages>
+
+17.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+
+17.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+17.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+17.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_rx.
+    New ctrl vector for $pmux cell $procmux$4358: $procmux$4284_CMP
+  Optimizing cells in module \eth_mac_rx.
+Performed a total of 1 changes.
+
+17.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+
+17.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+
+17.7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+17.7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+17.7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_rx.
+Performed a total of 0 changes.
+
+17.7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+
+17.7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+
+17.7.23. Finished OPT passes. (There is nothing left to do.)
+
+17.8. Executing FSM pass (extract and optimize FSM).
+
+17.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register eth_mac_rx.state.
+
+17.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\eth_mac_rx'.
+  found $adff cell for state register: $procdff$4400
+  root of input selection tree: $0\state[1:0]
+  found reset state: 2'00 (from async reset)
+  found ctrl input: $procmux$4284_CMP
+  found ctrl input: \dv
+  found state code: 2'01
+  found ctrl input: $or$rtl/eth_mac_rx.v:81$132_Y
+  found ctrl input: $eq$rtl/eth_mac_rx.v:82$133_Y
+  found state code: 2'10
+  found ctrl output: $procmux$4284_CMP
+  found ctrl output: $procmux$4230_CMP
+  ctrl inputs: { $eq$rtl/eth_mac_rx.v:82$133_Y $or$rtl/eth_mac_rx.v:81$132_Y \dv }
+  ctrl outputs: { $procmux$4230_CMP $procmux$4284_CMP $0\state[1:0] }
+  transition:       2'00 3'--0 ->       2'01 4'0001
+  transition:       2'00 3'--1 ->       2'00 4'0000
+  transition:       2'10 3'--0 ->       2'01 4'1001
+  transition:       2'10 3'--1 ->       2'10 4'1010
+  transition:       2'01 3'--0 ->       2'01 4'0101
+  transition:       2'01 3'001 ->       2'01 4'0101
+  transition:       2'01 3'101 ->       2'10 4'0110
+  transition:       2'01 3'-11 ->       2'00 4'0100
+
+17.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$4429' from module `\eth_mac_rx'.
+
+17.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 8 unused cells and 8 unused wires.
+<suppressed ~9 debug messages>
+
+17.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$4429' from module `\eth_mac_rx'.
+  Removing unused output signal $0\state[1:0] [0].
+  Removing unused output signal $0\state[1:0] [1].
+
+17.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$4429' from module `\eth_mac_rx' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+
+17.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$4429' from module `eth_mac_rx':
+-------------------------------------
+
+  Information on FSM $fsm$\state$4429 (\state):
+
+  Number of input signals:    3
+  Number of output signals:   2
+  Number of state bits:       3
+
+  Input signals:
+    0: \dv
+    1: $or$rtl/eth_mac_rx.v:81$132_Y
+    2: $eq$rtl/eth_mac_rx.v:82$133_Y
+
+  Output signals:
+    0: $procmux$4284_CMP
+    1: $procmux$4230_CMP
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 3'--1   ->     0 2'00
+      1:     0 3'--0   ->     2 2'00
+      2:     1 3'--1   ->     1 2'10
+      3:     1 3'--0   ->     2 2'10
+      4:     2 3'-11   ->     0 2'01
+      5:     2 3'101   ->     1 2'01
+      6:     2 3'--0   ->     2 2'01
+      7:     2 3'001   ->     2 2'01
+
+-------------------------------------
+
+17.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$4429' from module `\eth_mac_rx'.
+
+17.9. Executing OPT pass (performing simple optimizations).
+
+17.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+<suppressed ~3 debug messages>
+
+17.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+17.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_rx.
+Performed a total of 0 changes.
+
+17.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$4409 ($adff) from module eth_mac_rx (D = $0\is_ctrl[0:0], Q = \is_ctrl).
+Adding EN signal on $procdff$4408 ($adff) from module eth_mac_rx (D = $0\da_pause[0:0], Q = \da_pause).
+Adding EN signal on $procdff$4407 ($adff) from module eth_mac_rx (D = $0\da_mc[0:0], Q = \da_mc).
+Adding EN signal on $procdff$4406 ($adff) from module eth_mac_rx (D = $0\da_bc[0:0], Q = \da_bc).
+Adding EN signal on $procdff$4405 ($adff) from module eth_mac_rx (D = $0\da_me[0:0], Q = \da_me).
+Adding EN signal on $procdff$4404 ($adff) from module eth_mac_rx (D = $0\err[0:0], Q = \err).
+Adding EN signal on $procdff$4403 ($adff) from module eth_mac_rx (D = { \pipe [31:0] \d }, Q = \pipe).
+Adding EN signal on $procdff$4402 ($adff) from module eth_mac_rx (D = $0\crc[31:0], Q = \crc).
+Adding EN signal on $procdff$4401 ($adff) from module eth_mac_rx (D = $0\cnt[13:0], Q = \cnt).
+Adding EN signal on $procdff$4399 ($adff) from module eth_mac_rx (D = \d, Q = \quanta [15:8]).
+Adding EN signal on $procdff$4399 ($adff) from module eth_mac_rx (D = \d, Q = \quanta [7:0]).
+Adding EN signal on $procdff$4398 ($adff) from module eth_mac_rx (D = { $and$rtl/eth_mac_rx.v:115$156_Y $and$rtl/eth_mac_rx.v:115$154_Y \too_long \runt \err \bad_fcs }, Q = \stat_flags).
+Adding EN signal on $procdff$4395 ($adff) from module eth_mac_rx (D = \quanta, Q = \got_quanta).
+Adding EN signal on $procdff$4391 ($adff) from module eth_mac_rx (D = \pipe [39:32], Q = \m_tdata).
+
+17.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 13 unused cells and 19 unused wires.
+<suppressed ~14 debug messages>
+
+17.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+<suppressed ~8 debug messages>
+
+17.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+17.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+17.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_rx.
+Performed a total of 0 changes.
+
+17.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+<suppressed ~63 debug messages>
+Removed a total of 21 cells.
+
+17.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~1 debug messages>
+
+17.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+
+17.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+17.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+17.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_rx.
+Performed a total of 0 changes.
+
+17.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+
+17.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+
+17.9.23. Finished OPT passes. (There is nothing left to do.)
+
+17.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 11 bits (of 14) from port B of cell eth_mac_rx.$lt$rtl/eth_mac_rx.v:50$106 ($lt).
+Removed top 25 bits (of 32) from port B of cell eth_mac_rx.$shiftx$rtl/eth_mac_rx.v:0$109 ($shiftx).
+Removed top 25 bits (of 32) from port B of cell eth_mac_rx.$shiftx$rtl/eth_mac_rx.v:0$111 ($shiftx).
+Removed top 7 bits (of 14) from port B of cell eth_mac_rx.$lt$rtl/eth_mac_rx.v:56$113 ($lt).
+Removed top 3 bits (of 14) from port B of cell eth_mac_rx.$gt$rtl/eth_mac_rx.v:57$114 ($gt).
+Removed top 1 bits (of 8) from port B of cell eth_mac_rx.$ne$rtl/eth_mac_rx.v:81$129 ($ne).
+Removed top 4 bits (of 8) from port B of cell eth_mac_rx.$ne$rtl/eth_mac_rx.v:99$144 ($ne).
+Removed top 7 bits (of 8) from port B of cell eth_mac_rx.$ne$rtl/eth_mac_rx.v:101$146 ($ne).
+Removed top 11 bits (of 14) from port B of cell eth_mac_rx.$ge$rtl/eth_mac_rx.v:106$147 ($ge).
+Removed top 1 bits (of 3) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4492 ($ne).
+Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4279_CMP0 ($eq).
+Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4276_CMP0 ($eq).
+Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4273_CMP0 ($eq).
+Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4270_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell eth_mac_rx.$auto$fsm_map.cc:77:implement_pattern_cache$4458 ($eq).
+Removed top 9 bits (of 14) from port B of cell eth_mac_rx.$procmux$4234_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4538 ($ne).
+Removed top 4 bits (of 6) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4474 ($ne).
+Removed top 1 bits (of 3) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4483 ($ne).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4419 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4425 ($not).
+Removed top 24 bits (of 32) from port B of cell eth_mac_rx.$flatten\u_crc.$xor$rtl/crc32_d8.v:15$71 ($xor).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4413 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4427 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4415 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4421 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4417 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4423 ($not).
+Removed top 9 bits (of 14) from port B of cell eth_mac_rx.$procmux$4226_CMP0 ($eq).
+Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$100_Y.
+Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$72_Y.
+Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$76_Y.
+Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$80_Y.
+Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$84_Y.
+Removed top 2 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y.
+Removed top 11 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$96_Y.
+Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83_Y.
+
+17.11. Executing PEEPOPT pass (run peephole optimizers).
+
+17.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+17.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module eth_mac_rx:
+  creating $macc model for $add$rtl/eth_mac_rx.v:90$135 ($add).
+  creating $macc model for $sub$rtl/eth_mac_rx.v:51$107 ($sub).
+  creating $alu model for $macc $sub$rtl/eth_mac_rx.v:51$107.
+  creating $alu model for $macc $add$rtl/eth_mac_rx.v:90$135.
+  creating $alu model for $ge$rtl/eth_mac_rx.v:106$147 ($ge): new $alu
+  creating $alu model for $gt$rtl/eth_mac_rx.v:57$114 ($gt): new $alu
+  creating $alu model for $lt$rtl/eth_mac_rx.v:50$106 ($lt): new $alu
+  creating $alu model for $lt$rtl/eth_mac_rx.v:56$113 ($lt): new $alu
+  creating $alu cell for $lt$rtl/eth_mac_rx.v:56$113: $auto$alumacc.cc:485:replace_alu$4572
+  creating $alu cell for $lt$rtl/eth_mac_rx.v:50$106: $auto$alumacc.cc:485:replace_alu$4583
+  creating $alu cell for $gt$rtl/eth_mac_rx.v:57$114: $auto$alumacc.cc:485:replace_alu$4594
+  creating $alu cell for $ge$rtl/eth_mac_rx.v:106$147: $auto$alumacc.cc:485:replace_alu$4599
+  creating $alu cell for $add$rtl/eth_mac_rx.v:90$135: $auto$alumacc.cc:485:replace_alu$4608
+  creating $alu cell for $sub$rtl/eth_mac_rx.v:51$107: $auto$alumacc.cc:485:replace_alu$4611
+  created 6 $alu and 0 $macc cells.
+
+17.14. Executing SHARE pass (SAT-based resource sharing).
+
+17.15. Executing OPT pass (performing simple optimizations).
+
+17.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+<suppressed ~4 debug messages>
+
+17.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+17.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_rx.
+Performed a total of 0 changes.
+
+17.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+17.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+
+17.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+17.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+17.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_rx.
+Performed a total of 0 changes.
+
+17.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+
+17.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+
+17.15.16. Finished OPT passes. (There is nothing left to do.)
+
+17.16. Executing MEMORY pass.
+
+17.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+17.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+17.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+17.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+17.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+17.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+
+17.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+17.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+17.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+
+17.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+17.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+
+17.18. Executing OPT pass (performing simple optimizations).
+
+17.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+<suppressed ~90 debug messages>
+
+17.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+17.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 0 unused cells and 41 unused wires.
+<suppressed ~1 debug messages>
+
+17.18.5. Finished fast OPT passes.
+
+17.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+17.20. Executing OPT pass (performing simple optimizations).
+
+17.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+
+17.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+17.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_rx.
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$103:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4560 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4649 [12:11] $auto$wreduce.cc:461:run$4560 [28] $auto$opt_expr.cc:205:group_cell_inputs$4649 [10:9] $auto$wreduce.cc:461:run$4560 [25] $auto$opt_expr.cc:205:group_cell_inputs$4649 [8:7] $auto$wreduce.cc:461:run$4560 [22] $auto$opt_expr.cc:205:group_cell_inputs$4649 [6:4] $auto$wreduce.cc:461:run$4560 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4649 [3] $auto$wreduce.cc:461:run$4560 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4649 [2:1] $auto$wreduce.cc:461:run$4560 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4649 [0] $auto$wreduce.cc:461:run$4560 [4:0] }, Y=\crc_next
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4560 [30:29] $auto$wreduce.cc:461:run$4560 [27:26] $auto$wreduce.cc:461:run$4560 [24:23] $auto$wreduce.cc:461:run$4560 [21:19] $auto$wreduce.cc:461:run$4560 [15] $auto$wreduce.cc:461:run$4560 [9:8] $auto$wreduce.cc:461:run$4560 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4649 }, Y={ \crc_next [31:29] \crc_next [27:26] \crc_next [24:23] \crc_next [21:19] \crc_next [15] \crc_next [9:8] \crc_next [5] }
+      New connections: { \crc_next [28] \crc_next [25] \crc_next [22] \crc_next [18:16] \crc_next [14:10] \crc_next [7:6] \crc_next [4:0] } = { $auto$wreduce.cc:461:run$4560 [28] $auto$wreduce.cc:461:run$4560 [25] $auto$wreduce.cc:461:run$4560 [22] $auto$wreduce.cc:461:run$4560 [18:16] $auto$wreduce.cc:461:run$4560 [14:10] $auto$wreduce.cc:461:run$4560 [7:6] $auto$wreduce.cc:461:run$4560 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75:
+      Old ports: A={ 1'0 \crc [31:8] $auto$opt_expr.cc:205:group_cell_inputs$4618 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4621 [12:11] \crc [29] $auto$opt_expr.cc:205:group_cell_inputs$4621 [10:9] \crc [26] $auto$opt_expr.cc:205:group_cell_inputs$4621 [8:7] \crc [23] $auto$opt_expr.cc:205:group_cell_inputs$4621 [6:4] \crc [19:17] $auto$opt_expr.cc:205:group_cell_inputs$4621 [3] \crc [15:11] $auto$opt_expr.cc:205:group_cell_inputs$4621 [2:1] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$4618 [7] $auto$opt_expr.cc:205:group_cell_inputs$4621 [0] $auto$opt_expr.cc:205:group_cell_inputs$4618 [5:1] }, Y={ $auto$wreduce.cc:461:run$4562 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] }
+      New ports: A={ 1'0 \crc [31:30] \crc [28:27] \crc [25:24] \crc [22:20] \crc [16] \crc [10:9] $auto$opt_expr.cc:205:group_cell_inputs$4618 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4621 }, Y={ $auto$wreduce.cc:461:run$4562 [30:28] $auto$wreduce.cc:461:run$4562 [26:25] $auto$wreduce.cc:461:run$4562 [23:22] $auto$wreduce.cc:461:run$4562 [20:18] $auto$wreduce.cc:461:run$4562 [14] $auto$wreduce.cc:461:run$4562 [8:7] $auto$wreduce.cc:461:run$4562 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4562 [27] $auto$wreduce.cc:461:run$4562 [24] $auto$wreduce.cc:461:run$4562 [21] $auto$wreduce.cc:461:run$4562 [17:15] $auto$wreduce.cc:461:run$4562 [13:9] $auto$wreduce.cc:461:run$4562 [6:5] $auto$wreduce.cc:461:run$4562 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] } = { \crc [29] \crc [26] \crc [23] \crc [19:17] \crc [15:11] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$4618 [7] $auto$opt_expr.cc:205:group_cell_inputs$4618 [5:1] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4562 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4625 [12:11] $auto$wreduce.cc:461:run$4562 [28] $auto$opt_expr.cc:205:group_cell_inputs$4625 [10:9] $auto$wreduce.cc:461:run$4562 [25] $auto$opt_expr.cc:205:group_cell_inputs$4625 [8:7] $auto$wreduce.cc:461:run$4562 [22] $auto$opt_expr.cc:205:group_cell_inputs$4625 [6:4] $auto$wreduce.cc:461:run$4562 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4625 [3] $auto$wreduce.cc:461:run$4562 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4625 [2:1] $auto$wreduce.cc:461:run$4562 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4625 [0] $auto$wreduce.cc:461:run$4562 [4:0] }, Y={ $auto$wreduce.cc:461:run$4563 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4562 [30:29] $auto$wreduce.cc:461:run$4562 [27:26] $auto$wreduce.cc:461:run$4562 [24:23] $auto$wreduce.cc:461:run$4562 [21:19] $auto$wreduce.cc:461:run$4562 [15] $auto$wreduce.cc:461:run$4562 [9:8] $auto$wreduce.cc:461:run$4562 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4625 }, Y={ $auto$wreduce.cc:461:run$4563 [30:28] $auto$wreduce.cc:461:run$4563 [26:25] $auto$wreduce.cc:461:run$4563 [23:22] $auto$wreduce.cc:461:run$4563 [20:18] $auto$wreduce.cc:461:run$4563 [14] $auto$wreduce.cc:461:run$4563 [8:7] $auto$wreduce.cc:461:run$4563 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4563 [27] $auto$wreduce.cc:461:run$4563 [24] $auto$wreduce.cc:461:run$4563 [21] $auto$wreduce.cc:461:run$4563 [17:15] $auto$wreduce.cc:461:run$4563 [13:9] $auto$wreduce.cc:461:run$4563 [6:5] $auto$wreduce.cc:461:run$4563 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y [0] } = { $auto$wreduce.cc:461:run$4562 [28] $auto$wreduce.cc:461:run$4562 [25] $auto$wreduce.cc:461:run$4562 [22] $auto$wreduce.cc:461:run$4562 [18:16] $auto$wreduce.cc:461:run$4562 [14:10] $auto$wreduce.cc:461:run$4562 [7:6] $auto$wreduce.cc:461:run$4562 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4563 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4629 [12:11] $auto$wreduce.cc:461:run$4563 [28] $auto$opt_expr.cc:205:group_cell_inputs$4629 [10:9] $auto$wreduce.cc:461:run$4563 [25] $auto$opt_expr.cc:205:group_cell_inputs$4629 [8:7] $auto$wreduce.cc:461:run$4563 [22] $auto$opt_expr.cc:205:group_cell_inputs$4629 [6:4] $auto$wreduce.cc:461:run$4563 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4629 [3] $auto$wreduce.cc:461:run$4563 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4629 [2:1] $auto$wreduce.cc:461:run$4563 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4629 [0] $auto$wreduce.cc:461:run$4563 [4:0] }, Y={ $auto$wreduce.cc:461:run$4564 [30:0] $auto$wreduce.cc:461:run$4567 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4563 [30:29] $auto$wreduce.cc:461:run$4563 [27:26] $auto$wreduce.cc:461:run$4563 [24:23] $auto$wreduce.cc:461:run$4563 [21:19] $auto$wreduce.cc:461:run$4563 [15] $auto$wreduce.cc:461:run$4563 [9:8] $auto$wreduce.cc:461:run$4563 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4629 }, Y={ $auto$wreduce.cc:461:run$4564 [30:28] $auto$wreduce.cc:461:run$4564 [26:25] $auto$wreduce.cc:461:run$4564 [23:22] $auto$wreduce.cc:461:run$4564 [20:18] $auto$wreduce.cc:461:run$4564 [14] $auto$wreduce.cc:461:run$4564 [8:7] $auto$wreduce.cc:461:run$4564 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4564 [27] $auto$wreduce.cc:461:run$4564 [24] $auto$wreduce.cc:461:run$4564 [21] $auto$wreduce.cc:461:run$4564 [17:15] $auto$wreduce.cc:461:run$4564 [13:9] $auto$wreduce.cc:461:run$4564 [6:5] $auto$wreduce.cc:461:run$4564 [3:0] $auto$wreduce.cc:461:run$4567 [0] } = { $auto$wreduce.cc:461:run$4563 [28] $auto$wreduce.cc:461:run$4563 [25] $auto$wreduce.cc:461:run$4563 [22] $auto$wreduce.cc:461:run$4563 [18:16] $auto$wreduce.cc:461:run$4563 [14:10] $auto$wreduce.cc:461:run$4563 [7:6] $auto$wreduce.cc:461:run$4563 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4564 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4633 [12:11] $auto$wreduce.cc:461:run$4564 [28] $auto$opt_expr.cc:205:group_cell_inputs$4633 [10:9] $auto$wreduce.cc:461:run$4564 [25] $auto$opt_expr.cc:205:group_cell_inputs$4633 [8:7] $auto$wreduce.cc:461:run$4564 [22] $auto$opt_expr.cc:205:group_cell_inputs$4633 [6:4] $auto$wreduce.cc:461:run$4564 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4633 [3] $auto$wreduce.cc:461:run$4564 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4633 [2:1] $auto$wreduce.cc:461:run$4564 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4633 [0] $auto$wreduce.cc:461:run$4564 [4:0] }, Y={ $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4564 [30:29] $auto$wreduce.cc:461:run$4564 [27:26] $auto$wreduce.cc:461:run$4564 [24:23] $auto$wreduce.cc:461:run$4564 [21:19] $auto$wreduce.cc:461:run$4564 [15] $auto$wreduce.cc:461:run$4564 [9:8] $auto$wreduce.cc:461:run$4564 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4633 }, Y={ $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [30:28] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [26:25] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [23:22] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [20:18] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [14] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [8:7] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [4] }
+      New connections: { $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [27] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [24] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [21] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [17:15] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [13:9] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [6:5] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] } = { $auto$wreduce.cc:461:run$4564 [28] $auto$wreduce.cc:461:run$4564 [25] $auto$wreduce.cc:461:run$4564 [22] $auto$wreduce.cc:461:run$4564 [18:16] $auto$wreduce.cc:461:run$4564 [14:10] $auto$wreduce.cc:461:run$4564 [7:6] $auto$wreduce.cc:461:run$4564 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91:
+      Old ports: A={ 1'0 $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4637 [12:11] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$4637 [10:9] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$4637 [8:7] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$4637 [6:4] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4637 [3] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4637 [2:1] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4637 [0] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [4:0] }, Y={ $auto$wreduce.cc:461:run$4565 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y [0] }
+      New ports: A={ 1'0 $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [30:29] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [27:26] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [24:23] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [21:19] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [15] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [9:8] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4637 }, Y={ $auto$wreduce.cc:461:run$4565 [30:28] $auto$wreduce.cc:461:run$4565 [26:25] $auto$wreduce.cc:461:run$4565 [23:22] $auto$wreduce.cc:461:run$4565 [20:18] $auto$wreduce.cc:461:run$4565 [14] $auto$wreduce.cc:461:run$4565 [8:7] $auto$wreduce.cc:461:run$4565 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4565 [27] $auto$wreduce.cc:461:run$4565 [24] $auto$wreduce.cc:461:run$4565 [21] $auto$wreduce.cc:461:run$4565 [17:15] $auto$wreduce.cc:461:run$4565 [13:9] $auto$wreduce.cc:461:run$4565 [6:5] $auto$wreduce.cc:461:run$4565 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y [0] } = { $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [28] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [25] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [22] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [18:16] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [14:10] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [7:6] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4565 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4641 [12:11] $auto$wreduce.cc:461:run$4565 [28] $auto$opt_expr.cc:205:group_cell_inputs$4641 [10:9] $auto$wreduce.cc:461:run$4565 [25] $auto$opt_expr.cc:205:group_cell_inputs$4641 [8:7] $auto$wreduce.cc:461:run$4565 [22] $auto$opt_expr.cc:205:group_cell_inputs$4641 [6:4] $auto$wreduce.cc:461:run$4565 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4641 [3] $auto$wreduce.cc:461:run$4565 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4641 [2:1] $auto$wreduce.cc:461:run$4565 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4641 [0] $auto$wreduce.cc:461:run$4565 [4:0] }, Y={ $auto$wreduce.cc:461:run$4566 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4565 [30:29] $auto$wreduce.cc:461:run$4565 [27:26] $auto$wreduce.cc:461:run$4565 [24:23] $auto$wreduce.cc:461:run$4565 [21:19] $auto$wreduce.cc:461:run$4565 [15] $auto$wreduce.cc:461:run$4565 [9:8] $auto$wreduce.cc:461:run$4565 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4641 }, Y={ $auto$wreduce.cc:461:run$4566 [30:28] $auto$wreduce.cc:461:run$4566 [26:25] $auto$wreduce.cc:461:run$4566 [23:22] $auto$wreduce.cc:461:run$4566 [20:18] $auto$wreduce.cc:461:run$4566 [14] $auto$wreduce.cc:461:run$4566 [8:7] $auto$wreduce.cc:461:run$4566 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4566 [27] $auto$wreduce.cc:461:run$4566 [24] $auto$wreduce.cc:461:run$4566 [21] $auto$wreduce.cc:461:run$4566 [17:15] $auto$wreduce.cc:461:run$4566 [13:9] $auto$wreduce.cc:461:run$4566 [6:5] $auto$wreduce.cc:461:run$4566 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] } = { $auto$wreduce.cc:461:run$4565 [28] $auto$wreduce.cc:461:run$4565 [25] $auto$wreduce.cc:461:run$4565 [22] $auto$wreduce.cc:461:run$4565 [18:16] $auto$wreduce.cc:461:run$4565 [14:10] $auto$wreduce.cc:461:run$4565 [7:6] $auto$wreduce.cc:461:run$4565 [4:0] }
+    Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99:
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4566 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4645 [12:11] $auto$wreduce.cc:461:run$4566 [28] $auto$opt_expr.cc:205:group_cell_inputs$4645 [10:9] $auto$wreduce.cc:461:run$4566 [25] $auto$opt_expr.cc:205:group_cell_inputs$4645 [8:7] $auto$wreduce.cc:461:run$4566 [22] $auto$opt_expr.cc:205:group_cell_inputs$4645 [6:4] $auto$wreduce.cc:461:run$4566 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4645 [3] $auto$wreduce.cc:461:run$4566 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4645 [2:1] $auto$wreduce.cc:461:run$4566 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4645 [0] $auto$wreduce.cc:461:run$4566 [4:0] }, Y={ $auto$wreduce.cc:461:run$4560 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4566 [30:29] $auto$wreduce.cc:461:run$4566 [27:26] $auto$wreduce.cc:461:run$4566 [24:23] $auto$wreduce.cc:461:run$4566 [21:19] $auto$wreduce.cc:461:run$4566 [15] $auto$wreduce.cc:461:run$4566 [9:8] $auto$wreduce.cc:461:run$4566 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4645 }, Y={ $auto$wreduce.cc:461:run$4560 [30:28] $auto$wreduce.cc:461:run$4560 [26:25] $auto$wreduce.cc:461:run$4560 [23:22] $auto$wreduce.cc:461:run$4560 [20:18] $auto$wreduce.cc:461:run$4560 [14] $auto$wreduce.cc:461:run$4560 [8:7] $auto$wreduce.cc:461:run$4560 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4560 [27] $auto$wreduce.cc:461:run$4560 [24] $auto$wreduce.cc:461:run$4560 [21] $auto$wreduce.cc:461:run$4560 [17:15] $auto$wreduce.cc:461:run$4560 [13:9] $auto$wreduce.cc:461:run$4560 [6:5] $auto$wreduce.cc:461:run$4560 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99_Y [0] } = { $auto$wreduce.cc:461:run$4566 [28] $auto$wreduce.cc:461:run$4566 [25] $auto$wreduce.cc:461:run$4566 [22] $auto$wreduce.cc:461:run$4566 [18:16] $auto$wreduce.cc:461:run$4566 [14:10] $auto$wreduce.cc:461:run$4566 [7:6] $auto$wreduce.cc:461:run$4566 [4:0] }
+    Consolidated identical input bits for $pmux cell $procmux$4269:
+      Old ports: A=1'0, B=3'000, Y=$procmux$4269_Y
+      New connections: $procmux$4269_Y = 1'0
+  Optimizing cells in module \eth_mac_rx.
+Performed a total of 9 changes.
+
+17.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.20.6. Executing OPT_SHARE pass.
+
+17.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+17.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+<suppressed ~1 debug messages>
+
+17.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+17.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eth_mac_rx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+17.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eth_mac_rx.
+Performed a total of 0 changes.
+
+17.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+Removed a total of 0 cells.
+
+17.20.14. Executing OPT_SHARE pass.
+
+17.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+
+17.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+
+17.20.18. Finished OPT passes. (There is nothing left to do.)
+
+17.21. Executing TECHMAP pass (map to technology primitives).
+
+17.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+17.21.2. Continuing TECHMAP pass.
+Using template $paramod$7e708ae28ab761f11d0fb59d3ffc72f6a4baf5d9\_90_alu for cells of type $alu.
+Using template $paramod$constmap:026a148edaabbbe4eaec3e30e50a8cfa2ca46173$paramod$22be28d4db59702fd793b5290cf6bcd0924646f7\_90_shift_shiftx for cells of type $shiftx.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+  Constant input on bit 1 of port A: 1'0
+  Constant input on bit 2 of port A: 1'0
+  Constant input on bit 3 of port A: 1'0
+  Constant input on bit 4 of port A: 1'0
+  Constant input on bit 5 of port A: 1'0
+  Constant input on bit 6 of port A: 1'0
+  Constant input on bit 7 of port A: 1'0
+  Constant input on bit 8 of port A: 1'0
+  Constant input on bit 9 of port A: 1'0
+  Constant input on bit 10 of port A: 1'0
+  Constant input on bit 11 of port A: 1'0
+  Constant input on bit 12 of port A: 1'0
+  Constant input on bit 13 of port A: 1'0
+  Constant input on bit 14 of port A: 1'0
+  Constant input on bit 15 of port A: 1'0
+  Constant input on bit 16 of port A: 1'0
+  Constant input on bit 17 of port A: 1'0
+  Constant input on bit 18 of port A: 1'0
+  Constant input on bit 19 of port A: 1'0
+  Constant input on bit 20 of port A: 1'0
+  Constant input on bit 21 of port A: 1'0
+  Constant input on bit 22 of port A: 1'0
+  Constant input on bit 23 of port A: 1'0
+  Constant input on bit 24 of port A: 1'0
+  Constant input on bit 25 of port A: 1'1
+  Constant input on bit 26 of port A: 1'0
+  Constant input on bit 27 of port A: 1'0
+  Constant input on bit 28 of port A: 1'0
+  Constant input on bit 29 of port A: 1'0
+  Constant input on bit 30 of port A: 1'1
+  Constant input on bit 31 of port A: 1'1
+  Constant input on bit 32 of port A: 1'0
+  Constant input on bit 33 of port A: 1'0
+  Constant input on bit 34 of port A: 1'0
+  Constant input on bit 35 of port A: 1'0
+  Constant input on bit 36 of port A: 1'0
+  Constant input on bit 37 of port A: 1'0
+  Constant input on bit 38 of port A: 1'0
+  Constant input on bit 39 of port A: 1'1
+  Constant input on bit 40 of port A: 1'1
+  Constant input on bit 41 of port A: 1'0
+  Constant input on bit 42 of port A: 1'0
+  Constant input on bit 43 of port A: 1'0
+  Constant input on bit 44 of port A: 1'0
+  Constant input on bit 45 of port A: 1'0
+  Constant input on bit 46 of port A: 1'0
+  Constant input on bit 47 of port A: 1'0
+  Constant input on bit 0 of port B: 1'0
+  Constant input on bit 1 of port B: 1'0
+  Constant input on bit 2 of port B: 1'0
+  Constant input on bit 6 of port B: 1'0
+Creating constmapped module `$paramod$constmap:500cec3d0a3135430d2237230356cf33653f20e3$paramod$22be28d4db59702fd793b5290cf6bcd0924646f7\_90_shift_shiftx'.
+
+17.21.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:500cec3d0a3135430d2237230356cf33653f20e3$paramod$22be28d4db59702fd793b5290cf6bcd0924646f7\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$4771.
+    dead port 1/2 on $mux $procmux$4768.
+    dead port 2/2 on $mux $procmux$4768.
+    dead port 1/2 on $mux $procmux$4765.
+    dead port 1/2 on $mux $procmux$4762.
+    dead port 2/2 on $mux $procmux$4762.
+    dead port 1/2 on $mux $procmux$4759.
+    dead port 1/2 on $mux $procmux$4756.
+    dead port 2/2 on $mux $procmux$4756.
+    dead port 2/2 on $mux $procmux$4750.
+    dead port 2/2 on $mux $procmux$4744.
+    dead port 2/2 on $mux $procmux$4738.
+Removed 12 multiplexer ports.
+<suppressed ~269 debug messages>
+
+17.21.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:500cec3d0a3135430d2237230356cf33653f20e3$paramod$22be28d4db59702fd793b5290cf6bcd0924646f7\_90_shift_shiftx.
+<suppressed ~3 debug messages>
+Removed 0 unused cells and 15 unused wires.
+Using template $paramod$constmap:500cec3d0a3135430d2237230356cf33653f20e3$paramod$22be28d4db59702fd793b5290cf6bcd0924646f7\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $adffe.
+Using template $paramod$179d4b9f746374e8d7b6edc89282d0baa97f54c2\_90_alu for cells of type $alu.
+Using template $paramod$713617589782cfade849bb573b5c36106c4b708f\_90_alu for cells of type $alu.
+Using template $paramod$dffbee7ee942d66441f7a53b64a65f15e3631443\_90_alu for cells of type $alu.
+Using template $paramod$47e31072d55e23c52c57b8058d179588b3cde228\_90_alu for cells of type $alu.
+Using template $paramod$4a98de66a52b10daa77e113612ce82b759a562e7\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~898 debug messages>
+
+17.22. Executing OPT pass (performing simple optimizations).
+
+17.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+<suppressed ~1270 debug messages>
+
+17.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+<suppressed ~1032 debug messages>
+Removed a total of 344 cells.
+
+17.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 221 unused cells and 541 unused wires.
+<suppressed ~222 debug messages>
+
+17.22.5. Finished fast OPT passes.
+
+17.23. Executing ABC pass (technology mapping using ABC).
+
+17.23.1. Extracting gate netlist of module `\eth_mac_rx' to `<abc-temp-dir>/input.blif'..
+Extracted 681 gates and 799 wires to a netlist network with 115 inputs and 71 outputs.
+
+17.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+17.23.1.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:       28
+ABC RESULTS:               NOT cells:       12
+ABC RESULTS:               MUX cells:       43
+ABC RESULTS:               XOR cells:      109
+ABC RESULTS:               NOR cells:       16
+ABC RESULTS:             ORNOT cells:       27
+ABC RESULTS:                OR cells:      133
+ABC RESULTS:               AND cells:       13
+ABC RESULTS:              NAND cells:       32
+ABC RESULTS:            ANDNOT cells:       85
+ABC RESULTS:        internal signals:      613
+ABC RESULTS:           input signals:      115
+ABC RESULTS:          output signals:       71
+Removing temp directory.
+
+17.24. Executing OPT pass (performing simple optimizations).
+
+17.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eth_mac_rx.
+<suppressed ~8 debug messages>
+
+17.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eth_mac_rx'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+17.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+17.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eth_mac_rx..
+Removed 1 unused cells and 398 unused wires.
+<suppressed ~7 debug messages>
+
+17.24.5. Finished fast OPT passes.
+
+17.25. Executing HIERARCHY pass (managing design hierarchy).
+
+17.25.1. Analyzing design hierarchy..
+Top module:  \eth_mac_rx
+
+17.25.2. Analyzing design hierarchy..
+Top module:  \eth_mac_rx
+Removed 0 unused modules.
+
+17.26. Printing statistics.
+
+=== eth_mac_rx ===
+
+   Number of wires:                489
+   Number of wire bits:            864
+   Number of public wires:          41
+   Number of public wire bits:     372
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                649
+     $_ANDNOT_                      85
+     $_AND_                         11
+     $_DFFE_PN0P_                  106
+     $_DFFE_PN1P_                   32
+     $_DFF_PN0_                     15
+     $_DFF_PN1_                      1
+     $_MUX_                         43
+     $_NAND_                        32
+     $_NOR_                         16
+     $_NOT_                         11
+     $_ORNOT_                       27
+     $_OR_                         133
+     $_XNOR_                        28
+     $_XOR_                        109
+
+17.27. Executing CHECK pass (checking for obvious problems).
+Checking module eth_mac_rx...
+Found and reported 0 problems.
+
+18. Executing CHECK pass (checking for obvious problems).
+Checking module eth_mac_rx...
+Found and reported 0 problems.
+
+19. Printing statistics.
+
+=== eth_mac_rx ===
+
+   Number of wires:                489
+   Number of wire bits:            864
+   Number of public wires:          41
+   Number of public wire bits:     372
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                649
+     $_ANDNOT_                      85
+     $_AND_                         11
+     $_DFFE_PN0P_                  106
+     $_DFFE_PN1P_                   32
+     $_DFF_PN0_                     15
+     $_DFF_PN1_                      1
+     $_MUX_                         43
+     $_NAND_                        32
+     $_NOR_                         16
+     $_NOT_                         11
+     $_ORNOT_                       27
+     $_OR_                         133
+     $_XNOR_                        28
+     $_XOR_                        109
+
+End of script. Logfile hash: eac8c2be1c, CPU: user 1.42s system 0.00s, MEM: 24.25 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 26% 69x opt_expr (0 sec), 16% 3x abc (0 sec), ...

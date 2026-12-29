@@ -1,0 +1,134 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/crc32_d8.v tb/crc32_serial_ref.v; proc; opt_clean;   miter -equiv -flatten -make_outputs crc32_d8 crc32_serial_ref miter; hierarchy -top miter;   sat -verify -prove trigger 0 -show-inputs miter' --
+
+1. Executing Verilog-2005 frontend: rtl/crc32_d8.v
+Parsing Verilog input from `rtl/crc32_d8.v' to AST representation.
+Generating RTLIL representation for module `\crc32_d8'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: tb/crc32_serial_ref.v
+Parsing Verilog input from `tb/crc32_serial_ref.v' to AST representation.
+Generating RTLIL representation for module `\crc32_serial_ref'.
+Successfully finished Verilog frontend.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 37 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\crc32_serial_ref.$proc$tb/crc32_serial_ref.v:6$39'.
+Creating decoders for process `\crc32_d8.$proc$rtl/crc32_d8.v:14$2'.
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\crc32_serial_ref.\crc_out' from process `\crc32_serial_ref.$proc$tb/crc32_serial_ref.v:6$39'.
+No latch inferred for signal `\crc32_serial_ref.\r' from process `\crc32_serial_ref.$proc$tb/crc32_serial_ref.v:6$39'.
+No latch inferred for signal `\crc32_serial_ref.\fb' from process `\crc32_serial_ref.$proc$tb/crc32_serial_ref.v:6$39'.
+No latch inferred for signal `\crc32_serial_ref.\k' from process `\crc32_serial_ref.$proc$tb/crc32_serial_ref.v:6$39'.
+No latch inferred for signal `\crc32_d8.\crc_out' from process `\crc32_d8.$proc$rtl/crc32_d8.v:14$2'.
+No latch inferred for signal `\crc32_d8.\i' from process `\crc32_d8.$proc$rtl/crc32_d8.v:14$2'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `crc32_serial_ref.$proc$tb/crc32_serial_ref.v:6$39'.
+Removing empty process `crc32_d8.$proc$rtl/crc32_d8.v:14$2'.
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module crc32_serial_ref.
+<suppressed ~8 debug messages>
+Optimizing module crc32_d8.
+<suppressed ~24 debug messages>
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \crc32_serial_ref..
+Finding unused cells or wires in module \crc32_d8..
+Removed 0 unused cells and 33 unused wires.
+<suppressed ~2 debug messages>
+
+5. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "crc32_d8" and gate cell "crc32_serial_ref".
+
+5.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+5.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \miter
+
+6.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\crc32_d8'.
+Removing unused module `\crc32_serial_ref'.
+Removed 2 unused modules.
+
+7. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 35 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+Import show expression: \in_crc_in
+Import show expression: \in_data
+
+Solving problem with 3922 variables and 10342 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: a29841ac48, CPU: user 0.10s system 0.00s, MEM: 14.17 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 66% 1x sat (0 sec), 9% 3x read_verilog (0 sec), ...

@@ -10,10 +10,10 @@ module tb_eth_mac;
     localparam [15:0] Q = 16'hFFFF;
 `endif
     reg ca = 0, cb = 0, ga = 0, gb = 0, arst_n = 0;
-    initial #0.3 forever #5     ca = !ca;    // user clocks 100 MHz and 156.25 MHz
+    initial #0.3 forever #3.7   ca = !ca;    // user clocks 135 MHz and 156.25 MHz
     initial #0.9 forever #3.2   cb = !cb;
-    initial #1.1 forever #4     ga = !ga;    // 125 MHz, the other one 200 ppm slower
-    initial #2.3 forever #4.0008 gb = !gb;
+    initial #1.1 forever #4     ga = !ga;    // 125 MHz, the other one 250 ppm slower
+    initial #2.3 forever #4.001 gb = !gb;
 
     reg  [1:0]  sv = 0, sl = 0, su = 0, mr = 0; reg [7:0] sd [0:1];
     wire [1:0]  sr, mv, ml, ten, ter, long_p, tsv, tsp, tsu, rsv, rov;
@@ -64,7 +64,8 @@ module tb_eth_mac;
     task automatic send(input side, input integer n, input drop);
         integer i; reg [11:0] id;
         begin
-            id = wr[side];
+            if (side) @(posedge cb); else @(posedge ca);     // align to the user clock first
+            #1 id = wr[side];
             if (!drop && n <= 1518) begin len[{side, id}] = n; wr[side] = wr[side] + 1; sent[side] = sent[side] + 1; end
             for (i = 0; i < n; i = i + 1) begin
                 sv[side] = 1; sd[side] = pay(side, id, i, n); sl[side] = i == n-1; su[side] = drop && i == n-1;
@@ -96,9 +97,9 @@ module tb_eth_mac;
     endtask
     integer rmode [0:1];
     always @(posedge cb) if (b.rst_n) begin if (mv[1] & mr[1]) take(0, md1, ml[1]); #0.5
-        case (rmode[1]) 0: mr[1] = 1; 1: mr[1] = $random; 2: mr[1] = (($random & 15) == 0); default: mr[1] = 0; endcase end
+        case (rmode[1]) 0: mr[1] = 1; 1: mr[1] = $random; 2: mr[1] = (($random & 3) == 0); default: mr[1] = 0; endcase end
     always @(posedge ca) if (a.rst_n) begin if (mv[0] & mr[0]) take(1, md0, ml[0]); #0.5
-        case (rmode[0]) 0: mr[0] = 1; 1: mr[0] = $random; 2: mr[0] = (($random & 15) == 0); default: mr[0] = 0; endcase end
+        case (rmode[0]) 0: mr[0] = 1; 1: mr[0] = $random; 2: mr[0] = (($random & 3) == 0); default: mr[0] = 0; endcase end
     always @(posedge ga) if (b.rx_rst_n) begin
         if (rsv[1] && (rsf1 & 6'h1F) != 0) hurt[0] = hurt[0] + 1;
         if (rov[1]) over[0] = over[0] + 1;
