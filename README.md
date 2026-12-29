@@ -31,6 +31,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 25 | [cocotb verification suite: IPv4 packet filter](cocotb-verification-suite) | Python verification (cocotb), AXI4-Stream, networking | 1,956,210 checks over 7 configurations, 10,799 packets matched with tcpdump, reusable drivers, register model and coverage, 40 injected bugs caught |
 | 26 | [SHA-256 and SHA-224 hash engine](sha256-core) | Cryptography hardware, critical-path optimisation | 50,867,161 checks over 12 configurations, 79,400 digests matched with hashlib, exact clock counts, carry-save and unrolling compared, 28 injected bugs caught |
 | 27 | [SECDED ECC memory: Hamming and Hsiao codes](hamming-secded-ecc-memory) | Memory reliability, error correction, formal | 2,163,608 checks over 19 codes and 12 memory configurations, every single and double error tested and formally proved, scrubbing and triple errors measured, 29 injected bugs caught |
+| 28 | [VGA controller with patterns, text and video input](vga-controller-pattern-generator) | Display timing, video streaming, formal | 55,959,334 clocks compared in 6 configurations, 7 monitor modes matched with edid-decode, 71.8 million pixels matched with numpy, timing formally proved for all legal settings, 37 injected bugs caught |
 
 ## Run a project
 
