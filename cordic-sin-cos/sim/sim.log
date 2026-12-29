@@ -1,0 +1,14 @@
+VCD info: dumpfile sim/cordic.vcd opened for output.
+  pipelined W= 8 angle=12 N= 8 G=3 |  10162 angles | worst error 1.008 LSB, limit 2.519 | rms 0.363 |   114544 checks, 0 errors
+  pipelined W=10 angle=13 N= 3 G=4 |  14249 angles | worst error 31.515 LSB, limit 32.698 | rms 12.857 |   147497 checks, 0 errors
+  NCO pipelined |  36513 samples |    73028 checks, 0 errors
+  NCO iterative |   3996 samples |     7994 checks, 0 errors
+  pipelined W=24 angle=32 N=24 G=7 |  66099 angles | worst error 0.780 LSB, limit 1.064 | rms 0.307 |   448436 checks, 0 errors
+  iterative W=12 angle=10 N=11 G=5 |   7119 angles | worst error 1.034 LSB, limit 1.854 | rms 0.356 |   219867 checks, 0 errors
+  pipelined W=16 angle=16 N=16 G=6 |  71618 angles | worst error 0.802 LSB, limit 1.367 | rms 0.309 |   608101 checks, 0 errors
+  iterative W=24 angle=32 N=24 G=7 |  14145 angles | worst error 0.762 LSB, limit 1.064 | rms 0.307 |   780252 checks, 0 errors
+  iterative W=16 angle=16 N=16 G=6 |  71650 angles | worst error 0.802 LSB, limit 1.367 | rms 0.309 |  2870591 checks, 0 errors
+
+*** ALL TESTS PASSED : 5270310 checks, 0 errors ***
+
+tb/tb_cordic.v:28: $finish called at 12200026000 (1ps)
