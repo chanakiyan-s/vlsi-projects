@@ -1,0 +1,11 @@
+VCD info: dumpfile sim/tpu.vcd opened for output.
+N=8 tagged loading: 561274 checks, 0 errors | 333 layers | results below/inside/above the limits: 16258/8385/14693, exact halves: 459 | host accesses during runs: 2795
+ERROR N=8 FAST=0 t=2512185000: coverage: command queue full (got 0, expected 1)
+N=8 shift loading : 560878 checks, 1 errors | 313 layers | results below/inside/above the limits: 15328/8235/15125, exact halves: 365 | host accesses during runs: 1491
+N=4 tagged loading: 86686 checks, 0 errors | 240 layers | results below/inside/above the limits: 3955/1734/4219, exact halves: 264 | host accesses during runs: 1091
+N=4 shift loading : 171977 checks, 0 errors | 257 layers | results below/inside/above the limits: 4111/1636/4093, exact halves: 142 | host accesses during runs: 2930
+N=16 tagged loading: 337168 checks, 0 errors | 207 layers | results below/inside/above the limits: 23629/15444/21791, exact halves: 438 | host accesses during runs: 1298
+N=16 shift loading : 339910 checks, 0 errors | 208 layers | results below/inside/above the limits: 21649/17068/19587, exact halves: 783 | host accesses during runs: 2851
+TOTAL: 2057893 checks, 1 errors
+TEST FAILED
+tb/tb_tpu.v:27: $finish called at 4873660000 (1ps)

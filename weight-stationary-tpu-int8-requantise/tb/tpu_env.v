@@ -416,11 +416,11 @@ module tpu_env #(
                 fill_wt(0, WD, 0);
                 fill_q(0, QD, 2, 0);
                 bg = $urandom % 2;
-                i1 = rr(2, 9);
+                i1 = (cnt == 0) ? 9 : rr(2, 9);          // the first batch always fills the queue
                 for (i0 = 0; i0 < i1; i0 = i0 + 1) begin
                     shape(N + 2);
                     limits;
-                    if ($urandom % 5 == 0) s_m = ($urandom % 2) ? 0 : 2*MD - 1;
+                    if (cnt > 0 && $urandom % 5 == 0) s_m = ($urandom % 2) ? 0 : 2*MD - 1;
                     push(s_ib, s_ob, s_wb, s_qb, s_m, s_kb, s_pb, zp0, lo0, hi0);
                 end
                 finish(1);

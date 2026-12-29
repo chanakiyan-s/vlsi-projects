@@ -1,0 +1,8 @@
+N=8 tagged loading: 1878089 checks, 0 errors | 2242 layers | results below/inside/above the limits: 136297/55937/125086, exact halves: 5381 | host accesses during runs: 86299
+N=8 shift loading : 1905496 checks, 0 errors | 2292 layers | results below/inside/above the limits: 141099/56727/128510, exact halves: 5315 | host accesses during runs: 142137
+N=4 tagged loading: 773375 checks, 0 errors | 4158 layers | results below/inside/above the limits: 78578/19608/75114, exact halves: 2668 | host accesses during runs: 102344
+N=4 shift loading : 1515271 checks, 0 errors | 4259 layers | results below/inside/above the limits: 62521/16077/60278, exact halves: 2011 | host accesses during runs: 131033
+N=16 tagged loading: 1024395 checks, 0 errors | 1186 layers | results below/inside/above the limits: 165859/74858/144227, exact halves: 5423 | host accesses during runs: 73236
+N=16 shift loading : 1037772 checks, 0 errors | 1184 layers | results below/inside/above the limits: 169170/73899/151075, exact halves: 4575 | host accesses during runs: 98383
+TOTAL: 8134398 checks, 0 errors
+ALL TESTS PASSED

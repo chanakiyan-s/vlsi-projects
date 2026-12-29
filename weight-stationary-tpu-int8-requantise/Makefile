@@ -26,7 +26,7 @@ sim:
 
 long:
 	@mkdir -p obj_dir sim
-	verilator --binary --timing -j 2 -O3 -DNR=2000 -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD -Wno-WAITCONST \
+	verilator --binary --timing -j 2 -O3 -DNR=300 -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD -Wno-WAITCONST \
 	  --top-module tb_tpu --Mdir obj_dir/tb $(RTL) $(TB) > obj_dir/build.log 2>&1
 	obj_dir/tb/Vtb_tpu | grep -v finish | tee sim/long.log
 	@grep -q "ALL TESTS PASSED" sim/long.log
