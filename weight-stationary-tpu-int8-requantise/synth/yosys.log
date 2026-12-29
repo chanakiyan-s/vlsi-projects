@@ -5531,6 +5531,6 @@ Found and reported 0 problems.
 Dumping module `\tpu_top'.
 
 Warnings: 2 unique messages, 25 total
-End of script. Logfile hash: 4ae46d930c, CPU: user 32.48s system 0.14s, MEM: 424.41 MB peak
+End of script. Logfile hash: 4ae46d930c, CPU: user 26.13s system 0.12s, MEM: 424.51 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 24% 54x opt_expr (8 sec), 15% 33x opt_merge (5 sec), ...
+Time spent: 25% 54x opt_expr (7 sec), 15% 33x opt_merge (4 sec), ...

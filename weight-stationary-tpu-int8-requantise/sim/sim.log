@@ -1,11 +1,10 @@
 VCD info: dumpfile sim/tpu.vcd opened for output.
-N=8 tagged loading: 561274 checks, 0 errors | 333 layers | results below/inside/above the limits: 16258/8385/14693, exact halves: 459 | host accesses during runs: 2795
-ERROR N=8 FAST=0 t=2512185000: coverage: command queue full (got 0, expected 1)
-N=8 shift loading : 560878 checks, 1 errors | 313 layers | results below/inside/above the limits: 15328/8235/15125, exact halves: 365 | host accesses during runs: 1491
-N=4 tagged loading: 86686 checks, 0 errors | 240 layers | results below/inside/above the limits: 3955/1734/4219, exact halves: 264 | host accesses during runs: 1091
-N=4 shift loading : 171977 checks, 0 errors | 257 layers | results below/inside/above the limits: 4111/1636/4093, exact halves: 142 | host accesses during runs: 2930
-N=16 tagged loading: 337168 checks, 0 errors | 207 layers | results below/inside/above the limits: 23629/15444/21791, exact halves: 438 | host accesses during runs: 1298
-N=16 shift loading : 339910 checks, 0 errors | 208 layers | results below/inside/above the limits: 21649/17068/19587, exact halves: 783 | host accesses during runs: 2851
-TOTAL: 2057893 checks, 1 errors
-TEST FAILED
-tb/tb_tpu.v:27: $finish called at 4873660000 (1ps)
+N=8 tagged loading: 561192 checks, 0 errors | 336 layers | results below/inside/above the limits: 17076/8390/15118, exact halves: 459 | host accesses during runs: 2249
+N=8 shift loading : 561747 checks, 0 errors | 332 layers | results below/inside/above the limits: 17021/9183/15436, exact halves: 222 | host accesses during runs: 3622
+N=4 tagged loading: 86855 checks, 0 errors | 246 layers | results below/inside/above the limits: 4052/2042/3786, exact halves: 120 | host accesses during runs: 1697
+N=4 shift loading : 172094 checks, 0 errors | 252 layers | results below/inside/above the limits: 3815/1692/3609, exact halves: 118 | host accesses during runs: 3149
+N=16 tagged loading: 345701 checks, 0 errors | 211 layers | results below/inside/above the limits: 21867/15179/20666, exact halves: 646 | host accesses during runs: 2035
+N=16 shift loading : 322834 checks, 0 errors | 197 layers | results below/inside/above the limits: 22542/15127/22171, exact halves: 447 | host accesses during runs: 1395
+TOTAL: 2050423 checks, 0 errors
+ALL TESTS PASSED
+tb/tb_tpu.v:27: $finish called at 4913440000 (1ps)

@@ -62,7 +62,7 @@ area:
 	python3 tools/area.py | tee synth/area.log
 
 png:
-	python3 tools/vcd2png.py sim/tpu.vcd docs/waveform.png $(PNG)
+	python3 tools/vcd2png.py sim/tpu.vcd docs/waveform.png 1670 2110 clk ld_act ld_row sh_full iss_act iss_swap iss_m iss_addr iss_first iss_last res_we res_data
 
 wave:
 	gtkwave sim/*.vcd &

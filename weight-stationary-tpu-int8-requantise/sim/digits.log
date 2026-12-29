@@ -1,0 +1,11 @@
+accuracy in floating point: 97.50%
+shift  loading, batch  1:  639 clocks per batch,  639.0 per image, multipliers doing useful work  5.8%, accuracy 97.50%
+shift  loading, batch  2:  641 clocks per batch,  320.5 per image, multipliers doing useful work 11.5%, accuracy 97.50%
+shift  loading, batch  4:  645 clocks per batch,  161.2 per image, multipliers doing useful work 22.9%, accuracy 97.50%
+shift  loading, batch  8:  653 clocks per batch,   81.6 per image, multipliers doing useful work 45.3%, accuracy 97.50%
+shift  loading, batch 16:  707 clocks per batch,   44.2 per image, multipliers doing useful work 83.7%, accuracy 97.50%
+tagged loading, batch  1:  373 clocks per batch,  373.0 per image, multipliers doing useful work  9.9%, accuracy 97.50%
+tagged loading, batch  2:  375 clocks per batch,  187.5 per image, multipliers doing useful work 19.7%, accuracy 97.50%
+tagged loading, batch  4:  379 clocks per batch,   94.8 per image, multipliers doing useful work 39.1%, accuracy 97.50%
+tagged loading, batch  8:  387 clocks per batch,   48.4 per image, multipliers doing useful work 76.5%, accuracy 97.50%
+tagged loading, batch 16:  707 clocks per batch,   44.2 per image, multipliers doing useful work 83.7%, accuracy 97.50%

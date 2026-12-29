@@ -3,3 +3,5 @@
  8 x 8  array, shift  loading:  36070 gates,   3197 flip-flops
  8 x 8  array, tagged loading:  36283 gates,   3694 flip-flops
 16 x 16 array, shift  loading: 147911 gates,  13165 flip-flops
+16 x 16 array, tagged loading: 148623 gates,  15220 flip-flops
+one lane (bias, scaling, control, without its two memories): 4591 gates, 152 flip-flops

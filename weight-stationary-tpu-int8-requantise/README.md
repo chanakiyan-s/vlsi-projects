@@ -9,7 +9,7 @@ A small tensor processor for fully connected INT8 layers, built like the first G
 | Numbers | int8 data and weights, 32-bit sums, 16-bit multiplier and 6-bit shift per output channel, zero points, ReLU |
 | Weight loading | Two versions to compare: shift chain and tagged |
 | Speed | 1 activation row per clock without gaps for batches of N rows or more (tagged loading) |
-| Simulation | **@SIM@ checks, 0 errors** in 6 configurations, **@LONG@** in the long run |
+| Simulation | **2,050,423 checks, 0 errors** in 6 configurations, **8,106,787** in the long run |
 | Clock count | Predicted exactly for every layer |
 | Against ONNX Runtime | 600 random layers, **295,519 output values, 0 differences** |
 | Formal proof | Rounding and clamping proved for all products, zero points, limits and shifts |

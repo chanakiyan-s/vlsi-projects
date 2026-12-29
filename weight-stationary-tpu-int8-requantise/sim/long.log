@@ -1,8 +1,8 @@
-N=8 tagged loading: 1878089 checks, 0 errors | 2242 layers | results below/inside/above the limits: 136297/55937/125086, exact halves: 5381 | host accesses during runs: 86299
-N=8 shift loading : 1905496 checks, 0 errors | 2292 layers | results below/inside/above the limits: 141099/56727/128510, exact halves: 5315 | host accesses during runs: 142137
-N=4 tagged loading: 773375 checks, 0 errors | 4158 layers | results below/inside/above the limits: 78578/19608/75114, exact halves: 2668 | host accesses during runs: 102344
-N=4 shift loading : 1515271 checks, 0 errors | 4259 layers | results below/inside/above the limits: 62521/16077/60278, exact halves: 2011 | host accesses during runs: 131033
-N=16 tagged loading: 1024395 checks, 0 errors | 1186 layers | results below/inside/above the limits: 165859/74858/144227, exact halves: 5423 | host accesses during runs: 73236
-N=16 shift loading : 1037772 checks, 0 errors | 1184 layers | results below/inside/above the limits: 169170/73899/151075, exact halves: 4575 | host accesses during runs: 98383
-TOTAL: 8134398 checks, 0 errors
+N=8 tagged loading: 1880460 checks, 0 errors | 2304 layers | results below/inside/above the limits: 136176/56317/127267, exact halves: 5381 | host accesses during runs: 92824
+N=8 shift loading : 1902511 checks, 0 errors | 2249 layers | results below/inside/above the limits: 135804/54244/123624, exact halves: 4324 | host accesses during runs: 133573
+N=4 tagged loading: 774631 checks, 0 errors | 4073 layers | results below/inside/above the limits: 78484/20000/75040, exact halves: 2514 | host accesses during runs: 105502
+N=4 shift loading : 1514072 checks, 0 errors | 4203 layers | results below/inside/above the limits: 60978/16586/57944, exact halves: 1963 | host accesses during runs: 128102
+N=16 tagged loading: 1004265 checks, 0 errors | 1170 layers | results below/inside/above the limits: 163367/71926/142083, exact halves: 5176 | host accesses during runs: 65206
+N=16 shift loading : 1030848 checks, 0 errors | 1238 layers | results below/inside/above the limits: 177901/76484/156799, exact halves: 5210 | host accesses during runs: 123138
+TOTAL: 8106787 checks, 0 errors
 ALL TESTS PASSED

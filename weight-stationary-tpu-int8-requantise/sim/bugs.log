@@ -22,7 +22,7 @@ caught  accumulator not restarted                       first sign: buffer conte
 caught  lane control not delayed                        first sign: accumulator read before write
 caught  bytes of the multiplier swapped                 first sign: buffer content
 caught  shift one stage out of step                     first sign: buffer content
-MISSED  product computed in 32 bits                     first sign: -
+caught  product computed in 32 bits                     first sign: buffer content
 caught  multiplier treated as signed                    first sign: buffer content
 caught  clamp compares unsigned                         first sign: buffer content
 caught  halves rounded up, not to even                  first sign: buffer content
@@ -39,6 +39,6 @@ caught  engine starts before the last result is stored  first sign: clock count
 caught  host write wins against a result                first sign: buffer content
 caught  host read not held back                         first sign: host read during a run
 caught  settings read after they left the queue         first sign: buffer content
-caught  queue accepts a fifth command                   first sign: clock count
+caught  queue accepts a fifth command                   first sign: number of done pulses
 caught  reset leaves results on their way               first sign: X on a control output
-42 of 43 deliberate bugs caught
+43 of 43 deliberate bugs caught
