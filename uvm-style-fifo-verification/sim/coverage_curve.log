@@ -1,13 +1,13 @@
 DEPTH = 16, Uniform random:    at 100% within 100000 clocks in 0 of 20 seeds
 DEPTH = 16, Random with moods: at 100% within 100000 clocks in 2 of 20 seeds
-DEPTH = 16, Directed tests:    64 of 64 bins, last new bin at clock 3485 of 3609
+DEPTH = 16, Directed tests:    64 of 64 bins, last new bin at clock 3509 of 3633
 DEPTH = 16, coverage after         100     300    1000    3000   10000   30000  100000
     Uniform random           36.9%   46.2%   59.2%   71.9%   82.2%   88.4%   95.2%
     Random with moods        27.5%   39.5%   58.4%   67.7%   78.1%   88.9%   97.6%
-    Directed tests           42.2%   54.7%   57.8%   90.6%  100.0%  100.0%  100.0%
+    Directed tests           42.2%   54.7%   57.8%   89.1%  100.0%  100.0%  100.0%
 DEPTH = 64, Uniform random:    at 100% within 100000 clocks in 0 of 20 seeds
 DEPTH = 64, Random with moods: at 100% within 100000 clocks in 0 of 20 seeds
-DEPTH = 64, Directed tests:    64 of 64 bins, last new bin at clock 22080 of 22348
+DEPTH = 64, Directed tests:    64 of 64 bins, last new bin at clock 22104 of 22372
 DEPTH = 64, coverage after         100     300    1000    3000   10000   30000  100000
     Uniform random           32.9%   41.6%   49.2%   57.5%   61.6%   62.2%   63.4%
     Random with moods        24.3%   32.0%   38.0%   57.1%   65.8%   75.7%   86.7%

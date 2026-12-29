@@ -773,6 +773,6 @@ Found and reported 0 problems.
 5.2. Executing DEMUXMAP pass.
 Dumping module `\sync_fifo'.
 
-End of script. Logfile hash: 39a83dbe0d, CPU: user 0.24s system 0.00s, MEM: 14.60 MB peak
+End of script. Logfile hash: 39a83dbe0d, CPU: user 0.22s system 0.00s, MEM: 15.18 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 25% 1x abc (0 sec), 21% 22x opt_expr (0 sec), ...
+Time spent: 24% 1x abc (0 sec), 22% 22x opt_expr (0 sec), ...
