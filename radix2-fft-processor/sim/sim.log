@@ -1,0 +1,134 @@
+  directed tests done: 184 checks, 0 errors
+  latency 14 clocks, one frame every 4 clocks
+  frames 474, schedules 4 of 4, clamped bins 504, input gaps 1972, output stalls 674
+RESULT arch=0 N=4 W=8 TW=8 RND=2 MUL3=0: 2554 checks, 0 errors
+  directed tests done: 184 checks, 0 errors
+  latency 9 clocks, one frame every 4 clocks
+  frames 474, schedules 4 of 4, clamped bins 533, input gaps 2429, output stalls 769
+RESULT arch=1 N=4 W=8 TW=8 RND=2 MUL3=0: 2675 checks, 0 errors
+  directed tests done: 184 checks, 0 errors
+  latency 19 clocks, one frame every 23 clocks
+  frames 474, schedules 4 of 4, clamped bins 476, input gaps 2146, output stalls 867
+RESULT arch=2 N=4 W=8 TW=8 RND=2 MUL3=0: 2739 checks, 0 errors
+  directed tests done: 184 checks, 0 errors
+  latency 14 clocks, one frame every 4 clocks
+  frames 474, schedules 4 of 4, clamped bins 418, input gaps 1972, output stalls 674
+RESULT arch=0 N=4 W=12 TW=10 RND=0 MUL3=1: 2554 checks, 0 errors
+  directed tests done: 184 checks, 0 errors
+  latency 9 clocks, one frame every 4 clocks
+  frames 474, schedules 4 of 4, clamped bins 448, input gaps 2429, output stalls 769
+RESULT arch=1 N=4 W=12 TW=10 RND=0 MUL3=1: 2675 checks, 0 errors
+  directed tests done: 184 checks, 0 errors
+  latency 19 clocks, one frame every 23 clocks
+  frames 474, schedules 4 of 4, clamped bins 392, input gaps 2146, output stalls 867
+RESULT arch=2 N=4 W=12 TW=10 RND=0 MUL3=1: 2739 checks, 0 errors
+  directed tests done: 592 checks, 0 errors
+  latency 27 clocks, one frame every 8 clocks
+  frames 486, schedules 8 of 8, clamped bins 1122, input gaps 5409, output stalls 1295
+RESULT arch=0 N=8 W=16 TW=16 RND=1 MUL3=0: 5274 checks, 0 errors
+  directed tests done: 592 checks, 0 errors
+  latency 18 clocks, one frame every 8 clocks
+  frames 486, schedules 8 of 8, clamped bins 1246, input gaps 4960, output stalls 1507
+RESULT arch=1 N=8 W=16 TW=16 RND=1 MUL3=0: 5495 checks, 0 errors
+  directed tests done: 592 checks, 0 errors
+  latency 36 clocks, one frame every 44 clocks
+  frames 486, schedules 8 of 8, clamped bins 1185, input gaps 4560, output stalls 1610
+RESULT arch=2 N=8 W=16 TW=16 RND=1 MUL3=0: 5562 checks, 0 errors
+  directed tests done: 2080 checks, 0 errors
+  latency 48 clocks, one frame every 16 clocks
+  frames 510, schedules 16 of 16, clamped bins 2300, input gaps 12152, output stalls 2401
+RESULT arch=0 N=16 W=16 TW=16 RND=2 MUL3=0: 11242 checks, 0 errors
+  directed tests done: 2080 checks, 0 errors
+  latency 31 clocks, one frame every 16 clocks
+  frames 510, schedules 16 of 16, clamped bins 2601, input gaps 8499, output stalls 3404
+RESULT arch=1 N=16 W=16 TW=16 RND=2 MUL3=0: 12291 checks, 0 errors
+  directed tests done: 2080 checks, 0 errors
+  latency 69 clocks, one frame every 85 clocks
+  frames 510, schedules 16 of 16, clamped bins 2574, input gaps 9387, output stalls 3194
+RESULT arch=2 N=16 W=16 TW=16 RND=2 MUL3=0: 11982 checks, 0 errors
+  directed tests done: 2080 checks, 0 errors
+  latency 48 clocks, one frame every 16 clocks
+  frames 510, schedules 16 of 16, clamped bins 2346, input gaps 12152, output stalls 2401
+RESULT arch=0 N=16 W=8 TW=12 RND=1 MUL3=1: 11242 checks, 0 errors
+  directed tests done: 2080 checks, 0 errors
+  latency 31 clocks, one frame every 16 clocks
+  frames 510, schedules 16 of 16, clamped bins 2609, input gaps 8499, output stalls 3404
+RESULT arch=1 N=16 W=8 TW=12 RND=1 MUL3=1: 12291 checks, 0 errors
+  directed tests done: 2080 checks, 0 errors
+  latency 69 clocks, one frame every 85 clocks
+  frames 510, schedules 16 of 16, clamped bins 2568, input gaps 9387, output stalls 3194
+RESULT arch=2 N=16 W=8 TW=12 RND=1 MUL3=1: 11982 checks, 0 errors
+  directed tests done: 7744 checks, 0 errors
+  latency 85 clocks, one frame every 32 clocks
+  frames 458, schedules 32 of 32, clamped bins 4259, input gaps 14477, output stalls 4637
+RESULT arch=0 N=32 W=10 TW=18 RND=0 MUL3=0: 22664 checks, 0 errors
+  directed tests done: 7744 checks, 0 errors
+  latency 52 clocks, one frame every 32 clocks
+  frames 458, schedules 31 of 32, clamped bins 4336, input gaps 21399, output stalls 4689
+RESULT arch=1 N=32 W=10 TW=18 RND=0 MUL3=0: 22972 checks, 0 errors
+  directed tests done: 7744 checks, 0 errors
+  latency 138 clocks, one frame every 170 clocks
+  frames 458, schedules 32 of 32, clamped bins 4634, input gaps 11966, output stalls 5004
+RESULT arch=2 N=32 W=10 TW=18 RND=0 MUL3=0: 22953 checks, 0 errors
+  directed tests done: 29824 checks, 0 errors
+  latency 154 clocks, one frame every 64 clocks
+  frames 454, schedules 59 of 64, clamped bins 6788, input gaps 20412, output stalls 5912
+RESULT arch=0 N=64 W=16 TW=16 RND=2 MUL3=1: 50244 checks, 0 errors
+  directed tests done: 29824 checks, 0 errors
+  latency 89 clocks, one frame every 64 clocks
+  frames 454, schedules 54 of 64, clamped bins 6326, input gaps 20465, output stalls 6207
+RESULT arch=1 N=64 W=16 TW=16 RND=2 MUL3=1: 51038 checks, 0 errors
+  directed tests done: 29824 checks, 0 errors
+  latency 287 clocks, one frame every 351 clocks
+  frames 454, schedules 58 of 64, clamped bins 6787, input gaps 20066, output stalls 6146
+RESULT arch=2 N=64 W=16 TW=16 RND=2 MUL3=1: 49949 checks, 0 errors
+  directed tests done: 29824 checks, 0 errors
+  latency 154 clocks, one frame every 64 clocks
+  frames 454, schedules 59 of 64, clamped bins 6504, input gaps 20412, output stalls 5912
+RESULT arch=0 N=64 W=24 TW=24 RND=2 MUL3=0: 50244 checks, 0 errors
+  directed tests done: 29824 checks, 0 errors
+  latency 89 clocks, one frame every 64 clocks
+  frames 454, schedules 54 of 64, clamped bins 6334, input gaps 20465, output stalls 6207
+RESULT arch=1 N=64 W=24 TW=24 RND=2 MUL3=0: 51038 checks, 0 errors
+  directed tests done: 29824 checks, 0 errors
+  latency 287 clocks, one frame every 351 clocks
+  frames 454, schedules 58 of 64, clamped bins 6680, input gaps 20066, output stalls 6146
+RESULT arch=2 N=64 W=24 TW=24 RND=2 MUL3=0: 49949 checks, 0 errors
+  directed tests done: 20992 checks, 0 errors
+  latency 548 clocks, one frame every 256 clocks
+  frames 174, schedules 53 of 256, clamped bins 18133, input gaps 41809, output stalls 14320
+RESULT arch=0 N=256 W=16 TW=16 RND=2 MUL3=0: 62936 checks, 0 errors
+  directed tests done: 20992 checks, 0 errors
+  latency 291 clocks, one frame every 256 clocks
+  frames 174, schedules 62 of 256, clamped bins 17592, input gaps 32897, output stalls 8723
+RESULT arch=1 N=256 W=16 TW=16 RND=2 MUL3=0: 58524 checks, 0 errors
+  directed tests done: 20992 checks, 0 errors
+  latency 1321 clocks, one frame every 1577 clocks
+  frames 174, schedules 60 of 256, clamped bins 17221, input gaps 29872, output stalls 11145
+RESULT arch=2 N=256 W=16 TW=16 RND=2 MUL3=0: 57557 checks, 0 errors
+  directed tests done: 20992 checks, 0 errors
+  latency 548 clocks, one frame every 256 clocks
+  frames 174, schedules 53 of 256, clamped bins 17705, input gaps 41809, output stalls 14320
+RESULT arch=0 N=256 W=12 TW=14 RND=1 MUL3=1: 62936 checks, 0 errors
+  directed tests done: 20992 checks, 0 errors
+  latency 291 clocks, one frame every 256 clocks
+  frames 174, schedules 62 of 256, clamped bins 17077, input gaps 32897, output stalls 8723
+RESULT arch=1 N=256 W=12 TW=14 RND=1 MUL3=1: 58524 checks, 0 errors
+  directed tests done: 20992 checks, 0 errors
+  latency 1321 clocks, one frame every 1577 clocks
+  frames 174, schedules 60 of 256, clamped bins 16871, input gaps 29872, output stalls 11145
+RESULT arch=2 N=256 W=12 TW=14 RND=1 MUL3=1: 57557 checks, 0 errors
+  directed tests done: 83968 checks, 0 errors
+  latency 2094 clocks, one frame every 1024 clocks
+  frames 119, schedules 22 of 1024, clamped bins 53887, input gaps 45161, output stalls 8251
+RESULT arch=0 N=1024 W=16 TW=18 RND=2 MUL3=0: 142011 checks, 0 errors
+  directed tests done: 83968 checks, 0 errors
+  latency 1069 clocks, one frame every 1024 clocks
+  frames 119, schedules 22 of 1024, clamped bins 53261, input gaps 66194, output stalls 19603
+RESULT arch=1 N=1024 W=16 TW=18 RND=2 MUL3=0: 160287 checks, 0 errors
+  directed tests done: 83968 checks, 0 errors
+  latency 6195 clocks, one frame every 7219 clocks
+  frames 119, schedules 18 of 1024, clamped bins 55913, input gaps 93622, output stalls 14647
+RESULT arch=2 N=1024 W=16 TW=18 RND=2 MUL3=0: 143710 checks, 0 errors
+TOTAL: 33 runs, 1278390 checks, 0 errors
+ALL TESTS PASSED
