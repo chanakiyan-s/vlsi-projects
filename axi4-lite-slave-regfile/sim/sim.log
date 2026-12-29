@@ -1,0 +1,12 @@
+VCD info: dumpfile sim/axil.vcd opened for output.
+[T1] reset values, ID and STATUS checked
+[T2] AW first, W first, together: checked
+[T3] all 16 byte-strobe patterns checked
+[T4] SLVERR cases checked, registers unchanged
+[T5] 2000 writes and 2000 reads in parallel. Order seen: AW first 525, W first 490, same cycle 1025
+[T6] reset mid-transaction leaves nothing behind
+[T7] throughput: 149 writes and 150 reads in 300 cycles
+
+*** TEST PASSED : 7 AXI4-Lite tests, 4147 checks, 0 errors, 0 protocol violations ***
+
+tb/tb_axil_regfile.v:176: $finish called at 68625000 (1ps)
