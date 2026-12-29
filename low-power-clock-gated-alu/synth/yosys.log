@@ -1,0 +1,1267 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/alu_add.v rtl/alu_logic.v rtl/alu_mul.v rtl/alu_shift.v rtl/en_reg.v rtl/icg.v rtl/lp_alu.v rtl/mul_island.v rtl/mul_pwr_ctrl.v; synth -flatten -top lp_alu; check -assert; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/alu_add.v
+Parsing Verilog input from `rtl/alu_add.v' to AST representation.
+Generating RTLIL representation for module `\alu_add'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/alu_logic.v
+Parsing Verilog input from `rtl/alu_logic.v' to AST representation.
+Generating RTLIL representation for module `\alu_logic'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/alu_mul.v
+Parsing Verilog input from `rtl/alu_mul.v' to AST representation.
+Generating RTLIL representation for module `\alu_mul'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/alu_shift.v
+Parsing Verilog input from `rtl/alu_shift.v' to AST representation.
+Generating RTLIL representation for module `\alu_shift'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/en_reg.v
+Parsing Verilog input from `rtl/en_reg.v' to AST representation.
+Generating RTLIL representation for module `\en_reg'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/icg.v
+Parsing Verilog input from `rtl/icg.v' to AST representation.
+Generating RTLIL representation for module `\icg'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/lp_alu.v
+Parsing Verilog input from `rtl/lp_alu.v' to AST representation.
+Generating RTLIL representation for module `\lp_alu'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/mul_island.v
+Parsing Verilog input from `rtl/mul_island.v' to AST representation.
+Generating RTLIL representation for module `\mul_island'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/mul_pwr_ctrl.v
+Parsing Verilog input from `rtl/mul_pwr_ctrl.v' to AST representation.
+Generating RTLIL representation for module `\mul_pwr_ctrl'.
+Successfully finished Verilog frontend.
+
+10. Executing SYNTH pass.
+
+10.1. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1.1. Analyzing design hierarchy..
+Top module:  \lp_alu
+Used module:     \mul_island
+Used module:         \alu_mul
+Used module:     \icg
+Used module:     \mul_pwr_ctrl
+Used module:     \en_reg
+Used module:     \alu_shift
+Used module:     \alu_logic
+Used module:     \alu_add
+Parameter \W = 32
+
+10.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\mul_island'.
+Parameter \W = 32
+Generating RTLIL representation for module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Parameter \IDLE = 16
+
+10.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\mul_pwr_ctrl'.
+Parameter \IDLE = 16
+Generating RTLIL representation for module `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000'.
+Parameter \W = 66
+Parameter \GATE = 1
+
+10.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\en_reg'.
+Parameter \W = 66
+Parameter \GATE = 1
+Generating RTLIL representation for module `$paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg'.
+Parameter \W = 66
+Parameter \GATE = 1
+Found cached RTLIL representation for module `$paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg'.
+Parameter \W = 66
+Parameter \GATE = 1
+Found cached RTLIL representation for module `$paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg'.
+Parameter \W = 36
+Parameter \GATE = 1
+
+10.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\en_reg'.
+Parameter \W = 36
+Parameter \GATE = 1
+Generating RTLIL representation for module `$paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg'.
+Parameter \W = 32
+
+10.1.6. Executing AST frontend in derive mode using pre-parsed AST for module `\alu_shift'.
+Parameter \W = 32
+Generating RTLIL representation for module `$paramod\alu_shift\W=s32'00000000000000000000000000100000'.
+Parameter \W = 32
+
+10.1.7. Executing AST frontend in derive mode using pre-parsed AST for module `\alu_logic'.
+Parameter \W = 32
+Generating RTLIL representation for module `$paramod\alu_logic\W=s32'00000000000000000000000000100000'.
+Parameter \W = 32
+
+10.1.8. Executing AST frontend in derive mode using pre-parsed AST for module `\alu_add'.
+Parameter \W = 32
+Generating RTLIL representation for module `$paramod\alu_add\W=s32'00000000000000000000000000100000'.
+Parameter \W = 32
+
+10.1.9. Executing AST frontend in derive mode using pre-parsed AST for module `\alu_mul'.
+Parameter \W = 32
+Generating RTLIL representation for module `$paramod\alu_mul\W=s32'00000000000000000000000000100000'.
+
+10.1.10. Analyzing design hierarchy..
+Top module:  \lp_alu
+Used module:     $paramod\mul_island\W=s32'00000000000000000000000000100000
+Used module:         \alu_mul
+Used module:     \icg
+Used module:     $paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000
+Used module:     $paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg
+Used module:     $paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg
+Used module:     $paramod\alu_shift\W=s32'00000000000000000000000000100000
+Used module:     $paramod\alu_logic\W=s32'00000000000000000000000000100000
+Used module:     $paramod\alu_add\W=s32'00000000000000000000000000100000
+Parameter \W = 32
+Found cached RTLIL representation for module `$paramod\alu_mul\W=s32'00000000000000000000000000100000'.
+
+10.1.11. Analyzing design hierarchy..
+Top module:  \lp_alu
+Used module:     $paramod\mul_island\W=s32'00000000000000000000000000100000
+Used module:         $paramod\alu_mul\W=s32'00000000000000000000000000100000
+Used module:     \icg
+Used module:     $paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000
+Used module:     $paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg
+Used module:     $paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg
+Used module:     $paramod\alu_shift\W=s32'00000000000000000000000000100000
+Used module:     $paramod\alu_logic\W=s32'00000000000000000000000000100000
+Used module:     $paramod\alu_add\W=s32'00000000000000000000000000100000
+
+10.1.12. Analyzing design hierarchy..
+Top module:  \lp_alu
+Used module:     $paramod\mul_island\W=s32'00000000000000000000000000100000
+Used module:         $paramod\alu_mul\W=s32'00000000000000000000000000100000
+Used module:     \icg
+Used module:     $paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000
+Used module:     $paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg
+Used module:     $paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg
+Used module:     $paramod\alu_shift\W=s32'00000000000000000000000000100000
+Used module:     $paramod\alu_logic\W=s32'00000000000000000000000000100000
+Used module:     $paramod\alu_add\W=s32'00000000000000000000000000100000
+Removing unused module `\mul_pwr_ctrl'.
+Removing unused module `\mul_island'.
+Removing unused module `\en_reg'.
+Removing unused module `\alu_shift'.
+Removing unused module `\alu_mul'.
+Removing unused module `\alu_logic'.
+Removing unused module `\alu_add'.
+Removed 7 unused modules.
+
+10.2. Executing PROC pass (convert processes to netlists).
+
+10.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/lp_alu.v:47$89 in module lp_alu.
+Marked 1 switch rules as full_case in process $proc$rtl/icg.v:16$76 in module icg.
+Marked 1 switch rules as full_case in process $proc$rtl/alu_logic.v:6$186 in module $paramod\alu_logic\W=s32'00000000000000000000000000100000.
+Marked 5 switch rules as full_case in process $proc$rtl/alu_shift.v:23$146 in module $paramod\alu_shift\W=s32'00000000000000000000000000100000.
+Marked 4 switch rules as full_case in process $proc$rtl/mul_pwr_ctrl.v:39$131 in module $paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.
+Marked 1 switch rules as full_case in process $proc$rtl/mul_pwr_ctrl.v:35$129 in module $paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.
+Removed a total of 0 dead cases.
+
+10.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 7 assignments to connections.
+
+10.2.4. Executing PROC_INIT pass (extract init attributes).
+
+10.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\lp_alu.$proc$rtl/lp_alu.v:47$89'.
+Found async reset \rst_n in `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.$proc$rtl/mul_pwr_ctrl.v:39$131'.
+Found async reset \rst_n in `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.$proc$rtl/mul_pwr_ctrl.v:35$129'.
+
+10.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~15 debug messages>
+
+10.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\mul_island\W=s32'00000000000000000000000000100000.$proc$rtl/mul_island.v:13$125'.
+Creating decoders for process `\lp_alu.$proc$rtl/lp_alu.v:47$89'.
+     1/3: $0\unit[1:0]
+     2/3: $0\v2[0:0]
+     3/3: $0\v1[0:0]
+Creating decoders for process `\icg.$proc$rtl/icg.v:16$76'.
+     1/1: $1\en_lat[0:0]
+Creating decoders for process `$paramod\alu_logic\W=s32'00000000000000000000000000100000.$proc$rtl/alu_logic.v:6$186'.
+     1/1: $1\y[31:0]
+Creating decoders for process `$paramod\alu_shift\W=s32'00000000000000000000000000100000.$proc$rtl/alu_shift.v:23$146'.
+     1/5: $5\t[63:0]
+     2/5: $4\t[63:0]
+     3/5: $3\t[63:0]
+     4/5: $2\t[63:0]
+     5/5: $1\t[63:0]
+Creating decoders for process `$paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg.$proc$rtl/en_reg.v:19$140'.
+Creating decoders for process `$paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg.$proc$rtl/en_reg.v:19$139'.
+Creating decoders for process `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.$proc$rtl/mul_pwr_ctrl.v:39$131'.
+     1/2: $0\cnt[4:0]
+     2/2: $0\state[2:0]
+Creating decoders for process `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.$proc$rtl/mul_pwr_ctrl.v:35$129'.
+     1/1: $0\ack_s[1:0]
+
+10.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+Latch inferred for signal `\icg.\en_lat' from process `\icg.$proc$rtl/icg.v:16$76': $auto$proc_dlatch.cc:427:proc_dlatch$281
+No latch inferred for signal `$paramod\alu_logic\W=s32'00000000000000000000000000100000.\y' from process `$paramod\alu_logic\W=s32'00000000000000000000000000100000.$proc$rtl/alu_logic.v:6$186'.
+No latch inferred for signal `$paramod\alu_shift\W=s32'00000000000000000000000000100000.\t' from process `$paramod\alu_shift\W=s32'00000000000000000000000000100000.$proc$rtl/alu_shift.v:23$146'.
+No latch inferred for signal `$paramod\alu_shift\W=s32'00000000000000000000000000100000.\k' from process `$paramod\alu_shift\W=s32'00000000000000000000000000100000.$proc$rtl/alu_shift.v:23$146'.
+
+10.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\mul_island\W=s32'00000000000000000000000000100000.\op' using process `$paramod\mul_island\W=s32'00000000000000000000000000100000.$proc$rtl/mul_island.v:13$125'.
+  created $dff cell `$procdff$282' with positive edge clock.
+Creating register for signal `$paramod\mul_island\W=s32'00000000000000000000000000100000.\a' using process `$paramod\mul_island\W=s32'00000000000000000000000000100000.$proc$rtl/mul_island.v:13$125'.
+  created $dff cell `$procdff$283' with positive edge clock.
+Creating register for signal `$paramod\mul_island\W=s32'00000000000000000000000000100000.\b' using process `$paramod\mul_island\W=s32'00000000000000000000000000100000.$proc$rtl/mul_island.v:13$125'.
+  created $dff cell `$procdff$284' with positive edge clock.
+Creating register for signal `\lp_alu.\v1' using process `\lp_alu.$proc$rtl/lp_alu.v:47$89'.
+  created $adff cell `$procdff$285' with positive edge clock and negative level reset.
+Creating register for signal `\lp_alu.\v2' using process `\lp_alu.$proc$rtl/lp_alu.v:47$89'.
+  created $adff cell `$procdff$286' with positive edge clock and negative level reset.
+Creating register for signal `\lp_alu.\unit' using process `\lp_alu.$proc$rtl/lp_alu.v:47$89'.
+  created $adff cell `$procdff$287' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg.\q' using process `$paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg.$proc$rtl/en_reg.v:19$140'.
+  created $dff cell `$procdff$288' with positive edge clock.
+Creating register for signal `$paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg.\q' using process `$paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg.$proc$rtl/en_reg.v:19$139'.
+  created $dff cell `$procdff$289' with positive edge clock.
+Creating register for signal `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.\state' using process `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.$proc$rtl/mul_pwr_ctrl.v:39$131'.
+  created $adff cell `$procdff$290' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.\cnt' using process `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.$proc$rtl/mul_pwr_ctrl.v:39$131'.
+  created $adff cell `$procdff$291' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.\ack_s' using process `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.$proc$rtl/mul_pwr_ctrl.v:35$129'.
+  created $adff cell `$procdff$292' with positive edge clock and negative level reset.
+
+10.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+10.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\mul_island\W=s32'00000000000000000000000000100000.$proc$rtl/mul_island.v:13$125'.
+Found and cleaned up 3 empty switches in `\lp_alu.$proc$rtl/lp_alu.v:47$89'.
+Removing empty process `lp_alu.$proc$rtl/lp_alu.v:47$89'.
+Found and cleaned up 1 empty switch in `\icg.$proc$rtl/icg.v:16$76'.
+Removing empty process `icg.$proc$rtl/icg.v:16$76'.
+Found and cleaned up 1 empty switch in `$paramod\alu_logic\W=s32'00000000000000000000000000100000.$proc$rtl/alu_logic.v:6$186'.
+Removing empty process `$paramod\alu_logic\W=s32'00000000000000000000000000100000.$proc$rtl/alu_logic.v:6$186'.
+Found and cleaned up 5 empty switches in `$paramod\alu_shift\W=s32'00000000000000000000000000100000.$proc$rtl/alu_shift.v:23$146'.
+Removing empty process `$paramod\alu_shift\W=s32'00000000000000000000000000100000.$proc$rtl/alu_shift.v:23$146'.
+Removing empty process `$paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg.$proc$rtl/en_reg.v:19$140'.
+Removing empty process `$paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg.$proc$rtl/en_reg.v:19$139'.
+Found and cleaned up 5 empty switches in `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.$proc$rtl/mul_pwr_ctrl.v:39$131'.
+Removing empty process `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.$proc$rtl/mul_pwr_ctrl.v:39$131'.
+Removing empty process `$paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.$proc$rtl/mul_pwr_ctrl.v:35$129'.
+Cleaned up 15 empty switches.
+
+10.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module $paramod\alu_mul\W=s32'00000000000000000000000000100000.
+<suppressed ~2 debug messages>
+Optimizing module $paramod\alu_add\W=s32'00000000000000000000000000100000.
+<suppressed ~1 debug messages>
+Optimizing module lp_alu.
+<suppressed ~2 debug messages>
+Optimizing module icg.
+<suppressed ~7 debug messages>
+Optimizing module $paramod\alu_logic\W=s32'00000000000000000000000000100000.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\alu_shift\W=s32'00000000000000000000000000100000.
+<suppressed ~7 debug messages>
+Optimizing module $paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg.
+Optimizing module $paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg.
+Optimizing module $paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.
+
+10.3. Executing FLATTEN pass (flatten design).
+Keeping $paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg.g_icg.u_icg (found keep_hierarchy attribute).
+Keeping $paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg.g_icg.u_icg (found keep_hierarchy attribute).
+Keeping lp_alu.u_res.g_icg.u_icg (found keep_hierarchy attribute).
+Keeping lp_alu.g_bank.u_r0.g_icg.u_icg (found keep_hierarchy attribute).
+Keeping lp_alu.g_bank.u_r1.g_icg.u_icg (found keep_hierarchy attribute).
+Keeping lp_alu.g_bank.u_r2.g_icg.u_icg (found keep_hierarchy attribute).
+Keeping lp_alu.g_pg.u_icg (found keep_hierarchy attribute).
+Keeping lp_alu.g_pg.u_isl (found keep_hierarchy attribute).
+Deleting now unused module $paramod\alu_mul\W=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod\alu_add\W=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod\alu_logic\W=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod\alu_shift\W=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod$90f6b91e4e4e20503a5c7dac3f86dffd9f34e66c\en_reg.
+Deleting now unused module $paramod$3f1e42b4d28211a6122fac52867a1ad143114b21\en_reg.
+Deleting now unused module $paramod\mul_pwr_ctrl\IDLE=s32'00000000000000000000000000010000.
+<suppressed ~9 debug messages>
+
+10.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module icg.
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module lp_alu.
+
+10.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \lp_alu..
+Removed 5 unused cells and 121 unused wires.
+<suppressed ~8 debug messages>
+
+10.6. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\mul_island\W=s32'00000000000000000000000000100000...
+Checking module icg...
+Checking module lp_alu...
+Found and reported 0 problems.
+
+10.7. Executing OPT pass (performing simple optimizations).
+
+10.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+10.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \icg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lp_alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+10.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+  Optimizing cells in module \icg.
+  Optimizing cells in module \lp_alu.
+Performed a total of 0 changes.
+
+10.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+10.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \icg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lp_alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+10.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+  Optimizing cells in module \icg.
+  Optimizing cells in module \lp_alu.
+Performed a total of 0 changes.
+
+10.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+
+10.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.7.16. Finished OPT passes. (There is nothing left to do.)
+
+10.8. Executing FSM pass (extract and optimize FSM).
+
+10.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking lp_alu.g_pg.u_pwr.state as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+    Circuit seems to be self-resetting.
+
+10.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+10.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+
+10.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+10.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+10.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+10.9. Executing OPT pass (performing simple optimizations).
+
+10.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \icg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lp_alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+10.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+  Optimizing cells in module \icg.
+  Optimizing cells in module \lp_alu.
+Performed a total of 0 changes.
+
+10.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$287 ($adff) from module lp_alu (D = \op [3:2], Q = \unit).
+Adding EN signal on $procdff$286 ($adff) from module lp_alu (D = \v1, Q = \v2).
+Adding EN signal on $procdff$285 ($adff) from module lp_alu (D = \load, Q = \v1).
+Adding EN signal on $flatten\g_pg.u_pwr.$procdff$291 ($adff) from module lp_alu (D = $flatten\g_pg.u_pwr.$procmux$251_Y, Q = \g_pg.u_pwr.cnt).
+Adding EN signal on $flatten\g_pg.u_pwr.$procdff$290 ($adff) from module lp_alu (D = $flatten\g_pg.u_pwr.$0\state[2:0], Q = \g_pg.u_pwr.state).
+
+10.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+Removed 4 unused cells and 4 unused wires.
+<suppressed ~5 debug messages>
+
+10.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \icg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lp_alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+10.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+  Optimizing cells in module \icg.
+  Optimizing cells in module \lp_alu.
+Performed a total of 0 changes.
+
+10.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+
+10.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.9.16. Finished OPT passes. (There is nothing left to do.)
+
+10.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 33 bits (of 66) from port A of cell $paramod\mul_island\W=s32'00000000000000000000000000100000.$flatten\u_mul.$mul$rtl/alu_mul.v:12$210 ($mul).
+Removed top 33 bits (of 66) from port B of cell $paramod\mul_island\W=s32'00000000000000000000000000100000.$flatten\u_mul.$mul$rtl/alu_mul.v:12$210 ($mul).
+Removed top 2 bits (of 66) from port Y of cell $paramod\mul_island\W=s32'00000000000000000000000000100000.$flatten\u_mul.$mul$rtl/alu_mul.v:12$210 ($mul).
+Removed top 1 bits (of 33) from port A of cell lp_alu.$flatten\u_add.$add$rtl/alu_add.v:10$194 ($add).
+Removed top 1 bits (of 33) from port B of cell lp_alu.$flatten\u_add.$add$rtl/alu_add.v:10$194 ($add).
+Removed top 32 bits (of 33) from port B of cell lp_alu.$flatten\u_add.$add$rtl/alu_add.v:10$195 ($add).
+Removed top 1 bits (of 2) from port B of cell lp_alu.$flatten\u_logic.$procmux$226_CMP0 ($eq).
+Removed top 3 bits (of 4) from port A of cell lp_alu.$shl$rtl/lp_alu.v:55$91 ($shl).
+Removed top 3 bits (of 4) from port A of cell lp_alu.$shl$rtl/lp_alu.v:56$92 ($shl).
+Removed top 2 bits (of 3) from port B of cell lp_alu.$auto$opt_dff.cc:195:make_patterns_logic$299 ($ne).
+Removed top 32 bits (of 64) from mux cell lp_alu.$flatten\u_shift.$procmux$229 ($mux).
+Removed top 16 bits (of 64) from mux cell lp_alu.$flatten\u_shift.$procmux$232 ($mux).
+Removed top 8 bits (of 64) from mux cell lp_alu.$flatten\u_shift.$procmux$235 ($mux).
+Removed top 4 bits (of 64) from mux cell lp_alu.$flatten\u_shift.$procmux$238 ($mux).
+Removed top 2 bits (of 64) from mux cell lp_alu.$flatten\u_shift.$procmux$241 ($mux).
+Removed top 1 bits (of 32) from mux cell lp_alu.$flatten\u_shift.$ternary$rtl/alu_shift.v:12$145 ($mux).
+Removed top 1 bits (of 2) from port B of cell lp_alu.$auto$opt_dff.cc:195:make_patterns_logic$305 ($ne).
+Removed top 1 bits (of 2) from port B of cell lp_alu.$auto$opt_dff.cc:195:make_patterns_logic$303 ($ne).
+Removed top 1 bits (of 3) from port B of cell lp_alu.$flatten\g_pg.u_pwr.$procmux$263_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell lp_alu.$flatten\g_pg.u_pwr.$procmux$262_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell lp_alu.$flatten\g_pg.u_pwr.$eq$rtl/mul_pwr_ctrl.v:58$138 ($eq).
+Removed top 1 bits (of 3) from mux cell lp_alu.$flatten\g_pg.u_pwr.$ternary$rtl/mul_pwr_ctrl.v:49$135 ($mux).
+Removed top 1 bits (of 5) from port B of cell lp_alu.$flatten\g_pg.u_pwr.$eq$rtl/mul_pwr_ctrl.v:47$133 ($eq).
+Removed top 1 bits (of 3) from wire lp_alu.$flatten\g_pg.u_pwr.$ternary$rtl/mul_pwr_ctrl.v:49$135_Y.
+Removed top 2 bits (of 64) from wire lp_alu.$flatten\u_shift.$1\t[63:0].
+Removed top 4 bits (of 64) from wire lp_alu.$flatten\u_shift.$2\t[63:0].
+Removed top 11 bits (of 64) from wire lp_alu.$flatten\u_shift.$3\t[63:0].
+Removed top 16 bits (of 64) from wire lp_alu.$flatten\u_shift.$4\t[63:0].
+Removed top 2 bits (of 64) from wire lp_alu.$flatten\u_shift.$shr$rtl/alu_shift.v:26$148_Y.
+
+10.11. Executing PEEPOPT pass (run peephole optimizers).
+
+10.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+10.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod\mul_island\W=s32'00000000000000000000000000100000:
+  creating $macc model for $flatten\u_mul.$mul$rtl/alu_mul.v:12$210 ($mul).
+  creating $macc cell for $flatten\u_mul.$mul$rtl/alu_mul.v:12$210: $auto$alumacc.cc:365:replace_macc$314
+  created 0 $alu and 1 $macc cells.
+Extracting $alu and $macc cells in module icg:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module lp_alu:
+  creating $macc model for $flatten\g_pg.u_pwr.$add$rtl/mul_pwr_ctrl.v:48$134 ($add).
+  creating $macc model for $flatten\u_add.$add$rtl/alu_add.v:10$194 ($add).
+  creating $macc model for $flatten\u_add.$add$rtl/alu_add.v:10$195 ($add).
+  merging $macc model for $flatten\u_add.$add$rtl/alu_add.v:10$194 into $flatten\u_add.$add$rtl/alu_add.v:10$195.
+  creating $alu model for $macc $flatten\u_add.$add$rtl/alu_add.v:10$195.
+  creating $alu model for $macc $flatten\g_pg.u_pwr.$add$rtl/mul_pwr_ctrl.v:48$134.
+  creating $alu cell for $flatten\g_pg.u_pwr.$add$rtl/mul_pwr_ctrl.v:48$134: $auto$alumacc.cc:485:replace_alu$315
+  creating $alu cell for $flatten\u_add.$add$rtl/alu_add.v:10$195: $auto$alumacc.cc:485:replace_alu$318
+  created 2 $alu and 0 $macc cells.
+
+10.14. Executing SHARE pass (SAT-based resource sharing).
+
+10.15. Executing OPT pass (performing simple optimizations).
+
+10.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \icg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lp_alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+10.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+  Optimizing cells in module \icg.
+  Optimizing cells in module \lp_alu.
+Performed a total of 0 changes.
+
+10.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+10.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \icg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lp_alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+10.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+  Optimizing cells in module \icg.
+  Optimizing cells in module \lp_alu.
+Performed a total of 0 changes.
+
+10.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+
+10.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.15.16. Finished OPT passes. (There is nothing left to do.)
+
+10.16. Executing MEMORY pass.
+
+10.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+10.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+10.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+10.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+10.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+10.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+
+10.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+10.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+10.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+
+10.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+10.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+
+10.18. Executing OPT pass (performing simple optimizations).
+
+10.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+<suppressed ~2 debug messages>
+Optimizing module icg.
+Optimizing module lp_alu.
+<suppressed ~4 debug messages>
+
+10.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+10.18.5. Finished fast OPT passes.
+
+10.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+10.20. Executing OPT pass (performing simple optimizations).
+
+10.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \icg..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \lp_alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+10.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+  Optimizing cells in module \icg.
+  Optimizing cells in module \lp_alu.
+Performed a total of 0 changes.
+
+10.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.20.6. Executing OPT_SHARE pass.
+
+10.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+
+10.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+
+10.20.10. Finished OPT passes. (There is nothing left to do.)
+
+10.21. Executing TECHMAP pass (map to technology primitives).
+
+10.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+10.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$54d740639e1393b22262823179ff783ea9f17a35\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$constmap:66d421c313e4e958be776b99540ac2de3b59fdbc$paramod$77562a466236eb4a6d905351a0995599b75075cb\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$d31bf4d7d72e59528d18fbd4f322e9d608532043\_90_pmux for cells of type $pmux.
+Using template $paramod$857150d3a9b7fb38b73bbaa31ff652415e553f98\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $dlatch.
+Using extmapper maccmap for cells of type $macc.
+  add { \u_mul.sa \a } * { \u_mul.sb \b } (33x33 bits, signed)
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000001000000 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000111111 for cells of type $fa.
+Using template $paramod$039520c137afc9cd69dd56c3fb11a4e1fbe5f664\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1609 debug messages>
+
+10.22. Executing OPT pass (performing simple optimizations).
+
+10.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+<suppressed ~3503 debug messages>
+Optimizing module icg.
+Optimizing module lp_alu.
+<suppressed ~229 debug messages>
+
+10.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+<suppressed ~6654 debug messages>
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+<suppressed ~63 debug messages>
+Removed a total of 2239 cells.
+
+10.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+Removed 166 unused cells and 650 unused wires.
+<suppressed ~169 debug messages>
+
+10.22.5. Finished fast OPT passes.
+
+10.23. Executing ABC pass (technology mapping using ABC).
+
+10.23.1. Extracting gate netlist of module `$paramod\mul_island\W=s32'00000000000000000000000000100000' to `<abc-temp-dir>/input.blif'..
+Extracted 7248 gates and 7314 wires to a netlist network with 66 inputs and 32 outputs.
+
+10.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:       67
+ABC RESULTS:               AND cells:     1003
+ABC RESULTS:             ORNOT cells:      256
+ABC RESULTS:              NAND cells:      315
+ABC RESULTS:              XNOR cells:      590
+ABC RESULTS:                OR cells:      658
+ABC RESULTS:               NOR cells:      327
+ABC RESULTS:            ANDNOT cells:     2215
+ABC RESULTS:               XOR cells:     1818
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:        internal signals:     7216
+ABC RESULTS:           input signals:       66
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+10.23.2. Extracting gate netlist of module `\icg' to `<abc-temp-dir>/input.blif'..
+Extracted 2 gates and 6 wires to a netlist network with 4 inputs and 2 outputs.
+
+10.23.2.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.23.2.2. Re-integrating ABC results.
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+10.23.3. Extracting gate netlist of module `\lp_alu' to `<abc-temp-dir>/input.blif'..
+Extracted 1389 gates and 1612 wires to a netlist network with 221 inputs and 54 outputs.
+
+10.23.3.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.23.3.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:       72
+ABC RESULTS:               AND cells:       39
+ABC RESULTS:              XNOR cells:       35
+ABC RESULTS:              NAND cells:       36
+ABC RESULTS:               MUX cells:      390
+ABC RESULTS:               NOR cells:       58
+ABC RESULTS:             ORNOT cells:      104
+ABC RESULTS:               XOR cells:       95
+ABC RESULTS:                OR cells:      215
+ABC RESULTS:            ANDNOT cells:      339
+ABC RESULTS:        internal signals:     1337
+ABC RESULTS:           input signals:      221
+ABC RESULTS:          output signals:       54
+Removing temp directory.
+
+10.24. Executing OPT pass (performing simple optimizations).
+
+10.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mul_island\W=s32'00000000000000000000000000100000.
+Optimizing module icg.
+Optimizing module lp_alu.
+<suppressed ~260 debug messages>
+
+10.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mul_island\W=s32'00000000000000000000000000100000'.
+Finding identical cells in module `\icg'.
+Finding identical cells in module `\lp_alu'.
+Removed a total of 0 cells.
+
+10.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mul_island\W=s32'00000000000000000000000000100000..
+Finding unused cells or wires in module \icg..
+Finding unused cells or wires in module \lp_alu..
+Removed 6 unused cells and 1029 unused wires.
+<suppressed ~30 debug messages>
+
+10.24.5. Finished fast OPT passes.
+
+10.25. Executing HIERARCHY pass (managing design hierarchy).
+
+10.25.1. Analyzing design hierarchy..
+Top module:  \lp_alu
+Used module:     \icg
+Used module:     $paramod\mul_island\W=s32'00000000000000000000000000100000
+
+10.25.2. Analyzing design hierarchy..
+Top module:  \lp_alu
+Used module:     \icg
+Used module:     $paramod\mul_island\W=s32'00000000000000000000000000100000
+Removed 0 unused modules.
+
+10.26. Printing statistics.
+
+=== $paramod\mul_island\W=s32'00000000000000000000000000100000 ===
+
+   Number of wires:               7267
+   Number of wire bits:           7713
+   Number of public wires:          18
+   Number of public wire bits:     464
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7347
+     $_ANDNOT_                    2215
+     $_AND_                       1003
+     $_DFF_P_                       66
+     $_MUX_                         32
+     $_NAND_                       315
+     $_NOR_                        327
+     $_NOT_                         67
+     $_ORNOT_                      256
+     $_OR_                         658
+     $_XNOR_                       590
+     $_XOR_                       1818
+
+=== icg ===
+
+   Number of wires:                  6
+   Number of wire bits:              6
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     $_AND_                          1
+     $_DLATCH_N_                     1
+     $_OR_                           1
+
+=== lp_alu ===
+
+   Number of wires:               1414
+   Number of wire bits:           2629
+   Number of public wires:          83
+   Number of public wire bits:    1296
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1603
+     $_ANDNOT_                     339
+     $_AND_                         39
+     $_DFFE_PN0N_                    5
+     $_DFFE_PN0P_                    6
+     $_DFFE_PN1P_                    1
+     $_DFF_PN1_                      2
+     $_DFF_P_                      206
+     $_MUX_                        390
+     $_NAND_                        36
+     $_NOR_                         58
+     $_NOT_                         66
+     $_ORNOT_                      104
+     $_OR_                         215
+     $_XNOR_                        35
+     $_XOR_                         95
+     $paramod\mul_island\W=s32'00000000000000000000000000100000      1
+     icg                             5
+
+=== design hierarchy ===
+
+   lp_alu                            1
+     $paramod\mul_island\W=s32'00000000000000000000000000100000      1
+     icg                             5
+
+   Number of wires:               8711
+   Number of wire bits:          10372
+   Number of public wires:         126
+   Number of public wire bits:    1785
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8959
+     $_ANDNOT_                    2554
+     $_AND_                       1047
+     $_DFFE_PN0N_                    5
+     $_DFFE_PN0P_                    6
+     $_DFFE_PN1P_                    1
+     $_DFF_PN1_                      2
+     $_DFF_P_                      272
+     $_DLATCH_N_                     5
+     $_MUX_                        422
+     $_NAND_                       351
+     $_NOR_                        385
+     $_NOT_                        133
+     $_ORNOT_                      360
+     $_OR_                         878
+     $_XNOR_                       625
+     $_XOR_                       1913
+
+10.27. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\mul_island\W=s32'00000000000000000000000000100000...
+Checking module icg...
+Checking module lp_alu...
+Found and reported 0 problems.
+
+11. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\mul_island\W=s32'00000000000000000000000000100000...
+Checking module icg...
+Checking module lp_alu...
+Found and reported 0 problems.
+
+12. Printing statistics.
+
+=== $paramod\mul_island\W=s32'00000000000000000000000000100000 ===
+
+   Number of wires:               7267
+   Number of wire bits:           7713
+   Number of public wires:          18
+   Number of public wire bits:     464
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7347
+     $_ANDNOT_                    2215
+     $_AND_                       1003
+     $_DFF_P_                       66
+     $_MUX_                         32
+     $_NAND_                       315
+     $_NOR_                        327
+     $_NOT_                         67
+     $_ORNOT_                      256
+     $_OR_                         658
+     $_XNOR_                       590
+     $_XOR_                       1818
+
+=== icg ===
+
+   Number of wires:                  6
+   Number of wire bits:              6
+   Number of public wires:           5
+   Number of public wire bits:       5
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  3
+     $_AND_                          1
+     $_DLATCH_N_                     1
+     $_OR_                           1
+
+=== lp_alu ===
+
+   Number of wires:               1414
+   Number of wire bits:           2629
+   Number of public wires:          83
+   Number of public wire bits:    1296
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1603
+     $_ANDNOT_                     339
+     $_AND_                         39
+     $_DFFE_PN0N_                    5
+     $_DFFE_PN0P_                    6
+     $_DFFE_PN1P_                    1
+     $_DFF_PN1_                      2
+     $_DFF_P_                      206
+     $_MUX_                        390
+     $_NAND_                        36
+     $_NOR_                         58
+     $_NOT_                         66
+     $_ORNOT_                      104
+     $_OR_                         215
+     $_XNOR_                        35
+     $_XOR_                         95
+     $paramod\mul_island\W=s32'00000000000000000000000000100000      1
+     icg                             5
+
+=== design hierarchy ===
+
+   lp_alu                            1
+     $paramod\mul_island\W=s32'00000000000000000000000000100000      1
+     icg                             5
+
+   Number of wires:               8711
+   Number of wire bits:          10372
+   Number of public wires:         126
+   Number of public wire bits:    1785
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8959
+     $_ANDNOT_                    2554
+     $_AND_                       1047
+     $_DFFE_PN0N_                    5
+     $_DFFE_PN0P_                    6
+     $_DFFE_PN1P_                    1
+     $_DFF_PN1_                      2
+     $_DFF_P_                      272
+     $_DLATCH_N_                     5
+     $_MUX_                        422
+     $_NAND_                       351
+     $_NOR_                        385
+     $_NOT_                        133
+     $_ORNOT_                      360
+     $_OR_                         878
+     $_XNOR_                       625
+     $_XOR_                       1913
+
+End of script. Logfile hash: f5d9eb7a79, CPU: user 2.22s system 0.02s, MEM: 48.94 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 23% 1x abc (0 sec), 21% 24x opt_expr (0 sec), ...
