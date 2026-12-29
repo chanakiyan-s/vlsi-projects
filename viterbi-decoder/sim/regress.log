@@ -8,30 +8,13 @@ frames 315, data bits 18143, bits lost to heavy noise 2500 (same as reference), 
 RESULT: PASS  K=7 SW=1 D=64 TRACE=1 BEST=1  149742 checks, 0 errors
 frames 346, data bits 29425, bits lost to heavy noise 4412 (same as reference), largest metric spread 135
 RESULT: PASS  K=7 SW=4 D=96 TRACE=1 BEST=1  222177 checks, 0 errors
-ERROR 121955000: decoded bit against sent data
-ERROR 121995000: decoded bit against sent data
-ERROR 122015000: decoded bit against sent data
-ERROR 122035000: decoded bit against sent data
-ERROR 122055000: decoded bit against sent data
-ERROR 122835000: decoded bit against sent data
-ERROR 125475000: decoded bit against sent data
-ERROR 136835000: decoded bit against sent data
-ERROR 136855000: decoded bit against sent data
-ERROR 196206000: brute force found a better message
-frames 260, data bits 3394, bits lost to heavy noise 268 (same as reference), largest metric spread 63
-RESULT: FAIL  K=7 SW=3 D=7 TRACE=1 BEST=1  43498 checks, 11 errors
-ERROR 1005000: decoded bit against sent data
-ERROR 1655000: decoded bit against sent data
-ERROR 1695000: decoded bit against sent data
-ERROR 107095000: decoded bit against sent data
-ERROR 109455000: decoded bit against sent data
-ERROR 109935000: decoded bit against sent data
-ERROR 109975000: decoded bit against sent data
-ERROR 110355000: decoded bit against sent data
-ERROR 110395000: decoded bit against sent data
-ERROR 111305000: decoded bit against sent data
-RESULT: FAIL (stopped after 200 errors)
+frames 260, data bits 3394, bits lost to heavy noise 277 (same as reference), largest metric spread 63
+RESULT: PASS  K=7 SW=3 D=7 TRACE=1 BEST=1  41137 checks, 0 errors
+frames 261, data bits 3513, bits lost to heavy noise 999 (same as reference), largest metric spread 63
+RESULT: PASS  K=7 SW=3 D=8 TRACE=0 BEST=0  40280 checks, 0 errors
 frames 237, data bits 5201, bits lost to heavy noise 688 (same as reference), largest metric spread 21
 RESULT: PASS  K=3 SW=3 D=16 TRACE=1 BEST=1  51917 checks, 0 errors
 frames 265, data bits 8237, bits lost to heavy noise 1065 (same as reference), largest metric spread 42
 RESULT: PASS  K=5 SW=3 D=30 TRACE=0 BEST=1  69649 checks, 0 errors
+frames 202, data bits 9163, bits lost to heavy noise 552 (same as reference), largest metric spread 77
+RESULT: PASS  K=9 SW=3 D=56 TRACE=1 BEST=1  73762 checks, 0 errors

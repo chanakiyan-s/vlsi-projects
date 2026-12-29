@@ -1,0 +1,9 @@
+decoder                                          LUT      FF BRAM36 BRAM18   LUTRAM   levels
+K=7, traceback, best state (default)            3590    1105      0      0      258      187
+K=7, traceback, from state 0                    2447    1099      0      0      258       32
+K=7, register exchange, best state              6656    4405      0      0        2      187
+K=7, register exchange, from state 0            5048    4078      0      0        2       32
+K=7, traceback, hard decision                   2566     905      0      0      258       91
+K=5, traceback, D=32                             941     342      0      0       10      101
+K=3, traceback, D=16                             316     143      0      0        6       51
+K=9, traceback, D=64                           12710    3801      0      0     1026      249

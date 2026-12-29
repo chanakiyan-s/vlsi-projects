@@ -11,4 +11,4 @@ T9 frames with a lost last value: decoded, next frame in step
 T10 frames without data: ignored
 frames 315, data bits 19140, bits lost to heavy noise 2824 (same as reference), largest metric spread 63
 RESULT: PASS  K=7 SW=3 D=64 TRACE=1 BEST=1  153639 checks, 0 errors
-tb/tb_viterbi.v:488: $finish called at 715896000 (1ps)
+tb/tb_viterbi.v:494: $finish called at 715896000 (1ps)

@@ -2,37 +2,44 @@ Error events of the code by weight (information bits): 10: 36, 12: 211, 14: 1404
 
 rate 1/2, 3-bit soft, D=64
   Eb/N0  decoded bits  errors  BER
-   1.0          7000     515  7.36e-02
-   1.5         19000     452  2.38e-02
-   2.0         46000     401  8.72e-03
-   2.5        190000     404  2.13e-03
-   3.0        596000     413  6.93e-04   theory for unquantised soft values, upper bound 5.76e-04
-   3.5       2357000     405  1.72e-04   theory for unquantised soft values, upper bound 1.05e-04
-   4.0       9893000     401  4.05e-05   theory for unquantised soft values, upper bound 1.84e-05
+   1.0         27000    1590  5.89e-02
+   1.5         72000    1596  2.22e-02
+   2.0        186000    1523  8.19e-03
+   2.5        635000    1506  2.37e-03
+   3.0       2314000    1507  6.51e-04   theory for unquantised soft values, upper bound 5.76e-04
+   3.5       8866000    1513  1.71e-04   theory for unquantised soft values, upper bound 1.05e-04
+   4.0      39782000    1500  3.77e-05   theory for unquantised soft values, upper bound 1.84e-05
    4.5      40001000     342  8.55e-06   theory for unquantised soft values, upper bound 3.02e-06
 
 rate 3/4, 3-bit soft, D=64
   Eb/N0  decoded bits  errors  BER
-   2.0          6000     538  8.97e-02
-   2.5         13000     467  3.59e-02
-   3.0         37000     412  1.11e-02
-   3.5        158000     402  2.54e-03
-   4.0        372000     405  1.09e-03
-   4.5       1878000     403  2.15e-04
-   5.0       6944000     408  5.88e-05
-   5.5      31267000     400  1.28e-05
+   2.0         20000    1588  7.94e-02
+   2.5         46000    1553  3.38e-02
+   3.0        127000    1528  1.20e-02
+   3.5        431000    1507  3.50e-03
+   4.0       1500000    1513  1.01e-03
+   4.5       6343000    1506  2.37e-04
+   5.0      27707000    1500  5.41e-05
+   5.5      40001000     528  1.32e-05
    6.0      40001000     118  2.95e-06
+
+rate 1/2, 5-bit soft, D=64
+  Eb/N0  decoded bits  errors  BER
+   3.0       3989000    1503  3.77e-04   theory for unquantised soft values, upper bound 5.76e-04
+   3.5      15787000    1511  9.57e-05   theory for unquantised soft values, upper bound 1.05e-04
+   4.0      40001000     723  1.81e-05   theory for unquantised soft values, upper bound 1.84e-05
+   4.5      40001000     165  4.12e-06   theory for unquantised soft values, upper bound 3.02e-06
 
 rate 1/2, hard, D=64
   Eb/N0  decoded bits  errors  BER
-   2.0          4000     631  1.58e-01
-   3.0         13000     430  3.31e-02
-   3.5         29000     407  1.40e-02
-   4.0         68000     403  5.93e-03
-   4.5        271000     407  1.50e-03
-   5.0        891000     403  4.52e-04
-   5.5       3215000     400  1.24e-04
-   6.0       8686000     402  4.63e-05
+   2.0         13000    1666  1.28e-01
+   3.0         47000    1542  3.28e-02
+   3.5        111000    1524  1.37e-02
+   4.0        321000    1512  4.71e-03
+   4.5        995000    1504  1.51e-03
+   5.0       2999000    1502  5.01e-04
+   5.5      10439000    1503  1.44e-04
+   6.0      39599000    1501  3.79e-05
    6.5      40001000     370  9.25e-06
 
 Survivor depth D (each decision looks D to 2D steps back), bit error rate
@@ -44,3 +51,6 @@ Survivor depth D (each decision looks D to 2D steps back), bit error rate
   48        1.62e-04      1.75e-04      2.83e-04      2.16e-03
   64        1.62e-04      1.62e-04      2.56e-04      4.79e-04
   96        1.62e-04      1.62e-04      2.55e-04      2.61e-04
+
+Longer run at rate 1/2, 5-bit soft, 4.5 dB (harness ber 0 4.5 100000 150000000, seeds 11 and 22):
+  300002000 bits, 959 errors, BER 3.20e-06, upper bound 3.02e-06

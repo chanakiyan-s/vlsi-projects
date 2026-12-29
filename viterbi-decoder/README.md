@@ -8,10 +8,10 @@ A radio channel flips bits. The transmitter adds redundancy with a convolutional
 | Rates | 1/2, 2/3, 3/4 and 5/6 with the 802.11 puncturing patterns |
 | Decoder speed | One trellis step per clock, frames back to back with no gap |
 | Survivor memory | Traceback in 4 single-port RAMs, or register exchange (parameter `TRACE`) |
-| Verification | @TOTAL@ checks over 11 runs, **0 errors** |
+| Verification | 1,240,902 checks over 11 runs, **0 errors** |
 | Outside references | IEEE 802.11a example bits, scikit-commpy (600 frames, 0 mismatches), theory curve |
 | Measured gain | At a bit error rate of 1e-5, about 5 dB better than no coding and 2 dB better than hard decision |
-| Bug injection | @BUGS@ deliberate bugs, all caught |
+| Bug injection | 35 deliberate bugs, all caught |
 | Lint | Verilator `-Wall`: clean |
 | Synthesis (Yosys) | Completes. FPGA sizes are in the table below |
 
@@ -80,12 +80,28 @@ Random data goes through a Gaussian noise channel into the RTL, compiled with Ve
 
 ![bit error rate](docs/ber.png)
 
-@BER@
+| Eb/N0 | Rate 1/2, 3-bit | Rate 1/2, 5-bit | Theory, upper bound | Rate 1/2, hard | Rate 3/4, 3-bit |
+|---|---|---|---|---|---|
+| 3.0 dB | 6.5e-4 | 3.8e-4 | 5.8e-4 | 3.3e-2 | 1.2e-2 |
+| 3.5 dB | 1.7e-4 | 9.6e-5 | 1.1e-4 | 1.4e-2 | 3.5e-3 |
+| 4.0 dB | 3.8e-5 | 1.8e-5 | 1.8e-5 | 4.7e-3 | 1.0e-3 |
+| 4.5 dB | 8.6e-6 | 3.2e-6 | 3.0e-6 | 1.5e-3 | 2.4e-4 |
 
-**Is the RTL as good as theory allows?** The 5-bit results sit on the theory curve, so the decoder itself loses almost nothing. The 3-bit version is about 0.25 dB worse. That is the price of rough soft values, not a design error.
+The theory column is the union bound for unquantised soft values, computed from the code's error events (`tools/ber.py`). Points with fewer than about 500 counted errors are rough. All counts are in `sim/ber.log`.
+
+**Is the RTL as good as theory allows?** The 5-bit results sit on the theory bound (the 4.5 dB point is within its statistical error), so the decoder itself loses almost nothing. The 3-bit version is about 0.25 dB worse. That is the price of rough soft values, not a design error.
 
 ### How deep must the survivor memory be?
-@DEPTH@
+Bit error rate for different depths:
+
+| D | Rate 1/2 at 3.5 dB, best state | from state 0 | Rate 3/4 at 4.5 dB, best state | from state 0 |
+|---|---|---|---|---|
+| 16 | 6.31e-04 | 2.49e-02 | 2.52e-03 | 1.03e-01 |
+| 24 | 2.09e-04 | - | 1.14e-03 | - |
+| 32 | 1.67e-04 | 6.33e-04 | 5.06e-04 | 1.13e-02 |
+| 48 | 1.62e-04 | 1.75e-04 | 2.83e-04 | 2.16e-03 |
+| 64 | 1.62e-04 | 1.62e-04 | 2.56e-04 | 4.79e-04 |
+| 96 | 1.62e-04 | 1.62e-04 | 2.55e-04 | 2.61e-04 |
 
 - With the best state, D = 32 is enough at rate 1/2. That agrees with the "5 x K" rule of thumb. In this design a bit is decoded with D to 2D steps behind it, so D is the worst case.
 - Punctured codes need more depth, because there is less information per step.
@@ -94,7 +110,18 @@ Random data goes through a Gaussian noise channel into the RTL, compiled with Ve
 ## Size and speed of the options
 Yosys, Xilinx 7-series cells, decoder core only (`make area`):
 
-@AREA@
+| Decoder | LUTs | Flip-flops | LUT-RAM cells | Levels |
+|---|---|---|---|---|
+| K=7, traceback, best state (default) | 3,590 | 1,105 | 258 | 187 |
+| K=7, traceback, from state 0 | 2,447 | 1,099 | 258 | 32 |
+| K=7, register exchange, best state | 6,656 | 4,405 | 2 | 187 |
+| K=7, register exchange, from state 0 | 5,048 | 4,078 | 2 | 32 |
+| K=7, traceback, hard decision | 2,566 | 905 | 258 | 91 |
+| K=5, traceback, D=32 | 941 | 342 | 10 | 101 |
+| K=3, traceback, D=16 | 316 | 143 | 6 | 51 |
+| K=9, traceback, D=64 | 12,710 | 3,801 | 1026 | 249 |
+
+Yosys put the 64-word survivor RAMs into LUT-RAM, so no block RAM is used. In `make synth`, which has no RAM cells, they become flip-flops, so that count (48,577 cells) looks much bigger.
 
 "Levels" is the longest path in simple gates, without the timing optimisation a real tool does. Use it only to compare rows.
 
@@ -126,7 +153,7 @@ The main reference (`tb/ref_decoder.v`) is written the textbook way: integer met
 - One bug could not be caught because it had no effect: `m_last` was wrong only while `m_valid` was low. I replaced it with a real bug. Looking into it showed that very short frames had never been tested, so T10 was added.
 
 ## Waveform
-A small decoder (K = 3, D = 8) so that all metrics fit in the picture. The metrics are in hex, relative to the best state. The channel flips one bit where `hit` is high. Before that, one state always has metric 0 and the others are clearly worse. Afterwards the wrong bit puts a rival at only 7 (`pm2`, `pm3`), but the right path stays ahead. `m_bit` repeats `sent_bit` without the error.
+A small decoder (K = 3, D = 8) so that all metrics fit in the picture. The metrics are in hex, relative to the best state. The channel flips one bit where `hit` is high. Before that, one state has metric 0 and every other state is at least E (14) behind. Two clocks after the wrong bit, states 0 and 1 are tied at 0: the decoder can't tell which path is right. The next received pair breaks the tie, and later pairs make the lead bigger. `m_bit` repeats `sent_bit` without the error.
 
 ![waveform](docs/waveform.png)
 
@@ -157,7 +184,7 @@ make commpy    # comparison with scikit-commpy (pip install scikit-commpy)
 Pipeline the best-state tree. Try radix-4 ACS. Decode tail-biting frames, which need no tail bits. Add an interleaver to break up error bursts.
 
 ## References
-- IEEE 802.11 document 99/107, [proposed text for Annex E](https://www.ieee802.org/11/Documents/DocumentArchives/1999_docs/91077a-Annex-E-proposed-text.pdf): the example bits used in T1
+- IEEE 802.11 document archive 1999, file 91077a, [proposed text for Annex E](https://www.ieee802.org/11/Documents/DocumentArchives/1999_docs/91077a-Annex-E-proposed-text.pdf): the example bits used in T1
 - AMD/Xilinx [PG027 Viterbi Decoder](https://www.mouser.com/datasheet/2/903/pg027_viterbi_decoder-1596229.pdf): depth advice for a commercial decoder (6 x K, or 12 x K when punctured)
 - [scikit-commpy](https://pypi.org/project/scikit-commpy/): the independent decoder
 

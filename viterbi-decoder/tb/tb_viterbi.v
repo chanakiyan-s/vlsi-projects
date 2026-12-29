@@ -330,7 +330,7 @@ module tb_viterbi;
         #1 rst_n = 1;
         repeat (2) @(posedge clk); #1;
 
-        // T1: worked example of the IEEE 802.11a proposal (document 99/107, Annex E):
+        // T1: worked example of the IEEE 802.11a proposal (file 91077a, Annex E):
         // SIGNAL field at rate 1/2 and the start of the DATA field at rate 3/4
         if (K == 7 && GA == 91 && GB == 121) begin
             sig_d = 24'b0010_0110_0000_1011_0000_0000;              // last 6 are tail
