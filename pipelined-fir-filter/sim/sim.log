@@ -1,0 +1,21 @@
+VCD info: dumpfile sim/fir.vcd opened for output.
+  direct     N= 3 data= 8 coef=10 latency= 2 |   8116 samples |    20 ties,     0/    0 clamped high/low,  10238 refusals |   67456 checks, 0 errors
+  transposed N=16 data= 8 coef= 8 latency= 4 |   8496 samples |     0 ties,  3321/ 2699 clamped high/low,  10042 refusals |   68865 checks, 0 errors
+  transposed N= 5 data=10 coef= 9 latency= 4 |   8232 samples |    35 ties,  1777/ 1757 clamped high/low,  10426 refusals |   68816 checks, 0 errors
+  symmetric  N= 7 data= 8 coef= 8 latency= 6 |   8388 samples |     0 ties,  2557/ 2411 clamped high/low,  10146 refusals |   69171 checks, 0 errors
+  symmetric  N= 2 data= 8 coef= 6 latency= 4 |   8160 samples |   228 ties,   656/  686 clamped high/low,  10660 refusals |   69546 checks, 0 errors
+  direct     N= 8 data= 8 coef= 8 latency= 2 |   8206 samples |     0 ties,  2609/ 2431 clamped high/low,  11009 refusals |   70174 checks, 0 errors
+  symmetric  N=11 data=12 coef=10 latency= 7 |   8580 samples |    18 ties,  1379/ 1327 clamped high/low,  10109 refusals |   70264 checks, 0 errors
+  symmetric  N=33 data=24 coef=18 latency= 9 |   9594 samples |     0 ties,  2511/ 2710 clamped high/low,  10751 refusals |   76791 checks, 0 errors
+  direct     N=32 data=16 coef=16 latency= 2 |  14138 samples |    42 ties,    24/   20 clamped high/low,   7665 refusals |   83065 checks, 0 errors
+  transposed N=32 data=16 coef=16 latency= 4 |  14380 samples |    41 ties,    28/   24 clamped high/low,   7589 refusals |   84055 checks, 0 errors
+  symmetric  N=32 data=16 coef=16 latency= 8 |  14912 samples |    41 ties,    21/   28 clamped high/low,   7618 refusals |   87418 checks, 0 errors
+  serial     N= 2 data= 8 coef= 8 latency= 6 |   8182 samples |    54 ties,   405/  382 clamped high/low,  10039 refusals |   78751 checks, 0 errors
+  serial     N= 3 data=24 coef=24 latency= 7 |   8220 samples |     0 ties,     0/    0 clamped high/low,  10740 refusals |   94825 checks, 0 errors
+  serial     N=16 data= 8 coef= 8 latency=20 |   7375 samples |     0 ties,  2870/ 2471 clamped high/low,  18319 refusals |  294060 checks, 0 errors
+  serial     N=13 data=12 coef=10 latency=17 |   9015 samples |    15 ties,  1885/ 1796 clamped high/low,  20876 refusals |  300573 checks, 0 errors
+  serial     N=32 data=16 coef=16 latency=36 |  17707 samples |    41 ties,    20/   34 clamped high/low,  30840 refusals | 1245926 checks, 0 errors
+
+*** ALL TESTS PASSED : 2829756 checks, 0 errors ***
+
+tb/tb_fir.v:42: $finish called at 5898696000 (1ps)

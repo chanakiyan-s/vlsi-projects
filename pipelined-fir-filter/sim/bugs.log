@@ -1,0 +1,24 @@
+CAUGHT  rounding: ties always go up                        | arch=2 N=2: wrong value, got -103, sample 208, t=2355000
+CAUGHT  rounding: fraction just cut off                    | arch=0 N=3: wrong value, got 2, sample 0, t=55000
+CAUGHT  no clamping, the result wraps around               | arch=0 N=8: wrong value, got -128, sample 0, t=55000
+CAUGHT  clamps to the wrong side                           | arch=0 N=8: wrong value, got -128, sample 0, t=55000
+CAUGHT  direct: delay line moves on a gap in the input     | arch=0 N=32: wrong value, got -3586, sample 304, t=3215000
+CAUGHT  direct: sum has too few growth bits                | arch=0 N=8: wrong value, got 127, sample 14, t=255000
+CAUGHT  direct: old samples survive a reset                | arch=0 N=32: wrong value, got x, sample 0, t=55000
+CAUGHT  transposed: sums move without a new product        | arch=1 N=32: wrong value, got x, sample 0, t=75000
+CAUGHT  transposed: product register ignores a stall       | arch=1 N=32: wrong value, got -1729, sample 4056, t=48515000
+CAUGHT  transposed: ready ignores a waiting result         | arch=1 N=32: in_ready differs from the cycle model, got -12366, sample 4054, t=48445000
+CAUGHT  transposed: input unsigned in the product          | arch=1 N=32: wrong value, got 42, sample 0, t=75000
+CAUGHT  symmetric: pre-adder loses its carry bit           | arch=2 N=2: wrong value, got 1, sample 7, t=245000
+CAUGHT  symmetric: centre tap counted twice (odd N)        | arch=2 N=11: wrong value, got 1192, sample 5, t=155000
+CAUGHT  symmetric: pairs off by one                        | arch=2 N=2: wrong value, got 127, sample 0, t=75000
+CAUGHT  symmetric: odd word of a tree level skips a clock  | arch=2 N=11: wrong value, got -1652, sample 3, t=135000
+CAUGHT  symmetric: one register stage not counted          | arch=2 N=2: wrong value, got 1, sample 33, t=505000
+CAUGHT  serial: unsigned multiply (the bug I really made)  | arch=3 N=2: wrong value, got 127, sample 0, t=95000
+CAUGHT  serial: accumulator not cleared                    | arch=3 N=2: wrong value, got x, sample 0, t=95000
+CAUGHT  serial: memory not blanked after a reset           | arch=3 N=2: wrong value, got x, sample 0, t=95000
+CAUGHT  serial: next sample accepted one clock early       | arch=3 N=2: in_ready differs from the cycle model, got x, sample 0, t=45000
+CAUGHT  serial: read pointer does not wrap                 | arch=3 N=3: wrong value, got x, sample 3, t=195000
+CAUGHT  serial: waiting result overwritten                 | arch=3 N=2: in_ready differs from the cycle model, got -128, sample 5034, t=106405000
+CAUGHT  serial: stops although nothing would be lost       | arch=3 N=2: in_ready differs from the cycle model, got 110, sample 5034, t=106385000
+23 of 23 bugs caught

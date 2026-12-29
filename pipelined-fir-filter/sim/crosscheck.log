@@ -1,0 +1,19 @@
+direct     14138 results, 0 mismatches with numpy
+transposed 14380 results, 0 mismatches with numpy
+symmetric  14912 results, 0 mismatches with numpy
+serial     17707 results, 0 mismatches with numpy
+coefficients in rtl/fir_filter.v equal the designed ones: True
+
+coefficient bits | passband ripple dB | stopband attenuation dB
+               8 |              0.164 |       30.6
+              10 |              0.105 |       44.3
+              12 |              0.032 |       49.8
+              14 |              0.045 |       58.3
+              16 |              0.043 |       60.3
+     no rounding |              0.044 |       61.2
+
+measured on the RTL, sine wave of 0.6 x full scale
+frequency / fs :   0.00   0.04   0.08   0.12   0.16   0.20   0.24   0.28   0.32   0.36   0.40   0.44   0.48
+gain dB        :    0.0    0.0    0.0   -0.9  -10.9  -62.7  -66.4  -64.8  -72.0  -61.1  -64.1  -81.0  -61.8
+largest difference between measured and calculated gain: 1.33e-05 (one LSB of the tone is 5.1e-05)
+CROSSCHECK PASSED
