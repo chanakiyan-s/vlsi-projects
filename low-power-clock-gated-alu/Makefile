@@ -41,7 +41,7 @@ synth:
 	@grep -E "Number of cells|_DFF|_DLATCH" synth/yosys.log | tail -8
 
 png:
-	python3 tools/vcd2png.py sim/$(TOP).vcd docs/waveform.png $(WAVE_ARGS)
+	python3 tools/vcd2png.py sim/$(TOP).vcd docs/waveform.png 1174640 1175040 clk in_valid in_ready op out_valid result dut.g_pg.iso pwr_en rail_ok ack dut.g_pg.gclk dut.g_bank.u_r0.g_icg.gclk dut.u_res.g_icg.gclk
 
 clean:
 	rm -rf sim/*.vvp sim/*.vcd synth/*_netlist.v

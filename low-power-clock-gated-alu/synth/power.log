@@ -1,0 +1,7 @@
+Switched capacitance per clock cycle, W=32, 2000 cycles per workload, clock pin load 2
+
+Plain              8638 gates  106 flops
++ clock gating     8536 gates  106 flops
++ AND isolation    8773 gates  106 flops
++ operand banks    8544 gates  277 flops
++ power gating     8638 gates  287 flops

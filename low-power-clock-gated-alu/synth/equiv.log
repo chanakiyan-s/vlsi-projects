@@ -1,0 +1,6 @@
+GATE=1 ISO=0 against the plain ALU, 28 steps (10 clock cycles after reset), all inputs: same
+GATE=1 ISO=1 against the plain ALU, 28 steps (10 clock cycles after reset), all inputs: same
+GATE=1 ISO=2 against the plain ALU, 28 steps (10 clock cycles after reset), all inputs: same
+broken on purpose, clock gate without a latch: different
+broken on purpose, gated bank loads in every cycle: different
+broken on purpose, adder isolated with wrong select: different

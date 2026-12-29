@@ -1,0 +1,17 @@
+[W=16 GATE=1 ISO=1 PG=0 IDLE= 3]    39716 ops,   546860 checks,     0 sleeps, 0 errors
+[W=32 GATE=0 ISO=0 PG=0 IDLE=16]    39741 ops,   274782 checks,     0 sleeps, 0 errors
+[W=32 GATE=0 ISO=1 PG=0 IDLE=16]    39766 ops,   328319 checks,     0 sleeps, 0 errors
+[W=32 GATE=1 ISO=1 PG=0 IDLE=16]    39753 ops,   548587 checks,     0 sleeps, 0 errors
+[W=32 GATE=1 ISO=0 PG=0 IDLE=16]    39800 ops,   496346 checks,     0 sleeps, 0 errors
+[W=32 GATE=1 ISO=2 PG=0 IDLE=16]    39754 ops,   827709 checks,     0 sleeps, 0 errors
+[W=32 GATE=0 ISO=2 PG=0 IDLE=16]    39783 ops,   276260 checks,     0 sleeps, 0 errors
+[W=64 GATE=1 ISO=2 PG=1 IDLE=33]    39716 ops,  1211736 checks,   423 sleeps, 0 errors
+VCD info: dumpfile sim/lp_alu.vcd opened for output.
+[W=32 GATE=1 ISO=2 PG=1 IDLE=16]    39735 ops,  1316128 checks,  1111 sleeps, 0 errors
+[W= 4 GATE=1 ISO=2 PG=1 IDLE= 1]    43573 ops,  2049837 checks,  5268 sleeps, 0 errors
+[W= 8 GATE=1 ISO=2 PG=1 IDLE= 5]  1088142 ops, 23860731 checks, 68617 sleeps, 0 errors
+[COV] 75419 sleeps, 75475 wake-ups, 1110 turned back while isolating, 57560 requests before the old supply was gone
+
+*** ALL TESTS PASSED : 1489479 operations, 31737295 checks, 11 configurations, 0 errors ***
+
+tb/tb_lp_alu.v:83: $finish called at 22758027000 (1ps)

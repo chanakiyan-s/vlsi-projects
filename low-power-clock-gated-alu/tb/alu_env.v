@@ -6,7 +6,8 @@ module alu_env #(
 ) ();
     localparam SW = $clog2(W);
     localparam PGE = PG && GATE && ISO == 2;
-    reg clk = 0; always #5 clk = ~clk;
+    reg clk = 0, halt = 0;
+    initial while (!halt) #5 clk = ~clk;        // stops when this configuration is finished
     reg rst_n = 0, scan_en = 0, sleep_en = 1, in_valid = 0, out_ready = 0;
     reg [3:0] op = 0; reg [W-1:0] a = 0, b = 0;
     wire in_ready, out_valid, pwr_en, rail_ok, ack;
@@ -19,11 +20,12 @@ module alu_env #(
         .sleep_en(sleep_en), .mul_pwr_en(pwr_en), .mul_pwr_ack(ack));
     pwr_switch u_sw (.pwr_en(pwr_en), .rail_ok(rail_ok), .ack(ack));
 
-    integer errors = 0, checks = 0, done = 0;
+    integer errors = 0, perrors = 0, checks = 0;   // perrors: the power checks among the errors
     task err(input [8*48-1:0] m); begin
         errors = errors + 1;
         if (errors <= 5) $display("  [ERR] W=%0d GATE=%0d ISO=%0d PG=%0d: %0s, t=%0t", W, GATE, ISO, PG, m, $time);
     end endtask
+    task perr(input [8*48-1:0] m); begin perrors = perrors + 1; err(m); end endtask
 
     // ---------------------------------------------------------------- reference model
     // Written bit by bit on purpose, so that it shares nothing with the RTL.
@@ -171,7 +173,7 @@ module alu_env #(
     wire [3:0] want = {4{acc}} & (4'b0001 << op[3:2]);
     generate if (GATE) begin : g_gate
         gclk_mon m_res (.clk(clk), .on(mon), .want(mv1 && m_s2f), .scan(scan_en), .gclk(dut.u_res.g_icg.gclk));
-        always @(m_res.errors) if (m_res.errors) err("result clock: missing, extra or glitch pulse");
+        always @(m_res.errors) if (m_res.errors) perr("result clock: missing, extra or glitch pulse");
         always @(m_res.checks) checks = checks + 1;
         if (ISO == 2) begin : g_b
             wire g3;
@@ -181,11 +183,11 @@ module alu_env #(
             gclk_mon m2 (.clk(clk), .on(mon), .want(want[2]), .scan(scan_en), .gclk(dut.g_bank.u_r2.g_icg.gclk));
             gclk_mon m3 (.clk(clk), .on(mon), .want(want[3]), .scan(scan_en), .gclk(g3));
             always @(m0.errors, m1.errors, m2.errors, m3.errors)
-                if (m0.errors + m1.errors + m2.errors + m3.errors) err("operand clock: missing, extra or glitch pulse");
+                if (m0.errors + m1.errors + m2.errors + m3.errors) perr("operand clock: missing, extra or glitch pulse");
             always @(m0.checks) checks = checks + 4;
         end else begin : g_s
             gclk_mon m (.clk(clk), .on(mon), .want(acc), .scan(scan_en), .gclk(dut.g_shared.u_r.g_icg.gclk));
-            always @(m.errors) if (m.errors) err("operand clock: missing, extra or glitch pulse");
+            always @(m.errors) if (m.errors) perr("operand clock: missing, extra or glitch pulse");
             always @(m.checks) checks = checks + 1;
         end
     end endgenerate
@@ -195,14 +197,14 @@ module alu_env #(
         always @(negedge clk) if (rst_n && mv1) begin
             checks = checks + 1;
             if ((mu != 0 && dut.x0 !== 0) || (mu != 1 && dut.x1 !== 0) || (mu != 2 && dut.x2 !== 0) ||
-                (mu != 3 && dut.g_nopg.x3 !== 0)) err("unused unit is not isolated");
+                (mu != 3 && dut.g_nopg.x3 !== 0)) perr("unused unit is not isolated");
         end
     end else if (ISO == 2) begin : g_iso2
         reg [3:0] lw = 0;       // bank loaded at the latest clock edge
         always @(posedge clk) lw = want;
-        always @(dut.x0) if (rst_n && !scan_en && !lw[0]) err("adder inputs moved without an add");
-        always @(dut.x1) if (rst_n && !scan_en && !lw[1]) err("logic inputs moved without a logic op");
-        always @(dut.x2) if (rst_n && !scan_en && !lw[2]) err("shifter inputs moved without a shift");
+        always @(dut.x0) if (rst_n && !scan_en && !lw[0]) perr("adder inputs moved without an add");
+        always @(dut.x1) if (rst_n && !scan_en && !lw[1]) perr("logic inputs moved without a logic op");
+        always @(dut.x2) if (rst_n && !scan_en && !lw[2]) perr("shifter inputs moved without a shift");
     end endgenerate
 
     // power gating
@@ -221,32 +223,32 @@ module alu_env #(
         realtime t_iso = 0, t_clk = 0; reg need_q, was_on;
         always @(posedge clk) t_clk = $realtime;
         always @(iso) if (iso) t_iso = $realtime;
-        always @(rail_ok, iso) #0 if (rst_n && !rail_ok && !iso) err("supply off but outputs not isolated");
+        always @(rail_ok, iso) #0 if (rst_n && !rail_ok && !iso) perr("supply off but outputs not isolated");
         always @(pwr_en) if (rst_n) #0 begin
-            if ($realtime != t_clk) err("pwr_en changed between clock edges");
+            if ($realtime != t_clk) perr("pwr_en changed between clock edges");
             if (!pwr_en) begin
                 sleeps = sleeps + 1;
-                if ($realtime - t_iso < 9) err("switched off without isolating first");
+                if ($realtime - t_iso < 9) perr("switched off without isolating first");
             end else begin
                 wakes = wakes + 1;
-                if (ack) err("switched on before the old supply was gone");
+                if (ack) perr("switched on before the old supply was gone");
             end
         end
         always @(negedge clk) if (rst_n) begin
             checks = checks + 2;
-            if (iso && dut.y3 !== 0) err("isolated output is not 0");
-            if (^dut.y === 1'bx && mv1) err("X reached the result mux");
-            if (iso && dut.g_pg.gclk !== 0 && !scan_en) err("clock running into the island");
+            if (iso && dut.y3 !== 0) perr("isolated output is not 0");
+            if (^dut.y === 1'bx && mv1) perr("X reached the result mux");
+            if (iso && dut.g_pg.gclk !== 0 && !scan_en) perr("clock running into the island");
         end
         // sleeps after exactly IDLE idle cycles, not earlier and not later
         always @(posedge clk) if (!rst_n) begin idle = 0; was_on = 0; end else begin
             checks = checks + 1;
-            if (want[3] && !rail_ok) err("multiply accepted without supply");
+            if (want[3] && !rail_ok) perr("multiply accepted without supply");
             if (rail_ok) on_c = on_c + 1; else off_c = off_c + 1;
             if (!pwr_en && ack && in_valid && op[3:2] == 3) stale = stale + 1;
-            if (was_on && iso && idle != IDLE) err("sleep after a wrong number of idle cycles");
+            if (was_on && iso && idle != IDLE) perr("sleep after a wrong number of idle cycles");
             if (!was_on && !iso) idle = 0;          // just woke up: start counting again
-            if (!iso && idle > IDLE - 1) err("did not go to sleep");
+            if (!iso && idle > IDLE - 1) perr("did not go to sleep");
             need_q = (in_valid && op[3:2] == 3) || (mv1 && mu == 3) || !sleep_en;
             if (!iso) idle = need_q ? 0 : idle + 1;
             if (iso && pwr_en && rail_ok && need_q && !dut.g_pg.u_pwr.state[2]) turnbacks = turnbacks + 1;

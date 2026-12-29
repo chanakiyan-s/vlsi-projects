@@ -73,8 +73,8 @@ def synth(tmp, g, i, p):
     subprocess.run(["yosys", "-q", "-p",
         "read_verilog " + " ".join("rtl/" + f for f in sorted(os.listdir("rtl"))) +
         f"; chparam -set W {W} -set GATE {g} -set ISO {i} -set PG {p} lp_alu; synth -top lp_alu;"
-        " setattr -mod -unset keep_hierarchy *mul_island*; flatten; opt_clean -purge;"
-        " dfflegalize -cell $_DFF_P_ x -cell $_DFF_PN0_ x -cell $_DFF_PN1_ x; simplemap; opt_clean -purge;"
+        + (" setattr -mod -unset keep_hierarchy *mul_island*;" if p else "") + " flatten; opt_clean -purge; cd lp_alu;"
+        " dfflegalize -cell $_DFF_P_ x -cell $_DFF_PN0_ x -cell $_DFF_PN1_ x; simplemap; opt_clean -purge; cd ..;"
         f" write_json {js}"], check=True)
     return json.load(open(js))["modules"]["lp_alu"]
 

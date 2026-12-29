@@ -1,0 +1,3 @@
+--- arithmetic
+caught func yes  power -    SUB without the +1
+caught func yes  power -    SLT ignores overflow

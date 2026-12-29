@@ -17,7 +17,7 @@ module tb_lp_alu;
     localparam NC = 11;
     localparam NR = QUICK ? 600 : 6000;
     integer c_err [0:NC-1], c_chk [0:NC-1], c_ops [0:NC-1]; reg [NC-1:0] fin = 0;
-    integer s_sleep = 0, s_wake = 0, s_turn = 0, s_stale = 0;
+    integer s_sleep = 0, s_wake = 0, s_turn = 0, s_stale = 0, s_perr = 0;
 
     `define CFG(IDX, W_, G_, I_, P_, IDL_) \
     alu_env #(.W(W_), .GATE(G_), .ISO(I_), .PG(P_), .IDLE(IDL_)) e``IDX (); \
@@ -30,9 +30,9 @@ module tb_lp_alu;
         e``IDX.run(NR, 8, 8, 1); e``IDX.run(NR, 7, 7, 2); e``IDX.run(NR/2, 3, 8, 2); e``IDX.run(NR/2, 1, 6, 3); \
         for (k = 1; k < 60; k = k + 1) begin e``IDX.run(1, 8, 8, 3); repeat (k) @(posedge e``IDX.clk); end \
         #1 e``IDX.sleep_en = 0; repeat (60) @(posedge e``IDX.clk); #2 \
-        if (!e``IDX.pwr_en) e``IDX.err("asleep although sleep_en is 0"); \
+        if (!e``IDX.pwr_en) e``IDX.perr("asleep although sleep_en is 0"); \
         k = e``IDX.sleeps; e``IDX.run(300, 1, 8, 1); e``IDX.run(300, 6, 6, 0); \
-        if (k != e``IDX.sleeps) e``IDX.err("went to sleep although sleep_en is 0"); \
+        if (k != e``IDX.sleeps) e``IDX.perr("went to sleep although sleep_en is 0"); \
         @(negedge e``IDX.clk) e``IDX.scan_en = 1; repeat (50) @(posedge e``IDX.clk); \
         @(negedge e``IDX.clk) e``IDX.scan_en = 0; e``IDX.sleep_en = 1; e``IDX.reset; \
         for (k = 0; k < 25; k = k + 1) begin \
@@ -45,13 +45,13 @@ module tb_lp_alu;
         if (e``IDX.n_stall < 50) e``IDX.err("coverage: no stalls"); \
         if (e``IDX.PGE && (e``IDX.sleeps < 20 || e``IDX.wakes < 20 || e``IDX.turnbacks < 1 || e``IDX.stale < 1)) \
             e``IDX.err("coverage: power states"); \
-        if (!e``IDX.PGE && !e``IDX.pwr_en) e``IDX.err("power switched off without PG"); \
+        if (!e``IDX.PGE && !e``IDX.pwr_en) e``IDX.perr("power switched off without PG"); \
         c_err[IDX] = e``IDX.errors; c_chk[IDX] = e``IDX.checks; c_ops[IDX] = e``IDX.n_out; \
-        s_sleep = s_sleep + e``IDX.sleeps; s_wake = s_wake + e``IDX.wakes; \
+        s_perr = s_perr + e``IDX.perrors; s_sleep = s_sleep + e``IDX.sleeps; s_wake = s_wake + e``IDX.wakes; \
         s_turn = s_turn + e``IDX.turnbacks; s_stale = s_stale + e``IDX.stale; \
         $display("[W=%2d GATE=%0d ISO=%0d PG=%0d IDLE=%2d] %8d ops, %8d checks, %5d sleeps, %0d errors", \
             W_, G_, I_, P_, IDL_, e``IDX.n_out, e``IDX.checks, e``IDX.sleeps, e``IDX.errors); \
-        fin[IDX] = 1; \
+        fin[IDX] = 1; e``IDX.halt = 1; \
     end
 
     `CFG(0, 32, 0, 0, 0, 16)
@@ -68,13 +68,16 @@ module tb_lp_alu;
 
     integer i, te = 0, tc = 0, tops = 0;
     initial begin
-        if ($test$plusargs("vcd")) begin $dumpfile("sim/lp_alu.vcd"); $dumpvars(0, e4); #20000 $dumpoff; end
+// waveform: single multiplies with growing gaps, until the multiplier sleeps in between
+        wait (e4.omode == 3 && e4.p_in == 8);
+        if ($test$plusargs("vcd")) begin $dumpfile("sim/lp_alu.vcd"); $dumpvars(0, e4); #15000 $dumpoff; end
     end
     initial begin
         wait (&fin);
         for (i = 0; i < NC; i = i + 1) begin te = te + c_err[i]; tc = tc + c_chk[i]; tops = tops + c_ops[i]; end
         $display("[COV] %0d sleeps, %0d wake-ups, %0d turned back while isolating, %0d requests before the old supply was gone",
                  s_sleep, s_wake, s_turn, s_stale);
+        if (te != 0) $display("[SUM] %0d function errors, %0d power errors", te - s_perr, s_perr);
         if (te == 0) $display("\n*** ALL TESTS PASSED : %0d operations, %0d checks, %0d configurations, 0 errors ***\n", tops, tc, NC);
         else         $display("\n*** TEST FAILED : %0d errors ***\n", te);
         $finish;
