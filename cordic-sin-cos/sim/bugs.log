@@ -1,0 +1,19 @@
+CAUGHT  last bit of one angle constant wrong (step 14)     | NCO wrong sin (pipelined=1) t=275000
+CAUGHT  constant 1/K rounded down instead of nearest       | NCO wrong sin (pipelined=1) t=215000
+CAUGHT  logical shift instead of arithmetic shift          | sin differs from the reference model (W=10 N=3 pipelined=1) phase=1ffe t=85000
+CAUGHT  direction taken from y instead of z                | sin differs from the reference model (W=10 N=3 pipelined=1) phase=1ffe t=85000
+CAUGHT  y uses the new x instead of the old x              | sin differs from the reference model (W=10 N=3 pipelined=1) phase=1ffe t=85000
+CAUGHT  quadrant cut off instead of rounded                | sin differs from the reference model (W=10 N=3 pipelined=1) phase=1ffe t=85000
+CAUGHT  sine sign wrong at 90 degrees                      | NCO wrong sin (pipelined=1) t=235000
+CAUGHT  no rounding, guard bits just cut off               | sin differs from the reference model (W=10 N=3 pipelined=1) phase=1ffe t=85000
+CAUGHT  pipeline: quadrant not delayed with the data       | NCO wrong sin (pipelined=1) t=225000
+CAUGHT  pipeline: valid bits move while stalled            | out_valid in the wrong clock (W=8 N=8 pipelined=1) phase=399 t=75535000
+CAUGHT  pipeline: result overwritten while refused         | result changed while refused (W=8 N=8 pipelined=1) phase=fff t=45605000
+CAUGHT  pipeline: ready ignores a waiting result           | in_ready in the wrong clock (W=8 N=8 pipelined=1) phase=fff t=45595000
+CAUGHT  iterative: one rotation too few                    | in_ready in the wrong clock (W=12 N=11 pipelined=0) phase=000 t=145000
+CAUGHT  iterative: cannot accept while finishing           | in_ready in the wrong clock (W=12 N=11 pipelined=0) phase=000 t=155000
+CAUGHT  iterative: overwrites a waiting result             | in_ready in the wrong clock (W=12 N=11 pipelined=0) phase=133 t=669445000
+CAUGHT  iterative: a reset does not stop the counter       | in_ready in the wrong clock (W=16 N=16 pipelined=0) phase=0000 t=25000
+CAUGHT  oscillator: phase runs on while stalled            | NCO wrong sin (pipelined=0) t=375000
+CAUGHT  oscillator: phase shift added into the frequency   | NCO wrong sin (pipelined=0) t=85955000
+18 of 18 bugs caught

@@ -1,0 +1,7 @@
+core       W PW N G                 gates    FFs  depth clocks per result
+pipelined  16 16 16 6                6323   1003     45 1
+iterative  16 16 16 6                1455     55     51 17
+pipelined  12 12 12 5                3419    565     36 1
+iterative  12 12 12 5                1062     43     44 13
+pipelined  24 24 24 7               14404   2153     62 1
+iterative  24 24 24 7                2165     79     67 25

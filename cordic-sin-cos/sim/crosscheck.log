@@ -1,0 +1,8 @@
+pipe: 65536 different angles, 0 mismatches with the Python model, worst error 0.802 LSB, rms 0.309
+      sum of all sin 0, of all cos 0, 91.2% of results are the nearest possible value
+iter: 65536 different angles, 0 mismatches with the Python model, worst error 0.802 LSB, rms 0.309
+      sum of all sin 0, of all cos 0, 91.2% of results are the nearest possible value
+oscillator: tone in bin 1021 (expected 1021), amplitude 16384.01 (expected 16384)
+      largest spur -113.3 dBc, signal to noise 91.5 dB
+tone that needs phase truncation (Python model): largest spur -96.3 dBc, caused by the 16-bit angle
+CROSSCHECK PASSED

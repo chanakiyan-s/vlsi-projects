@@ -13,7 +13,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] set-associative-cache-controller
 - [x] round-robin-arbiter-sva
 - [x] aes128-crypto-core
-- [~] cordic-sin-cos (started 2026-12-29 22:10 IST)
+- [x] cordic-sin-cos
 - [ ] pipelined-fir-filter
 - [ ] ieee754-fp-adder
 - [ ] branch-predictor-bht-btb

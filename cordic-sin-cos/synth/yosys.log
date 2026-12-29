@@ -2905,6 +2905,6 @@ Found and reported 0 problems.
 Dumping module `\cordic_sincos'.
 
 Warnings: 5 unique messages, 20 total
-End of script. Logfile hash: 5c5fbf9a51, CPU: user 14.75s system 0.04s, MEM: 100.40 MB peak
+End of script. Logfile hash: 5c5fbf9a51, CPU: user 14.62s system 0.08s, MEM: 100.40 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 37% 55x opt_expr (5 sec), 23% 44x opt_clean (3 sec), ...
+Time spent: 36% 55x opt_expr (5 sec), 23% 44x opt_clean (3 sec), ...

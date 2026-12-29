@@ -1,4 +1,4 @@
-# Usage:  make sim        -> self-checking testbench, Icarus Verilog (about 2 minutes)
+# Usage:  make sim        -> self-checking testbench, Icarus Verilog (about 1 minute)
 #         make crosscheck -> compare the simulated results with a Python model,
 #                            and measure the spectrum of the oscillator
 #         make bugs       -> inject deliberate bugs, the testbench must catch each
@@ -50,7 +50,7 @@ compare:
 	bash tools/compare.sh | tee synth/compare.log
 
 png:
-	python3 tools/vcd2png.py sim/cordic.vcd docs/waveform.png 15 400 clk in_valid in_ready phase dut.g_iter.u_core.step dut.g_iter.u_core.q dut.g_iter.u_core.x dut.g_iter.u_core.y dut.g_iter.u_core.z out_valid sin cos
+	python3 tools/vcd2png.py sim/cordic.vcd docs/waveform.png 15 217 clk in_valid in_ready phase dut.g_iter.u_core.step dut.g_iter.u_core.q dut.g_iter.u_core.x dut.g_iter.u_core.y dut.g_iter.u_core.z out_valid sin cos
 
 wave:
 	gtkwave sim/*.vcd &

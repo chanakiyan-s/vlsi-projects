@@ -15,6 +15,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 9 | [Set-associative cache controller](set-associative-cache-controller) | Memory hierarchy | 739,590 checks over 7 configurations, exact hit, miss and eviction order, 18 injected bugs caught |
 | 10 | [Round-robin arbiters with SVA and formal proof](round-robin-arbiter-sva) | Arbitration, assertions, formal | 2,697,255 checks over 21 configurations, bound SVA checker, 11 unbounded formal proofs, 16 injected bugs caught |
 | 11 | [AES-128 core with ECB, CBC and CTR](aes128-crypto-core) | Cryptography hardware | 479,396 checks over 4 configurations, NIST vectors, 9,391 blocks matched with OpenSSL, 20 injected bugs caught |
+| 12 | [CORDIC sine and cosine generator](cordic-sin-cos) | Fixed-point arithmetic, DSP | 5,270,310 checks over 9 test setups, all 65,536 angles within 0.81 LSB, bit-exact with a Python model, 18 injected bugs caught |
 
 ## Run a project
 
