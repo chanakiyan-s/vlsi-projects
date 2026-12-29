@@ -21,7 +21,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] sobel-edge-detector
 - [~] sdram-controller (started 2026-12-30 00:01 IST)
 - [~] network-on-chip-router (started 2026-12-30 00:18 IST)
-- [ ] cnn-convolution-engine
+- [~] cnn-convolution-engine (started 2026-12-30 00:37 IST)
 - [ ] low-power-clock-gated-alu
 - [ ] dft-scan-chain-lfsr-misr-bist
 - [ ] axi-stream-dma-engine
