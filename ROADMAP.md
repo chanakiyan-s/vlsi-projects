@@ -34,7 +34,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] hamming-secded-ecc-memory
 - [x] radix2-fft-processor
 - [x] ahb-lite-to-apb-bridge
-- [~] axi4-full-memory-slave-bursts (started 2026-12-30 04:06 IST)
+- [x] axi4-full-memory-slave-bursts
 - [~] weight-stationary-tpu-int8-requantise (started 2026-12-30 04:18 IST)
 - [~] riscv-m-extension-multiplier-divider (started 2026-12-30 04:21 IST)
 - [~] interrupt-controller-plic (started 2026-12-30 04:33 IST)
