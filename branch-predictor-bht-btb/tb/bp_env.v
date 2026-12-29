@@ -48,7 +48,7 @@ module bp_env #(
         checks = checks + 1;
         if (!ok) begin
             errors = errors + 1;
-            if (errors <= 5) $display("  [ERR] cfg %0d %0t ns: %0s", ID, $time, what);
+            if (errors <= 5) $display("  [ERR] cfg %0d %0d ns: %0s", ID, $time, what);
             if ($test$plusargs("stop")) begin $display("*** TEST FAILED ***"); $finish; end
         end
     end endtask
@@ -129,6 +129,9 @@ module bp_env #(
     reg accept;
     wire [GHR_W-1:0] d_ghr = pred_meta[PCW-2 + 2*RAS_AW + 1 +: GHR_W];
     wire [RAS_AW:0]  d_cnt = pred_meta[PCW-2 +: RAS_AW+1];
+
+    // short addresses for a readable waveform
+    wire [11:0] w_if_pc = if_pc, w_pred_next = pred_next_pc, w_ex_pc = ex_pc, w_redirect = redirect_pc;
 
     task flush_pipe; for (q = 0; q <= LAT; q = q + 1) s_v[q] = 0; endtask
 
@@ -365,8 +368,8 @@ module bp_env #(
         done = 0; errors = 0; checks = 0; quiet; clear_stats; flush_pipe; rm.reset; arch_pc = 0; pc = 0;
         wait (go); running = 1; seed = 32'h1234_5678;
         if (ID == 0 && $test$plusargs("wave")) begin
-            $dumpfile("sim/bp.vcd"); $dumpvars(0, clk, rst_n, if_valid, if_pc, pred_taken, pred_next_pc, ex_valid, ex_pc,
-                ex_type, ex_taken, mispredict, redirect_pc, d_ghr, d_cnt); end
+            $dumpfile("sim/bp.vcd"); $dumpvars(0, clk, if_valid, w_if_pc, pred_taken, w_pred_next, ex_valid, w_ex_pc,
+                ex_type, ex_taken, mispredict, w_redirect, d_cnt); end
         d_sites;
         if (ID == 0) $dumpoff;
         d_counter; d_loop; d_never; d_nextpc;

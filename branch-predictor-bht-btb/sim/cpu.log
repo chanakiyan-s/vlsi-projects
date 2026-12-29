@@ -1,0 +1,13 @@
+Benchmarks: clocks per instruction (CPI), predictor of 32 BTB entries, 256 counters per table, 8 return addresses
+program   instructions |  never  bimodal  gshare  tournament | wrong branches: bimodal, gshare, tournament | returns wrong
+sort              6379 |  1.514    1.243   1.228       1.211 | 21.1% 18.4% 15.2% of 1717 | 0 of 0
+sieve             6642 |  1.633    1.120   1.151       1.120 |  6.9% 11.9%  7.0% of 2052 | 0 of 0
+matmul            6264 |  1.452    1.199   1.125       1.134 | 37.0% 23.2% 24.8% of 1674 | 1 of 216
+fib               7152 |  1.632    1.214   1.132       1.137 | 49.8% 11.2% 13.4% of 753 | 9 of 753
+collatz           9895 |  1.522    1.106   1.120       1.104 | 17.2% 19.5% 16.8% of 3034 | 0 of 0
+isa_test           693 |  1.361    1.170   1.257       1.179 | 20.1% 38.4% 22.0% of 164 | 2 of 2
+total            37025 |  1.547    1.170   1.150       1.138 | speed-up with tournament: 1.36x
+
+200 random programs, 1083569 instructions. CPI: never 1.391, bimodal 1.082, gshare 1.083, tournament 1.072
+
+*** CPU TEST PASSED : 4482376 retired instructions match the instruction set simulator ***

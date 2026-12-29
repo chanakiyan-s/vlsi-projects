@@ -16,6 +16,21 @@ module cpu_tb;
     assign id = rom[ia[11:2]];
     dmem u_dmem (.clk(clk), .we(we), .funct3(f3), .addr(da), .wdata(dw), .rdata(dr));
 
+    // Each instruction that reaches EX must have been announced to the predictor exactly
+    // once. A second announcement during a stall would shift the history or move the
+    // return stack twice. The program still runs correctly then, only slower, so
+    // comparing results cannot find it.
+    reg [31:0] told [0:15];
+    integer head = 0, tail = 0, protocol = 0;
+    always @(posedge clk) if (rst_n) begin
+        if (core.idex_valid) begin
+            if (head == tail || told[head % 16] !== core.idex_pc) protocol = protocol + 1;
+            head = head + 1;
+        end
+        if (core.redirect) head = tail;
+        else if (core.u_bp.if_valid) begin told[tail % 16] = core.pc; tail = tail + 1; end
+    end
+
     wire last = we && da == 32'h400;
 
     always @(posedge clk) if (rst_n) begin
@@ -29,8 +44,8 @@ module cpu_tb;
             else                                     $fwrite(f, "%h\n", core.memwb_pc4 - 4);
         if (last) begin
             // the store is in MEM: the instructions before it have left WB or are in it now
-            $display("done tohost=%0d cycles=%0d instret=%0d stalls=%0d redirects=%0d conds=%0d mis_cond=%0d rets=%0d mis_ret=%0d",
-                dw, cyc, ins, stalls, redirects, conds, mis_cond, rets, mis_ret);
+            $display("done tohost=%0d cycles=%0d instret=%0d stalls=%0d redirects=%0d conds=%0d mis_cond=%0d rets=%0d mis_ret=%0d protocol=%0d",
+                dw, cyc, ins, stalls, redirects, conds, mis_cond, rets, mis_ret, protocol);
             $fclose(f); $finish;
         end
     end
@@ -41,6 +56,6 @@ module cpu_tb;
         k = $value$plusargs("en=%d", en);
         $readmemh(hex, rom); f = $fopen(trace, "w");
         #22 rst_n = 1;
-        #30_000_000 $display("TIMEOUT"); $finish;
+        #3_000_000 $display("TIMEOUT"); $finish;
     end
 endmodule

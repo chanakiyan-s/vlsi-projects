@@ -1,0 +1,7 @@
+configuration                                  gates    FFs  depth
+bimodal                                        12832   2703     30
+gshare                                         11001   2703     31
+tournament (default)                           17143   3727     30
+tournament, BTB tag 8 bits instead of 26       12113   3151     29
+tournament, BTB 8 sets x 4 ways                15455   3759     31
+tournament, BTB 32 sets x 1 way                15492   3679     31

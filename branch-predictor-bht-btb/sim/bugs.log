@@ -1,0 +1,32 @@
+CAUGHT  counter wraps from 3 to 0                      | cfg 0 43442 ns: pred_taken
+CAUGHT  counters reset to strongly not taken           | cfg 0 43342 ns: pred_taken
+CAUGHT  gshare trained with a different hash           | cfg 0 121882 ns: pred_taken
+CAUGHT  gshare trained with the newest history         | cfg 0 121882 ns: pred_taken
+CAUGHT  chooser trained when both agree                | cfg 0 45052 ns: pred_taken
+CAUGHT  chooser learns the wrong way round             | cfg 0 43392 ns: pred_taken
+CAUGHT  history not repaired after a misprediction     | cfg 0 43302 ns: global history
+CAUGHT  history repair forgets the real direction      | cfg 0 43302 ns: global history
+CAUGHT  history shifts while fetch is stalled          | cfg 0 159802 ns: global history
+CAUGHT  target not compared                            | cfg 0 114882 ns: mispredict
+CAUGHT  not-taken branch redirects to its target       | cfg 0 43512 ns: redirect_pc
+CAUGHT  BTB: tag not compared                          | cfg 0 292 ns: pred_taken
+CAUGHT  BTB: known branch stored a second time         | cfg 0 117972 ns: pred_taken
+CAUGHT  BTB: empty way not used first                  | cfg 0 117932 ns: pred_taken
+CAUGHT  BTB: victim pointer never moves                | cfg 0 118542 ns: pred_taken
+CAUGHT  BTB: never-taken branches stored too           | cfg 0 43592 ns: pred_next_pc
+CAUGHT  BTB: stale entry stays                         | cfg 0 369922 ns: pred_taken
+CAUGHT  stack: pointer not repaired                    | cfg 0 120992 ns: pred_next_pc
+CAUGHT  stack: overwritten top not repaired            | cfg 1 2353017 ns: pred_next_pc
+CAUGHT  stack: count runs past the depth               | cfg 0 129812 ns: return stack depth
+CAUGHT  stack: empty stack still predicts              | cfg 0 114862 ns: pred_next_pc
+CAUGHT  stack: call missed by the BTB is not pushed    | cfg 0 52 ns: return stack depth
+CAUGHT  stack: pushes the call, not the next address   | cfg 0 172 ns: pred_next_pc
+CAUGHT  fetch wins over repair                         | cfg 0 163982 ns: return stack depth
+CAUGHT  disabled unit still learns                     | cfg 0 157262 ns: pred_taken
+CAUGHT  classifier: x5 is not a link register          | classify b232d067: 5, want 4
+CAUGHT  CPU: prediction lost between ID and EX         | sort/bimodal: differs from the simulator at instruction 446
+CAUGHT  CPU: wrong instruction in ID not flushed       | sort/never: fetches announced to the predictor twice or not at all: 1152
+CAUGHT  CPU: JALR target not reported                  | matmul/never: program did not finish
+CAUGHT  CPU: fetch not held during a load-use stall    | sort/never: differs from the simulator at instruction 458
+CAUGHT  CPU: history shifts during a stall             | sort/never: fetches announced to the predictor twice or not at all: 1789
+31 of 31 bugs caught

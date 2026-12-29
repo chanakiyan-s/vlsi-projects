@@ -52,8 +52,8 @@ module tb_branch_predictor;
 
     integer te, tc;
     initial begin
-        classify;
         for (i = 0; i < NCFG; i = i + 1) begin go[i] = 1; wait (done[i]); end
+        classify;
         $display("\nConditional branches predicted correctly, 5000 per workload (configurations 1, 2 and 0)");
         $display("  %-34s  never    BTFN   bimodal   gshare  tournament", "workload");
         row("0 loop with 7 passes", 0); row("1 taken every second time", 1); row("2 if(a) if(b) if(a!=b), random", 2);

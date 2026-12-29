@@ -51,7 +51,7 @@ compare:
 	bash tools/compare.sh | tee synth/compare.log
 
 png:
-	python3 tools/vcd2png.py sim/bp.vcd docs/waveform.png 25 225 clk if_valid if_pc pred_taken pred_next_pc ex_valid ex_pc ex_type ex_taken mispredict redirect_pc d_cnt
+	python3 tools/vcd2png.py sim/bp.vcd docs/waveform.png 25 225 clk if_valid w_if_pc pred_taken w_pred_next ex_valid w_ex_pc ex_type ex_taken mispredict w_redirect d_cnt
 
 wave:
 	gtkwave sim/*.vcd &

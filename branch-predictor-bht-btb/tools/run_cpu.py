@@ -4,7 +4,8 @@
 1. Benchmarks: known answers, CPI table.
 2. Random programs with many branches, loops, calls and computed jumps.
 Each run must retire exactly the instructions, in order and with the same register
-values, that the instruction set simulator sw/iss.py executes. The cycle count must
+values, that the instruction set simulator sw/iss.py executes. The CPU must announce
+each fetch to the predictor exactly once (checked in tb/cpu_tb.v). The cycle count must
 also be fully explained: instructions + load-use stalls + 2 per misprediction + start-up.
 
   python3 tools/run_cpu.py [random programs]
@@ -155,6 +156,8 @@ def check(name, label, st, trace, ref):
         problems.append("%s/%s: program did not finish" % (name, label)); return
     if st["tohost"] != 1:
         problems.append("%s/%s: wrong end code %d" % (name, label, st["tohost"]))
+    if st["protocol"]:
+        problems.append("%s/%s: fetches announced to the predictor twice or not at all: %d" % (name, label, st["protocol"]))
     if trace != ref:
         k = next((i for i, (a, b) in enumerate(zip(trace, ref)) if a != b), min(len(trace), len(ref)))
         problems.append("%s/%s: differs from the simulator at instruction %d" % (name, label, k))
@@ -194,7 +197,7 @@ def main():
 
     n_ins = 0
     jobs, refs = [], {}
-    for s in range(N_RANDOM):
+    for s in range(0 if problems else N_RANDOM):        # no point after a failed benchmark
         name = "r%d" % s
         words, path = assemble(random_program(s), name)
         ref, code, _ = iss.run(words)
