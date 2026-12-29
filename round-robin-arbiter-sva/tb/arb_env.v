@@ -167,27 +167,31 @@ module arb_env #(
         end
     endtask
 
-    // xorshift32: our own generator, so every simulator sees the same stimulus
-    function [31:0] rnd(input integer dummy);
+    // xorshift32: our own generator, so every simulator sees the same stimulus.
+    // A task and not a function: Verilator 5.020 crashes on nested functions
+    // that change a module variable.
+    task draw;
         begin
             seed = seed ^ (seed << 13);
             seed = seed ^ (seed >> 17);
             seed = seed ^ (seed << 5);
-            rnd = seed;
         end
-    endfunction
-    function integer pct(input integer p);          // 1 with p percent chance
-        pct = (rnd(0) % 100) < p;
-    endfunction
+    endtask
+    reg hit;
+    task roll(input integer p);                     // hit = 1 with p percent chance
+        begin draw; hit = (seed % 100) < p; end
+    endtask
 
     task set_weights(input integer mode);           // 0: all 1, 1: 1,2,3.., 2: random
         integer i;
-        for (i = 0; i < N; i = i + 1)
-            weight[i*W +: W] = (mode == 0) ? 1 : (mode == 1) ? (i % ((1<<W)-1)) + 1 : rnd(0);
+        for (i = 0; i < N; i = i + 1) begin
+            draw;
+            weight[i*W +: W] = (mode == 0) ? 1 : (mode == 1) ? (i % ((1<<W)-1)) + 1 : seed[8 +: W];
+        end
     endtask
 
     // ------------------------------------------------------------- tests ---
-    integer i, j, k, p, r, sumw, bound, best, sum;
+    integer i, j, k, p, r, sumw, bound, p_req, p_acc;
     reg [N-1:0] rr;
 
     initial begin
@@ -251,8 +255,9 @@ module arb_env #(
             rr = 0;
             for (k = 0; k < RAND / 6; k = k + 1) begin
                 for (i = 0; i < N; i = i + 1)
-                    if (!rr[i] || served[i]) rr[i] = pct(10 + 15 * r);
-                cycle(rr, pct(100 - 15 * r) != 0);
+                    if (!rr[i] || served[i]) begin roll(10 + 15 * r); rr[i] = hit; end
+                roll(100 - 15 * r);
+                cycle(rr, hit);
             end
             for (i = 0; i < N; i = i + 1) begin
                 bound = sumw - eff_w(i);
@@ -264,11 +269,13 @@ module arb_env #(
         // T6: no rules: requests come and go, weights change at any time, and
         // now and then a reset hits in the middle.
         for (k = 0; k < RAND; k = k + 1) begin
-            if (k % 64 == 0) begin best = rnd(0) % 101; sum = rnd(0) % 101; end
+            if (k % 64 == 0) begin draw; p_req = seed % 101; draw; p_acc = seed % 101; end
             // after the rising edge, so DUT and model see the same weight
-            if (pct(2)) begin if (!clk) @(posedge clk); #1 set_weights(2); end
-            for (i = 0; i < N; i = i + 1) rr[i] = pct(best);
-            cycle(rr, pct(sum) != 0);
+            roll(2);
+            if (hit) begin if (!clk) @(posedge clk); #1 set_weights(2); end
+            for (i = 0; i < N; i = i + 1) begin roll(p_req); rr[i] = hit; end
+            roll(p_acc);
+            cycle(rr, hit);
             if (k % 401 == 400) begin
                 // Asynchronous pulse between a rising and the next falling edge:
                 // no clock edge sees it, so only an async reset works here.

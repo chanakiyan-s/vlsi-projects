@@ -51,15 +51,16 @@ module tb_rr_arbiter #(
     reg [31:0] seed;
     reg [3:0] g, q, fresh;
 
-    // xorshift32: our own generator, so every simulator sees the same stimulus
-    function [31:0] rnd(input integer dummy);
+    // xorshift32: our own generator, so every simulator sees the same stimulus.
+    // A task and not a function: Verilator 5.020 crashes on nested functions
+    // that change a module variable.
+    task draw;
         begin
             seed = seed ^ (seed << 13);
             seed = seed ^ (seed >> 17);
             seed = seed ^ (seed << 5);
-            rnd = seed;
         end
-    endfunction
+    endtask
 
     task fairness(input integer load);
         begin
@@ -69,7 +70,7 @@ module tb_rr_arbiter #(
                 cnt[a][i] = 0; wt[a][i] = 0; mw[a][i] = 0; end
             for (k = 0; k < 8000; k = k + 1) begin
                 @(negedge clk);
-                for (i = 0; i < 4; i = i + 1) fresh[i] = (rnd(0) % 100) < load;
+                for (i = 0; i < 4; i = i + 1) begin draw; fresh[i] = (seed % 100) < load; end
                 rf = (rf & ~gf_q) | fresh; rq = (rq & ~gr_q) | fresh; rw = (rw & ~gw_q) | fresh;
                 #4;
                 for (a = 0; a < 3; a = a + 1) begin

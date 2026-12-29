@@ -1,0 +1,25 @@
+rr_arbiter         N= 4 LOCK=1 :  121969 checks, 0 errors  (wrap 5829, held against rivals 11290, held then withdrawn 2455, turn continued 0, turn lost 0)
+rr_arbiter         N= 4 LOCK=0 :  121969 checks, 0 errors  (wrap 5823, held against rivals 10744, held then withdrawn 0, turn continued 0, turn lost 0)
+rr_arbiter         N= 3 LOCK=1 :  120900 checks, 0 errors  (wrap 6046, held against rivals 11276, held then withdrawn 1850, turn continued 0, turn lost 0)
+rr_arbiter_rotate  N= 4 LOCK=1 :  121969 checks, 0 errors  (wrap 5990, held against rivals 11778, held then withdrawn 2392, turn continued 0, turn lost 0)
+rr_arbiter_rotate  N= 4 LOCK=0 :  121969 checks, 0 errors  (wrap 5849, held against rivals 10456, held then withdrawn 0, turn continued 0, turn lost 0)
+rr_arbiter_rotate  N= 3 LOCK=1 :  120900 checks, 0 errors  (wrap 6148, held against rivals 11298, held then withdrawn 2057, turn continued 0, turn lost 0)
+wrr_arbiter        N= 4 LOCK=1 :  122401 checks, 0 errors  (wrap 4346, held against rivals 11486, held then withdrawn 2332, turn continued 5812, turn lost 5370)
+wrr_arbiter        N= 4 LOCK=0 :  122401 checks, 0 errors  (wrap 3772, held against rivals 10739, held then withdrawn 0, turn continued 6716, turn lost 4516)
+wrr_arbiter        N= 3 LOCK=1 :  121116 checks, 0 errors  (wrap 4455, held against rivals 10599, held then withdrawn 1748, turn continued 5522, turn lost 4185)
+Fairness, 4 clients, 8000 clocks, receiver always ready:
+  each client asks with 20% chance per clock:
+    fixed priority       transfers  1657  1491  1364  1214   longest wait     0     4     9    19 clocks
+    round robin          transfers  1485  1421  1406  1430   longest wait     3     3     3     3 clocks
+    weighted 4:2:1:1     transfers  1555  1435  1364  1384   longest wait     3     5     6     6 clocks
+  each client asks with 60% chance per clock:
+    fixed priority       transfers  4855  2456   630    55   longest wait     0    14    93  1059 clocks
+    round robin          transfers  2012  1993  2005  1988   longest wait     3     3     3     3 clocks
+    weighted 4:2:1:1     transfers  2984  2220  1399  1394   longest wait     4     6     7     7 clocks
+  each client asks with 100% chance per clock:
+    fixed priority       transfers  8000     0     0     0   longest wait     0  8000  8000  8000 clocks
+    round robin          transfers  2000  2000  2000  2000   longest wait     3     3     3     3 clocks
+    weighted 4:2:1:1     transfers  4000  2000  1000  1000   longest wait     4     6     7     7 clocks
+TOTAL: 1095606 checks, 0 errors
+ALL TESTS PASSED
+SVA: all assertions held, all cover points hit
