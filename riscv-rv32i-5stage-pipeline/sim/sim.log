@@ -1,0 +1,8 @@
+WARNING: rtl/memories.v:13: $readmemh(sw/program.hex): Not enough words in the file for the requested range [0:1023].
+VCD info: dumpfile sim/riscv_soc.vcd opened for output.
+------------------------------------------------------------
+*** TEST PASSED : all 13 test groups passed ***
+cycles=943  instructions retired=692  CPI=1.363
+load-use stalls=37  branch/jump flushes=106
+------------------------------------------------------------
+tb/tb_riscv_soc.v:40: $finish called at 9475000 (1ps)

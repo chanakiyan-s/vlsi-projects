@@ -1,0 +1,6 @@
+VCD info: dumpfile sim/systolic_array.vcd opened for output.
+[INFO] Identity test done, latency = 12 cycles
+
+*** TEST PASSED : 203 matrix multiplications, 0 errors ***
+
+tb/tb_systolic_array.v:79: $finish called at 26420000 (1ps)

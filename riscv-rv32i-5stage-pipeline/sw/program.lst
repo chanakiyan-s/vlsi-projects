@@ -1,0 +1,228 @@
+0000: 3f000113   addi   sp, x0, 1008
+0004: 00100193   addi   gp, x0, 1
+0008: 00500293   addi   t0, x0, 5
+000c: 00700313   addi   t1, x0, 7
+0010: 006283b3   add    t2, t0, t1
+0014: 40538e33   sub    t3, t2, t0
+0018: 007e0eb3   add    t4, t3, t2
+001c: 01300f13   addi   t5, x0, 19
+0020: 31ee9863   bne    t4, t5, fail
+0024: 00200193   addi   gp, x0, 2
+0028: 000012b7   lui    t0, 1
+002c: f0f28293   addi   t0, t0, -241
+0030: 0ff00313   addi   t1, x0, 255
+0034: 0062f3b3   and    t2, t0, t1
+0038: 00f00e13   addi   t3, x0, 15
+003c: 2fc39a63   bne    t2, t3, fail
+0040: 0062e3b3   or     t2, t0, t1
+0044: 00001e37   lui    t3, 1
+0048: fffe0e13   addi   t3, t3, -1
+004c: 2fc39263   bne    t2, t3, fail
+0050: 0062c3b3   xor    t2, t0, t1
+0054: 00001e37   lui    t3, 1
+0058: ff0e0e13   addi   t3, t3, -16
+005c: 2dc39a63   bne    t2, t3, fail
+0060: fff2c393   xori   t2, t0, -1
+0064: fffffe37   lui    t3, 1048575
+0068: 0f0e0e13   addi   t3, t3, 240
+006c: 2dc39263   bne    t2, t3, fail
+0070: 00300193   addi   gp, x0, 3
+0074: 800002b7   lui    t0, 524288
+0078: 00128293   addi   t0, t0, 1
+007c: 00429313   slli   t1, t0, 4
+0080: 01000393   addi   t2, x0, 16
+0084: 2a731663   bne    t1, t2, fail
+0088: 0042d313   srli   t1, t0, 4
+008c: 080003b7   lui    t2, 32768
+0090: 2a731063   bne    t1, t2, fail
+0094: 4042d313   srai   t1, t0, 4
+0098: f80003b7   lui    t2, 1015808
+009c: 28731a63   bne    t1, t2, fail
+00a0: 01f00e13   addi   t3, x0, 31
+00a4: 41c2d333   sra    t1, t0, t3
+00a8: fff00393   addi   t2, x0, -1
+00ac: 28731263   bne    t1, t2, fail
+00b0: 01c2d333   srl    t1, t0, t3
+00b4: 00100393   addi   t2, x0, 1
+00b8: 26731c63   bne    t1, t2, fail
+00bc: 00400193   addi   gp, x0, 4
+00c0: fff00293   addi   t0, x0, -1
+00c4: 00100313   addi   t1, x0, 1
+00c8: 0062a3b3   slt    t2, t0, t1
+00cc: 00100e13   addi   t3, x0, 1
+00d0: 27c39063   bne    t2, t3, fail
+00d4: 0062b3b3   sltu   t2, t0, t1
+00d8: 24039c63   bne    t2, x0, fail
+00dc: 0002a393   slti   t2, t0, 0
+00e0: 24038863   beq    t2, x0, fail
+00e4: 00233393   sltiu  t2, t1, 2
+00e8: 24038463   beq    t2, x0, fail
+00ec: 00500193   addi   gp, x0, 5
+00f0: 123452b7   lui    t0, 0x12345
+00f4: 12345337   lui    t1, 74565
+00f8: 22629c63   bne    t0, t1, fail
+00fc: 0040036f   jal    t1, auipc_here
+0100: 00000297   auipc  t0, 0
+0104: 22629663   bne    t0, t1, fail
+0108: 00600193   addi   gp, x0, 6
+010c: 10000413   addi   s0, x0, 256
+0110: 8899b2b7   lui    t0, 559515
+0114: abb28293   addi   t0, t0, -1349
+0118: 00542023   sw     t0, 0(s0)
+011c: 00042303   lw     t1, 0(s0)
+0120: 20531863   bne    t1, t0, fail
+0124: 00040303   lb     t1, 0(s0)
+0128: fbb00393   addi   t2, x0, -69
+012c: 20731263   bne    t1, t2, fail
+0130: 00344303   lbu    t1, 3(s0)
+0134: 08800393   addi   t2, x0, 136
+0138: 1e731c63   bne    t1, t2, fail
+013c: 00241303   lh     t1, 2(s0)
+0140: ffff93b7   lui    t2, 1048569
+0144: 89938393   addi   t2, t2, -1895
+0148: 1e731463   bne    t1, t2, fail
+014c: 00045303   lhu    t1, 0(s0)
+0150: 0000b3b7   lui    t2, 11
+0154: abb38393   addi   t2, t2, -1349
+0158: 1c731c63   bne    t1, t2, fail
+015c: 05500293   addi   t0, x0, 85
+0160: 005400a3   sb     t0, 1(s0)
+0164: 000012b7   lui    t0, 1
+0168: 23428293   addi   t0, t0, 564
+016c: 00541123   sh     t0, 2(s0)
+0170: 00042303   lw     t1, 0(s0)
+0174: 123453b7   lui    t2, 74565
+0178: 5bb38393   addi   t2, t2, 1467
+017c: 1a731a63   bne    t1, t2, fail
+0180: 00700193   addi   gp, x0, 7
+0184: 02900293   addi   t0, x0, 41
+0188: 00542223   sw     t0, 4(s0)
+018c: 00442303   lw     t1, 4(s0)
+0190: 00130313   addi   t1, t1, 1
+0194: 00642423   sw     t1, 8(s0)
+0198: 00842383   lw     t2, 8(s0)
+019c: 02a00e13   addi   t3, x0, 42
+01a0: 19c39863   bne    t2, t3, fail
+01a4: 00800193   addi   gp, x0, 8
+01a8: ffb00293   addi   t0, x0, -5
+01ac: 00300313   addi   t1, x0, 3
+01b0: 18628063   beq    t0, t1, fail
+01b4: 16529e63   bne    t0, t0, fail
+01b8: 16534c63   blt    t1, t0, fail
+01bc: 1662da63   bge    t0, t1, fail
+01c0: 1662e863   bltu   t0, t1, fail
+01c4: 16537663   bgeu   t1, t0, fail
+01c8: 0062c463   blt    t0, t1, b_ok1
+01cc: 1640006f   jal    x0, fail
+01d0: 00535463   bge    t1, t0, b_ok2
+01d4: 15c0006f   jal    x0, fail
+01d8: 00536463   bltu   t1, t0, b_ok3
+01dc: 1540006f   jal    x0, fail
+01e0: 0062f463   bgeu   t0, t1, b_ok4
+01e4: 14c0006f   jal    x0, fail
+01e8: 00900193   addi   gp, x0, 9
+01ec: 00a00513   addi   a0, x0, 10
+01f0: 154000ef   jal    ra, sum_n
+01f4: 03700293   addi   t0, x0, 55
+01f8: 12551c63   bne    a0, t0, fail
+01fc: 00a00193   addi   gp, x0, 10
+0200: 00000293   addi   t0, x0, 0
+0204: 00100313   addi   t1, x0, 1
+0208: 01300393   addi   t2, x0, 19
+020c: 00628e33   add    t3, t0, t1
+0210: 00030293   addi   t0, t1, 0
+0214: 000e0313   addi   t1, t3, 0
+0218: fff38393   addi   t2, t2, -1
+021c: fe0398e3   bne    t2, x0, fib
+0220: 00002eb7   lui    t4, 2
+0224: a6de8e93   addi   t4, t4, -1427
+0228: 11d31463   bne    t1, t4, fail
+022c: 00b00193   addi   gp, x0, 11
+0230: 07b00513   addi   a0, x0, 123
+0234: 02d00593   addi   a1, x0, 45
+0238: 134000ef   jal    ra, mul_sw
+023c: 000012b7   lui    t0, 1
+0240: 59f28293   addi   t0, t0, 1439
+0244: 0e551663   bne    a0, t0, fail
+0248: 00c00193   addi   gp, x0, 12
+024c: 20000413   addi   s0, x0, 512
+0250: 00900293   addi   t0, x0, 9
+0254: 00542023   sw     t0, 0(s0)
+0258: ffd00293   addi   t0, x0, -3
+025c: 00542223   sw     t0, 4(s0)
+0260: 04d00293   addi   t0, x0, 77
+0264: 00542423   sw     t0, 8(s0)
+0268: 00000293   addi   t0, x0, 0
+026c: 00542623   sw     t0, 12(s0)
+0270: 00c00293   addi   t0, x0, 12
+0274: 00542823   sw     t0, 16(s0)
+0278: fce00293   addi   t0, x0, -50
+027c: 00542a23   sw     t0, 20(s0)
+0280: 00500293   addi   t0, x0, 5
+0284: 00542c23   sw     t0, 24(s0)
+0288: 02100293   addi   t0, x0, 33
+028c: 00542e23   sw     t0, 28(s0)
+0290: 00800493   addi   s1, x0, 8
+0294: 00000293   addi   t0, x0, 0
+0298: 00000313   addi   t1, x0, 0
+029c: 405483b3   sub    t2, s1, t0
+02a0: fff38393   addi   t2, t2, -1
+02a4: 02735463   bge    t1, t2, next_i
+02a8: 00231e13   slli   t3, t1, 2
+02ac: 008e0e33   add    t3, t3, s0
+02b0: 000e2e83   lw     t4, 0(t3)
+02b4: 004e2f03   lw     t5, 4(t3)
+02b8: 01df5663   bge    t5, t4, noswap
+02bc: 01ee2023   sw     t5, 0(t3)
+02c0: 01de2223   sw     t4, 4(t3)
+02c4: 00130313   addi   t1, t1, 1
+02c8: fddff06f   jal    x0, inner
+02cc: 00128293   addi   t0, t0, 1
+02d0: fff48f93   addi   t6, s1, -1
+02d4: fdf2c2e3   blt    t0, t6, outer
+02d8: 00000293   addi   t0, x0, 0
+02dc: 00229e13   slli   t3, t0, 2
+02e0: 008e0e33   add    t3, t3, s0
+02e4: 000e2e83   lw     t4, 0(t3)
+02e8: 004e2f03   lw     t5, 4(t3)
+02ec: 05df4263   blt    t5, t4, fail
+02f0: 00128293   addi   t0, t0, 1
+02f4: 00700f93   addi   t6, x0, 7
+02f8: fff2c2e3   blt    t0, t6, chk
+02fc: 00042e83   lw     t4, 0(s0)
+0300: fce00f13   addi   t5, x0, -50
+0304: 03ee9663   bne    t4, t5, fail
+0308: 01c42e83   lw     t4, 28(s0)
+030c: 04d00f13   addi   t5, x0, 77
+0310: 03ee9063   bne    t4, t5, fail
+0314: 00d00193   addi   gp, x0, 13
+0318: 06300013   addi   x0, x0, 99
+031c: 00001a63   bne    x0, x0, fail
+0320: 40000293   addi   t0, x0, 1024
+0324: 00100313   addi   t1, x0, 1
+0328: 0062a023   sw     t1, 0(t0)
+032c: 0000006f   jal    x0, p_loop
+0330: 40000293   addi   t0, x0, 1024
+0334: 00119313   slli   t1, gp, 1
+0338: 00136313   ori    t1, t1, 1
+033c: 0062a023   sw     t1, 0(t0)
+0340: 0000006f   jal    x0, f_loop
+0344: ffc10113   addi   sp, sp, -4
+0348: 00112023   sw     ra, 0(sp)
+034c: 00000293   addi   t0, x0, 0
+0350: 00a282b3   add    t0, t0, a0
+0354: fff50513   addi   a0, a0, -1
+0358: fe051ce3   bne    a0, x0, s_loop
+035c: 00028513   addi   a0, t0, 0
+0360: 00012083   lw     ra, 0(sp)
+0364: 00410113   addi   sp, sp, 4
+0368: 00008067   jalr   x0, ra, 0
+036c: 00000293   addi   t0, x0, 0
+0370: 0015f313   andi   t1, a1, 1
+0374: 00030463   beq    t1, x0, m_skip
+0378: 00a282b3   add    t0, t0, a0
+037c: 00151513   slli   a0, a0, 1
+0380: 0015d593   srli   a1, a1, 1
+0384: fe0596e3   bne    a1, x0, m_loop
+0388: 00028513   addi   a0, t0, 0
+038c: 00008067   jalr   x0, ra, 0

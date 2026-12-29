@@ -1,0 +1,12 @@
+VCD info: dumpfile sim/uart.vcd opened for output.
+[T1] 8N1 loopback   : 300 bytes checked
+[T2] 8E1 loopback   : 400 bytes checked total
+[T3] 8O2 loopback   : 500 bytes checked total
+[T4] framing error detected
+[T5] parity error detected
+[T6] +/-3% baud tolerance: 40 bytes checked
+[T7] 1/4-bit glitch rejected
+
+*** TEST PASSED : all 7 UART tests, 500 loopback bytes + 40 tolerance bytes, 0 errors ***
+
+tb/tb_uart_top.v:136: $finish called at 5793520000 (1ps)
