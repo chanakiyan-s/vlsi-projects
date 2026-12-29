@@ -415,6 +415,15 @@ module cnn_env #(
                 fix_case; random_data(0, 0);
                 run_case(1);
             end
+        // Pool memory full, with an odd last column that must not wrap around in it
+        for (i = 1; i <= MAXCOUT; i = i + 1) begin
+            j = PLD / i;
+            if (j > (LBD - 1) / 2) j = (LBD - 1) / 2;
+            if (j <= 20 && (i + PO - 1) / PO <= WDEPTH) begin
+                simple(2*j + 1, 4, 1, i, 1, 0, 0, 1);
+                run_case(1);
+            end
+        end
         // T4: exact clock count when nobody waits
         for (i = 0; i < NRAND; i = i + 1) begin
             random_case(9, 20);

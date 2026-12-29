@@ -1,10 +1,10 @@
 Info: 	              DP16KD:    10/  208     4%
 Info: 	          MULT18X18D:    39/  156    25%
-Info: 	          TRELLIS_FF:  2679/83640     3%
-Info: 	        TRELLIS_COMB:  4621/83640     5%
+Info: 	          TRELLIS_FF:  2618/83640     3%
+Info: 	        TRELLIS_COMB:  4550/83640     5%
 Info: 	        TRELLIS_RAMW:    80/10455     0%
-placement seed 1: 79.45 MHz
-placement seed 2: 86.60 MHz
-placement seed 3: 89.05 MHz
-placement seed 4: 86.79 MHz
-placement seed 5: 88.68 MHz
+placement seed 1: 89.61 MHz
+placement seed 2: 82.03 MHz
+placement seed 3: 85.40 MHz
+placement seed 4: 85.57 MHz
+placement seed 5: 86.70 MHz

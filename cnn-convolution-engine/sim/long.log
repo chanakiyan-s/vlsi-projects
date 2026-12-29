@@ -1,0 +1,11 @@
+PO=4 cin<=32 cout<=32: 1992668 checks, 0 errors | results below/inside/above the limits: 244481/216019/162679
+  ERROR PO=1 t=75029032000: wrong value (w9 h8 ci2 co13 pad1 s20 dw0 pool1)
+  ERROR PO=1 t=77059562000: wrong value (w9 h4 ci12 co15 pad1 s20 dw0 pool1)
+  ERROR PO=1 t=77092202000: wrong value (w9 h4 ci12 co15 pad1 s20 dw0 pool1)
+PO=1 cin<=16 cout<=16: 1927869 checks, 3 errors | results below/inside/above the limits: 229539/205982/144134
+PO=2 cin<=5 cout<=11: 1304638 checks, 0 errors | results below/inside/above the limits: 154177/144574/95890
+PO=8 cin<=20 cout<=24: 2115689 checks, 0 errors | results below/inside/above the limits: 250819/224051/169553
+PO=16 cin<=8 cout<=48: 1856473 checks, 0 errors | results below/inside/above the limits: 224286/210290/153298
+PO=1 cin<=1 cout<=1: 297527 checks, 0 errors | results below/inside/above the limits: 30827/32663/19180
+TOTAL: 9494864 checks, 3 errors
+TEST FAILED

@@ -1,10 +1,10 @@
 VCD info: dumpfile sim/conv.vcd opened for output.
-PO=4 cin<=32 cout<=32: 39000 checks, 0 errors | results below/inside/above the limits: 6221/7673/3978
-PO=1 cin<=16 cout<=16: 34857 checks, 0 errors | results below/inside/above the limits: 6570/7713/3719
-PO=2 cin<=5 cout<=11: 29564 checks, 0 errors | results below/inside/above the limits: 6511/6461/4144
-PO=8 cin<=20 cout<=24: 33488 checks, 0 errors | results below/inside/above the limits: 6461/6853/4269
-PO=16 cin<=8 cout<=48: 30427 checks, 0 errors | results below/inside/above the limits: 6490/6726/3608
-PO=1 cin<=1 cout<=1: 12543 checks, 0 errors | results below/inside/above the limits: 2381/2732/1269
-TOTAL: 179879 checks, 0 errors
+PO=4 cin<=32 cout<=32: 38318 checks, 0 errors | results below/inside/above the limits: 6221/7673/3978
+PO=1 cin<=16 cout<=16: 34175 checks, 0 errors | results below/inside/above the limits: 6570/7713/3719
+PO=2 cin<=5 cout<=11: 28882 checks, 0 errors | results below/inside/above the limits: 6511/6461/4144
+PO=8 cin<=20 cout<=24: 32806 checks, 0 errors | results below/inside/above the limits: 6461/6853/4269
+PO=16 cin<=8 cout<=48: 29745 checks, 0 errors | results below/inside/above the limits: 6490/6726/3608
+PO=1 cin<=1 cout<=1: 11861 checks, 0 errors | results below/inside/above the limits: 2381/2732/1269
+TOTAL: 175787 checks, 0 errors
 ALL TESTS PASSED
 tb/tb_conv.v:35: $finish called at 5319652000 (1ps)

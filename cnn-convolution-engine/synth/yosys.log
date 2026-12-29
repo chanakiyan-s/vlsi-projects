@@ -48,8 +48,8 @@ Successfully finished Verilog frontend.
 5. Executing Verilog-2005 frontend: rtl/mac_lane.v
 Parsing SystemVerilog input from `rtl/mac_lane.v' to AST representation.
 Generating RTLIL representation for module `\mac_lane'.
-Warning: Replacing memory \s with list of registers. See rtl/mac_lane.v:21
-Warning: Replacing memory \p with list of registers. See rtl/mac_lane.v:19
+Warning: Replacing memory \s with list of registers. See rtl/mac_lane.v:22
+Warning: Replacing memory \p with list of registers. See rtl/mac_lane.v:20
 Successfully finished Verilog frontend.
 
 6. Executing Verilog-2005 frontend: rtl/maxpool2x2.v
@@ -79,19 +79,19 @@ Used module:     \out_fifo
 Used module:     \requant
 Used module:     \conv_seq
 Used module:     \conv_loader
-Parameter \AW = 26
+Parameter \AW = 25
 
 9.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_lane'.
-Parameter \AW = 26
-Generating RTLIL representation for module `$paramod\mac_lane\AW=s32'00000000000000000000000000011010'.
-Warning: Replacing memory \s with list of registers. See rtl/mac_lane.v:21
-Warning: Replacing memory \p with list of registers. See rtl/mac_lane.v:19
-Parameter \AW = 26
-Found cached RTLIL representation for module `$paramod\mac_lane\AW=s32'00000000000000000000000000011010'.
-Parameter \AW = 26
-Found cached RTLIL representation for module `$paramod\mac_lane\AW=s32'00000000000000000000000000011010'.
-Parameter \AW = 26
-Found cached RTLIL representation for module `$paramod\mac_lane\AW=s32'00000000000000000000000000011010'.
+Parameter \AW = 25
+Generating RTLIL representation for module `$paramod\mac_lane\AW=s32'00000000000000000000000000011001'.
+Warning: Replacing memory \s with list of registers. See rtl/mac_lane.v:22
+Warning: Replacing memory \p with list of registers. See rtl/mac_lane.v:20
+Parameter \AW = 25
+Found cached RTLIL representation for module `$paramod\mac_lane\AW=s32'00000000000000000000000000011001'.
+Parameter \AW = 25
+Found cached RTLIL representation for module `$paramod\mac_lane\AW=s32'00000000000000000000000000011001'.
+Parameter \AW = 25
+Found cached RTLIL representation for module `$paramod\mac_lane\AW=s32'00000000000000000000000000011001'.
 Parameter \DIMW = 12
 Parameter \MAXCOUT = 32
 Parameter \PLD = 512
@@ -106,13 +106,13 @@ Parameter \D = 32
 9.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\out_fifo'.
 Parameter \D = 32
 Generating RTLIL representation for module `$paramod\out_fifo\D=s32'00000000000000000000000000100000'.
-Parameter \AW = 26
+Parameter \AW = 25
 Parameter \MAXCOUT = 32
 
 9.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\requant'.
-Parameter \AW = 26
+Parameter \AW = 25
 Parameter \MAXCOUT = 32
-Generating RTLIL representation for module `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant'.
+Generating RTLIL representation for module `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant'.
 Parameter \PO = 4
 Parameter \MAXCIN = 32
 Parameter \MAXCOUT = 32
@@ -138,19 +138,19 @@ Generating RTLIL representation for module `$paramod$4f67de5368d28c7ddf5e87c8a5f
 
 9.1.8. Analyzing design hierarchy..
 Top module:  \conv_engine
-Used module:     $paramod\mac_lane\AW=s32'00000000000000000000000000011010
+Used module:     $paramod\mac_lane\AW=s32'00000000000000000000000000011001
 Used module:     $paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2
 Used module:     $paramod\out_fifo\D=s32'00000000000000000000000000100000
-Used module:     $paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant
+Used module:     $paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant
 Used module:     $paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq
 Used module:     $paramod$4f67de5368d28c7ddf5e87c8a5f45b5e9900ca44\conv_loader
 
 9.1.9. Analyzing design hierarchy..
 Top module:  \conv_engine
-Used module:     $paramod\mac_lane\AW=s32'00000000000000000000000000011010
+Used module:     $paramod\mac_lane\AW=s32'00000000000000000000000000011001
 Used module:     $paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2
 Used module:     $paramod\out_fifo\D=s32'00000000000000000000000000100000
-Used module:     $paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant
+Used module:     $paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant
 Used module:     $paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq
 Used module:     $paramod$4f67de5368d28c7ddf5e87c8a5f45b5e9900ca44\conv_loader
 Removing unused module `\requant'.
@@ -170,7 +170,7 @@ Cleaned up 0 empty switches.
 Marked 1 switch rules as full_case in process $proc$rtl/conv_loader.v:122$616 in module $paramod$4f67de5368d28c7ddf5e87c8a5f45b5e9900ca44\conv_loader.
 Marked 3 switch rules as full_case in process $proc$rtl/conv_loader.v:79$594 in module $paramod$4f67de5368d28c7ddf5e87c8a5f45b5e9900ca44\conv_loader.
 Marked 2 switch rules as full_case in process $proc$rtl/conv_seq.v:85$533 in module $paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq.
-Marked 1 switch rules as full_case in process $proc$rtl/requant.v:24$483 in module $paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.
+Marked 1 switch rules as full_case in process $proc$rtl/requant.v:24$483 in module $paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.
 Marked 1 switch rules as full_case in process $proc$rtl/out_fifo.v:29$476 in module $paramod\out_fifo\D=s32'00000000000000000000000000100000.
 Marked 1 switch rules as full_case in process $proc$rtl/out_fifo.v:21$471 in module $paramod\out_fifo\D=s32'00000000000000000000000000100000.
 Marked 4 switch rules as full_case in process $proc$rtl/maxpool2x2.v:72$441 in module $paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2.
@@ -197,7 +197,7 @@ Promoted 77 assignments to connections.
 Found async reset \rst_n in `$paramod$4f67de5368d28c7ddf5e87c8a5f45b5e9900ca44\conv_loader.$proc$rtl/conv_loader.v:122$616'.
 Found async reset \rst_n in `$paramod$4f67de5368d28c7ddf5e87c8a5f45b5e9900ca44\conv_loader.$proc$rtl/conv_loader.v:79$594'.
 Found async reset \rst_n in `$paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq.$proc$rtl/conv_seq.v:85$533'.
-Found async reset \rst_n in `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:24$483'.
+Found async reset \rst_n in `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:24$483'.
 Found async reset \rst_n in `$paramod\out_fifo\D=s32'00000000000000000000000000100000.$proc$rtl/out_fifo.v:21$471'.
 Found async reset \rst_n in `$paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2.$proc$rtl/maxpool2x2.v:72$441'.
 Found async reset \rst_n in `\conv_engine.$proc$rtl/conv_engine.v:244$105'.
@@ -245,8 +245,8 @@ Creating decoders for process `$paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72
      9/10: $0\slot[5:0]
     10/10: $0\act[0:0]
 Creating decoders for process `$paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq.$proc$rtl/conv_seq.v:64$505'.
-Creating decoders for process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
-Creating decoders for process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:24$483'.
+Creating decoders for process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
+Creating decoders for process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:24$483'.
      1/1: $0\v[6:0]
 Creating decoders for process `$paramod\out_fifo\D=s32'00000000000000000000000000100000.$proc$rtl/out_fifo.v:29$476'.
      1/3: $1$memwr$\mem$rtl/out_fifo.v:29$468_EN[7:0]$482
@@ -282,8 +282,8 @@ Creating decoders for process `$paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b
      8/9: $0\x[11:0]
      9/9: $0\m_valid[0:0]
 Creating decoders for process `$paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2.$proc$rtl/maxpool2x2.v:40$417'.
-Creating decoders for process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
-     1/1: $0\acc[25:0]
+Creating decoders for process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
+     1/1: $0\acc[24:0]
 Creating decoders for process `\conv_engine.$proc$rtl/conv_engine.v:0$154'.
      1/1: $1$mem2reg_rd$\bank_q$rtl/conv_engine.v:211$8_DATA[23:0]$156
 Creating decoders for process `\conv_engine.$proc$rtl/conv_engine.v:0$149'.
@@ -295,7 +295,7 @@ Creating decoders for process `\conv_engine.$proc$rtl/conv_engine.v:231$138'.
 Creating decoders for process `\conv_engine.$proc$rtl/conv_engine.v:231$133'.
 Creating decoders for process `\conv_engine.$proc$rtl/conv_engine.v:231$128'.
 Creating decoders for process `\conv_engine.$proc$rtl/conv_engine.v:253$111'.
-     1/1: $0\ser[103:0]
+     1/1: $0\ser[99:0]
 Creating decoders for process `\conv_engine.$proc$rtl/conv_engine.v:244$105'.
      1/2: $0\ser_ch[4:0]
      2/2: $0\ser_n[2:0]
@@ -399,29 +399,29 @@ Creating register for signal `$paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\
   created $adff cell `$procdff$988' with positive edge clock and negative level reset.
 Creating register for signal `$paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq.\cin_m1' using process `$paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq.$proc$rtl/conv_seq.v:64$505'.
   created $dff cell `$procdff$989' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\out_data' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\out_data' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$990' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\acc1' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\acc1' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$991' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\sum2' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\sum2' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$992' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\mult2' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\mult2' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$993' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\sh2' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\sh2' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$994' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\sh3' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\sh3' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$995' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\sh4' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\sh4' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$996' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\prod3' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\prod3' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$997' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\prod4' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\prod4' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$998' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\t5' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\t5' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$999' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\r6' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\r6' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
   created $dff cell `$procdff$1000' with positive edge clock.
-Creating register for signal `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.\v' using process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:24$483'.
+Creating register for signal `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.\v' using process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:24$483'.
   created $adff cell `$procdff$1001' with positive edge clock and negative level reset.
 Creating register for signal `$paramod\out_fifo\D=s32'00000000000000000000000000100000.$memwr$\mem$rtl/out_fifo.v:29$468_ADDR' using process `$paramod\out_fifo\D=s32'00000000000000000000000000100000.$proc$rtl/out_fifo.v:29$476'.
   created $dff cell `$procdff$1002' with positive edge clock.
@@ -491,35 +491,35 @@ Creating register for signal `$paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\
   created $dff cell `$procdff$1034' with positive edge clock.
 Creating register for signal `$paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2.\cout_m1' using process `$paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2.$proc$rtl/maxpool2x2.v:40$417'.
   created $dff cell `$procdff$1035' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\i' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\i' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1036' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\acc' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\acc' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1037' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\t' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\t' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1038' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\p[0]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\p[0]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1039' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\p[1]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\p[1]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1040' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\p[2]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\p[2]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1041' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\p[3]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\p[3]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1042' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\p[4]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\p[4]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1043' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\p[5]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\p[5]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1044' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\p[6]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\p[6]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1045' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\p[7]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\p[7]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1046' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\p[8]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\p[8]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1047' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\s[0]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\s[0]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1048' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\s[1]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\s[1]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1049' with positive edge clock.
-Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.\s[2]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Creating register for signal `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.\s[2]' using process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
   created $dff cell `$procdff$1050' with positive edge clock.
 Creating register for signal `\conv_engine.\lane[3].wq2' using process `\conv_engine.$proc$rtl/conv_engine.v:231$143'.
   created $dff cell `$procdff$1051' with positive edge clock.
@@ -644,8 +644,8 @@ Removing empty process `$paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_s
 Found and cleaned up 6 empty switches in `$paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq.$proc$rtl/conv_seq.v:85$533'.
 Removing empty process `$paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq.$proc$rtl/conv_seq.v:85$533'.
 Removing empty process `$paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq.$proc$rtl/conv_seq.v:64$505'.
-Removing empty process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:48$488'.
-Removing empty process `$paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.$proc$rtl/requant.v:24$483'.
+Removing empty process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:48$488'.
+Removing empty process `$paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.$proc$rtl/requant.v:24$483'.
 Found and cleaned up 1 empty switch in `$paramod\out_fifo\D=s32'00000000000000000000000000100000.$proc$rtl/out_fifo.v:29$476'.
 Removing empty process `$paramod\out_fifo\D=s32'00000000000000000000000000100000.$proc$rtl/out_fifo.v:29$476'.
 Found and cleaned up 2 empty switches in `$paramod\out_fifo\D=s32'00000000000000000000000000100000.$proc$rtl/out_fifo.v:21$471'.
@@ -655,8 +655,8 @@ Removing empty process `$paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpoo
 Found and cleaned up 7 empty switches in `$paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2.$proc$rtl/maxpool2x2.v:72$441'.
 Removing empty process `$paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2.$proc$rtl/maxpool2x2.v:72$441'.
 Removing empty process `$paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2.$proc$rtl/maxpool2x2.v:40$417'.
-Found and cleaned up 1 empty switch in `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
-Removing empty process `$paramod\mac_lane\AW=s32'00000000000000000000000000011010.$proc$rtl/mac_lane.v:17$391'.
+Found and cleaned up 1 empty switch in `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
+Removing empty process `$paramod\mac_lane\AW=s32'00000000000000000000000000011001.$proc$rtl/mac_lane.v:18$391'.
 Found and cleaned up 1 empty switch in `\conv_engine.$proc$rtl/conv_engine.v:0$154'.
 Removing empty process `conv_engine.$proc$rtl/conv_engine.v:0$154'.
 Found and cleaned up 1 empty switch in `\conv_engine.$proc$rtl/conv_engine.v:0$149'.
@@ -689,21 +689,21 @@ Optimizing module $paramod$4f67de5368d28c7ddf5e87c8a5f45b5e9900ca44\conv_loader.
 <suppressed ~3 debug messages>
 Optimizing module $paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq.
 <suppressed ~5 debug messages>
-Optimizing module $paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.
+Optimizing module $paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.
 <suppressed ~1 debug messages>
 Optimizing module $paramod\out_fifo\D=s32'00000000000000000000000000100000.
 Optimizing module $paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2.
-Optimizing module $paramod\mac_lane\AW=s32'00000000000000000000000000011010.
+Optimizing module $paramod\mac_lane\AW=s32'00000000000000000000000000011001.
 Optimizing module conv_engine.
 <suppressed ~13 debug messages>
 
 9.3. Executing FLATTEN pass (flatten design).
 Deleting now unused module $paramod$4f67de5368d28c7ddf5e87c8a5f45b5e9900ca44\conv_loader.
 Deleting now unused module $paramod$715b3de8fc7ce7b13b4e0acb310514dad5aa2e72\conv_seq.
-Deleting now unused module $paramod$212a4a15a17c6939957a02e26fc8937dd53cd5a8\requant.
+Deleting now unused module $paramod$8d7e89d5419a82c21312899b12b31dab598a09d9\requant.
 Deleting now unused module $paramod\out_fifo\D=s32'00000000000000000000000000100000.
 Deleting now unused module $paramod$9cf6609e2c2f1883e74d103135a4c62d8b10798b\maxpool2x2.
-Deleting now unused module $paramod\mac_lane\AW=s32'00000000000000000000000000011010.
+Deleting now unused module $paramod\mac_lane\AW=s32'00000000000000000000000000011001.
 <suppressed ~9 debug messages>
 
 9.4. Executing OPT_EXPR pass (perform const folding).
@@ -946,7 +946,7 @@ Adding SRST signal on $procdff$1060 ($dff) from module conv_engine (D = $sub$rtl
 Adding SRST signal on $procdff$1060 ($dff) from module conv_engine (D = $sub$rtl/conv_engine.v:221$99_Y, Q = \px [80:72], rval = 9'000000000).
 Adding EN signal on $procdff$1057 ($adff) from module conv_engine (D = $0\ser_ch[4:0], Q = \ser_ch).
 Adding EN signal on $procdff$1056 ($adff) from module conv_engine (D = $0\ser_n[2:0], Q = \ser_n).
-Adding EN signal on $procdff$1055 ($dff) from module conv_engine (D = $0\ser[103:0], Q = \ser).
+Adding EN signal on $procdff$1055 ($dff) from module conv_engine (D = $0\ser[99:0], Q = \ser).
 Adding EN signal on $flatten\u_seq.$procdff$988 ($adff) from module conv_engine (D = \u_seq.slot_n, Q = \u_seq.slot_end).
 Adding EN signal on $flatten\u_seq.$procdff$987 ($adff) from module conv_engine (D = $flatten\u_seq.$ternary$rtl/conv_seq.v:105$546_Y, Q = \u_seq.last_grp).
 Adding EN signal on $flatten\u_seq.$procdff$986 ($adff) from module conv_engine (D = $flatten\u_seq.$ternary$rtl/conv_seq.v:104$544_Y [2:0], Q = \u_seq.lanes).
@@ -999,10 +999,10 @@ Adding EN signal on $flatten\u_load.$procdff$959 ($dff) from module conv_engine 
 Adding EN signal on $flatten\u_load.$procdff$958 ($dff) from module conv_engine (D = \u_load.addr, Q = \u_load.ld1_addr).
 Adding EN signal on $flatten\u_fifo.$procdff$1006 ($adff) from module conv_engine (D = $flatten\u_fifo.$add$rtl/out_fifo.v:26$475_Y, Q = \u_fifo.rp).
 Adding EN signal on $flatten\u_fifo.$procdff$1005 ($adff) from module conv_engine (D = $flatten\u_fifo.$add$rtl/out_fifo.v:25$473_Y, Q = \u_fifo.wp).
-Adding EN signal on $flatten\lane[3].u_mac.$procdff$1037 ($dff) from module conv_engine (D = $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$410_Y, Q = \lane[3].u_mac.acc).
-Adding EN signal on $flatten\lane[2].u_mac.$procdff$1037 ($dff) from module conv_engine (D = $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$410_Y, Q = \lane[2].u_mac.acc).
-Adding EN signal on $flatten\lane[1].u_mac.$procdff$1037 ($dff) from module conv_engine (D = $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$410_Y, Q = \lane[1].u_mac.acc).
-Adding EN signal on $flatten\lane[0].u_mac.$procdff$1037 ($dff) from module conv_engine (D = $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$410_Y, Q = \lane[0].u_mac.acc).
+Adding EN signal on $flatten\lane[3].u_mac.$procdff$1037 ($dff) from module conv_engine (D = $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:24$410_Y, Q = \lane[3].u_mac.acc).
+Adding EN signal on $flatten\lane[2].u_mac.$procdff$1037 ($dff) from module conv_engine (D = $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:24$410_Y, Q = \lane[2].u_mac.acc).
+Adding EN signal on $flatten\lane[1].u_mac.$procdff$1037 ($dff) from module conv_engine (D = $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:24$410_Y, Q = \lane[1].u_mac.acc).
+Adding EN signal on $flatten\lane[0].u_mac.$procdff$1037 ($dff) from module conv_engine (D = $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:24$410_Y, Q = \lane[0].u_mac.acc).
 
 9.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \conv_engine..
@@ -1122,165 +1122,165 @@ Removed top 3 bits (of 11) from port B of cell conv_engine.$flatten\u_rq.$lt$rtl
 Removed top 38 bits (of 49) from port B of cell conv_engine.$flatten\u_rq.$lt$rtl/requant.v:59$493 ($lt).
 Removed top 38 bits (of 49) from port B of cell conv_engine.$flatten\u_rq.$gt$rtl/requant.v:58$492 ($gt).
 Removed top 31 bits (of 48) from port B of cell conv_engine.$flatten\u_rq.$mul$rtl/requant.v:53$490 ($mul).
-Removed top 6 bits (of 32) from port A of cell conv_engine.$flatten\u_rq.$add$rtl/requant.v:50$489 ($add).
+Removed top 7 bits (of 32) from port A of cell conv_engine.$flatten\u_rq.$add$rtl/requant.v:50$489 ($add).
 Removed top 3 bits (of 11) from port B of cell conv_engine.$flatten\u_rq.$add$rtl/requant.v:46$487 ($add).
 Removed top 1 bits (of 11) from port A of cell conv_engine.$flatten\u_rq.$add$rtl/requant.v:45$486 ($add).
 Removed top 9 bits (of 11) from port B of cell conv_engine.$flatten\u_rq.$add$rtl/requant.v:45$486 ($add).
 Removed top 11 bits (of 12) from mux cell conv_engine.$flatten\u_pool.$ternary$rtl/maxpool2x2.v:45$423 ($mux).
 Removed top 11 bits (of 12) from mux cell conv_engine.$flatten\u_pool.$ternary$rtl/maxpool2x2.v:44$421 ($mux).
-Removed top 2 bits (of 21) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-Removed top 2 bits (of 21) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 2 bits (of 21) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 1 bits (of 21) from port Y of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-Removed top 2 bits (of 21) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-Removed top 2 bits (of 21) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 2 bits (of 21) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 1 bits (of 21) from port Y of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-Removed top 2 bits (of 21) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-Removed top 2 bits (of 21) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 2 bits (of 21) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 1 bits (of 21) from port Y of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
+Removed top 2 bits (of 20) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+Removed top 2 bits (of 20) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 2 bits (of 20) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 1 bits (of 20) from port Y of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+Removed top 2 bits (of 20) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+Removed top 2 bits (of 20) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 2 bits (of 20) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 1 bits (of 20) from port Y of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+Removed top 2 bits (of 20) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+Removed top 2 bits (of 20) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 2 bits (of 20) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 1 bits (of 20) from port Y of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
 Removed top 1 bits (of 4) from port B of cell conv_engine.$auto$opt_dff.cc:195:make_patterns_logic$1271 ($ne).
-Removed top 2 bits (of 21) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-Removed top 2 bits (of 21) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 2 bits (of 21) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 1 bits (of 21) from port Y of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-Removed top 2 bits (of 19) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 2 bits (of 19) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 1 bits (of 19) from port Y of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-Removed top 8 bits (of 17) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-Removed top 9 bits (of 17) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-Removed top 1 bits (of 21) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-Removed top 1 bits (of 21) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-Removed top 1 bits (of 21) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-Removed top 1 bits (of 21) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-Removed top 1 bits (of 19) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
+Removed top 2 bits (of 20) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+Removed top 2 bits (of 20) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 2 bits (of 20) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 1 bits (of 20) from port Y of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+Removed top 2 bits (of 18) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 2 bits (of 18) from port B of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 1 bits (of 18) from port Y of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+Removed top 7 bits (of 16) from port A of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+Removed top 8 bits (of 16) from port B of cell conv_engine.$flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+Removed top 1 bits (of 20) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+Removed top 1 bits (of 20) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+Removed top 1 bits (of 20) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+Removed top 1 bits (of 20) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+Removed top 1 bits (of 18) from port A of cell conv_engine.$flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
 Removed top 25 bits (of 32) from wire conv_engine.$add$rtl/conv_engine.v:92$12_Y.
 Removed top 3 bits (of 6) from wire conv_engine.$flatten\u_seq.$ternary$rtl/conv_seq.v:104$544_Y.
 Removed top 3 bits (of 6) from wire conv_engine.$flatten\u_seq.$ternary$rtl/conv_seq.v:72$517_Y.
@@ -1304,78 +1304,78 @@ Extracting $alu and $macc cells in module conv_engine:
   creating $macc model for $add$rtl/conv_engine.v:84$31 ($add).
   creating $macc model for $add$rtl/conv_engine.v:84$36 ($add).
   creating $macc model for $add$rtl/conv_engine.v:92$12 ($add).
-  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$410 ($add).
-  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$410 ($add).
-  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$410 ($add).
-  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
-  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$401 ($add).
-  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$402 ($add).
-  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$403 ($add).
-  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$404 ($add).
-  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$405 ($add).
-  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$406 ($add).
-  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$407 ($add).
-  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$408 ($add).
-  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$410 ($add).
-  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$392 ($mul).
-  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$393 ($mul).
-  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$394 ($mul).
-  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$395 ($mul).
-  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$396 ($mul).
-  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$397 ($mul).
-  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$398 ($mul).
-  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$399 ($mul).
-  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$400 ($mul).
+  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+  creating $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:24$410 ($add).
+  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+  creating $macc model for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+  creating $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:24$410 ($add).
+  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+  creating $macc model for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+  creating $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:24$410 ($add).
+  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+  creating $macc model for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
+  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$401 ($add).
+  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$402 ($add).
+  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$403 ($add).
+  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$404 ($add).
+  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$405 ($add).
+  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$406 ($add).
+  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$407 ($add).
+  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$408 ($add).
+  creating $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:24$410 ($add).
+  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$392 ($mul).
+  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$393 ($mul).
+  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$394 ($mul).
+  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$395 ($mul).
+  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$396 ($mul).
+  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$397 ($mul).
+  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$398 ($mul).
+  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$399 ($mul).
+  creating $macc model for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$400 ($mul).
   creating $macc model for $flatten\u_fifo.$add$rtl/out_fifo.v:25$473 ($add).
   creating $macc model for $flatten\u_fifo.$add$rtl/out_fifo.v:26$475 ($add).
   creating $macc model for $flatten\u_load.$add$rtl/conv_loader.v:88$597 ($add).
@@ -1425,22 +1425,22 @@ Extracting $alu and $macc cells in module conv_engine:
   merging $macc model for $add$rtl/conv_engine.v:92$12 into $sub$rtl/conv_engine.v:92$13.
   merging $macc model for $flatten\u_seq.$sub$rtl/conv_seq.v:72$518 into $flatten\u_seq.$add$rtl/conv_seq.v:72$519.
   merging $macc model for $flatten\u_rq.$add$rtl/requant.v:45$486 into $flatten\u_rq.$add$rtl/requant.v:46$487.
-  merging $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$407 into $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$408.
-  merging $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$405 into $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$406.
-  merging $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$403 into $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$404.
-  merging $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$401 into $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$402.
-  merging $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$407 into $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$408.
-  merging $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$405 into $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$406.
-  merging $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$403 into $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$404.
-  merging $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$401 into $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$402.
-  merging $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$407 into $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$408.
-  merging $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$405 into $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$406.
-  merging $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$403 into $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$404.
-  merging $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$401 into $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$402.
-  merging $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$407 into $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$408.
-  merging $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$405 into $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$406.
-  merging $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$403 into $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$404.
-  merging $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$401 into $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$402.
+  merging $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$407 into $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$408.
+  merging $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$405 into $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$406.
+  merging $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$403 into $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$404.
+  merging $macc model for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$401 into $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$402.
+  merging $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$407 into $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$408.
+  merging $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$405 into $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$406.
+  merging $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$403 into $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$404.
+  merging $macc model for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$401 into $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$402.
+  merging $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$407 into $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$408.
+  merging $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$405 into $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$406.
+  merging $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$403 into $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$404.
+  merging $macc model for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$401 into $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$402.
+  merging $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$407 into $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$408.
+  merging $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$405 into $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$406.
+  merging $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$403 into $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$404.
+  merging $macc model for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$401 into $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$402.
   merging $macc model for $add$rtl/conv_engine.v:211$152 into $add$rtl/conv_engine.v:211$153.
   creating $alu model for $macc $flatten\u_seq.$add$rtl/conv_seq.v:97$538.
   creating $alu model for $macc $flatten\u_seq.$add$rtl/conv_seq.v:96$536.
@@ -1465,21 +1465,21 @@ Extracting $alu and $macc cells in module conv_engine:
   creating $alu model for $macc $flatten\u_load.$add$rtl/conv_loader.v:88$597.
   creating $alu model for $macc $flatten\u_fifo.$add$rtl/out_fifo.v:26$475.
   creating $alu model for $macc $flatten\u_fifo.$add$rtl/out_fifo.v:25$473.
-  creating $alu model for $macc $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$410.
+  creating $alu model for $macc $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:24$410.
   creating $alu model for $macc $flatten\u_seq.$sub$rtl/conv_seq.v:59$502.
   creating $alu model for $macc $sub$rtl/conv_engine.v:221$83.
   creating $alu model for $macc $sub$rtl/conv_engine.v:221$85.
-  creating $alu model for $macc $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$410.
+  creating $alu model for $macc $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:24$410.
   creating $alu model for $macc $sub$rtl/conv_engine.v:221$87.
   creating $alu model for $macc $sub$rtl/conv_engine.v:221$89.
   creating $alu model for $macc $sub$rtl/conv_engine.v:221$91.
   creating $alu model for $macc $sub$rtl/conv_engine.v:221$93.
-  creating $alu model for $macc $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$410.
+  creating $alu model for $macc $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:24$410.
   creating $alu model for $macc $sub$rtl/conv_engine.v:221$95.
   creating $alu model for $macc $sub$rtl/conv_engine.v:221$97.
   creating $alu model for $macc $sub$rtl/conv_engine.v:221$99.
   creating $alu model for $macc $sub$rtl/conv_engine.v:249$107.
-  creating $alu model for $macc $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$410.
+  creating $alu model for $macc $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:24$410.
   creating $alu model for $macc $sub$rtl/conv_engine.v:84$27.
   creating $alu model for $macc $sub$rtl/conv_engine.v:84$28.
   creating $alu model for $macc $sub$rtl/conv_engine.v:84$32.
@@ -1491,63 +1491,63 @@ Extracting $alu and $macc cells in module conv_engine:
   creating $alu model for $macc $add$rtl/conv_engine.v:211$158.
   creating $alu model for $macc $add$rtl/conv_engine.v:211$153.
   creating $alu model for $macc $add$rtl/conv_engine.v:211$148.
-  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$395: $auto$alumacc.cc:365:replace_macc$1322
-  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$394: $auto$alumacc.cc:365:replace_macc$1323
-  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$393: $auto$alumacc.cc:365:replace_macc$1324
-  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$392: $auto$alumacc.cc:365:replace_macc$1325
-  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$396: $auto$alumacc.cc:365:replace_macc$1326
-  creating $macc cell for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$408: $auto$alumacc.cc:365:replace_macc$1327
-  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$395: $auto$alumacc.cc:365:replace_macc$1328
-  creating $macc cell for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$406: $auto$alumacc.cc:365:replace_macc$1329
-  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$394: $auto$alumacc.cc:365:replace_macc$1330
-  creating $macc cell for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$404: $auto$alumacc.cc:365:replace_macc$1331
-  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$393: $auto$alumacc.cc:365:replace_macc$1332
-  creating $macc cell for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:21$402: $auto$alumacc.cc:365:replace_macc$1333
-  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$392: $auto$alumacc.cc:365:replace_macc$1334
-  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$400: $auto$alumacc.cc:365:replace_macc$1335
-  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$399: $auto$alumacc.cc:365:replace_macc$1336
-  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$398: $auto$alumacc.cc:365:replace_macc$1337
-  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$397: $auto$alumacc.cc:365:replace_macc$1338
-  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$396: $auto$alumacc.cc:365:replace_macc$1339
-  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$395: $auto$alumacc.cc:365:replace_macc$1340
-  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$394: $auto$alumacc.cc:365:replace_macc$1341
-  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$393: $auto$alumacc.cc:365:replace_macc$1342
-  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:19$392: $auto$alumacc.cc:365:replace_macc$1343
-  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$400: $auto$alumacc.cc:365:replace_macc$1344
-  creating $macc cell for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$408: $auto$alumacc.cc:365:replace_macc$1345
-  creating $macc cell for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$408: $auto$alumacc.cc:365:replace_macc$1346
-  creating $macc cell for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$406: $auto$alumacc.cc:365:replace_macc$1347
-  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$399: $auto$alumacc.cc:365:replace_macc$1348
-  creating $macc cell for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$404: $auto$alumacc.cc:365:replace_macc$1349
-  creating $macc cell for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$406: $auto$alumacc.cc:365:replace_macc$1350
-  creating $macc cell for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:21$402: $auto$alumacc.cc:365:replace_macc$1351
+  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$395: $auto$alumacc.cc:365:replace_macc$1322
+  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$394: $auto$alumacc.cc:365:replace_macc$1323
+  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$393: $auto$alumacc.cc:365:replace_macc$1324
+  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$392: $auto$alumacc.cc:365:replace_macc$1325
+  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$396: $auto$alumacc.cc:365:replace_macc$1326
+  creating $macc cell for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$408: $auto$alumacc.cc:365:replace_macc$1327
+  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$395: $auto$alumacc.cc:365:replace_macc$1328
+  creating $macc cell for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$406: $auto$alumacc.cc:365:replace_macc$1329
+  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$394: $auto$alumacc.cc:365:replace_macc$1330
+  creating $macc cell for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$404: $auto$alumacc.cc:365:replace_macc$1331
+  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$393: $auto$alumacc.cc:365:replace_macc$1332
+  creating $macc cell for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:22$402: $auto$alumacc.cc:365:replace_macc$1333
+  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$392: $auto$alumacc.cc:365:replace_macc$1334
+  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$400: $auto$alumacc.cc:365:replace_macc$1335
+  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$399: $auto$alumacc.cc:365:replace_macc$1336
+  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$398: $auto$alumacc.cc:365:replace_macc$1337
+  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$397: $auto$alumacc.cc:365:replace_macc$1338
+  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$396: $auto$alumacc.cc:365:replace_macc$1339
+  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$395: $auto$alumacc.cc:365:replace_macc$1340
+  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$394: $auto$alumacc.cc:365:replace_macc$1341
+  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$393: $auto$alumacc.cc:365:replace_macc$1342
+  creating $macc cell for $flatten\lane[1].u_mac.$mul$rtl/mac_lane.v:20$392: $auto$alumacc.cc:365:replace_macc$1343
+  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$400: $auto$alumacc.cc:365:replace_macc$1344
+  creating $macc cell for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$408: $auto$alumacc.cc:365:replace_macc$1345
+  creating $macc cell for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$408: $auto$alumacc.cc:365:replace_macc$1346
+  creating $macc cell for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$406: $auto$alumacc.cc:365:replace_macc$1347
+  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$399: $auto$alumacc.cc:365:replace_macc$1348
+  creating $macc cell for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$404: $auto$alumacc.cc:365:replace_macc$1349
+  creating $macc cell for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$406: $auto$alumacc.cc:365:replace_macc$1350
+  creating $macc cell for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:22$402: $auto$alumacc.cc:365:replace_macc$1351
   creating $macc cell for $mul$rtl/conv_engine.v:101$26: $auto$alumacc.cc:365:replace_macc$1352
-  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$400: $auto$alumacc.cc:365:replace_macc$1353
-  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$399: $auto$alumacc.cc:365:replace_macc$1354
-  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$398: $auto$alumacc.cc:365:replace_macc$1355
-  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$397: $auto$alumacc.cc:365:replace_macc$1356
-  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$396: $auto$alumacc.cc:365:replace_macc$1357
-  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$395: $auto$alumacc.cc:365:replace_macc$1358
-  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$394: $auto$alumacc.cc:365:replace_macc$1359
-  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$393: $auto$alumacc.cc:365:replace_macc$1360
-  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:19$392: $auto$alumacc.cc:365:replace_macc$1361
-  creating $macc cell for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$404: $auto$alumacc.cc:365:replace_macc$1362
-  creating $macc cell for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$408: $auto$alumacc.cc:365:replace_macc$1363
-  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$398: $auto$alumacc.cc:365:replace_macc$1364
-  creating $macc cell for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$406: $auto$alumacc.cc:365:replace_macc$1365
-  creating $macc cell for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:21$402: $auto$alumacc.cc:365:replace_macc$1366
-  creating $macc cell for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$404: $auto$alumacc.cc:365:replace_macc$1367
-  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:19$397: $auto$alumacc.cc:365:replace_macc$1368
-  creating $macc cell for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:21$402: $auto$alumacc.cc:365:replace_macc$1369
-  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$400: $auto$alumacc.cc:365:replace_macc$1370
-  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$399: $auto$alumacc.cc:365:replace_macc$1371
+  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$400: $auto$alumacc.cc:365:replace_macc$1353
+  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$399: $auto$alumacc.cc:365:replace_macc$1354
+  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$398: $auto$alumacc.cc:365:replace_macc$1355
+  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$397: $auto$alumacc.cc:365:replace_macc$1356
+  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$396: $auto$alumacc.cc:365:replace_macc$1357
+  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$395: $auto$alumacc.cc:365:replace_macc$1358
+  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$394: $auto$alumacc.cc:365:replace_macc$1359
+  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$393: $auto$alumacc.cc:365:replace_macc$1360
+  creating $macc cell for $flatten\lane[0].u_mac.$mul$rtl/mac_lane.v:20$392: $auto$alumacc.cc:365:replace_macc$1361
+  creating $macc cell for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$404: $auto$alumacc.cc:365:replace_macc$1362
+  creating $macc cell for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$408: $auto$alumacc.cc:365:replace_macc$1363
+  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$398: $auto$alumacc.cc:365:replace_macc$1364
+  creating $macc cell for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$406: $auto$alumacc.cc:365:replace_macc$1365
+  creating $macc cell for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:22$402: $auto$alumacc.cc:365:replace_macc$1366
+  creating $macc cell for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$404: $auto$alumacc.cc:365:replace_macc$1367
+  creating $macc cell for $flatten\lane[3].u_mac.$mul$rtl/mac_lane.v:20$397: $auto$alumacc.cc:365:replace_macc$1368
+  creating $macc cell for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:22$402: $auto$alumacc.cc:365:replace_macc$1369
+  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$400: $auto$alumacc.cc:365:replace_macc$1370
+  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$399: $auto$alumacc.cc:365:replace_macc$1371
   creating $macc cell for $flatten\u_rq.$add$rtl/requant.v:46$487: $auto$alumacc.cc:365:replace_macc$1372
-  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$398: $auto$alumacc.cc:365:replace_macc$1373
+  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$398: $auto$alumacc.cc:365:replace_macc$1373
   creating $macc cell for $flatten\u_rq.$mul$rtl/requant.v:53$490: $auto$alumacc.cc:365:replace_macc$1374
   creating $macc cell for $flatten\u_seq.$add$rtl/conv_seq.v:72$519: $auto$alumacc.cc:365:replace_macc$1375
-  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$397: $auto$alumacc.cc:365:replace_macc$1376
+  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$397: $auto$alumacc.cc:365:replace_macc$1376
   creating $macc cell for $sub$rtl/conv_engine.v:92$13: $auto$alumacc.cc:365:replace_macc$1377
-  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:19$396: $auto$alumacc.cc:365:replace_macc$1378
+  creating $macc cell for $flatten\lane[2].u_mac.$mul$rtl/mac_lane.v:20$396: $auto$alumacc.cc:365:replace_macc$1378
   creating $alu model for $flatten\u_load.$gt$rtl/conv_loader.v:76$581 ($gt): new $alu
   creating $alu model for $flatten\u_load.$gt$rtl/conv_loader.v:77$588 ($gt): new $alu
   creating $alu model for $flatten\u_pool.$gt$rtl/maxpool2x2.v:66$436 ($gt): new $alu
@@ -1598,21 +1598,21 @@ Extracting $alu and $macc cells in module conv_engine:
   creating $alu cell for $flatten\u_seq.$add$rtl/conv_seq.v:98$539: $auto$alumacc.cc:485:replace_alu$1579
   creating $alu cell for $sub$rtl/conv_engine.v:84$33: $auto$alumacc.cc:485:replace_alu$1582
   creating $alu cell for $sub$rtl/conv_engine.v:84$28: $auto$alumacc.cc:485:replace_alu$1585
-  creating $alu cell for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:23$410: $auto$alumacc.cc:485:replace_alu$1588
+  creating $alu cell for $flatten\lane[0].u_mac.$add$rtl/mac_lane.v:24$410: $auto$alumacc.cc:485:replace_alu$1588
   creating $alu cell for $sub$rtl/conv_engine.v:249$107: $auto$alumacc.cc:485:replace_alu$1591
   creating $alu cell for $sub$rtl/conv_engine.v:221$99: $auto$alumacc.cc:485:replace_alu$1594
   creating $alu cell for $sub$rtl/conv_engine.v:221$97: $auto$alumacc.cc:485:replace_alu$1597
   creating $alu cell for $sub$rtl/conv_engine.v:221$95: $auto$alumacc.cc:485:replace_alu$1600
-  creating $alu cell for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:23$410: $auto$alumacc.cc:485:replace_alu$1603
+  creating $alu cell for $flatten\lane[1].u_mac.$add$rtl/mac_lane.v:24$410: $auto$alumacc.cc:485:replace_alu$1603
   creating $alu cell for $sub$rtl/conv_engine.v:221$93: $auto$alumacc.cc:485:replace_alu$1606
   creating $alu cell for $sub$rtl/conv_engine.v:221$91: $auto$alumacc.cc:485:replace_alu$1609
   creating $alu cell for $sub$rtl/conv_engine.v:221$89: $auto$alumacc.cc:485:replace_alu$1612
   creating $alu cell for $sub$rtl/conv_engine.v:221$87: $auto$alumacc.cc:485:replace_alu$1615
-  creating $alu cell for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:23$410: $auto$alumacc.cc:485:replace_alu$1618
+  creating $alu cell for $flatten\lane[2].u_mac.$add$rtl/mac_lane.v:24$410: $auto$alumacc.cc:485:replace_alu$1618
   creating $alu cell for $sub$rtl/conv_engine.v:221$85: $auto$alumacc.cc:485:replace_alu$1621
   creating $alu cell for $sub$rtl/conv_engine.v:221$83: $auto$alumacc.cc:485:replace_alu$1624
   creating $alu cell for $flatten\u_seq.$sub$rtl/conv_seq.v:59$502: $auto$alumacc.cc:485:replace_alu$1627
-  creating $alu cell for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:23$410: $auto$alumacc.cc:485:replace_alu$1630
+  creating $alu cell for $flatten\lane[3].u_mac.$add$rtl/mac_lane.v:24$410: $auto$alumacc.cc:485:replace_alu$1630
   creating $alu cell for $flatten\u_fifo.$add$rtl/out_fifo.v:25$473: $auto$alumacc.cc:485:replace_alu$1633
   creating $alu cell for $flatten\u_fifo.$add$rtl/out_fifo.v:26$475: $auto$alumacc.cc:485:replace_alu$1636
   creating $alu cell for $flatten\u_load.$add$rtl/conv_loader.v:88$597: $auto$alumacc.cc:485:replace_alu$1639
@@ -1775,7 +1775,7 @@ Finding identical cells in module `\conv_engine'.
 Removed a total of 1 cells.
 
 9.18.8. Executing OPT_DFF pass (perform DFF optimizations).
-Adding SRST signal on $auto$ff.cc:266:slice$1164 ($dffe) from module conv_engine (D = \lane[3].u_mac.acc, Q = \ser [103:78], rval = 26'00000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1164 ($dffe) from module conv_engine (D = \lane[3].u_mac.acc, Q = \ser [99:75], rval = 25'0000000000000000000000000).
 
 9.18.9. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \conv_engine..
@@ -1978,7 +1978,7 @@ Using extmapper maccmap for cells of type $macc.
   add \px [44:36] * \lane[2].wq2 [39:32] (9x8 bits, signed)
   add \px [80:72] * \lane[0].wq2 [71:64] (9x8 bits, signed)
 Using template $paramod$6831557730818fb92b11a295f9eb33ff8fa62af1\_90_alu for cells of type $alu.
-Using template $paramod$7af98a8d3d01ff58dee4212ab52569c379e064a1\_90_alu for cells of type $alu.
+Using template $paramod$4868d58a04723871777326409a611fa912defcd8\_90_alu for cells of type $alu.
 Using template $paramod$constmap:4c1fb1cecab2a71b163c3321c59064f6fb666cba$paramod$5512802c7a82616a7bb43101adeae4700f8b4bc6\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
 Using template $paramod$8f780356cb6cdb52f6a744190131b65634639c4e\_90_alu for cells of type $alu.
 Using template $paramod$ef65f5ca875905bb4cb2e7b079483d1c2cdf9c89\_90_alu for cells of type $alu.
@@ -2019,7 +2019,7 @@ Using template $paramod$aa4ea855c05a9743e9e31266626d45a2e3cb441f\_90_alu for cel
 Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
 Using template $paramod$4f7462fd7944a40ab328577064922bdf555975a5\_90_alu for cells of type $alu.
   add \px [53:45] * \lane[2].wq2 [47:40] (9x8 bits, signed)
-Using template $paramod$ff4644a2f1a699a14b6d7c0b663d2290ff5206c3\_90_alu for cells of type $alu.
+Using template $paramod$cb2dab5a097a08ce9efdd288026d79b91b4d3d75\_90_alu for cells of type $alu.
 Using template $paramod$a90fb20f4308bc27b1f8e40f2ca526259d40de22\_90_alu for cells of type $alu.
 Using template $paramod$48c1a46b27851cebeaf02c4e609a6cea7c845f92\_90_alu for cells of type $alu.
 Using template $paramod$08c2d337fba0d8fba53e35b89be96dd105931d9e\_90_alu for cells of type $alu.
@@ -2032,9 +2032,9 @@ Using template $paramod$constmap:5abe914db588d23104b0afbd1edc4255b27d12ab$paramo
 Using template $paramod$53700bbee849b2010ad0b60a61ccd204a10e24ca\_90_alu for cells of type $alu.
 Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_90_alu for cells of type $alu.
   add \px [62:54] * \lane[3].wq2 [55:48] (9x8 bits, signed)
-  add \lane[3].u_mac.p[0] (17 bits, signed)
-  add \lane[3].u_mac.p[2] (17 bits, signed)
-  add \lane[3].u_mac.p[1] (17 bits, signed)
+  add \lane[3].u_mac.p[0] (16 bits, signed)
+  add \lane[3].u_mac.p[2] (16 bits, signed)
+  add \lane[3].u_mac.p[1] (16 bits, signed)
   add \px [53:45] * \lane[3].wq2 [47:40] (9x8 bits, signed)
   add \px [80:72] * \lane[2].wq2 [71:64] (9x8 bits, signed)
   add \px [71:63] * \lane[0].wq2 [63:56] (9x8 bits, signed)
@@ -2045,16 +2045,16 @@ Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_90_alu for cel
   add \px [26:18] * \lane[0].wq2 [23:16] (9x8 bits, signed)
   add \px [17:9] * \lane[0].wq2 [15:8] (9x8 bits, signed)
   add \px [8:0] * \lane[0].wq2 [7:0] (9x8 bits, signed)
-  add \lane[3].u_mac.p[3] (17 bits, signed)
-  add \lane[3].u_mac.p[5] (17 bits, signed)
-  add \lane[3].u_mac.p[4] (17 bits, signed)
-  add \lane[3].u_mac.s[0] (19 bits, signed)
-  add \lane[3].u_mac.s[2] (19 bits, signed)
-  add \lane[3].u_mac.s[1] (19 bits, signed)
+  add \lane[3].u_mac.p[3] (16 bits, signed)
+  add \lane[3].u_mac.p[5] (16 bits, signed)
+  add \lane[3].u_mac.p[4] (16 bits, signed)
+  add \lane[3].u_mac.s[0] (18 bits, signed)
+  add \lane[3].u_mac.s[2] (18 bits, signed)
+  add \lane[3].u_mac.s[1] (18 bits, signed)
   add \px [71:63] * \lane[3].wq2 [63:56] (9x8 bits, signed)
-  add \lane[3].u_mac.p[6] (17 bits, signed)
-  add \lane[3].u_mac.p[8] (17 bits, signed)
-  add \lane[3].u_mac.p[7] (17 bits, signed)
+  add \lane[3].u_mac.p[6] (16 bits, signed)
+  add \lane[3].u_mac.p[8] (16 bits, signed)
+  add \lane[3].u_mac.p[7] (16 bits, signed)
   add \ma * \mb (12x6 bits, unsigned)
   add \px [71:63] * \lane[1].wq2 [63:56] (9x8 bits, signed)
   add \px [62:54] * \lane[1].wq2 [55:48] (9x8 bits, signed)
@@ -2081,51 +2081,51 @@ Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_90_alu for cel
   add \px [17:9] * \lane[2].wq2 [15:8] (9x8 bits, signed)
   add \px [8:0] * \lane[2].wq2 [7:0] (9x8 bits, signed)
   add \px [44:36] * \lane[3].wq2 [39:32] (9x8 bits, signed)
-  add \lane[1].u_mac.p[6] (17 bits, signed)
-  add \lane[1].u_mac.p[8] (17 bits, signed)
-  add \lane[1].u_mac.p[7] (17 bits, signed)
-  add \lane[1].u_mac.p[0] (17 bits, signed)
-  add \lane[1].u_mac.p[2] (17 bits, signed)
-  add \lane[1].u_mac.p[1] (17 bits, signed)
-  add \lane[0].u_mac.s[0] (19 bits, signed)
-  add \lane[0].u_mac.s[2] (19 bits, signed)
-  add \lane[0].u_mac.s[1] (19 bits, signed)
-  add \lane[0].u_mac.p[3] (17 bits, signed)
-  add \lane[0].u_mac.p[5] (17 bits, signed)
-  add \lane[0].u_mac.p[4] (17 bits, signed)
-  add \lane[1].u_mac.s[0] (19 bits, signed)
-  add \lane[1].u_mac.s[2] (19 bits, signed)
-  add \lane[1].u_mac.s[1] (19 bits, signed)
-  add \lane[1].u_mac.p[3] (17 bits, signed)
-  add \lane[1].u_mac.p[5] (17 bits, signed)
-  add \lane[1].u_mac.p[4] (17 bits, signed)
-  add \lane[0].u_mac.p[6] (17 bits, signed)
-  add \lane[0].u_mac.p[8] (17 bits, signed)
-  add \lane[0].u_mac.p[7] (17 bits, signed)
-  add \lane[0].u_mac.p[0] (17 bits, signed)
-  add \lane[0].u_mac.p[2] (17 bits, signed)
-  add \lane[0].u_mac.p[1] (17 bits, signed)
-  add \lane[2].u_mac.s[0] (19 bits, signed)
-  add \lane[2].u_mac.s[2] (19 bits, signed)
-  add \lane[2].u_mac.s[1] (19 bits, signed)
-  add \lane[2].u_mac.p[6] (17 bits, signed)
-  add \lane[2].u_mac.p[8] (17 bits, signed)
-  add \lane[2].u_mac.p[7] (17 bits, signed)
-  add \lane[2].u_mac.p[3] (17 bits, signed)
-  add \lane[2].u_mac.p[5] (17 bits, signed)
-  add \lane[2].u_mac.p[4] (17 bits, signed)
-  add \lane[2].u_mac.p[0] (17 bits, signed)
-  add \lane[2].u_mac.p[2] (17 bits, signed)
-  add \lane[2].u_mac.p[1] (17 bits, signed)
+  add \lane[1].u_mac.p[6] (16 bits, signed)
+  add \lane[1].u_mac.p[8] (16 bits, signed)
+  add \lane[1].u_mac.p[7] (16 bits, signed)
+  add \lane[1].u_mac.p[0] (16 bits, signed)
+  add \lane[1].u_mac.p[2] (16 bits, signed)
+  add \lane[1].u_mac.p[1] (16 bits, signed)
+  add \lane[0].u_mac.s[0] (18 bits, signed)
+  add \lane[0].u_mac.s[2] (18 bits, signed)
+  add \lane[0].u_mac.s[1] (18 bits, signed)
+  add \lane[0].u_mac.p[3] (16 bits, signed)
+  add \lane[0].u_mac.p[5] (16 bits, signed)
+  add \lane[0].u_mac.p[4] (16 bits, signed)
+  add \lane[1].u_mac.s[0] (18 bits, signed)
+  add \lane[1].u_mac.s[2] (18 bits, signed)
+  add \lane[1].u_mac.s[1] (18 bits, signed)
+  add \lane[1].u_mac.p[3] (16 bits, signed)
+  add \lane[1].u_mac.p[5] (16 bits, signed)
+  add \lane[1].u_mac.p[4] (16 bits, signed)
+  add \lane[0].u_mac.p[6] (16 bits, signed)
+  add \lane[0].u_mac.p[8] (16 bits, signed)
+  add \lane[0].u_mac.p[7] (16 bits, signed)
+  add \lane[0].u_mac.p[0] (16 bits, signed)
+  add \lane[0].u_mac.p[2] (16 bits, signed)
+  add \lane[0].u_mac.p[1] (16 bits, signed)
+  add \lane[2].u_mac.s[0] (18 bits, signed)
+  add \lane[2].u_mac.s[2] (18 bits, signed)
+  add \lane[2].u_mac.s[1] (18 bits, signed)
+  add \lane[2].u_mac.p[6] (16 bits, signed)
+  add \lane[2].u_mac.p[8] (16 bits, signed)
+  add \lane[2].u_mac.p[7] (16 bits, signed)
+  add \lane[2].u_mac.p[3] (16 bits, signed)
+  add \lane[2].u_mac.p[5] (16 bits, signed)
+  add \lane[2].u_mac.p[4] (16 bits, signed)
+  add \lane[2].u_mac.p[0] (16 bits, signed)
+  add \lane[2].u_mac.p[2] (16 bits, signed)
+  add \lane[2].u_mac.p[1] (16 bits, signed)
   add \px [80:72] * \lane[1].wq2 [71:64] (9x8 bits, signed)
-Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010001 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
 Using extmapper simplemap for cells of type $pos.
-Using template $paramod$3bb72ad0665cdca279bbc49ed6a39f403f16497f\_90_alu for cells of type $alu.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011001 for cells of type $lcu.
 Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_90_alu for cells of type $alu.
 Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
@@ -2139,45 +2139,42 @@ Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100111 for ce
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110001 for cells of type $lcu.
 Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
-Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010011 for cells of type $fa.
-Using template $paramod$4e6ee5eb737cf7428f8e246e911ae1dac9ae2979\_90_alu for cells of type $alu.
-Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010101 for cells of type $fa.
-Using template $paramod$950cc9f9d9b07c09d0ee4a231126f2c8a3c4f78a\_90_alu for cells of type $alu.
 Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010010 for cells of type $fa.
 Using template $paramod$12350b8c8422a70d10b7db4eaae1202a7148b784\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010100 for cells of type $fa.
+Using template $paramod$6fc37af1c109ae54e8aed83fcd995c12d378ce93\_90_alu for cells of type $alu.
 Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000110000 for cells of type $fa.
 Using template $paramod$88aad6f8473fb7e4e5fbfb8335ddebad03429eaa\_90_alu for cells of type $alu.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010011 for cells of type $lcu.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010100 for cells of type $lcu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110000 for cells of type $lcu.
 No more expansions possible.
-<suppressed ~14901 debug messages>
+<suppressed ~14620 debug messages>
 
 9.22. Executing OPT pass (performing simple optimizations).
 
 9.22.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module conv_engine.
-<suppressed ~14727 debug messages>
+<suppressed ~14563 debug messages>
 
 9.22.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\conv_engine'.
-<suppressed ~16743 debug messages>
-Removed a total of 5581 cells.
+<suppressed ~13533 debug messages>
+Removed a total of 4511 cells.
 
 9.22.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 9.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \conv_engine..
-Removed 2220 unused cells and 8445 unused wires.
-<suppressed ~2221 debug messages>
+Removed 2614 unused cells and 8817 unused wires.
+<suppressed ~2615 debug messages>
 
 9.22.5. Finished fast OPT passes.
 
 9.23. Executing ABC pass (technology mapping using ABC).
 
 9.23.1. Extracting gate netlist of module `\conv_engine' to `<abc-temp-dir>/input.blif'..
-Extracted 29383 gates and 31896 wires to a netlist network with 2511 inputs and 1759 outputs.
+Extracted 28147 gates and 30600 wires to a netlist network with 2451 inputs and 1700 outputs.
 
 9.23.1.1. Executing ABC.
 Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
@@ -2192,19 +2189,19 @@ ABC: + map
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 9.23.1.2. Re-integrating ABC results.
-ABC RESULTS:              NAND cells:     1222
-ABC RESULTS:             ORNOT cells:      176
-ABC RESULTS:              XNOR cells:     4362
-ABC RESULTS:               NOR cells:     2897
-ABC RESULTS:            ANDNOT cells:     8084
-ABC RESULTS:               XOR cells:     4510
-ABC RESULTS:                OR cells:     3327
-ABC RESULTS:               NOT cells:      649
-ABC RESULTS:               AND cells:     3335
-ABC RESULTS:               MUX cells:      863
-ABC RESULTS:        internal signals:    27626
-ABC RESULTS:           input signals:     2511
-ABC RESULTS:          output signals:     1759
+ABC RESULTS:             ORNOT cells:      142
+ABC RESULTS:              NAND cells:     1169
+ABC RESULTS:              XNOR cells:     4225
+ABC RESULTS:               NOR cells:     2597
+ABC RESULTS:            ANDNOT cells:     7713
+ABC RESULTS:               XOR cells:     4320
+ABC RESULTS:                OR cells:     3082
+ABC RESULTS:               NOT cells:      598
+ABC RESULTS:               AND cells:     3364
+ABC RESULTS:               MUX cells:      894
+ABC RESULTS:        internal signals:    26449
+ABC RESULTS:           input signals:     2451
+ABC RESULTS:          output signals:     1700
 Removing temp directory.
 
 9.24. Executing OPT pass (performing simple optimizations).
@@ -2222,7 +2219,7 @@ Removed a total of 30 cells.
 
 9.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \conv_engine..
-Removed 8 unused cells and 9904 unused wires.
+Removed 8 unused cells and 9345 unused wires.
 <suppressed ~32 debug messages>
 
 9.24.5. Finished fast OPT passes.
@@ -2240,34 +2237,34 @@ Removed 0 unused modules.
 
 === conv_engine ===
 
-   Number of wires:              28584
-   Number of wire bits:          38777
+   Number of wires:              27322
+   Number of wire bits:          37142
    Number of public wires:         378
-   Number of public wire bits:    4496
+   Number of public wire bits:    4430
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:              31951
-     $_ANDNOT_                    8082
-     $_AND_                       3322
+   Number of cells:              30569
+     $_ANDNOT_                    7711
+     $_AND_                       3351
      $_DFFE_PN0N_                    3
      $_DFFE_PN0P_                  151
      $_DFFE_PN_                     28
-     $_DFFE_PP_                    586
+     $_DFFE_PP_                    579
      $_DFF_PN0_                     28
      $_DFF_PN1_                      3
-     $_DFF_P_                     1645
-     $_MUX_                        863
-     $_NAND_                      1221
-     $_NOR_                       2886
-     $_NOT_                        641
-     $_ORNOT_                      175
-     $_OR_                        3326
-     $_SDFFCE_PN0P_                 26
+     $_DFF_P_                     1592
+     $_MUX_                        894
+     $_NAND_                      1168
+     $_NOR_                       2586
+     $_NOT_                        590
+     $_ORNOT_                      141
+     $_OR_                        3081
+     $_SDFFCE_PN0P_                 25
      $_SDFF_PP0_                    73
      $_SDFF_PP1_                    10
-     $_XNOR_                      4362
-     $_XOR_                       4509
+     $_XNOR_                      4225
+     $_XOR_                       4319
      ram_1r1w                       11
 
 9.27. Executing CHECK pass (checking for obvious problems).
@@ -2282,34 +2279,34 @@ Found and reported 0 problems.
 
 === conv_engine ===
 
-   Number of wires:              28584
-   Number of wire bits:          38777
+   Number of wires:              27322
+   Number of wire bits:          37142
    Number of public wires:         378
-   Number of public wire bits:    4496
+   Number of public wire bits:    4430
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:              31951
-     $_ANDNOT_                    8082
-     $_AND_                       3322
+   Number of cells:              30569
+     $_ANDNOT_                    7711
+     $_AND_                       3351
      $_DFFE_PN0N_                    3
      $_DFFE_PN0P_                  151
      $_DFFE_PN_                     28
-     $_DFFE_PP_                    586
+     $_DFFE_PP_                    579
      $_DFF_PN0_                     28
      $_DFF_PN1_                      3
-     $_DFF_P_                     1645
-     $_MUX_                        863
-     $_NAND_                      1221
-     $_NOR_                       2886
-     $_NOT_                        641
-     $_ORNOT_                      175
-     $_OR_                        3326
-     $_SDFFCE_PN0P_                 26
+     $_DFF_P_                     1592
+     $_MUX_                        894
+     $_NAND_                      1168
+     $_NOR_                       2586
+     $_NOT_                        590
+     $_ORNOT_                      141
+     $_OR_                        3081
+     $_SDFFCE_PN0P_                 25
      $_SDFF_PP0_                    73
      $_SDFF_PP1_                    10
-     $_XNOR_                      4362
-     $_XOR_                       4509
+     $_XNOR_                      4225
+     $_XOR_                       4319
      ram_1r1w                       11
 
 12. Executing Verilog backend.
@@ -2320,6 +2317,6 @@ Found and reported 0 problems.
 Dumping module `\conv_engine'.
 
 Warnings: 3 unique messages, 5 total
-End of script. Logfile hash: 15a4b604d0, CPU: user 17.36s system 0.08s, MEM: 190.63 MB peak
+End of script. Logfile hash: 439dea1f11, CPU: user 12.93s system 0.05s, MEM: 187.06 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 24% 63x opt_expr (4 sec), 17% 38x opt_merge (3 sec), ...
+Time spent: 25% 61x opt_expr (3 sec), 16% 39x opt_clean (2 sec), ...
