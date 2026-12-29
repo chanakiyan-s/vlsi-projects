@@ -32,6 +32,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 26 | [SHA-256 and SHA-224 hash engine](sha256-core) | Cryptography hardware, critical-path optimisation | 50,867,161 checks over 12 configurations, 79,400 digests matched with hashlib, exact clock counts, carry-save and unrolling compared, 28 injected bugs caught |
 | 27 | [SECDED ECC memory: Hamming and Hsiao codes](hamming-secded-ecc-memory) | Memory reliability, error correction, formal | 2,163,608 checks over 19 codes and 12 memory configurations, every single and double error tested and formally proved, scrubbing and triple errors measured, 29 injected bugs caught |
 | 28 | [VGA controller with patterns, text and video input](vga-controller-pattern-generator) | Display timing, video streaming, formal | 55,959,334 clocks compared in 6 configurations, 7 monitor modes matched with edid-decode, 71.8 million pixels matched with numpy, timing formally proved for all legal settings, 37 injected bugs caught |
+| 29 | [Gigabit Ethernet MAC with CRC-32 and flow control](ethernet-mac-crc32) | Networking, clock-domain crossing, CRC | 1,495,856 checks in 7 runs, 1,488,095 frames/s measured, 485 frames accepted by Wireshark, CRC proved for all inputs, 37 injected bugs caught |
 
 ## Run a project
 

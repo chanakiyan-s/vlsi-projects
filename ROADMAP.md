@@ -29,7 +29,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] uvm-style-fifo-verification
 - [x] cocotb-verification-suite
 - [x] vga-controller-pattern-generator
-- [~] ethernet-mac-crc32 (started 2026-12-30 03:05 IST)
+- [x] ethernet-mac-crc32
 - [~] viterbi-decoder (started 2026-12-30 03:05 IST)
 - [x] hamming-secded-ecc-memory
 - [~] radix2-fft-processor (started 2026-12-30 03:33 IST)
