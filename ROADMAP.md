@@ -35,7 +35,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] radix2-fft-processor
 - [~] ahb-lite-to-apb-bridge (started 2026-12-30 03:52 IST)
 - [~] axi4-full-memory-slave-bursts (started 2026-12-30 04:06 IST)
-- [ ] weight-stationary-tpu-int8-requantise
+- [~] weight-stationary-tpu-int8-requantise (started 2026-12-30 04:18 IST)
 - [ ] riscv-m-extension-multiplier-divider
 - [ ] interrupt-controller-plic
 - [ ] clock-divider-glitch-free-mux
