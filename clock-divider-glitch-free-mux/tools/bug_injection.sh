@@ -1,6 +1,7 @@
 #!/bin/bash
 # Copies the project to a temporary folder, plants one bug at a time and checks
 # that a testbench fails. Usage: make bugs   (your RTL is never touched)
+# ONLY="half divider" bash tools/bug_injection.sh   runs only the bugs with that text
 cd "$(dirname "$0")/.." || exit 1
 ROOT=$PWD; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 run() {   # folder, testbench, sources
@@ -33,7 +34,7 @@ P
     esac > "$p/res"
 }
 n=0
-b() { n=$((n + 1)); bug "$(printf %02d $n)" "$@" & while [ "$(jobs -r | wc -l)" -ge "$(nproc)" ]; do wait -n; done; }
+b() { [[ "$2" == *"$ONLY"* ]] || return; n=$((n + 1)); bug "$(printf %02d $n)" "$@" & while [ "$(jobs -r | wc -l)" -ge "$(nproc)" ]; do wait -n; done; }
 D=clkdiv.v; H=clkdiv_half.v; C=clkmux2.v; M=clkmux_safe.v; X=clkmux_ch.v; T=clkgen_top.v; G=clk_cells.v
 b div "divider: neg flop also used for even ratios"              $D "neg <= pos && odd" "neg <= pos"
 b div "divider: odd ratios without the neg flop"                 $D "neg <= pos && odd" "neg <= 1'b0"
@@ -67,7 +68,7 @@ b mux "safe mux: stuck after no_clock"                           $M "default: if
 b gen "clock generator: gate is a plain AND"                     $T "icg        u_icg  (.clk(clk_div), .en(gate_s), .gclk(clk_o));" "clk_and2 u_icg (.a(clk_div), .b(gate_en), .y(clk_o));"
 b gen "clock generator: ratio data not held for the crossing"    $T ".div_int(h_int), .div_frac(h_frac)" ".div_int(div_int), .div_frac(div_frac)"
 b gen "clock generator: answer before the ratio is in use"       $T "if (!load && !div_busy) ack_t" "if (!load) ack_t"
-b gl  "gates: clock OR input from a comparator, not from a flop" $D ".a({byp, neg, pos})" ".a({byp, neg, run && (rem >= lo) && !(stop || cur_int == 0) && (cur_int != 1 || lo != 1 || !odd)})"
+b gl  "gates: clock OR input from a comparator, not from a flop" $D ".a({byp, neg, pos})" ".a({byp, neg, (lo != 0) && (rem >= lo)})"
 wait
 cat "$W"/*/res
 echo "$(cat "$W"/*/res | grep -c CAUGHT) of $n bugs caught"

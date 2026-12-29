@@ -140,6 +140,13 @@ module tb_clkmux;
             if (r % 2) begin                            // the clock in use stops
                 #($urandom_range(20000)) freeze(i, 1); #100000;
                 excuse = 1;
+                if (r % 3 == 0) begin                   // first to "off", which must be silent
+                    @(negedge cclk) sel = $urandom_range(7, N); repeat (TIMEOUT + 60) @(negedge cclk);
+                    excuse = 0; n0 = k_safe.pulses; checks = checks + 2;
+                    if (ready || clk_o !== 0 || !forced_off) err("stopped clock not switched off");
+                    begin freeze(i, 0); #200000; freeze(i, 1); #100000; end      // it runs for a while
+                    if (clk_o !== 0 || k_safe.pulses != n0) err("a clock that was left came back");
+                end
                 @(negedge cclk) sel = j; repeat (TIMEOUT + 60) @(negedge cclk);
                 excuse = 0; checks = checks + 2;
                 if (!ready || active != j) err("stuck on a stopped clock");

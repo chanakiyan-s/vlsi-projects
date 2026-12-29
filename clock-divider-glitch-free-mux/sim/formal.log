@@ -1,0 +1,8 @@
+PROVED     clkmux_safe, 3 inputs: one enable at most, output edges are whole-clock edges, for any clocks and any sel
+REACHED    both cover points: two clocks used one after the other, a stopped clock left
+PROVED     clkdiv, W=3 FW=2: output equals the specification in every half clock, any ratio loaded at any time
+FOUND      classic mux, sel free to change at any time: both enables on (both_enables_on)
+FOUND      planted bug: channel released without waiting for its answer (cut_after_timeout)
+FOUND      planted bug: enable on the rising edge (on_while_low)
+FOUND      planted bug: neg flop also used for even ratios (output_is_spec)
+FORMAL PASSED

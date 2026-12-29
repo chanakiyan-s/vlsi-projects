@@ -27,6 +27,7 @@ module fv_mux #(parameter N = 3, SW = 2, TIMEOUT = 8) (input wire gclk);
     // sel may change at any time. The mutual exclusion then fails.
     wire o; reg sc = 0; (* anyseq *) wire sa; always @(posedge g) sc <= sa;
     clkmux2 dut (.clk0(clk_i[0]), .clk1(clk_i[1]), .rst_n(rst_n), .sel(sc), .clk_o(o));
+    (* hierconn *) wire \dut.en0 , \dut.en1 ;
     always @(*) if (rst_n) both_enables_on: assert (!(dut.en0 && dut.en1));
 `else
     wire o, ready, forced, noclk; wire [SW-1:0] active;
@@ -45,18 +46,18 @@ module fv_mux #(parameter N = 3, SW = 2, TIMEOUT = 8) (input wire gclk);
         one_enable:  assert ((en & (en - 1'b1)) == 0);              // never two at once
         out_is_gate: assert (o == |(clk_i & en));
     end
-    // An enable changes only while its clock is low. The one exception is the cut
-    // after a timeout: the channel is put in reset with "forced_off" or "no_clock".
-    always @(*) if (rst_n && !init)
-        for (i = 0; i < N; i = i + 1) begin
-            if (en[i] && !en1[i]) assert (!clk_i[i]);
-            if (!en[i] && en1[i] && cr[i]) assert (!clk_i[i]);
-            if (cr1[i] && !cr[i] && !forced && !noclk) assert (!en1[i]);
-        end
-    // Together these give: an output edge is always an edge of the enabled clock
+    // Control clocks since the running clock was given up, or since the new one was
+    // released from reset. Only after TIMEOUT of them may a channel be cut off.
+    reg [7:0] wc = 0;
+    always @(posedge cclk) if (ready || cr == 0) wc <= 0; else if (wc != 255) wc <= wc + 1'b1;
+    wire [N-1:0] cut = cr1 & ~cr & en1;         // put in reset with the enable still on
     always @(*) if (rst_n && !init) begin
-        if (o && !o1) rise_is_clock: assert (|(en1 & en & clk_i & ~c1));
-        if (!o && o1 && !(forced || noclk)) fall_is_clock: assert (|(en1 & c1 & ~clk_i));
+        on_while_low:       assert ((en & ~en1 & clk_i) == 0);
+        off_while_low:      assert ((~en & en1 & clk_i & ~cut) == 0);
+        cut_after_timeout:  assert (cut == 0 || wc >= TIMEOUT);
+        // An output edge is always an edge of the enabled clock, or such a cut
+        if (o && !o1)  rise_is_clock: assert (|(en1 & en & clk_i & ~c1));
+        if (!o && o1)  fall_is_clock: assert (|(en1 & c1 & ~clk_i) || cut != 0);
     end
 
 `ifndef NOINV
@@ -78,6 +79,9 @@ module fv_mux #(parameter N = 3, SW = 2, TIMEOUT = 8) (input wire gclk);
     always @(*) if (rst_n) begin
         assert (!init);
         assert (dut.st <= 6); assert (dut.active < N);
+        if (dut.st == 1) assert (wc == 0);
+        if (dut.st == 2) assert (wc == dut.tmr + 1);
+        if (dut.st == 4) assert (wc == dut.tmr);
         if (dut.st == 2 || dut.st == 4) assert (dut.tmr < TIMEOUT);
         if (dut.st == 0 || dut.st == 5 || dut.st == 6) begin assert (cr == 0); assert (rq == 0); end
         if (dut.st == 1) begin assert (cr == hot); assert (rq == 0); end

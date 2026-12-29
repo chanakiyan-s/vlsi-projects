@@ -1,0 +1,33 @@
+== Dividers
+[HALF] divide by 1.5: 2400 checks, 800 pulses in 1200 clocks, duty 66%
+[HALF] divide by 2.5: 4000 checks, 800 pulses in 2000 clocks, duty 40%
+[HALF] divide by 3.5: 5600 checks, 800 pulses in 2800 clocks, duty 57%
+[HALF] divide by 4.5: 7200 checks, 800 pulses in 3600 clocks, duty 44%
+[HALF] divide by 5.5: 8800 checks, 800 pulses in 4400 clocks, duty 54%
+[DIV]  W=2 FW=1 RST_DIV=0: 270176 checks, 24763 periods (len 1: 13073, odd: 4487, even: 7203), 8194 ratio changes, average for 2+1/2 is 2.50000
+[DIV]  W=3 FW=2 RST_DIV=6: 275384 checks, 25070 periods (len 1: 10184, odd: 4950, even: 9936), 8082 ratio changes, average for 2+1/4 is 2.25000
+[DIV]  W=5 FW=7 RST_DIV=3: 545784 checks, 33610 periods (len 1: 8645, odd: 7952, even: 17013), 9662 ratio changes, average for 2+5/128 is 2.03906
+[DIV]  W=8 FW=4 RST_DIV=1: 1987840 checks, 23855 periods (len 1: 7929, odd: 6039, even: 9887), 8202 ratio changes, average for 2+5/16 is 2.31250
+*** DIVIDER TESTS PASSED: 3107184 checks, 0 errors
+== Muxes, synchronisers with random extra delay
+[M1] plain mux,   3000 switches: 4116 bad edges, shortest pulse 1 ps
+[M1] classic mux, 3000 switches, sel held    : 0 bad edges, shortest pulse 1000 ps
+[M1] classic mux, sel turned back too early: 477 bad edges, shortest pulse 17 ps
+[M2] all 20 ordered pairs of inputs, slowest switch 360 ns
+[M2] 3018 timed switches, 1022 bursts, 1046 times off: 50686 output pulses, 0 bad edges
+[M3] 400 stopped clocks: 79 pulses cut off on purpose, 0 bad edges
+[M4] 200 resets during operation
+*** MUX TESTS PASSED: 343229 checks, 0 errors
+== Muxes, plain synchronisers
+[M1] plain mux,   3000 switches: 4133 bad edges, shortest pulse 2 ps
+[M1] classic mux, 3000 switches, sel held    : 0 bad edges, shortest pulse 1000 ps
+[M1] classic mux, sel turned back too early: 354 bad edges, shortest pulse 5 ps
+[M2] all 20 ordered pairs of inputs, slowest switch 248 ns
+[M2] 3014 timed switches, 1026 bursts, 1018 times off: 48048 output pulses, 0 bad edges
+[M3] 400 stopped clocks: 83 pulses cut off on purpose, 0 bad edges
+[M4] 200 resets during operation
+*** MUX TESTS PASSED: 348721 checks, 0 errors
+== Clock generator, RTL
+    600 frequencies measured, shortest pulse or gap: clk_src 3500, clk_div 3500, clk_o 3500 ps (limit 3500)
+*** CLOCK GENERATOR TESTS PASSED: 54201 checks, 0 errors
+ALL TESTS PASSED

@@ -1,0 +1,4 @@
+== Clock generator, gates with random delays
+    600 frequencies measured, shortest pulse or gap: clk_src 3500, clk_div 3500, clk_o 3500 ps (limit 2800)
+    comparator as a clock source: glitches for 6 of 14 ratios in these gates
+*** CLOCK GENERATOR TESTS PASSED: 54919 checks, 0 errors
