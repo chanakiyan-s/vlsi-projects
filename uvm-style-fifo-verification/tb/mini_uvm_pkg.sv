@@ -18,7 +18,7 @@ package mini_uvm_pkg;
     static int  verbosity = 100;
     static int  max_quit  = 10;         // stop after this many errors
     static bit  stopped;
-    static bit  expect_errors;          // only for the library self-test
+    static bit  silent;                 // count errors, but do not print or stop
 
     static function bit enabled(int v);
       return (v <= verbosity) && !stopped;
@@ -43,7 +43,7 @@ package mini_uvm_pkg;
       n_error++;
       if (id_errors.exists(id) != 0) id_errors[id] = id_errors[id] + 1;
       else                           id_errors[id] = 1;
-      if (!expect_errors) begin
+      if (!silent) begin
         show("ERROR", id, who, msg);
         if (n_error >= max_quit) begin
           summary("too many errors");
@@ -420,8 +420,15 @@ package mini_uvm_pkg;
     endfunction
 
     // --- driver side
+    // After item_done() the finished sequence needs a moment to ask again. Without
+    // this wait, a high-priority sequence loses its turn to any low-priority one
+    // that is already waiting. UVM does the same in wait_for_sequences().
+    task wait_for_sequences();
+      repeat (3) #0;
+    endtask
     task get_next_item(output REQ it);
       int n, seen;
+      wait_for_sequences();
       seen = kick;
       n    = choose();
       while (n == -1) begin
@@ -479,30 +486,30 @@ package mini_uvm_pkg;
   // commercial simulator this class would be a covergroup.
   class mu_coverpoint;
     string name;
-    string bins[$];
+    string bin_name[$];
     int    hits[$];
     bit    ignored[$];
     function new(string n);
       name = n;
     endfunction
     function void add_bin(string b, bit ign = 0);
-      bins.push_back(b);
+      bin_name.push_back(b);
       hits.push_back(0);
       ignored.push_back(ign);
     endfunction
     // Returns 1 on the first hit of a bin that counts.
     function bit sample(int i);
-      if (i < 0 || i >= bins.size()) return 0;
+      if (i < 0 || i >= bin_name.size()) return 0;
       hits[i] = hits[i] + 1;
       return hits[i] == 1 && !ignored[i];
     endfunction
     function int total();
       total = 0;
-      for (int i = 0; i < bins.size(); i++) if (!ignored[i]) total++;
+      for (int i = 0; i < bin_name.size(); i++) if (!ignored[i]) total++;
     endfunction
     function int covered();
       covered = 0;
-      for (int i = 0; i < bins.size(); i++) if (!ignored[i] && hits[i] > 0) covered++;
+      for (int i = 0; i < bin_name.size(); i++) if (!ignored[i] && hits[i] > 0) covered++;
     endfunction
   endclass
 
