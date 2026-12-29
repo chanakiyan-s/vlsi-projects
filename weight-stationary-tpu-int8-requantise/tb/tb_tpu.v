@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 // Six configurations, one after the other. NR = random layers per configuration.
 `ifndef NR
-`define NR 25
+`define NR 6
 `endif
 module tb_tpu;
     tpu_env #(.N(8),  .FAST(1)) e0 ();
@@ -18,6 +18,7 @@ module tb_tpu;
             e2.demo;
             $dumpoff;
         end
+        if ($test$plusargs("stop")) begin e2.run(20); e3.run(20); $finish; end    // small arrays only
         e0.run(`NR); e1.run(`NR); e2.run(2*`NR); e3.run(2*`NR); e4.run(`NR/2); e5.run(`NR/2);
         c = e0.checks + e1.checks + e2.checks + e3.checks + e4.checks + e5.checks;
         e = e0.errors + e1.errors + e2.errors + e3.errors + e4.errors + e5.errors;

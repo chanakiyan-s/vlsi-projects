@@ -61,7 +61,7 @@ module lane #(
     ram_1r1w #(.W(54), .AW(QAW)) u_q   (.clk(clk), .we(q_we), .waddr(q_waddr), .wdata(q_wdata),
                                         .re(c_v), .raddr(c_q), .rdata(q));
 
-    // Extend first, then multiply: 48'(sum * mult) would compute the product in 32 bits.
+    // Both factors are extended to 48 bits first, so the full product is kept.
     wire signed [47:0] sum_x  = {{16{sum[31]}}, sum};
     wire signed [47:0] mult_x = {32'd0, mult};
     reg  signed [47:0] prod;

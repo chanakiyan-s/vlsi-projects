@@ -14,8 +14,8 @@ module ws_array #(
 );
     wire signed [7:0]    a  [0:N-1][0:N];
     wire                 sw [0:N-1][0:N];
-    wire                 v  [0:N][0:N-1];
-    wire        [RW-1:0] t  [0:N][0:N-1];
+    wire                 v  [0:N][0:N-1] /*verilator split_var*/;
+    wire        [RW-1:0] t  [0:N][0:N-1] /*verilator split_var*/;
     wire signed [7:0]    w  [0:N][0:N-1];
     wire signed [SW-1:0] s  [0:N][0:N-1];
 

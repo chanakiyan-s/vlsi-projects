@@ -55,6 +55,7 @@ module tpu_env #(
                 errors = errors + 1;
                 if (errors <= 10)
                     $display("ERROR N=%0d FAST=%0d t=%0t: %0s (got %0d, expected %0d)", N, FAST, $time, what, a, b);
+                if ($test$plusargs("stop")) $finish;        // used by the bug injection
             end
         end
     endtask

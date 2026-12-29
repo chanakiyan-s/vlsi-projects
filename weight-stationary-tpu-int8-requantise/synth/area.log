@@ -1,0 +1,5 @@
+ 4 x 4  array, shift  loading:   8473 gates,    769 flip-flops
+ 4 x 4  array, tagged loading:   8662 gates,    880 flip-flops
+ 8 x 8  array, shift  loading:  36070 gates,   3197 flip-flops
+ 8 x 8  array, tagged loading:  36283 gates,   3694 flip-flops
+16 x 16 array, shift  loading: 147911 gates,  13165 flip-flops

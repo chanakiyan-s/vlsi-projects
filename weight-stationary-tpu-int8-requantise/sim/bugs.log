@@ -1,0 +1,44 @@
+caught  weights swap one clock late                     first sign: buffer content
+caught  shadow weights used directly                    first sign: buffer content
+caught  tagged: row number ignored                      first sign: buffer content
+caught  tagged: weights run down twice as fast          first sign: buffer content
+caught  product treated as unsigned                     first sign: buffer content
+caught  partial sum one bit too narrow                  first sign: buffer content
+caught  activation skew missing in one row              first sign: buffer content
+caught  weight skew missing                             first sign: buffer content
+caught  swap flag not delayed per row                   first sign: buffer content
+caught  shift chain: rows loaded top first              first sign: buffer content
+caught  shift chain moves one clock too early           first sign: clock count
+caught  shift chain moves one clock too late            first sign: clock count
+caught  tagged: loader overwrites waiting weights       first sign: buffer content
+caught  tagged: loader waits for a pause                first sign: clock count
+caught  tile starts one clock before its weights        first sign: clock count
+caught  tile waits one clock too long                   first sign: clock count
+caught  inputs not restarted for the next block         first sign: buffer content
+caught  scale address not advanced                      first sign: buffer content
+caught  weight address not advanced                     first sign: buffer content
+caught  bias added in every tile                        first sign: buffer content
+caught  accumulator not restarted                       first sign: buffer content
+caught  lane control not delayed                        first sign: accumulator read before write
+caught  bytes of the multiplier swapped                 first sign: buffer content
+caught  shift one stage out of step                     first sign: buffer content
+MISSED  product computed in 32 bits                     first sign: -
+caught  multiplier treated as signed                    first sign: buffer content
+caught  clamp compares unsigned                         first sign: buffer content
+caught  halves rounded up, not to even                  first sign: buffer content
+caught  halves rounded down                             first sign: buffer content
+caught  sticky includes the half bit                    first sign: buffer content
+caught  no saturation after the shift                   first sign: buffer content
+caught  shift is logical                                first sign: buffer content
+caught  zero point treated as unsigned                  first sign: buffer content
+caught  batch limit not checked                         first sign: number of done pulses
+caught  input range not checked                         first sign: err flag
+caught  output limit off by one                         first sign: err flag
+caught  weight range not checked                        first sign: err flag
+caught  engine starts before the last result is stored  first sign: clock count
+caught  host write wins against a result                first sign: buffer content
+caught  host read not held back                         first sign: host read during a run
+caught  settings read after they left the queue         first sign: buffer content
+caught  queue accepts a fifth command                   first sign: clock count
+caught  reset leaves results on their way               first sign: X on a control output
+42 of 43 deliberate bugs caught
