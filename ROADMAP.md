@@ -23,7 +23,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [~] network-on-chip-router (started 2026-12-30 00:18 IST)
 - [x] cnn-convolution-engine
 - [x] low-power-clock-gated-alu
-- [~] dft-scan-chain-lfsr-misr-bist (started 2026-12-30 01:23 IST)
+- [x] dft-scan-chain-lfsr-misr-bist
 - [~] axi-stream-dma-engine (started 2026-12-30 01:48 IST)
 - [~] sha256-core (started 2026-12-30 02:00 IST)
 - [ ] uvm-style-fifo-verification
