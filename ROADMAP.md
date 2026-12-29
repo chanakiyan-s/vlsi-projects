@@ -6,8 +6,8 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] riscv-rv32i-5stage-pipeline
 - [x] uart-transceiver
 - [x] spi-master-slave-all-modes
-- [ ] axi4-lite-slave-regfile
-- [ ] async-fifo-cdc
+- [x] axi4-lite-slave-regfile
+- [x] async-fifo-cdc
 - [ ] apb-slave-timer-gpio
 - [ ] i2c-master
 - [ ] set-associative-cache-controller

@@ -1,0 +1,14 @@
+VCD info: dumpfile sim/async_fifo.vcd opened for output.
+[T1] holds exactly 16 words, extra writes and reads ignored
+[T2] write 100.0 MHz, read 100.0 MHz : 6000 words in order
+[T2] write 100.0 MHz, read  99.4 MHz : 6000 words in order
+[T2] write 250.0 MHz, read  36.5 MHz : 6000 words in order
+[T2] write  36.5 MHz, read 250.0 MHz : 6000 words in order
+[T2] write 100.0 MHz, read  68.5 MHz : 6000 words in order
+[T2] write 161.3 MHz, read 172.4 MHz : 6000 words in order
+[T3] reset with data inside, then 100 words correct
+[COV] full 68858, almost_full 20001, empty 66721 cycles; 34995 CDC delays injected
+
+*** TEST PASSED : 36116 words transferred, 0 errors ***
+
+tb/tb_async_fifo.v:146: $finish called at 995679880 (1ps)
