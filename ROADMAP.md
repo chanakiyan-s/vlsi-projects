@@ -9,7 +9,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] axi4-lite-slave-regfile
 - [x] async-fifo-cdc
 - [x] apb-slave-timer-gpio
-- [ ] i2c-master
+- [~] i2c-master (started 2026-12-29 19:57 IST)
 - [ ] set-associative-cache-controller
 - [ ] round-robin-arbiter-sva
 - [ ] aes128-crypto-core
