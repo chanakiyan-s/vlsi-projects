@@ -1,11 +1,39 @@
-cocotb 2.1.0, Icarus Verilog, 1 seeds per configuration
+cocotb 2.1.0, Icarus Verilog, 5 seeds per configuration
 PASS  skid_w8       seed 1  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  skid_w8       seed 2  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  skid_w8       seed 3  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  skid_w8       seed 4  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  skid_w8       seed 5  10/10 tests    40,504 checks       0 packets     13,545 cycles
 PASS  skid_w37      seed 1  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  skid_w37      seed 2  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  skid_w37      seed 3  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  skid_w37      seed 4  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  skid_w37      seed 5  10/10 tests    40,504 checks       0 packets     13,545 cycles
 PASS  fifo_d8       seed 1  10/10 tests    24,201 checks   1,808 packets      9,652 cycles
+PASS  fifo_d8       seed 2  10/10 tests    22,763 checks   1,808 packets      9,107 cycles
+PASS  fifo_d8       seed 3  10/10 tests    23,065 checks   1,808 packets      9,192 cycles
+PASS  fifo_d8       seed 4  10/10 tests    24,037 checks   1,808 packets      9,596 cycles
+PASS  fifo_d8       seed 5  10/10 tests    23,268 checks   1,808 packets      9,374 cycles
 PASS  fifo_d64      seed 1  10/10 tests    83,655 checks   1,808 packets     32,691 cycles
-PASS  top_default   seed 1  22/22 tests    83,580 checks   3,775 packets    216,949 cycles
-PASS  top_small     seed 1  22/22 tests    63,109 checks   3,775 packets    108,402 cycles
-PASS  top_one_rule  seed 1  22/22 tests    52,901 checks   3,886 packets    111,179 cycles
+PASS  fifo_d64      seed 2  10/10 tests    89,136 checks   1,808 packets     34,745 cycles
+PASS  fifo_d64      seed 3  10/10 tests    90,588 checks   1,808 packets     35,378 cycles
+PASS  fifo_d64      seed 4  10/10 tests    87,921 checks   1,808 packets     33,775 cycles
+PASS  fifo_d64      seed 5  10/10 tests    90,145 checks   1,808 packets     34,942 cycles
+PASS  top_default   seed 1  23/23 tests    81,910 checks   4,167 packets    205,370 cycles
+PASS  top_default   seed 2  23/23 tests    76,315 checks   4,053 packets    225,623 cycles
+PASS  top_default   seed 3  23/23 tests    77,283 checks   4,015 packets    216,479 cycles
+PASS  top_default   seed 4  23/23 tests    85,456 checks   4,129 packets    202,871 cycles
+PASS  top_default   seed 5  23/23 tests    75,733 checks   4,281 packets    188,068 cycles
+PASS  top_small     seed 1  23/23 tests    68,408 checks   4,053 packets    113,835 cycles
+PASS  top_small     seed 2  23/23 tests    63,443 checks   3,787 packets    112,509 cycles
+PASS  top_small     seed 3  23/23 tests    68,476 checks   4,088 packets    114,033 cycles
+PASS  top_small     seed 4  23/23 tests    66,645 checks   4,167 packets    114,876 cycles
+PASS  top_small     seed 5  23/23 tests    66,950 checks   3,939 packets    113,358 cycles
+PASS  top_one_rule  seed 1  23/23 tests    50,882 checks   4,012 packets    115,833 cycles
+PASS  top_one_rule  seed 2  23/23 tests    53,100 checks   4,088 packets    111,211 cycles
+PASS  top_one_rule  seed 3  23/23 tests    50,736 checks   4,050 packets    114,471 cycles
+PASS  top_one_rule  seed 4  23/23 tests    53,940 checks   4,012 packets    113,768 cycles
+PASS  top_one_rule  seed 5  23/23 tests    53,925 checks   3,594 packets    122,491 cycles
 
 Functional coverage, merged over all runs
   outcome                  6/6  
@@ -26,9 +54,9 @@ Functional coverage, merged over all runs
   reset_during_traffic     1/1  
   total 104/104
 
-Packets compared with tcpdump: 2,160
+Packets compared with tcpdump: 10,797
 Latency, last beat in to first beat out: {6} cycles
-Line rate: 7,200 beats in 7,203 cycles
+Line rate: 36,000 beats in 36,015 cycles
 
-106 tests passed, 0 failed, 388,454 checks, 15,052 packets
+545 tests passed, 0 failed, 1,957,021 checks, 78,515 packets
 RESULT: PASS

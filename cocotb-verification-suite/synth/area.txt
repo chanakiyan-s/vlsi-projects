@@ -1,0 +1,10 @@
+module (one copy)        cells  flip-flops
+sdp_ram                  38985       18981
+pkt_filter_csr            4453         847
+axis_pkt_fifo              223          45
+axis_skid_buffer           118          76
+ipv4_parser                818         127
+pkt_filter_top             236         188
+rule_match                 147           0
+
+Xilinx 7-series: 1572 LUTs, 1121 flip-flops, 139 CARRY4, 1 RAMB36, 0 RAMB18

@@ -25,13 +25,20 @@ CONFIGS = {
     "fifo_d64": ("axis_pkt_fifo", "test_fifo", {"AW": 6}),
     "top_default": ("pkt_filter_top", "test_top", {"NRULES": 4, "AW": 9, "CNT_W": 32}),
     "top_small": ("pkt_filter_top", "test_top", {"NRULES": 8, "AW": 5, "CNT_W": 4}),
+    "demo_waves": ("pkt_filter_top", "demo_waves", {}),          # not part of the regression
     "top_one_rule": ("pkt_filter_top", "test_top", {"NRULES": 1, "AW": 7, "CNT_W": 16}),
 }
 
 
 def run(name, seed, rtl=ROOT / "rtl", out=ROOT / "sim" / "build", tests=None, scale=1.0, verbose=False, vcd=False):
     """Build and simulate one configuration. Return (test results, reports, log path)."""
-    from cocotb_tools.runner import get_runner
+    from cocotb_tools.runner import Icarus
+
+    class IcarusVcd(Icarus):
+        """cocotb only offers FST waveforms; tools/vcd2png.py reads VCD."""
+        def _test_command(self):
+            return [["-vcd" if a == "-none" else a for a in c] for c in super()._test_command()]
+
     top, module, params = CONFIGS[name]
     build = Path(out) / f"{name}_s{seed}"
     shutil.rmtree(build, ignore_errors=True)
@@ -40,7 +47,7 @@ def run(name, seed, rtl=ROOT / "rtl", out=ROOT / "sim" / "build", tests=None, sc
     env = {"REPORT_FILE": str(report), "SCALE": str(scale), "PYTHONDONTWRITEBYTECODE": "1",
            "PYTHONPATH": os.pathsep.join(sys.path[:2]), "COCOTB_LOG_LEVEL": "INFO" if verbose else "WARNING"}
     sources = sorted(Path(rtl).glob("*.v")) + ([ROOT / "tb" / "vcd_dump.v"] if vcd else [])
-    runner = get_runner("icarus")
+    runner = IcarusVcd() if vcd else Icarus()
     log = build / "sim.log"
     runner.build(sources=sources, hdl_toplevel=top, parameters=params, build_dir=build, always=True,
                  build_args=["-g2012"] + (["-s", "vcd_dump"] if vcd else []), timescale=("1ns", "1ps"),
@@ -64,7 +71,7 @@ def run(name, seed, rtl=ROOT / "rtl", out=ROOT / "sim" / "build", tests=None, sc
 
 def job(args):
     t = time.time()
-    return (*args, *run(*args[:2], scale=args[2], tests=args[3], verbose=args[4]), time.time() - t)
+    return (*args, *run(*args[:2], scale=args[2], tests=args[3], verbose=args[4], vcd=args[0] == "demo_waves"), time.time() - t)
 
 
 def main():
@@ -83,7 +90,7 @@ def main():
     cov, lines, notes = Coverage(), [], {}
     say = lambda s: (print(s, flush=True), lines.append(s))
     say(f"cocotb {cocotb.__version__}, Icarus Verilog, {a.seeds} seeds per configuration")
-    jobs = [(c, s, a.scale, a.test, a.verbose) for c in (a.only or CONFIGS)
+    jobs = [(c, s, a.scale, a.test, a.verbose) for c in (a.only or [c for c in CONFIGS if c != "demo_waves"])
             for s in range(a.first_seed, a.first_seed + a.seeds)]
     n_pass = n_fail = checks = packets = 0
     with ProcessPoolExecutor(a.jobs) as pool:

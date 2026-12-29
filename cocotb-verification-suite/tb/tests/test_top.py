@@ -5,13 +5,13 @@ import struct
 import cocotb
 from cocotb.triggers import RisingEdge
 
-from env import EVENT, PIPE, Env
+from env import EVENT, PIPE, TIMEOUT_MS, Env
 from model import CSUM, MAC_ERR, MALFORMED, OUTCOMES, OVF, PASS, RULE, Rule
 from packets import KINDS, fix_csum, ipv4, random_packet, random_rules
 from vip.axil import SLVERR
 from vip.axis import Packet
 
-LIMIT = dict(timeout_time=5, timeout_unit="ms")      # a design that hangs must fail
+LIMIT = dict(timeout_time=TIMEOUT_MS, timeout_unit="ms")      # a design that hangs must fail
 SCALE = float(os.environ.get("SCALE", "1"))
 prob = lambda p: (lambda rng: rng.random() < p)
 gaps = lambda p, n=6: (lambda rng: rng.randint(1, n) if rng.random() < p else 0)
@@ -153,6 +153,31 @@ async def header_bit_flips(dut):
         env.src.send(Packet(good[:i] + bytes([good[i] ^ 1 << bit % 8]) + good[i + 1:]))
     await env.drain()
     assert env.count["PASS"] == 0 and env.count["RX"] == 160, env.count
+    await env.check_registers()
+    env.finish()
+
+
+@cocotb.test(**LIMIT)
+async def rule_bit_sensitivity(dut):
+    """One exact rule. Packets that differ from it in a single bit must not match."""
+    env = await Env(dut).start()
+    dst, port = 0x0A010203, 53
+    await env.configure(rules=(Rule(dst, FULL, port=port, proto=17, drop=True),))
+    pkt = lambda **kw: Packet(ipv4(env.rng, **{**dict(dst=dst, dport=port, proto=17, payload=b""), **kw}))
+    udp_like = struct.pack("!HHHH", 9, port, 8, 0)       # the same bytes under another protocol number
+    near = [pkt(dst=dst ^ 1 << b) for b in range(32)] + [pkt(dport=port ^ 1 << b) for b in range(16)]
+    near += [pkt(proto=17 ^ 1 << b, payload=udp_like) for b in range(8)]
+    near += [pkt(frag=1 << b, payload=udp_like) for b in range(13)]
+    for p in near:
+        env.src.send(pkt(), p)
+    await env.drain()
+    assert [o[1] for o in env.outcomes] == [RULE, PASS] * len(near)
+    await env.check_registers()
+    for b in range(32):                                  # one mask bit at a time
+        bit = 1 << b
+        await env.configure(rules=(Rule(dst, bit, drop=True),))
+        await env.send(pkt(dst=dst ^ FULL ^ bit), pkt(dst=dst ^ bit))
+        assert [o[1] for o in env.outcomes[-2:]] == [RULE, PASS], f"mask bit {b}"
     await env.check_registers()
     env.finish()
 
@@ -333,8 +358,7 @@ async def reset_during_traffic(dut):
 @cocotb.parametrize(p_gap=[0.0, 0.3], p_ready=[0.4, 0.8, 1.0])
 async def random_traffic(dut, p_gap, p_ready):
     """Random packets, rules, gaps and stalls, with register reads during traffic."""
-    env = await Env(dut, gap=gaps(p_gap), ready=prob(p_ready), axil_delay=3,
-                    seed_extra=f"{p_gap}{p_ready}").start()
+    env = await Env(dut, gap=gaps(p_gap), ready=prob(p_ready), axil_delay=3).start()
     for _ in range(int(10 * SCALE) or 1):
         await env.configure(rules=random_rules(env.rng, env.rng.randint(0, env.nrules)),
                             check_csum=env.rng.random() < 0.8, default_drop=env.rng.random() < 0.3)
@@ -406,13 +430,14 @@ async def pcap_against_tcpdump(dut):
         await env.configure(rules=rules, default_drop=dd)
         env.received.clear()
         for raw, _ in RawPcapReader(src):
-            env.src.send(Packet(raw))
-            while len(env.src.queue) > 1 or env.fifo.occ > env.depth // 4:     # avoid overflow
+            pkt = Packet(raw)                                   # send only what surely fits
+            while not env.src.idle or env.pending or env.fifo.occ + pkt.n_beats() > env.depth:
                 await env.clocks()
+            env.src.send(pkt)
         await env.drain()
+        assert env.count["OVF"] == 0, "the stimulus must not overflow the FIFO: tcpdump has none"
         subprocess.run(["tcpdump", "-r", src, "-w", ref, to_bpf(rules, dd)], check=True, capture_output=True)
         golden = [raw for raw, _ in RawPcapReader(ref)]
         assert env.received == golden, f"RTL passed {len(env.received)}, tcpdump {len(golden)}: {to_bpf(rules, dd)}"
-        assert env.count["OVF"] == 0
         total += len(pkts)
     env.finish(tcpdump=total)

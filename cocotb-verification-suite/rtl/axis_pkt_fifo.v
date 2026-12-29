@@ -37,7 +37,6 @@ module axis_pkt_fifo #(
     localparam W = DW + DW/8 + 1;
     localparam [AW:0] ONE = 1;
 
-    reg [W-1:0] mem [0:(1<<AW)-1];
     reg [AW:0]  wr_ptr, commit_ptr, rd_ptr, rel_ptr;
     reg         bad;                          // this packet has already overflowed
 
@@ -73,16 +72,17 @@ module axis_pkt_fifo #(
         end
     end
 
-    // ---- memory: one write port, one synchronous read port (block RAM style) ----
-    reg  [W-1:0] q;
+    // ---- memory: read and write never touch the same address, because rd < commit <= wr ----
+    wire [W-1:0] q;
     reg          q_valid;
     wire         skid_ready;
     wire         fetch = (rd_ptr != commit_ptr) && (!q_valid || skid_ready);
 
-    always @(posedge clk) begin
-        if (store) mem[wr_ptr[AW-1:0]] <= {wr_last, wr_keep, wr_data};
-        if (fetch) q <= mem[rd_ptr[AW-1:0]];
-    end
+    sdp_ram #(.W(W), .AW(AW)) u_ram (
+        .clk(clk),
+        .we(store), .waddr(wr_ptr[AW-1:0]), .wdata({wr_last, wr_keep, wr_data}),
+        .re(fetch), .raddr(rd_ptr[AW-1:0]), .rdata(q)
+    );
 
     always @(posedge clk) begin
         if (!rst_n) begin

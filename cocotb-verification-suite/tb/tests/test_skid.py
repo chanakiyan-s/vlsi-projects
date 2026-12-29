@@ -6,9 +6,9 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge
 
-from env import report
+from env import TIMEOUT_MS, report
 
-LIMIT = dict(timeout_time=5, timeout_unit="ms")      # a design that hangs must fail
+LIMIT = dict(timeout_time=TIMEOUT_MS, timeout_unit="ms")      # a design that hangs must fail
 
 
 async def start(dut):
@@ -27,7 +27,7 @@ async def start(dut):
 async def random_flow(dut, p_valid, p_ready):
     """Order, no loss, no duplicates, stable payload, and exact READY behaviour."""
     rng = await start(dut)
-    model, stalled, moved = deque(), None, 0
+    model, stalled, moved, checks = deque(), None, 0, 0
     valid = 0
     for cycle in range(1500):
         accepted = valid and int(dut.s_ready.value)
@@ -41,6 +41,7 @@ async def random_flow(dut, p_valid, p_ready):
         # the design holds at most two beats, and is ready exactly when it holds fewer
         assert int(dut.s_ready.value) == (len(model) < 2), f"READY wrong with {len(model)} beats held"
         assert int(dut.m_valid.value) == bool(model), "VALID wrong"
+        checks += 2 + bool(model)
         if model:
             got = int(dut.m_data.value)
             assert got == model[0], "wrong data or order"
@@ -54,7 +55,7 @@ async def random_flow(dut, p_valid, p_ready):
     assert moved > 1500 * min(p_valid, p_ready) * 0.5
     if p_valid == p_ready == 1.0:
         assert moved >= 1498, f"only {moved} beats in 1500 cycles"
-    report(None, checks=3 * 1500, packets=0)
+    report(None, checks=checks, packets=0)
 
 
 @cocotb.test(**LIMIT)

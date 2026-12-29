@@ -6,11 +6,11 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge
 
-from env import report
+from env import TIMEOUT_MS, report
 from model import FifoModel
 from vip.axis import AxisMonitor, AxisSink, Packet
 
-LIMIT = dict(timeout_time=5, timeout_unit="ms")      # a design that hangs must fail
+LIMIT = dict(timeout_time=TIMEOUT_MS, timeout_unit="ms")      # a design that hangs must fail
 
 
 async def start(dut, ready):

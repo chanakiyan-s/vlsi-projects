@@ -49,7 +49,7 @@ def random_packet(rng, kind=None, max_payload=None):
     """Return (Packet, kind)."""
     kind = kind or rng.choices(KINDS, [60, 6, 3, 3, 3, 3, 3, 5, 6, 3])[0]
     ihl = rng.choice([5, 5, 5, 5, rng.randint(6, 15)])
-    frag = rng.choice([0] * 7 + [rng.randint(1, 8191)])
+    frag = rng.choice([0] * 7 + [rng.randint(1, 8191), 1 << rng.randrange(13)])
     pad = rng.choice([0] * 5 + [rng.randint(1, 20)])
     payload = rng.randbytes(rng.randint(0, max_payload)) if max_payload else None
     raw = ipv4(rng, ihl=ihl, frag=frag, mf=rng.randint(0, 1), pad=pad, payload=payload)

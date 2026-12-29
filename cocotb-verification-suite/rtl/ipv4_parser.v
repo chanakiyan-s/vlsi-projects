@@ -71,9 +71,11 @@ module ipv4_parser (
                        (n_bytes < {1'b0, tot_len});      // padding after the packet is fine
 
     // One's complement: add the carries back in. A good header sums to 0xFFFF.
-    wire [16:0] fold1 = {1'b0, sum[15:0]} + {12'd0, sum[20:16]};
-    wire [15:0] fold2 = fold1[15:0] + {15'd0, fold1[16]};
-    assign csum_bad = (fold2 != 16'hFFFF);
+    // The textbook adds twice, because the first addition can carry out again. That
+    // is not needed for a check: high*65536 + low is a multiple of 65535 (and not 0)
+    // exactly when high + low = 65535, which has no carry.
+    wire [16:0] fold = {1'b0, sum[15:0]} + {12'd0, sum[20:16]};
+    assign csum_bad  = (fold != 17'h0FFFF);
 
     // Only the first fragment of a TCP or UDP packet carries port numbers
     assign has_port = frag0 && (proto == 8'd6 || proto == 8'd17) &&

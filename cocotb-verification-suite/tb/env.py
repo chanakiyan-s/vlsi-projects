@@ -15,6 +15,7 @@ from vip.coverage import Coverage
 from vip.ral import Field, RegBlock, Register
 
 CNT_NAMES = ("RX", "PASS", "MAC_ERR", "MALFORMED", "CSUM", "RULE", "OVF", "BYTES")
+TIMEOUT_MS = max(0.6, 1.5 * float(os.environ.get("SCALE", "1")))
 PIPE = 3            # edges from the s_axis handshake to the FIFO write
 EVENT = 4           # edges from the s_axis handshake of the last beat to IRQ_STATUS
 
@@ -65,14 +66,13 @@ def make_coverage():
 
 
 class Env:
-    instances = 0
-
-    def __init__(self, dut, gap=lambda rng: 0, ready=lambda rng: True, axil_delay=0, seed_extra=""):
+    def __init__(self, dut, gap=lambda rng: 0, ready=lambda rng: True, axil_delay=0):
         self.dut = dut
         self.nrules, self.aw, self.cnt_w = (int(getattr(dut, p).value) for p in ("NRULES", "AW", "CNT_W"))
         self.depth = 1 << self.aw
-        self.rng = random.Random(f"{cocotb.RANDOM_SEED}-{Env.instances}-{seed_extra}")
-        Env.instances += 1
+        # cocotb derives RANDOM_SEED from the regression seed and the test name, so a test
+        # run alone sees the same traffic as in the full regression
+        self.rng = random.Random(f"{cocotb.RANDOM_SEED}-{self.nrules}-{self.aw}")
         self.gap, self.ready, self.axil_delay = gap, ready, axil_delay
         self.cov = make_coverage()
         self.cycle = 0
@@ -204,7 +204,7 @@ class Env:
         self.cfg = cfg
         await self.regs.write("CTRL", enable=enable, check_csum=cfg.check_csum, default_drop=cfg.default_drop)
 
-    async def drain(self, timeout=100_000):
+    async def drain(self, timeout=20_000):
         """Wait until every packet sent has been decided and every good one has left."""
         for _ in range(timeout):
             if self.src.idle and not self.pending and not self.expected and not self.fifo.occ:
