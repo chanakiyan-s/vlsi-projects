@@ -32,7 +32,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] ethernet-mac-crc32
 - [~] viterbi-decoder (started 2026-12-30 03:05 IST)
 - [x] hamming-secded-ecc-memory
-- [~] radix2-fft-processor (started 2026-12-30 03:33 IST)
+- [x] radix2-fft-processor
 - [~] ahb-lite-to-apb-bridge (started 2026-12-30 03:52 IST)
 - [~] axi4-full-memory-slave-bursts (started 2026-12-30 04:06 IST)
 - [ ] weight-stationary-tpu-int8-requantise
