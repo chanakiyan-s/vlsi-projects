@@ -108,6 +108,8 @@ module tb_viterbi;
                 ce_front = code_exp.pop_front();
                 check({code_last, code_bit} === ce_front, "coded bit");
             end
+            // The rate only counts at the first bit of the frame
+            if (!code_last) tx_rate <= #1 rnd(4);
         end
         code_ready <= #1 (rnd(100) < code_ready_pct);
     end
@@ -316,18 +318,26 @@ module tb_viterbi;
         #1 rst_n = 1;
         repeat (2) @(posedge clk); #1;
 
-        // T1: the SIGNAL field of the worked example in IEEE 802.11a, Annex G
+        // T1: worked example of the IEEE 802.11a proposal (document 99/107, Annex E):
+        // SIGNAL field at rate 1/2 and the start of the DATA field at rate 3/4
         if (K == 7 && GA == 91 && GB == 121) begin
-            sig_d = 24'b1011_0001_0011_0000_0000_0000;
-            sig_c = 48'b1101_0001_1010_0001_0000_0010_0011_1110_0111_0000_0000_0000;
-            for (i = 0; i < 18; i = i + 1) dbits[i] = sig_d[i];     // last 6 are tail
+            sig_d = 24'b0010_0110_0000_1011_0000_0000;              // last 6 are tail
+            sig_c = 48'b0000_1101_1100_1000_1111_1001_0001_0001_1010_0010_0111_0000;
+            for (i = 0; i < 18; i = i + 1) dbits[i] = sig_d[i];
             encode(18, 0);
-            for (i = 0; i < 48; i = i + 1) check(coded[i] === sig_c[i], "802.11 vector, model");
-            send_tx(18, 0, 0);
+            for (i = 0; i < 48; i = i + 1) check(coded[i] === sig_c[i], "802.11a SIGNAL, model");
+            send_tx(18, 0, 0);                                      // RTL encoder
             for (i = 0; i < 48; i = i + 1) rx[i] = sig_c[i] ? FULL : 0;
-            drive_soft(18, 0, 0, 1);
+            drive_soft(18, 0, 0, 1);                                // RTL decoder
+            sig_d[0:17] = 18'b0110_1100_0001_1001_10;
+            sig_c[0:23] = 24'b0010_1011_0000_1000_1010_0001;
+            for (i = 0; i < 18; i = i + 1) dbits[i] = sig_d[i];
+            encode(18, 2);
+            for (i = 0; i < 24; i = i + 1) check(coded[i] === sig_c[i], "802.11a DATA, model");
+            send_tx(18, 2, 0);
+            rx_frame(18, 2, 0, 0, 1);
             drain;
-            $display("T1 802.11a SIGNAL field example: encoded and decoded");
+            $display("T1 802.11a worked example, rate 1/2 and 3/4: encoded and decoded");
         end
 
         // T2: encoder and puncturer, all rates, many lengths, random stalls

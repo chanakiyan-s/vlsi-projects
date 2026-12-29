@@ -1,0 +1,46 @@
+Error events of the code by weight (information bits): 10: 36, 12: 211, 14: 1404, 16: 11633, 18: 77433, 20: 502690
+
+rate 1/2, 3-bit soft, D=64
+  Eb/N0  decoded bits  errors  BER
+   1.0          7000     515  7.36e-02
+   1.5         19000     452  2.38e-02
+   2.0         46000     401  8.72e-03
+   2.5        190000     404  2.13e-03
+   3.0        596000     413  6.93e-04   theory for unquantised soft values, upper bound 5.76e-04
+   3.5       2357000     405  1.72e-04   theory for unquantised soft values, upper bound 1.05e-04
+   4.0       9893000     401  4.05e-05   theory for unquantised soft values, upper bound 1.84e-05
+   4.5      40001000     342  8.55e-06   theory for unquantised soft values, upper bound 3.02e-06
+
+rate 3/4, 3-bit soft, D=64
+  Eb/N0  decoded bits  errors  BER
+   2.0          6000     538  8.97e-02
+   2.5         13000     467  3.59e-02
+   3.0         37000     412  1.11e-02
+   3.5        158000     402  2.54e-03
+   4.0        372000     405  1.09e-03
+   4.5       1878000     403  2.15e-04
+   5.0       6944000     408  5.88e-05
+   5.5      31267000     400  1.28e-05
+   6.0      40001000     118  2.95e-06
+
+rate 1/2, hard, D=64
+  Eb/N0  decoded bits  errors  BER
+   2.0          4000     631  1.58e-01
+   3.0         13000     430  3.31e-02
+   3.5         29000     407  1.40e-02
+   4.0         68000     403  5.93e-03
+   4.5        271000     407  1.50e-03
+   5.0        891000     403  4.52e-04
+   5.5       3215000     400  1.24e-04
+   6.0       8686000     402  4.63e-05
+   6.5      40001000     370  9.25e-06
+
+Survivor depth D (each decision looks D to 2D steps back), bit error rate
+              rate 1/2 at 3.5 dB            rate 3/4 at 4.5 dB
+  D       best state    state 0         best state    state 0
+  16        6.31e-04      2.49e-02      2.52e-03      1.03e-01
+  24        2.09e-04             -      1.14e-03             -
+  32        1.67e-04      6.33e-04      5.06e-04      1.13e-02
+  48        1.62e-04      1.75e-04      2.83e-04      2.16e-03
+  64        1.62e-04      1.62e-04      2.56e-04      4.79e-04
+  96        1.62e-04      1.62e-04      2.55e-04      2.61e-04
