@@ -113,6 +113,20 @@ module cache_env #(
         end
     end
 
+    // a design that stops answering is a failure, and +stop ends at the first error
+    integer quiet = 0;
+    always @(posedge clk) begin
+        quiet = (rv || flush_done || (v && rdy) || !(v || flush_req || gold.q_resp.size() != 0)) ? 0 : quiet + 1;
+        if (quiet > 3000) begin
+            $display("*** TEST FAILED: cfg%0d hangs, no answer for 3000 clocks, t=%0t ***", ID, $time);
+            $finish(0);
+        end
+        if (errors + mem.viol > 0 && $test$plusargs("stop")) begin
+            $display("*** TEST FAILED ***");
+            $finish(0);
+        end
+    end
+
     // ---------------------------------------------------------------- drivers
     task req(input w, input [ADDR_W-1:0] a, input [31:0] d, input [3:0] s);
         reg ok;

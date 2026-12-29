@@ -12,6 +12,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 6 | [Asynchronous FIFO](async-fifo-cdc) | Clock-domain crossing | 36,116 words over 6 clock ratios with 34,995 injected synchroniser delays |
 | 7 | [APB timer/PWM and GPIO](apb-slave-timer-gpio) | SoC peripheral | 89,796 transfers over 3 configurations, exact clock timing, 9 injected bugs caught |
 | 8 | [I2C master](i2c-master) | Communication protocol | 7,855 checks in 3 speeds, two-master arbitration, 0 timing violations, 14 injected bugs caught |
+| 9 | [Set-associative cache controller](set-associative-cache-controller) | Memory hierarchy | 739,590 checks over 7 configurations, exact hit, miss and eviction order, 18 injected bugs caught |
 
 ## Run a project
 

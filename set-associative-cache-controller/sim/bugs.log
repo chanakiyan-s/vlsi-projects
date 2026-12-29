@@ -1,0 +1,19 @@
+CAUGHT  no forwarding after a write hit | first: [ERR] cfg0 read data: got 224466xx, expected 2244660e, t=755000
+CAUGHT  forwarding ignores the way | first: [ERR] cfg0 read data: got d9f45ab3, expected dbcd60b7, t=1505000
+CAUGHT  forwarding ignores the word | first: [ERR] cfg0 read data: got e4b4dec9, expected 8484d609, t=26575000
+CAUGHT  valid bit not checked | first: [ERR] cfg0 resp_valid is X: got 1, expected 0, t=75000
+CAUGHT  write hit does not set dirty | first: [ERR] cfg0 write-back command: got 410, expected 4010, t=485000
+CAUGHT  write without strobes sets dirty | first: [ERR] cfg0 refill command: got 4500, expected 900, t=17025000
+CAUGHT  dirty not cleared after write-back | first: [ERR] cfg0 refill command: got 4640, expected 240, t=2975000
+CAUGHT  write-back uses the new tag | first: [ERR] cfg0 write-back command: got 4410, expected 4010, t=485000
+CAUGHT  write-back address ignores wready | first: [PROTOCOL] write data changed before ready, t=289585000
+CAUGHT  LRU not updated on hits | first: [ERR] cfg0 refill command: got 4340, expected 640, t=2045000
+CAUGHT  empty ways not used first | first: [ERR] cfg0 write-back command: got 4310, expected 4010, t=22425000
+CAUGHT  line valid after the first refill beat | first: [ERR] cfg0 unexpected memory command: got 1, expected 0, t=135000
+CAUGHT  replayed request counted as a hit | first: [ERR] cfg0 hit or miss: got 1, expected 0, t=145000
+CAUGHT  flush leaves lines valid | first: [ERR] cfg0 hit or miss: got 1, expected 0, t=17275000
+CAUGHT  flush skips the last set | first: [ERR] cfg0 memory equals the program's view: got 2, expected 0, t=25336000
+CAUGHT  new request accepted during a miss | first: [ERR] cfg0 refill command: got 210, expected 110, t=225000
+CAUGHT  LRU: older way not demoted | first: [ERR] cfg0 write-back command: got 4310, expected 4010, t=485000
+CAUGHT  PLRU: bits point to the way just used | first: [ERR] cfg1 write-back command: got 4310, expected 4010, t=2209055000
+18 of 18 bugs caught

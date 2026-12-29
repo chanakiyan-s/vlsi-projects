@@ -1,1 +1,12 @@
 VCD info: dumpfile sim/cache.vcd opened for output.
+  configuration        answers  checks errs | clocks to answer: | hit rate:                | coverage:
+  ways x sets x words                       | hit cln dty flsh |   loop    a+b=c  local | fwd   wstall
+  4 x 16 x 4  LRU      32490   96976    0 |   1   8  13   82 |   0.0%  93.7%  74.5% |   267 19458
+  4 x 16 x 4  PLRU     32512   96716    0 |   1   8  13   82 |   0.1%  93.7%  74.0% |   272 19484
+  1 x 64 x 4  direct   31436  111410    0 |   1   8  13  130 |   0.0%   0.0%  72.8% |   160 28142
+  2 x 32 x 4  LRU      31789  104822    0 |   1   8  13   98 |   0.0%   0.0%  74.1% |   211 24205
+  8 x  8 x 4  PLRU     33745   94625    0 |   1   8  13   74 |   0.4%  93.7%  73.8% |   265 15700
+  2 x  8 x 8  PLRU     31569  141790    0 |   1  12  21   26 |   0.0%   0.0%  43.6% |   199 47584
+  8 x  4 x 2  LRU      34200   93251    0 |   1   6   9   38 |   0.0%  50.0%  23.2% |   299  8786
+Total: 227741 requests answered, 739590 checks, 0 errors
+*** ALL TESTS PASSED ***

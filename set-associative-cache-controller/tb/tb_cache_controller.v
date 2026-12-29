@@ -31,7 +31,6 @@ module tb_cache_controller;
         if (!$test$plusargs("nodump")) begin
             $dumpfile("sim/cache.vcd");
             $dumpvars(1, tb_cache_controller.e0.dut);
-            $dumpon;
         end
         for (c = 0; c < N; c = c + 1) begin
             go[c] = 1;
@@ -49,12 +48,12 @@ module tb_cache_controller;
         $display("Total: %0d requests answered, %0d checks, %0d errors", reqs, checks, errors);
         if (errors == 0) $display("*** ALL TESTS PASSED ***");
         else             $display("*** TEST FAILED ***");
-        $finish;
+        $finish(0);
     end
     // keep the waveform file small: the first 15 us show every kind of access
     initial begin #15000 $dumpoff; end
     initial begin
-        #200_000_000 $display("*** TEST FAILED: watchdog, the design hangs ***");
-        $finish;
+        #60_000_000 $display("*** TEST FAILED: watchdog, the design hangs ***");
+        $finish(0);
     end
 endmodule

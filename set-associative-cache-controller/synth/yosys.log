@@ -1,0 +1,2448 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/cache_controller.v rtl/cache_ram.v rtl/repl_lru.v rtl/repl_plru.v; hierarchy -check -top cache_controller; blackbox *cache_ram*; synth -flatten -top cache_controller; check -assert; stat; write_verilog -noattr synth/cache_controller_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/cache_controller.v
+Parsing Verilog input from `rtl/cache_controller.v' to AST representation.
+Generating RTLIL representation for module `\cache_controller'.
+Warning: Replacing memory \lru with list of registers. See rtl/cache_controller.v:325
+Warning: Replacing memory \dirty with list of registers. See rtl/cache_controller.v:324
+Warning: Replacing memory \valid with list of registers. See rtl/cache_controller.v:323
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/cache_ram.v
+Parsing Verilog input from `rtl/cache_ram.v' to AST representation.
+Generating RTLIL representation for module `\cache_ram'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/repl_lru.v
+Parsing Verilog input from `rtl/repl_lru.v' to AST representation.
+Generating RTLIL representation for module `\repl_lru'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/repl_plru.v
+Parsing Verilog input from `rtl/repl_plru.v' to AST representation.
+Generating RTLIL representation for module `\repl_plru'.
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \cache_controller
+Used module:     \cache_ram
+Used module:     \repl_lru
+Parameter \DW = 32
+Parameter \AW = 6
+
+5.2. Executing AST frontend in derive mode using pre-parsed AST for module `\cache_ram'.
+Parameter \DW = 32
+Parameter \AW = 6
+Generating RTLIL representation for module `$paramod$7dccb9247aa6d916508e0b674a03ae5e86976f94\cache_ram'.
+Parameter \DW = 24
+Parameter \AW = 4
+
+5.3. Executing AST frontend in derive mode using pre-parsed AST for module `\cache_ram'.
+Parameter \DW = 24
+Parameter \AW = 4
+Generating RTLIL representation for module `$paramod$86f14c91b50d5af04833a8198f6daa6141ff5026\cache_ram'.
+Parameter \DW = 32
+Parameter \AW = 6
+Found cached RTLIL representation for module `$paramod$7dccb9247aa6d916508e0b674a03ae5e86976f94\cache_ram'.
+Parameter \DW = 24
+Parameter \AW = 4
+Found cached RTLIL representation for module `$paramod$86f14c91b50d5af04833a8198f6daa6141ff5026\cache_ram'.
+Parameter \DW = 32
+Parameter \AW = 6
+Found cached RTLIL representation for module `$paramod$7dccb9247aa6d916508e0b674a03ae5e86976f94\cache_ram'.
+Parameter \DW = 24
+Parameter \AW = 4
+Found cached RTLIL representation for module `$paramod$86f14c91b50d5af04833a8198f6daa6141ff5026\cache_ram'.
+Parameter \DW = 32
+Parameter \AW = 6
+Found cached RTLIL representation for module `$paramod$7dccb9247aa6d916508e0b674a03ae5e86976f94\cache_ram'.
+Parameter \DW = 24
+Parameter \AW = 4
+Found cached RTLIL representation for module `$paramod$86f14c91b50d5af04833a8198f6daa6141ff5026\cache_ram'.
+Parameter \WAYS = 4
+Parameter \SW = 6
+
+5.4. Executing AST frontend in derive mode using pre-parsed AST for module `\repl_lru'.
+Parameter \WAYS = 4
+Parameter \SW = 6
+Generating RTLIL representation for module `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru'.
+
+5.5. Analyzing design hierarchy..
+Top module:  \cache_controller
+Used module:     $paramod$7dccb9247aa6d916508e0b674a03ae5e86976f94\cache_ram
+Used module:     $paramod$86f14c91b50d5af04833a8198f6daa6141ff5026\cache_ram
+Used module:     $paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru
+
+5.6. Analyzing design hierarchy..
+Top module:  \cache_controller
+Used module:     $paramod$7dccb9247aa6d916508e0b674a03ae5e86976f94\cache_ram
+Used module:     $paramod$86f14c91b50d5af04833a8198f6daa6141ff5026\cache_ram
+Used module:     $paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru
+Removing unused module `\repl_plru'.
+Removing unused module `\repl_lru'.
+Removing unused module `\cache_ram'.
+Removed 3 unused modules.
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \cache_controller
+Used module:     $paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \cache_controller
+Used module:     $paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru
+Removed 0 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 18 switch rules as full_case in process $proc$rtl/repl_lru.v:21$1991 in module $paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.
+Removed 1 dead cases from process $proc$rtl/cache_controller.v:0$1626 in module cache_controller.
+Marked 1 switch rules as full_case in process $proc$rtl/cache_controller.v:0$1626 in module cache_controller.
+Removed 1 dead cases from process $proc$rtl/cache_controller.v:0$1623 in module cache_controller.
+Marked 1 switch rules as full_case in process $proc$rtl/cache_controller.v:0$1623 in module cache_controller.
+Removed 1 dead cases from process $proc$rtl/cache_controller.v:0$1620 in module cache_controller.
+Marked 1 switch rules as full_case in process $proc$rtl/cache_controller.v:0$1620 in module cache_controller.
+Removed 3 dead cases from process $proc$rtl/cache_controller.v:320$334 in module cache_controller.
+Marked 10 switch rules as full_case in process $proc$rtl/cache_controller.v:320$334 in module cache_controller.
+Marked 1 switch rules as full_case in process $proc$rtl/cache_controller.v:304$294 in module cache_controller.
+Marked 3 switch rules as full_case in process $proc$rtl/cache_controller.v:280$292 in module cache_controller.
+Removed 2 dead cases from process $proc$rtl/cache_controller.v:226$255 in module cache_controller.
+Marked 7 switch rules as full_case in process $proc$rtl/cache_controller.v:226$255 in module cache_controller.
+Marked 8 switch rules as full_case in process $proc$rtl/cache_controller.v:155$202 in module cache_controller.
+Marked 4 switch rules as full_case in process $proc$rtl/cache_controller.v:117$182 in module cache_controller.
+Marked 4 switch rules as full_case in process $proc$rtl/cache_controller.v:96$160 in module cache_controller.
+Removed a total of 8 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 280 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+Found async reset \rst_n in `\cache_controller.$proc$rtl/cache_controller.v:304$294'.
+Found async reset \rst_n in `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+Found async reset \rst_n in `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~63 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+     1/60: $9\victim[3:2] [0]
+     2/60: $9\victim[3:2] [1]
+     3/60: $12\next[5:0]
+     4/60: $1$bitselwrite$data$rtl/repl_lru.v:28$1989[5:0]$2171
+     5/60: $1$bitselwrite$mask$rtl/repl_lru.v:28$1988[5:0]$2170
+     6/60: $1$bitselwrite$sel$rtl/repl_lru.v:28$1990[31:0]$2172
+     7/60: $11\next[5:0]
+     8/60: $1$bitselwrite$data$rtl/repl_lru.v:27$1986[5:0]$2159
+     9/60: $1$bitselwrite$mask$rtl/repl_lru.v:27$1985[5:0]$2158
+    10/60: $1$bitselwrite$sel$rtl/repl_lru.v:27$1987[31:0]$2160
+    11/60: $7\victim[1:1]
+    12/60: $8\victim[3:3]
+    13/60: $10\next[5:0]
+    14/60: $1$bitselwrite$data$rtl/repl_lru.v:28$1983[5:0]$2145
+    15/60: $1$bitselwrite$mask$rtl/repl_lru.v:28$1982[5:0]$2144
+    16/60: $1$bitselwrite$sel$rtl/repl_lru.v:28$1984[31:0]$2146
+    17/60: $9\next[5:0]
+    18/60: $1$bitselwrite$data$rtl/repl_lru.v:27$1980[5:0]$2133
+    19/60: $1$bitselwrite$mask$rtl/repl_lru.v:27$1979[5:0]$2132
+    20/60: $1$bitselwrite$sel$rtl/repl_lru.v:27$1981[31:0]$2134
+    21/60: $6\victim[2:1] [0]
+    22/60: $6\victim[2:1] [1]
+    23/60: $8\next[5:0]
+    24/60: $1$bitselwrite$data$rtl/repl_lru.v:28$1977[5:0]$2119
+    25/60: $1$bitselwrite$mask$rtl/repl_lru.v:28$1976[5:0]$2118
+    26/60: $1$bitselwrite$sel$rtl/repl_lru.v:28$1978[31:0]$2120
+    27/60: $7\next[5:0]
+    28/60: $1$bitselwrite$data$rtl/repl_lru.v:27$1974[5:0]$2107
+    29/60: $1$bitselwrite$mask$rtl/repl_lru.v:27$1973[5:0]$2106
+    30/60: $1$bitselwrite$sel$rtl/repl_lru.v:27$1975[31:0]$2108
+    31/60: $4\victim[0:0]
+    32/60: $5\victim[3:3]
+    33/60: $6\next[5:0]
+    34/60: $1$bitselwrite$data$rtl/repl_lru.v:28$1971[5:0]$2093
+    35/60: $1$bitselwrite$mask$rtl/repl_lru.v:28$1970[5:0]$2092
+    36/60: $1$bitselwrite$sel$rtl/repl_lru.v:28$1972[31:0]$2094
+    37/60: $5\next[5:0]
+    38/60: $1$bitselwrite$data$rtl/repl_lru.v:27$1968[5:0]$2081
+    39/60: $1$bitselwrite$mask$rtl/repl_lru.v:27$1967[5:0]$2080
+    40/60: $1$bitselwrite$sel$rtl/repl_lru.v:27$1969[31:0]$2082
+    41/60: $2\victim[0:0]
+    42/60: $3\victim[2:2]
+    43/60: $4\next[5:0]
+    44/60: $1$bitselwrite$data$rtl/repl_lru.v:28$1965[5:0]$2067
+    45/60: $1$bitselwrite$mask$rtl/repl_lru.v:28$1964[5:0]$2066
+    46/60: $1$bitselwrite$sel$rtl/repl_lru.v:28$1966[31:0]$2068
+    47/60: $3\next[5:0]
+    48/60: $1$bitselwrite$data$rtl/repl_lru.v:27$1962[5:0]$2055
+    49/60: $1$bitselwrite$mask$rtl/repl_lru.v:27$1961[5:0]$2054
+    50/60: $1$bitselwrite$sel$rtl/repl_lru.v:27$1963[31:0]$2056
+    51/60: $1\victim[1:0] [0]
+    52/60: $1\victim[1:0] [1]
+    53/60: $2\next[5:0]
+    54/60: $1$bitselwrite$data$rtl/repl_lru.v:28$1959[5:0]$2041
+    55/60: $1$bitselwrite$mask$rtl/repl_lru.v:28$1958[5:0]$2040
+    56/60: $1$bitselwrite$sel$rtl/repl_lru.v:28$1960[31:0]$2042
+    57/60: $1\next[5:0]
+    58/60: $1$bitselwrite$data$rtl/repl_lru.v:27$1956[5:0]$2029
+    59/60: $1$bitselwrite$mask$rtl/repl_lru.v:27$1955[5:0]$2028
+    60/60: $1$bitselwrite$sel$rtl/repl_lru.v:27$1957[31:0]$2030
+Creating decoders for process `\cache_controller.$proc$rtl/cache_controller.v:0$1626'.
+     1/1: $1$mem2reg_rd$\lru$rtl/cache_controller.v:92$9_DATA[5:0]$1628
+Creating decoders for process `\cache_controller.$proc$rtl/cache_controller.v:0$1623'.
+     1/1: $1$mem2reg_rd$\dirty$rtl/cache_controller.v:91$8_DATA[3:0]$1625
+Creating decoders for process `\cache_controller.$proc$rtl/cache_controller.v:0$1620'.
+     1/1: $1$mem2reg_rd$\valid$rtl/cache_controller.v:90$7_DATA[3:0]$1622
+Creating decoders for process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+     1/610: $2\s[31:0]
+     2/610: $4$lookahead\valid[15]$333[3:0]$1595
+     3/610: $4$lookahead\valid[14]$332[3:0]$1594
+     4/610: $4$lookahead\valid[13]$331[3:0]$1593
+     5/610: $4$lookahead\valid[12]$330[3:0]$1592
+     6/610: $4$lookahead\valid[11]$329[3:0]$1591
+     7/610: $4$lookahead\valid[10]$328[3:0]$1590
+     8/610: $4$lookahead\valid[9]$327[3:0]$1589
+     9/610: $4$lookahead\valid[8]$326[3:0]$1588
+    10/610: $4$lookahead\valid[7]$325[3:0]$1587
+    11/610: $4$lookahead\valid[6]$324[3:0]$1586
+    12/610: $4$lookahead\valid[5]$323[3:0]$1585
+    13/610: $4$lookahead\valid[4]$322[3:0]$1584
+    14/610: $4$lookahead\valid[3]$321[3:0]$1583
+    15/610: $4$lookahead\valid[2]$320[3:0]$1582
+    16/610: $4$lookahead\valid[1]$319[3:0]$1581
+    17/610: $4$lookahead\valid[0]$318[3:0]$1580
+    18/610: $3$lookahead\valid[0]$318[3:0]$1403
+    19/610: $3$bitselwrite$data$rtl/cache_controller.v:0$113[3:0]$1356
+    20/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$112[3:0]$1355
+    21/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$114[1:0]$1357
+    22/610: $3$lookahead\valid[15]$333[3:0]$1418
+    23/610: $3$lookahead\valid[14]$332[3:0]$1417
+    24/610: $3$lookahead\valid[13]$331[3:0]$1416
+    25/610: $3$lookahead\valid[12]$330[3:0]$1415
+    26/610: $3$lookahead\valid[11]$329[3:0]$1414
+    27/610: $3$lookahead\valid[10]$328[3:0]$1413
+    28/610: $3$lookahead\valid[9]$327[3:0]$1412
+    29/610: $3$lookahead\valid[8]$326[3:0]$1411
+    30/610: $3$lookahead\valid[7]$325[3:0]$1410
+    31/610: $3$lookahead\valid[6]$324[3:0]$1409
+    32/610: $3$lookahead\valid[5]$323[3:0]$1408
+    33/610: $3$lookahead\valid[4]$322[3:0]$1407
+    34/610: $3$lookahead\valid[3]$321[3:0]$1406
+    35/610: $3$lookahead\valid[2]$320[3:0]$1405
+    36/610: $3$lookahead\valid[1]$319[3:0]$1404
+    37/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$159[1:0]$1402
+    38/610: $3$bitselwrite$data$rtl/cache_controller.v:0$158[3:0]$1401
+    39/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$157[3:0]$1400
+    40/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$156[1:0]$1399
+    41/610: $3$bitselwrite$data$rtl/cache_controller.v:0$155[3:0]$1398
+    42/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$154[3:0]$1397
+    43/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$153[1:0]$1396
+    44/610: $3$bitselwrite$data$rtl/cache_controller.v:0$152[3:0]$1395
+    45/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$151[3:0]$1394
+    46/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$150[1:0]$1393
+    47/610: $3$bitselwrite$data$rtl/cache_controller.v:0$149[3:0]$1392
+    48/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$148[3:0]$1391
+    49/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$147[1:0]$1390
+    50/610: $3$bitselwrite$data$rtl/cache_controller.v:0$146[3:0]$1389
+    51/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$145[3:0]$1388
+    52/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$144[1:0]$1387
+    53/610: $3$bitselwrite$data$rtl/cache_controller.v:0$143[3:0]$1386
+    54/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$142[3:0]$1385
+    55/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$141[1:0]$1384
+    56/610: $3$bitselwrite$data$rtl/cache_controller.v:0$140[3:0]$1383
+    57/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$139[3:0]$1382
+    58/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$138[1:0]$1381
+    59/610: $3$bitselwrite$data$rtl/cache_controller.v:0$137[3:0]$1380
+    60/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$136[3:0]$1379
+    61/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$135[1:0]$1378
+    62/610: $3$bitselwrite$data$rtl/cache_controller.v:0$134[3:0]$1377
+    63/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$133[3:0]$1376
+    64/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$132[1:0]$1375
+    65/610: $3$bitselwrite$data$rtl/cache_controller.v:0$131[3:0]$1374
+    66/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$130[3:0]$1373
+    67/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$129[1:0]$1372
+    68/610: $3$bitselwrite$data$rtl/cache_controller.v:0$128[3:0]$1371
+    69/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$127[3:0]$1370
+    70/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$126[1:0]$1369
+    71/610: $3$bitselwrite$data$rtl/cache_controller.v:0$125[3:0]$1368
+    72/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$124[3:0]$1367
+    73/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$123[1:0]$1366
+    74/610: $3$bitselwrite$data$rtl/cache_controller.v:0$122[3:0]$1365
+    75/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$121[3:0]$1364
+    76/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$120[1:0]$1363
+    77/610: $3$bitselwrite$data$rtl/cache_controller.v:0$119[3:0]$1362
+    78/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$118[3:0]$1361
+    79/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$117[1:0]$1360
+    80/610: $3$bitselwrite$data$rtl/cache_controller.v:0$116[3:0]$1359
+    81/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$115[3:0]$1358
+    82/610: $2$lookahead\valid[15]$333[3:0]$1354
+    83/610: $2$lookahead\valid[14]$332[3:0]$1353
+    84/610: $2$lookahead\valid[13]$331[3:0]$1352
+    85/610: $2$lookahead\valid[12]$330[3:0]$1351
+    86/610: $2$lookahead\valid[11]$329[3:0]$1350
+    87/610: $2$lookahead\valid[10]$328[3:0]$1349
+    88/610: $2$lookahead\valid[9]$327[3:0]$1348
+    89/610: $2$lookahead\valid[8]$326[3:0]$1347
+    90/610: $2$lookahead\valid[7]$325[3:0]$1346
+    91/610: $2$lookahead\valid[6]$324[3:0]$1345
+    92/610: $2$lookahead\valid[5]$323[3:0]$1344
+    93/610: $2$lookahead\valid[4]$322[3:0]$1343
+    94/610: $2$lookahead\valid[3]$321[3:0]$1342
+    95/610: $2$lookahead\valid[2]$320[3:0]$1341
+    96/610: $2$lookahead\valid[1]$319[3:0]$1340
+    97/610: $2$lookahead\valid[0]$318[3:0]$1339
+    98/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$159[1:0]$1338
+    99/610: $2$bitselwrite$data$rtl/cache_controller.v:0$158[3:0]$1337
+   100/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$157[3:0]$1336
+   101/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$156[1:0]$1335
+   102/610: $2$bitselwrite$data$rtl/cache_controller.v:0$155[3:0]$1334
+   103/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$154[3:0]$1333
+   104/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$153[1:0]$1332
+   105/610: $2$bitselwrite$data$rtl/cache_controller.v:0$152[3:0]$1331
+   106/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$151[3:0]$1330
+   107/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$150[1:0]$1329
+   108/610: $2$bitselwrite$data$rtl/cache_controller.v:0$149[3:0]$1328
+   109/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$148[3:0]$1327
+   110/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$147[1:0]$1326
+   111/610: $2$bitselwrite$data$rtl/cache_controller.v:0$146[3:0]$1325
+   112/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$145[3:0]$1324
+   113/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$144[1:0]$1323
+   114/610: $2$bitselwrite$data$rtl/cache_controller.v:0$143[3:0]$1322
+   115/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$142[3:0]$1321
+   116/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$141[1:0]$1320
+   117/610: $2$bitselwrite$data$rtl/cache_controller.v:0$140[3:0]$1319
+   118/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$139[3:0]$1318
+   119/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$138[1:0]$1317
+   120/610: $2$bitselwrite$data$rtl/cache_controller.v:0$137[3:0]$1316
+   121/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$136[3:0]$1315
+   122/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$135[1:0]$1314
+   123/610: $2$bitselwrite$data$rtl/cache_controller.v:0$134[3:0]$1313
+   124/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$133[3:0]$1312
+   125/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$132[1:0]$1311
+   126/610: $2$bitselwrite$data$rtl/cache_controller.v:0$131[3:0]$1310
+   127/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$130[3:0]$1309
+   128/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$129[1:0]$1308
+   129/610: $2$bitselwrite$data$rtl/cache_controller.v:0$128[3:0]$1307
+   130/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$127[3:0]$1306
+   131/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$126[1:0]$1305
+   132/610: $2$bitselwrite$data$rtl/cache_controller.v:0$125[3:0]$1304
+   133/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$124[3:0]$1303
+   134/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$123[1:0]$1302
+   135/610: $2$bitselwrite$data$rtl/cache_controller.v:0$122[3:0]$1301
+   136/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$121[3:0]$1300
+   137/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$120[1:0]$1299
+   138/610: $2$bitselwrite$data$rtl/cache_controller.v:0$119[3:0]$1298
+   139/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$118[3:0]$1297
+   140/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$117[1:0]$1296
+   141/610: $2$bitselwrite$data$rtl/cache_controller.v:0$116[3:0]$1295
+   142/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$115[3:0]$1294
+   143/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$114[1:0]$1293
+   144/610: $2$bitselwrite$data$rtl/cache_controller.v:0$113[3:0]$1292
+   145/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$112[3:0]$1291
+   146/610: $2$mem2reg_wr$\valid$rtl/cache_controller.v:331$15_ADDR[3:0]$1289
+   147/610: $2$mem2reg_wr$\valid$rtl/cache_controller.v:331$15_DATA[3:0]$1290
+   148/610: $5$lookahead\dirty[0]$302[3:0]$1113
+   149/610: $3$bitselwrite$data$rtl/cache_controller.v:0$65[3:0]$1066
+   150/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$64[3:0]$1065
+   151/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$66[1:0]$1067
+   152/610: $5$lookahead\dirty[15]$317[3:0]$1128
+   153/610: $5$lookahead\dirty[14]$316[3:0]$1127
+   154/610: $5$lookahead\dirty[13]$315[3:0]$1126
+   155/610: $5$lookahead\dirty[12]$314[3:0]$1125
+   156/610: $5$lookahead\dirty[11]$313[3:0]$1124
+   157/610: $5$lookahead\dirty[10]$312[3:0]$1123
+   158/610: $5$lookahead\dirty[9]$311[3:0]$1122
+   159/610: $5$lookahead\dirty[8]$310[3:0]$1121
+   160/610: $5$lookahead\dirty[7]$309[3:0]$1120
+   161/610: $5$lookahead\dirty[6]$308[3:0]$1119
+   162/610: $5$lookahead\dirty[5]$307[3:0]$1118
+   163/610: $5$lookahead\dirty[4]$306[3:0]$1117
+   164/610: $5$lookahead\dirty[3]$305[3:0]$1116
+   165/610: $5$lookahead\dirty[2]$304[3:0]$1115
+   166/610: $5$lookahead\dirty[1]$303[3:0]$1114
+   167/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$111[1:0]$1112
+   168/610: $3$bitselwrite$data$rtl/cache_controller.v:0$110[3:0]$1111
+   169/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$109[3:0]$1110
+   170/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$108[1:0]$1109
+   171/610: $3$bitselwrite$data$rtl/cache_controller.v:0$107[3:0]$1108
+   172/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$106[3:0]$1107
+   173/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$105[1:0]$1106
+   174/610: $3$bitselwrite$data$rtl/cache_controller.v:0$104[3:0]$1105
+   175/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$103[3:0]$1104
+   176/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$102[1:0]$1103
+   177/610: $3$bitselwrite$data$rtl/cache_controller.v:0$101[3:0]$1102
+   178/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$100[3:0]$1101
+   179/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$99[1:0]$1100
+   180/610: $3$bitselwrite$data$rtl/cache_controller.v:0$98[3:0]$1099
+   181/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$97[3:0]$1098
+   182/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$96[1:0]$1097
+   183/610: $3$bitselwrite$data$rtl/cache_controller.v:0$95[3:0]$1096
+   184/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$94[3:0]$1095
+   185/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$93[1:0]$1094
+   186/610: $3$bitselwrite$data$rtl/cache_controller.v:0$92[3:0]$1093
+   187/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$91[3:0]$1092
+   188/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$90[1:0]$1091
+   189/610: $3$bitselwrite$data$rtl/cache_controller.v:0$89[3:0]$1090
+   190/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$88[3:0]$1089
+   191/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$87[1:0]$1088
+   192/610: $3$bitselwrite$data$rtl/cache_controller.v:0$86[3:0]$1087
+   193/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$85[3:0]$1086
+   194/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$84[1:0]$1085
+   195/610: $3$bitselwrite$data$rtl/cache_controller.v:0$83[3:0]$1084
+   196/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$82[3:0]$1083
+   197/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$81[1:0]$1082
+   198/610: $3$bitselwrite$data$rtl/cache_controller.v:0$80[3:0]$1081
+   199/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$79[3:0]$1080
+   200/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$78[1:0]$1079
+   201/610: $3$bitselwrite$data$rtl/cache_controller.v:0$77[3:0]$1078
+   202/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$76[3:0]$1077
+   203/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$75[1:0]$1076
+   204/610: $3$bitselwrite$data$rtl/cache_controller.v:0$74[3:0]$1075
+   205/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$73[3:0]$1074
+   206/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$72[1:0]$1073
+   207/610: $3$bitselwrite$data$rtl/cache_controller.v:0$71[3:0]$1072
+   208/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$70[3:0]$1071
+   209/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$69[1:0]$1070
+   210/610: $3$bitselwrite$data$rtl/cache_controller.v:0$68[3:0]$1069
+   211/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$67[3:0]$1068
+   212/610: $4$lookahead\dirty[15]$317[3:0]$1064
+   213/610: $4$lookahead\dirty[14]$316[3:0]$1063
+   214/610: $4$lookahead\dirty[13]$315[3:0]$1062
+   215/610: $4$lookahead\dirty[12]$314[3:0]$1061
+   216/610: $4$lookahead\dirty[11]$313[3:0]$1060
+   217/610: $4$lookahead\dirty[10]$312[3:0]$1059
+   218/610: $4$lookahead\dirty[9]$311[3:0]$1058
+   219/610: $4$lookahead\dirty[8]$310[3:0]$1057
+   220/610: $4$lookahead\dirty[7]$309[3:0]$1056
+   221/610: $4$lookahead\dirty[6]$308[3:0]$1055
+   222/610: $4$lookahead\dirty[5]$307[3:0]$1054
+   223/610: $4$lookahead\dirty[4]$306[3:0]$1053
+   224/610: $4$lookahead\dirty[3]$305[3:0]$1052
+   225/610: $4$lookahead\dirty[2]$304[3:0]$1051
+   226/610: $4$lookahead\dirty[1]$303[3:0]$1050
+   227/610: $4$lookahead\dirty[0]$302[3:0]$1049
+   228/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$111[1:0]$1048
+   229/610: $2$bitselwrite$data$rtl/cache_controller.v:0$110[3:0]$1047
+   230/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$109[3:0]$1046
+   231/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$108[1:0]$1045
+   232/610: $2$bitselwrite$data$rtl/cache_controller.v:0$107[3:0]$1044
+   233/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$106[3:0]$1043
+   234/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$105[1:0]$1042
+   235/610: $2$bitselwrite$data$rtl/cache_controller.v:0$104[3:0]$1041
+   236/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$103[3:0]$1040
+   237/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$102[1:0]$1039
+   238/610: $2$bitselwrite$data$rtl/cache_controller.v:0$101[3:0]$1038
+   239/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$100[3:0]$1037
+   240/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$99[1:0]$1036
+   241/610: $2$bitselwrite$data$rtl/cache_controller.v:0$98[3:0]$1035
+   242/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$97[3:0]$1034
+   243/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$96[1:0]$1033
+   244/610: $2$bitselwrite$data$rtl/cache_controller.v:0$95[3:0]$1032
+   245/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$94[3:0]$1031
+   246/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$93[1:0]$1030
+   247/610: $2$bitselwrite$data$rtl/cache_controller.v:0$92[3:0]$1029
+   248/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$91[3:0]$1028
+   249/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$90[1:0]$1027
+   250/610: $2$bitselwrite$data$rtl/cache_controller.v:0$89[3:0]$1026
+   251/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$88[3:0]$1025
+   252/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$87[1:0]$1024
+   253/610: $2$bitselwrite$data$rtl/cache_controller.v:0$86[3:0]$1023
+   254/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$85[3:0]$1022
+   255/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$84[1:0]$1021
+   256/610: $2$bitselwrite$data$rtl/cache_controller.v:0$83[3:0]$1020
+   257/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$82[3:0]$1019
+   258/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$81[1:0]$1018
+   259/610: $2$bitselwrite$data$rtl/cache_controller.v:0$80[3:0]$1017
+   260/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$79[3:0]$1016
+   261/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$78[1:0]$1015
+   262/610: $2$bitselwrite$data$rtl/cache_controller.v:0$77[3:0]$1014
+   263/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$76[3:0]$1013
+   264/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$75[1:0]$1012
+   265/610: $2$bitselwrite$data$rtl/cache_controller.v:0$74[3:0]$1011
+   266/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$73[3:0]$1010
+   267/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$72[1:0]$1009
+   268/610: $2$bitselwrite$data$rtl/cache_controller.v:0$71[3:0]$1008
+   269/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$70[3:0]$1007
+   270/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$69[1:0]$1006
+   271/610: $2$bitselwrite$data$rtl/cache_controller.v:0$68[3:0]$1005
+   272/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$67[3:0]$1004
+   273/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$66[1:0]$1003
+   274/610: $2$bitselwrite$data$rtl/cache_controller.v:0$65[3:0]$1002
+   275/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$64[3:0]$1001
+   276/610: $2$mem2reg_wr$\dirty$rtl/cache_controller.v:330$14_ADDR[3:0]$999
+   277/610: $2$mem2reg_wr$\dirty$rtl/cache_controller.v:330$14_DATA[3:0]$1000
+   278/610: $3$lookahead\dirty[0]$302[3:0]$822
+   279/610: $3$bitselwrite$data$rtl/cache_controller.v:0$17[3:0]$775
+   280/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$16[3:0]$774
+   281/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$18[1:0]$776
+   282/610: $3$lookahead\dirty[15]$317[3:0]$837
+   283/610: $3$lookahead\dirty[14]$316[3:0]$836
+   284/610: $3$lookahead\dirty[13]$315[3:0]$835
+   285/610: $3$lookahead\dirty[12]$314[3:0]$834
+   286/610: $3$lookahead\dirty[11]$313[3:0]$833
+   287/610: $3$lookahead\dirty[10]$312[3:0]$832
+   288/610: $3$lookahead\dirty[9]$311[3:0]$831
+   289/610: $3$lookahead\dirty[8]$310[3:0]$830
+   290/610: $3$lookahead\dirty[7]$309[3:0]$829
+   291/610: $3$lookahead\dirty[6]$308[3:0]$828
+   292/610: $3$lookahead\dirty[5]$307[3:0]$827
+   293/610: $3$lookahead\dirty[4]$306[3:0]$826
+   294/610: $3$lookahead\dirty[3]$305[3:0]$825
+   295/610: $3$lookahead\dirty[2]$304[3:0]$824
+   296/610: $3$lookahead\dirty[1]$303[3:0]$823
+   297/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$63[1:0]$821
+   298/610: $3$bitselwrite$data$rtl/cache_controller.v:0$62[3:0]$820
+   299/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$61[3:0]$819
+   300/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$60[1:0]$818
+   301/610: $3$bitselwrite$data$rtl/cache_controller.v:0$59[3:0]$817
+   302/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$58[3:0]$816
+   303/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$57[1:0]$815
+   304/610: $3$bitselwrite$data$rtl/cache_controller.v:0$56[3:0]$814
+   305/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$55[3:0]$813
+   306/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$54[1:0]$812
+   307/610: $3$bitselwrite$data$rtl/cache_controller.v:0$53[3:0]$811
+   308/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$52[3:0]$810
+   309/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$51[1:0]$809
+   310/610: $3$bitselwrite$data$rtl/cache_controller.v:0$50[3:0]$808
+   311/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$49[3:0]$807
+   312/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$48[1:0]$806
+   313/610: $3$bitselwrite$data$rtl/cache_controller.v:0$47[3:0]$805
+   314/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$46[3:0]$804
+   315/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$45[1:0]$803
+   316/610: $3$bitselwrite$data$rtl/cache_controller.v:0$44[3:0]$802
+   317/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$43[3:0]$801
+   318/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$42[1:0]$800
+   319/610: $3$bitselwrite$data$rtl/cache_controller.v:0$41[3:0]$799
+   320/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$40[3:0]$798
+   321/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$39[1:0]$797
+   322/610: $3$bitselwrite$data$rtl/cache_controller.v:0$38[3:0]$796
+   323/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$37[3:0]$795
+   324/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$36[1:0]$794
+   325/610: $3$bitselwrite$data$rtl/cache_controller.v:0$35[3:0]$793
+   326/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$34[3:0]$792
+   327/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$33[1:0]$791
+   328/610: $3$bitselwrite$data$rtl/cache_controller.v:0$32[3:0]$790
+   329/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$31[3:0]$789
+   330/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$30[1:0]$788
+   331/610: $3$bitselwrite$data$rtl/cache_controller.v:0$29[3:0]$787
+   332/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$28[3:0]$786
+   333/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$27[1:0]$785
+   334/610: $3$bitselwrite$data$rtl/cache_controller.v:0$26[3:0]$784
+   335/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$25[3:0]$783
+   336/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$24[1:0]$782
+   337/610: $3$bitselwrite$data$rtl/cache_controller.v:0$23[3:0]$781
+   338/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$22[3:0]$780
+   339/610: $3$bitselwrite$sel$rtl/cache_controller.v:0$21[1:0]$779
+   340/610: $3$bitselwrite$data$rtl/cache_controller.v:0$20[3:0]$778
+   341/610: $3$bitselwrite$mask$rtl/cache_controller.v:0$19[3:0]$777
+   342/610: $2$lookahead\dirty[15]$317[3:0]$773
+   343/610: $2$lookahead\dirty[14]$316[3:0]$772
+   344/610: $2$lookahead\dirty[13]$315[3:0]$771
+   345/610: $2$lookahead\dirty[12]$314[3:0]$770
+   346/610: $2$lookahead\dirty[11]$313[3:0]$769
+   347/610: $2$lookahead\dirty[10]$312[3:0]$768
+   348/610: $2$lookahead\dirty[9]$311[3:0]$767
+   349/610: $2$lookahead\dirty[8]$310[3:0]$766
+   350/610: $2$lookahead\dirty[7]$309[3:0]$765
+   351/610: $2$lookahead\dirty[6]$308[3:0]$764
+   352/610: $2$lookahead\dirty[5]$307[3:0]$763
+   353/610: $2$lookahead\dirty[4]$306[3:0]$762
+   354/610: $2$lookahead\dirty[3]$305[3:0]$761
+   355/610: $2$lookahead\dirty[2]$304[3:0]$760
+   356/610: $2$lookahead\dirty[1]$303[3:0]$759
+   357/610: $2$lookahead\dirty[0]$302[3:0]$758
+   358/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$63[1:0]$757
+   359/610: $2$bitselwrite$data$rtl/cache_controller.v:0$62[3:0]$756
+   360/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$61[3:0]$755
+   361/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$60[1:0]$754
+   362/610: $2$bitselwrite$data$rtl/cache_controller.v:0$59[3:0]$753
+   363/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$58[3:0]$752
+   364/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$57[1:0]$751
+   365/610: $2$bitselwrite$data$rtl/cache_controller.v:0$56[3:0]$750
+   366/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$55[3:0]$749
+   367/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$54[1:0]$748
+   368/610: $2$bitselwrite$data$rtl/cache_controller.v:0$53[3:0]$747
+   369/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$52[3:0]$746
+   370/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$51[1:0]$745
+   371/610: $2$bitselwrite$data$rtl/cache_controller.v:0$50[3:0]$744
+   372/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$49[3:0]$743
+   373/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$48[1:0]$742
+   374/610: $2$bitselwrite$data$rtl/cache_controller.v:0$47[3:0]$741
+   375/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$46[3:0]$740
+   376/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$45[1:0]$739
+   377/610: $2$bitselwrite$data$rtl/cache_controller.v:0$44[3:0]$738
+   378/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$43[3:0]$737
+   379/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$42[1:0]$736
+   380/610: $2$bitselwrite$data$rtl/cache_controller.v:0$41[3:0]$735
+   381/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$40[3:0]$734
+   382/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$39[1:0]$733
+   383/610: $2$bitselwrite$data$rtl/cache_controller.v:0$38[3:0]$732
+   384/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$37[3:0]$731
+   385/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$36[1:0]$730
+   386/610: $2$bitselwrite$data$rtl/cache_controller.v:0$35[3:0]$729
+   387/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$34[3:0]$728
+   388/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$33[1:0]$727
+   389/610: $2$bitselwrite$data$rtl/cache_controller.v:0$32[3:0]$726
+   390/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$31[3:0]$725
+   391/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$30[1:0]$724
+   392/610: $2$bitselwrite$data$rtl/cache_controller.v:0$29[3:0]$723
+   393/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$28[3:0]$722
+   394/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$27[1:0]$721
+   395/610: $2$bitselwrite$data$rtl/cache_controller.v:0$26[3:0]$720
+   396/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$25[3:0]$719
+   397/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$24[1:0]$718
+   398/610: $2$bitselwrite$data$rtl/cache_controller.v:0$23[3:0]$717
+   399/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$22[3:0]$716
+   400/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$21[1:0]$715
+   401/610: $2$bitselwrite$data$rtl/cache_controller.v:0$20[3:0]$714
+   402/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$19[3:0]$713
+   403/610: $2$bitselwrite$sel$rtl/cache_controller.v:0$18[1:0]$712
+   404/610: $2$bitselwrite$data$rtl/cache_controller.v:0$17[3:0]$711
+   405/610: $2$bitselwrite$mask$rtl/cache_controller.v:0$16[3:0]$710
+   406/610: $2$mem2reg_wr$\dirty$rtl/cache_controller.v:329$13_ADDR[3:0]$708
+   407/610: $2$mem2reg_wr$\dirty$rtl/cache_controller.v:329$13_DATA[3:0]$709
+   408/610: $2$mem2reg_wr$\lru$rtl/cache_controller.v:328$12_ADDR[3:0]$704
+   409/610: $2$mem2reg_wr$\lru$rtl/cache_controller.v:328$12_DATA[5:0]$705
+   410/610: $1$lookahead\valid[15]$333[3:0]$703
+   411/610: $1$lookahead\valid[14]$332[3:0]$702
+   412/610: $1$lookahead\valid[13]$331[3:0]$701
+   413/610: $1$lookahead\valid[12]$330[3:0]$700
+   414/610: $1$lookahead\valid[11]$329[3:0]$699
+   415/610: $1$lookahead\valid[10]$328[3:0]$698
+   416/610: $1$lookahead\valid[9]$327[3:0]$697
+   417/610: $1$lookahead\valid[8]$326[3:0]$696
+   418/610: $1$lookahead\valid[7]$325[3:0]$695
+   419/610: $1$lookahead\valid[6]$324[3:0]$694
+   420/610: $1$lookahead\valid[5]$323[3:0]$693
+   421/610: $1$lookahead\valid[4]$322[3:0]$692
+   422/610: $1$lookahead\valid[3]$321[3:0]$691
+   423/610: $1$lookahead\valid[2]$320[3:0]$690
+   424/610: $1$lookahead\valid[1]$319[3:0]$689
+   425/610: $1$lookahead\valid[0]$318[3:0]$688
+   426/610: $1\s[31:0]
+   427/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$159[1:0]$671
+   428/610: $1$bitselwrite$data$rtl/cache_controller.v:0$158[3:0]$670
+   429/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$157[3:0]$669
+   430/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$156[1:0]$668
+   431/610: $1$bitselwrite$data$rtl/cache_controller.v:0$155[3:0]$667
+   432/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$154[3:0]$666
+   433/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$153[1:0]$665
+   434/610: $1$bitselwrite$data$rtl/cache_controller.v:0$152[3:0]$664
+   435/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$151[3:0]$663
+   436/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$150[1:0]$662
+   437/610: $1$bitselwrite$data$rtl/cache_controller.v:0$149[3:0]$661
+   438/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$148[3:0]$660
+   439/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$147[1:0]$659
+   440/610: $1$bitselwrite$data$rtl/cache_controller.v:0$146[3:0]$658
+   441/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$145[3:0]$657
+   442/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$144[1:0]$656
+   443/610: $1$bitselwrite$data$rtl/cache_controller.v:0$143[3:0]$655
+   444/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$142[3:0]$654
+   445/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$141[1:0]$653
+   446/610: $1$bitselwrite$data$rtl/cache_controller.v:0$140[3:0]$652
+   447/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$139[3:0]$651
+   448/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$138[1:0]$650
+   449/610: $1$bitselwrite$data$rtl/cache_controller.v:0$137[3:0]$649
+   450/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$136[3:0]$648
+   451/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$135[1:0]$647
+   452/610: $1$bitselwrite$data$rtl/cache_controller.v:0$134[3:0]$646
+   453/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$133[3:0]$645
+   454/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$132[1:0]$644
+   455/610: $1$bitselwrite$data$rtl/cache_controller.v:0$131[3:0]$643
+   456/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$130[3:0]$642
+   457/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$129[1:0]$641
+   458/610: $1$bitselwrite$data$rtl/cache_controller.v:0$128[3:0]$640
+   459/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$127[3:0]$639
+   460/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$126[1:0]$638
+   461/610: $1$bitselwrite$data$rtl/cache_controller.v:0$125[3:0]$637
+   462/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$124[3:0]$636
+   463/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$123[1:0]$635
+   464/610: $1$bitselwrite$data$rtl/cache_controller.v:0$122[3:0]$634
+   465/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$121[3:0]$633
+   466/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$120[1:0]$632
+   467/610: $1$bitselwrite$data$rtl/cache_controller.v:0$119[3:0]$631
+   468/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$118[3:0]$630
+   469/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$117[1:0]$629
+   470/610: $1$bitselwrite$data$rtl/cache_controller.v:0$116[3:0]$628
+   471/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$115[3:0]$627
+   472/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$114[1:0]$626
+   473/610: $1$bitselwrite$data$rtl/cache_controller.v:0$113[3:0]$625
+   474/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$112[3:0]$624
+   475/610: $1$mem2reg_wr$\valid$rtl/cache_controller.v:331$15_DATA[3:0]$527
+   476/610: $1$mem2reg_wr$\valid$rtl/cache_controller.v:331$15_ADDR[3:0]$526
+   477/610: $1$lookahead\dirty[15]$317[3:0]$687
+   478/610: $1$lookahead\dirty[14]$316[3:0]$686
+   479/610: $1$lookahead\dirty[13]$315[3:0]$685
+   480/610: $1$lookahead\dirty[12]$314[3:0]$684
+   481/610: $1$lookahead\dirty[11]$313[3:0]$683
+   482/610: $1$lookahead\dirty[10]$312[3:0]$682
+   483/610: $1$lookahead\dirty[9]$311[3:0]$681
+   484/610: $1$lookahead\dirty[8]$310[3:0]$680
+   485/610: $1$lookahead\dirty[7]$309[3:0]$679
+   486/610: $1$lookahead\dirty[6]$308[3:0]$678
+   487/610: $1$lookahead\dirty[5]$307[3:0]$677
+   488/610: $1$lookahead\dirty[4]$306[3:0]$676
+   489/610: $1$lookahead\dirty[3]$305[3:0]$675
+   490/610: $1$lookahead\dirty[2]$304[3:0]$674
+   491/610: $1$lookahead\dirty[1]$303[3:0]$673
+   492/610: $1$lookahead\dirty[0]$302[3:0]$672
+   493/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$111[1:0]$623
+   494/610: $1$bitselwrite$data$rtl/cache_controller.v:0$110[3:0]$622
+   495/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$109[3:0]$621
+   496/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$108[1:0]$620
+   497/610: $1$bitselwrite$data$rtl/cache_controller.v:0$107[3:0]$619
+   498/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$106[3:0]$618
+   499/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$105[1:0]$617
+   500/610: $1$bitselwrite$data$rtl/cache_controller.v:0$104[3:0]$616
+   501/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$103[3:0]$615
+   502/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$102[1:0]$614
+   503/610: $1$bitselwrite$data$rtl/cache_controller.v:0$101[3:0]$613
+   504/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$100[3:0]$612
+   505/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$99[1:0]$611
+   506/610: $1$bitselwrite$data$rtl/cache_controller.v:0$98[3:0]$610
+   507/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$97[3:0]$609
+   508/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$96[1:0]$608
+   509/610: $1$bitselwrite$data$rtl/cache_controller.v:0$95[3:0]$607
+   510/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$94[3:0]$606
+   511/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$93[1:0]$605
+   512/610: $1$bitselwrite$data$rtl/cache_controller.v:0$92[3:0]$604
+   513/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$91[3:0]$603
+   514/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$90[1:0]$602
+   515/610: $1$bitselwrite$data$rtl/cache_controller.v:0$89[3:0]$601
+   516/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$88[3:0]$600
+   517/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$87[1:0]$599
+   518/610: $1$bitselwrite$data$rtl/cache_controller.v:0$86[3:0]$598
+   519/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$85[3:0]$597
+   520/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$84[1:0]$596
+   521/610: $1$bitselwrite$data$rtl/cache_controller.v:0$83[3:0]$595
+   522/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$82[3:0]$594
+   523/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$81[1:0]$593
+   524/610: $1$bitselwrite$data$rtl/cache_controller.v:0$80[3:0]$592
+   525/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$79[3:0]$591
+   526/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$78[1:0]$590
+   527/610: $1$bitselwrite$data$rtl/cache_controller.v:0$77[3:0]$589
+   528/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$76[3:0]$588
+   529/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$75[1:0]$587
+   530/610: $1$bitselwrite$data$rtl/cache_controller.v:0$74[3:0]$586
+   531/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$73[3:0]$585
+   532/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$72[1:0]$584
+   533/610: $1$bitselwrite$data$rtl/cache_controller.v:0$71[3:0]$583
+   534/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$70[3:0]$582
+   535/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$69[1:0]$581
+   536/610: $1$bitselwrite$data$rtl/cache_controller.v:0$68[3:0]$580
+   537/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$67[3:0]$579
+   538/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$66[1:0]$578
+   539/610: $1$bitselwrite$data$rtl/cache_controller.v:0$65[3:0]$577
+   540/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$64[3:0]$576
+   541/610: $1$mem2reg_wr$\dirty$rtl/cache_controller.v:330$14_DATA[3:0]$525
+   542/610: $1$mem2reg_wr$\dirty$rtl/cache_controller.v:330$14_ADDR[3:0]$524
+   543/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$63[1:0]$575
+   544/610: $1$bitselwrite$data$rtl/cache_controller.v:0$62[3:0]$574
+   545/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$61[3:0]$573
+   546/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$60[1:0]$572
+   547/610: $1$bitselwrite$data$rtl/cache_controller.v:0$59[3:0]$571
+   548/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$58[3:0]$570
+   549/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$57[1:0]$569
+   550/610: $1$bitselwrite$data$rtl/cache_controller.v:0$56[3:0]$568
+   551/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$55[3:0]$567
+   552/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$54[1:0]$566
+   553/610: $1$bitselwrite$data$rtl/cache_controller.v:0$53[3:0]$565
+   554/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$52[3:0]$564
+   555/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$51[1:0]$563
+   556/610: $1$bitselwrite$data$rtl/cache_controller.v:0$50[3:0]$562
+   557/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$49[3:0]$561
+   558/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$48[1:0]$560
+   559/610: $1$bitselwrite$data$rtl/cache_controller.v:0$47[3:0]$559
+   560/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$46[3:0]$558
+   561/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$45[1:0]$557
+   562/610: $1$bitselwrite$data$rtl/cache_controller.v:0$44[3:0]$556
+   563/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$43[3:0]$555
+   564/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$42[1:0]$554
+   565/610: $1$bitselwrite$data$rtl/cache_controller.v:0$41[3:0]$553
+   566/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$40[3:0]$552
+   567/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$39[1:0]$551
+   568/610: $1$bitselwrite$data$rtl/cache_controller.v:0$38[3:0]$550
+   569/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$37[3:0]$549
+   570/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$36[1:0]$548
+   571/610: $1$bitselwrite$data$rtl/cache_controller.v:0$35[3:0]$547
+   572/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$34[3:0]$546
+   573/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$33[1:0]$545
+   574/610: $1$bitselwrite$data$rtl/cache_controller.v:0$32[3:0]$544
+   575/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$31[3:0]$543
+   576/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$30[1:0]$542
+   577/610: $1$bitselwrite$data$rtl/cache_controller.v:0$29[3:0]$541
+   578/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$28[3:0]$540
+   579/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$27[1:0]$539
+   580/610: $1$bitselwrite$data$rtl/cache_controller.v:0$26[3:0]$538
+   581/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$25[3:0]$537
+   582/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$24[1:0]$536
+   583/610: $1$bitselwrite$data$rtl/cache_controller.v:0$23[3:0]$535
+   584/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$22[3:0]$534
+   585/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$21[1:0]$533
+   586/610: $1$bitselwrite$data$rtl/cache_controller.v:0$20[3:0]$532
+   587/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$19[3:0]$531
+   588/610: $1$bitselwrite$sel$rtl/cache_controller.v:0$18[1:0]$530
+   589/610: $1$bitselwrite$data$rtl/cache_controller.v:0$17[3:0]$529
+   590/610: $1$bitselwrite$mask$rtl/cache_controller.v:0$16[3:0]$528
+   591/610: $1$mem2reg_wr$\dirty$rtl/cache_controller.v:329$13_DATA[3:0]$523
+   592/610: $1$mem2reg_wr$\dirty$rtl/cache_controller.v:329$13_ADDR[3:0]$522
+   593/610: $1$mem2reg_wr$\lru$rtl/cache_controller.v:328$12_DATA[5:0]$521
+   594/610: $1$mem2reg_wr$\lru$rtl/cache_controller.v:328$12_ADDR[3:0]$520
+   595/610: $0\lru[15][5:0]
+   596/610: $0\lru[14][5:0]
+   597/610: $0\lru[13][5:0]
+   598/610: $0\lru[12][5:0]
+   599/610: $0\lru[11][5:0]
+   600/610: $0\lru[10][5:0]
+   601/610: $0\lru[9][5:0]
+   602/610: $0\lru[8][5:0]
+   603/610: $0\lru[7][5:0]
+   604/610: $0\lru[6][5:0]
+   605/610: $0\lru[5][5:0]
+   606/610: $0\lru[4][5:0]
+   607/610: $0\lru[3][5:0]
+   608/610: $0\lru[2][5:0]
+   609/610: $0\lru[1][5:0]
+   610/610: $0\lru[0][5:0]
+Creating decoders for process `\cache_controller.$proc$rtl/cache_controller.v:304$294'.
+     1/3: $0\fwd_be[3:0]
+     2/3: $0\fwd_way[1:0]
+     3/3: $0\fwd_data[31:0]
+Creating decoders for process `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+     1/8: $0\s1_wstrb[3:0]
+     2/8: $0\s1_wdata[31:0]
+     3/8: $0\s1_word[1:0]
+     4/8: $0\s1_set[3:0]
+     5/8: $0\s1_tag[23:0]
+     6/8: $0\s1_replayed[0:0]
+     7/8: $0\s1_we[0:0]
+     8/8: $0\s1_valid[0:0]
+Creating decoders for process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+     1/16: $3$mem2reg_rd$\dirty$rtl/cache_controller.v:262$11_DATA[3:0]$280
+     2/16: $3$mem2reg_rd$\valid$rtl/cache_controller.v:262$10_DATA[3:0]$279
+     3/16: $2$mem2reg_rd$\dirty$rtl/cache_controller.v:262$11_DATA[3:0]$268
+     4/16: $2$mem2reg_rd$\dirty$rtl/cache_controller.v:262$11_ADDR[3:0]$267
+     5/16: $2$mem2reg_rd$\valid$rtl/cache_controller.v:262$10_DATA[3:0]$266
+     6/16: $2$mem2reg_rd$\valid$rtl/cache_controller.v:262$10_ADDR[3:0]$265
+     7/16: $1$mem2reg_rd$\dirty$rtl/cache_controller.v:262$11_DATA[3:0]$264
+     8/16: $1$mem2reg_rd$\dirty$rtl/cache_controller.v:262$11_ADDR[3:0]$263
+     9/16: $1$mem2reg_rd$\valid$rtl/cache_controller.v:262$10_DATA[3:0]$262
+    10/16: $1$mem2reg_rd$\valid$rtl/cache_controller.v:262$10_ADDR[3:0]$261
+    11/16: $0\flushing[0:0]
+    12/16: $0\beat[1:0]
+    13/16: $0\line_tag[23:0]
+    14/16: $0\line_set[3:0]
+    15/16: $0\line_way[1:0]
+    16/16: $0\state[3:0]
+Creating decoders for process `\cache_controller.$proc$rtl/cache_controller.v:155$202'.
+     1/8: $8\pick[1:0]
+     2/8: $7\pick[1:0]
+     3/8: $6\pick[1:0]
+     4/8: $5\pick[1:0]
+     5/8: $4\pick[1:0]
+     6/8: $3\pick[1:0]
+     7/8: $2\pick[1:0]
+     8/8: $1\pick[1:0]
+Creating decoders for process `\cache_controller.$proc$rtl/cache_controller.v:117$182'.
+     1/4: $4\rd_word[31:24]
+     2/4: $3\rd_word[23:16]
+     3/4: $2\rd_word[15:8]
+     4/4: $1\rd_word[7:0]
+Creating decoders for process `\cache_controller.$proc$rtl/cache_controller.v:96$160'.
+     1/4: $4\hit_way[1:0]
+     2/4: $3\hit_way[1:0]
+     3/4: $2\hit_way[1:0]
+     4/4: $1\hit_way[1:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.\next' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.\victim' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.\i' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.\j' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.\k' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:27$1955' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:27$1956' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:27$1957' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:28$1958' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:28$1959' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:28$1960' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:27$1961' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:27$1962' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:27$1963' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:28$1964' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:28$1965' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:28$1966' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:27$1967' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:27$1968' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:27$1969' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:28$1970' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:28$1971' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:28$1972' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:27$1973' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:27$1974' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:27$1975' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:28$1976' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:28$1977' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:28$1978' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:27$1979' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:27$1980' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:27$1981' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:28$1982' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:28$1983' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:28$1984' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:27$1985' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:27$1986' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:27$1987' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$mask$rtl/repl_lru.v:28$1988' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$data$rtl/repl_lru.v:28$1989' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$bitselwrite$sel$rtl/repl_lru.v:28$1990' from process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+No latch inferred for signal `\cache_controller.$mem2reg_rd$\lru$rtl/cache_controller.v:92$9_DATA' from process `\cache_controller.$proc$rtl/cache_controller.v:0$1626'.
+No latch inferred for signal `\cache_controller.$mem2reg_rd$\dirty$rtl/cache_controller.v:91$8_DATA' from process `\cache_controller.$proc$rtl/cache_controller.v:0$1623'.
+No latch inferred for signal `\cache_controller.$mem2reg_rd$\valid$rtl/cache_controller.v:90$7_DATA' from process `\cache_controller.$proc$rtl/cache_controller.v:0$1620'.
+No latch inferred for signal `\cache_controller.\pick' from process `\cache_controller.$proc$rtl/cache_controller.v:155$202'.
+No latch inferred for signal `\cache_controller.\p' from process `\cache_controller.$proc$rtl/cache_controller.v:155$202'.
+No latch inferred for signal `\cache_controller.\rd_word' from process `\cache_controller.$proc$rtl/cache_controller.v:117$182'.
+No latch inferred for signal `\cache_controller.\b' from process `\cache_controller.$proc$rtl/cache_controller.v:117$182'.
+No latch inferred for signal `\cache_controller.\hit_1h' from process `\cache_controller.$proc$rtl/cache_controller.v:96$160'.
+No latch inferred for signal `\cache_controller.\hit_way' from process `\cache_controller.$proc$rtl/cache_controller.v:96$160'.
+No latch inferred for signal `\cache_controller.\w' from process `\cache_controller.$proc$rtl/cache_controller.v:96$160'.
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cache_controller.\s' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7346' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[0]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7347' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[1]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7348' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[2]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7349' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[3]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7350' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[4]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7351' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[5]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7352' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[6]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7353' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[7]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7354' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[8]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7355' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[9]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7356' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[10]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7357' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[11]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7358' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[12]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7359' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[13]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7360' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[14]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7361' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\valid[15]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7362' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[0]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7363' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[1]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7364' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[2]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7365' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[3]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7366' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[4]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7367' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[5]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7368' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[6]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7369' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[7]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7370' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[8]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7371' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[9]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7372' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[10]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7373' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[11]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7374' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[12]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7375' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[13]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7376' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[14]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7377' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\dirty[15]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7378' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[0]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7379' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[1]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7380' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[2]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7381' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[3]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7382' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[4]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7383' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[5]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7384' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[6]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7385' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[7]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7386' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[8]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7387' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[9]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7388' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[10]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7389' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[11]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7390' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[12]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7391' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[13]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7392' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[14]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7393' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\lru[15]' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7394' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_wr$\lru$rtl/cache_controller.v:328$12_ADDR' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7395' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_wr$\lru$rtl/cache_controller.v:328$12_DATA' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7396' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_wr$\dirty$rtl/cache_controller.v:329$13_ADDR' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7397' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_wr$\dirty$rtl/cache_controller.v:329$13_DATA' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7398' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_wr$\dirty$rtl/cache_controller.v:330$14_ADDR' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7399' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_wr$\dirty$rtl/cache_controller.v:330$14_DATA' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7400' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_wr$\valid$rtl/cache_controller.v:331$15_ADDR' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7401' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_wr$\valid$rtl/cache_controller.v:331$15_DATA' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7402' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$16' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7403' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$17' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7404' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$18' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7405' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$19' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7406' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$20' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7407' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$21' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7408' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$22' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7409' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$23' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7410' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$24' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7411' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$25' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7412' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$26' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7413' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$27' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7414' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$28' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7415' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$29' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7416' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$30' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7417' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$31' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7418' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$32' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7419' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$33' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7420' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$34' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7421' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$35' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7422' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$36' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7423' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$37' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7424' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$38' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7425' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$39' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7426' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$40' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7427' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$41' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7428' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$42' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7429' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$43' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7430' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$44' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7431' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$45' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7432' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$46' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7433' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$47' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7434' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$48' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7435' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$49' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7436' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$50' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7437' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$51' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7438' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$52' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7439' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$53' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7440' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$54' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7441' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$55' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7442' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$56' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7443' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$57' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7444' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$58' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7445' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$59' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7446' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$60' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7447' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$61' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7448' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$62' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7449' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$63' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7450' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$64' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7451' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$65' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7452' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$66' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7453' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$67' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7454' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$68' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7455' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$69' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7456' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$70' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7457' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$71' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7458' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$72' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7459' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$73' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7460' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$74' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7461' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$75' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7462' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$76' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7463' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$77' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7464' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$78' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7465' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$79' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7466' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$80' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7467' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$81' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7468' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$82' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7469' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$83' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7470' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$84' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7471' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$85' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7472' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$86' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7473' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$87' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7474' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$88' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7475' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$89' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7476' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$90' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7477' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$91' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7478' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$92' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7479' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$93' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7480' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$94' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7481' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$95' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7482' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$96' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7483' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$97' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7484' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$98' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7485' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$99' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7486' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$100' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7487' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$101' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7488' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$102' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7489' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$103' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7490' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$104' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7491' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$105' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7492' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$106' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7493' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$107' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7494' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$108' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7495' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$109' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7496' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$110' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7497' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$111' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7498' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$112' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7499' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$113' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7500' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$114' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7501' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$115' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7502' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$116' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7503' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$117' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7504' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$118' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7505' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$119' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7506' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$120' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7507' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$121' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7508' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$122' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7509' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$123' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7510' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$124' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7511' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$125' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7512' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$126' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7513' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$127' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7514' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$128' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7515' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$129' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7516' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$130' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7517' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$131' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7518' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$132' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7519' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$133' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7520' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$134' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7521' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$135' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7522' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$136' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7523' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$137' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7524' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$138' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7525' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$139' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7526' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$140' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7527' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$141' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7528' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$142' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7529' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$143' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7530' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$144' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7531' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$145' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7532' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$146' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7533' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$147' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7534' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$148' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7535' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$149' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7536' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$150' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7537' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$151' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7538' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$152' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7539' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$153' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7540' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$154' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7541' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$155' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7542' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$156' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7543' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$mask$rtl/cache_controller.v:0$157' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7544' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$data$rtl/cache_controller.v:0$158' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7545' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$bitselwrite$sel$rtl/cache_controller.v:0$159' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7546' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[0]$302' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7547' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[1]$303' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7548' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[2]$304' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7549' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[3]$305' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7550' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[4]$306' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7551' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[5]$307' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7552' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[6]$308' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7553' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[7]$309' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7554' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[8]$310' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7555' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[9]$311' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7556' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[10]$312' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7557' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[11]$313' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7558' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[12]$314' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7559' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[13]$315' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7560' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[14]$316' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7561' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\dirty[15]$317' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7562' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[0]$318' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7563' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[1]$319' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7564' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[2]$320' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7565' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[3]$321' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7566' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[4]$322' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7567' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[5]$323' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7568' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[6]$324' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7569' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[7]$325' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7570' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[8]$326' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7571' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[9]$327' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7572' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[10]$328' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7573' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[11]$329' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7574' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[12]$330' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7575' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[13]$331' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7576' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[14]$332' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7577' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$lookahead\valid[15]$333' using process `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+  created $adff cell `$procdff$7578' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\fwd_be' using process `\cache_controller.$proc$rtl/cache_controller.v:304$294'.
+  created $adff cell `$procdff$7579' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\fwd_data' using process `\cache_controller.$proc$rtl/cache_controller.v:304$294'.
+  created $adff cell `$procdff$7580' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\fwd_way' using process `\cache_controller.$proc$rtl/cache_controller.v:304$294'.
+  created $adff cell `$procdff$7581' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\s1_valid' using process `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+  created $adff cell `$procdff$7582' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\s1_we' using process `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+  created $adff cell `$procdff$7583' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\s1_replayed' using process `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+  created $adff cell `$procdff$7584' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\s1_tag' using process `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+  created $adff cell `$procdff$7585' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\s1_set' using process `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+  created $adff cell `$procdff$7586' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\s1_word' using process `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+  created $adff cell `$procdff$7587' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\s1_wdata' using process `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+  created $adff cell `$procdff$7588' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\s1_wstrb' using process `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+  created $adff cell `$procdff$7589' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\state' using process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+  created $adff cell `$procdff$7590' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\line_way' using process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+  created $adff cell `$procdff$7591' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\line_set' using process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+  created $adff cell `$procdff$7592' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\line_tag' using process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+  created $adff cell `$procdff$7593' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\beat' using process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+  created $adff cell `$procdff$7594' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.\flushing' using process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+  created $adff cell `$procdff$7595' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_rd$\valid$rtl/cache_controller.v:262$10_ADDR' using process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+  created $adff cell `$procdff$7596' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_rd$\valid$rtl/cache_controller.v:262$10_DATA' using process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+  created $adff cell `$procdff$7597' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_rd$\dirty$rtl/cache_controller.v:262$11_ADDR' using process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+  created $adff cell `$procdff$7598' with positive edge clock and negative level reset.
+Creating register for signal `\cache_controller.$mem2reg_rd$\dirty$rtl/cache_controller.v:262$11_DATA' using process `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+  created $adff cell `$procdff$7599' with positive edge clock and negative level reset.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 18 empty switches in `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+Removing empty process `$paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.$proc$rtl/repl_lru.v:21$1991'.
+Found and cleaned up 1 empty switch in `\cache_controller.$proc$rtl/cache_controller.v:0$1626'.
+Removing empty process `cache_controller.$proc$rtl/cache_controller.v:0$1626'.
+Found and cleaned up 1 empty switch in `\cache_controller.$proc$rtl/cache_controller.v:0$1623'.
+Removing empty process `cache_controller.$proc$rtl/cache_controller.v:0$1623'.
+Found and cleaned up 1 empty switch in `\cache_controller.$proc$rtl/cache_controller.v:0$1620'.
+Removing empty process `cache_controller.$proc$rtl/cache_controller.v:0$1620'.
+Found and cleaned up 9 empty switches in `\cache_controller.$proc$rtl/cache_controller.v:320$334'.
+Removing empty process `cache_controller.$proc$rtl/cache_controller.v:320$334'.
+Found and cleaned up 1 empty switch in `\cache_controller.$proc$rtl/cache_controller.v:304$294'.
+Removing empty process `cache_controller.$proc$rtl/cache_controller.v:304$294'.
+Found and cleaned up 3 empty switches in `\cache_controller.$proc$rtl/cache_controller.v:280$292'.
+Removing empty process `cache_controller.$proc$rtl/cache_controller.v:280$292'.
+Found and cleaned up 13 empty switches in `\cache_controller.$proc$rtl/cache_controller.v:226$255'.
+Removing empty process `cache_controller.$proc$rtl/cache_controller.v:226$255'.
+Found and cleaned up 8 empty switches in `\cache_controller.$proc$rtl/cache_controller.v:155$202'.
+Removing empty process `cache_controller.$proc$rtl/cache_controller.v:155$202'.
+Found and cleaned up 4 empty switches in `\cache_controller.$proc$rtl/cache_controller.v:117$182'.
+Removing empty process `cache_controller.$proc$rtl/cache_controller.v:117$182'.
+Found and cleaned up 4 empty switches in `\cache_controller.$proc$rtl/cache_controller.v:96$160'.
+Removing empty process `cache_controller.$proc$rtl/cache_controller.v:96$160'.
+Cleaned up 63 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.
+<suppressed ~120 debug messages>
+Optimizing module cache_controller.
+<suppressed ~273 debug messages>
+
+6.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$75390a923355658ddeddeccb36bdebf537e0e6bf\repl_lru.
+<suppressed ~1 debug messages>
+
+6.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+<suppressed ~106 debug messages>
+
+6.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+Removed 2989 unused cells and 4886 unused wires.
+<suppressed ~3091 debug messages>
+
+6.6. Executing CHECK pass (checking for obvious problems).
+Checking module cache_controller...
+Found and reported 0 problems.
+
+6.7. Executing OPT pass (performing simple optimizations).
+
+6.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+
+6.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+<suppressed ~3321 debug messages>
+Removed a total of 1107 cells.
+
+6.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$2704.
+    dead port 2/2 on $mux $procmux$4302.
+    dead port 2/2 on $mux $procmux$5440.
+    dead port 2/2 on $mux $procmux$4322.
+    dead port 2/2 on $mux $procmux$2724.
+    dead port 2/2 on $mux $procmux$5520.
+    dead port 2/2 on $mux $procmux$2684.
+    dead port 2/2 on $mux $procmux$2744.
+    dead port 2/2 on $mux $procmux$5540.
+    dead port 2/2 on $mux $procmux$2764.
+    dead port 2/2 on $mux $procmux$5560.
+    dead port 2/2 on $mux $procmux$2784.
+    dead port 2/2 on $mux $procmux$5580.
+    dead port 2/2 on $mux $procmux$5600.
+    dead port 2/2 on $mux $procmux$2804.
+    dead port 2/2 on $mux $procmux$5620.
+    dead port 2/2 on $mux $procmux$2824.
+    dead port 2/2 on $mux $procmux$5640.
+    dead port 2/2 on $mux $procmux$2844.
+    dead port 2/2 on $mux $procmux$5660.
+    dead port 2/2 on $mux $procmux$5680.
+    dead port 2/2 on $mux $procmux$3962.
+    dead port 2/2 on $mux $procmux$5700.
+    dead port 2/2 on $mux $procmux$4042.
+    dead port 2/2 on $mux $procmux$5720.
+    dead port 2/2 on $mux $procmux$4062.
+    dead port 2/2 on $mux $procmux$5740.
+    dead port 2/2 on $mux $procmux$4082.
+    dead port 2/2 on $mux $procmux$5760.
+    dead port 2/2 on $mux $procmux$4102.
+    dead port 2/2 on $mux $procmux$5780.
+    dead port 2/2 on $mux $procmux$5800.
+    dead port 2/2 on $mux $procmux$4122.
+    dead port 2/2 on $mux $procmux$4142.
+    dead port 2/2 on $mux $procmux$2484.
+    dead port 2/2 on $mux $procmux$4162.
+    dead port 2/2 on $mux $procmux$2564.
+    dead port 2/2 on $mux $procmux$4182.
+    dead port 2/2 on $mux $procmux$2584.
+    dead port 2/2 on $mux $procmux$4202.
+    dead port 2/2 on $mux $procmux$2604.
+    dead port 2/2 on $mux $procmux$4222.
+    dead port 2/2 on $mux $procmux$2624.
+    dead port 2/2 on $mux $procmux$4242.
+    dead port 2/2 on $mux $procmux$4262.
+    dead port 2/2 on $mux $procmux$2644.
+    dead port 2/2 on $mux $procmux$4282.
+    dead port 2/2 on $mux $procmux$2664.
+Removed 48 multiplexer ports.
+<suppressed ~105 debug messages>
+
+6.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_controller.
+    New ctrl vector for $pmux cell $procmux$2767: { $procmux$2479_CMP $auto$opt_reduce.cc:134:opt_pmux$7601 }
+    New ctrl vector for $pmux cell $procmux$5503: { $auto$opt_reduce.cc:134:opt_pmux$7603 $procmux$2365_CMP }
+    New ctrl vector for $pmux cell $procmux$5563: { $procmux$2368_CMP $auto$opt_reduce.cc:134:opt_pmux$7605 }
+    New ctrl vector for $pmux cell $procmux$5583: { $procmux$2369_CMP $auto$opt_reduce.cc:134:opt_pmux$7607 }
+    New ctrl vector for $pmux cell $procmux$2787: { $procmux$2480_CMP $auto$opt_reduce.cc:134:opt_pmux$7609 }
+    New ctrl vector for $pmux cell $procmux$5603: { $procmux$2370_CMP $auto$opt_reduce.cc:134:opt_pmux$7611 }
+    New ctrl vector for $pmux cell $procmux$2807: { $procmux$2481_CMP $auto$opt_reduce.cc:134:opt_pmux$7613 }
+    New ctrl vector for $pmux cell $procmux$5623: { $procmux$2371_CMP $auto$opt_reduce.cc:134:opt_pmux$7615 }
+    New ctrl vector for $pmux cell $procmux$2827: { $procmux$2482_CMP $auto$opt_reduce.cc:134:opt_pmux$7617 }
+    New ctrl vector for $pmux cell $procmux$5643: { $procmux$2372_CMP $auto$opt_reduce.cc:134:opt_pmux$7619 }
+    New ctrl vector for $pmux cell $procmux$5663: { $procmux$2373_CMP $auto$opt_reduce.cc:134:opt_pmux$7621 }
+    New ctrl vector for $pmux cell $procmux$3945: { $procmux$2483_CMP $auto$opt_reduce.cc:134:opt_pmux$7623 }
+    New ctrl vector for $pmux cell $procmux$5683: { $procmux$2374_CMP $auto$opt_reduce.cc:134:opt_pmux$7625 }
+    New ctrl vector for $pmux cell $procmux$2727: { $procmux$2477_CMP $auto$opt_reduce.cc:134:opt_pmux$7627 }
+    New ctrl vector for $pmux cell $procmux$4025: { $auto$opt_reduce.cc:134:opt_pmux$7629 $eq$rtl/cache_controller.v:270$290_Y }
+    New ctrl vector for $pmux cell $procmux$5703: { $procmux$2375_CMP $auto$opt_reduce.cc:134:opt_pmux$7631 }
+    New ctrl vector for $pmux cell $procmux$4045: { $procmux$2469_CMP $auto$opt_reduce.cc:134:opt_pmux$7633 }
+    New ctrl vector for $pmux cell $procmux$5723: { $procmux$2376_CMP $auto$opt_reduce.cc:134:opt_pmux$7635 }
+    New ctrl vector for $pmux cell $procmux$4065: { $procmux$2470_CMP $auto$opt_reduce.cc:134:opt_pmux$7637 }
+    New ctrl vector for $pmux cell $procmux$5743: { $procmux$2377_CMP $auto$opt_reduce.cc:134:opt_pmux$7639 }
+    New ctrl vector for $pmux cell $procmux$4085: { $procmux$2471_CMP $auto$opt_reduce.cc:134:opt_pmux$7641 }
+    New ctrl vector for $pmux cell $procmux$5523: { $procmux$2366_CMP $auto$opt_reduce.cc:134:opt_pmux$7643 }
+    New ctrl vector for $pmux cell $procmux$5763: { $procmux$2378_CMP $auto$opt_reduce.cc:134:opt_pmux$7645 }
+    New ctrl vector for $pmux cell $procmux$5783: { $procmux$2379_CMP $auto$opt_reduce.cc:134:opt_pmux$7647 }
+    New ctrl vector for $pmux cell $procmux$4105: { $procmux$2472_CMP $auto$opt_reduce.cc:134:opt_pmux$7649 }
+    New ctrl vector for $pmux cell $procmux$4125: { $procmux$2473_CMP $auto$opt_reduce.cc:134:opt_pmux$7651 }
+    New ctrl vector for $pmux cell $procmux$2467: { $procmux$2483_CMP $auto$opt_reduce.cc:134:opt_pmux$7653 }
+    New ctrl vector for $pmux cell $procmux$4145: { $procmux$2474_CMP $auto$opt_reduce.cc:134:opt_pmux$7655 }
+    New ctrl vector for $pmux cell $procmux$5423: { $procmux$2380_CMP $auto$opt_reduce.cc:134:opt_pmux$7657 }
+    New ctrl vector for $pmux cell $procmux$2547: { $auto$opt_reduce.cc:134:opt_pmux$7659 $eq$rtl/cache_controller.v:270$290_Y }
+    New ctrl vector for $pmux cell $procmux$4165: { $procmux$2475_CMP $auto$opt_reduce.cc:134:opt_pmux$7661 }
+    New ctrl vector for $pmux cell $procmux$2567: { $procmux$2469_CMP $auto$opt_reduce.cc:134:opt_pmux$7663 }
+    New ctrl vector for $pmux cell $procmux$4185: { $procmux$2476_CMP $auto$opt_reduce.cc:134:opt_pmux$7665 }
+    New ctrl vector for $pmux cell $procmux$2587: { $procmux$2470_CMP $auto$opt_reduce.cc:134:opt_pmux$7667 }
+    New ctrl vector for $pmux cell $procmux$4205: { $procmux$2477_CMP $auto$opt_reduce.cc:134:opt_pmux$7669 }
+    New ctrl vector for $pmux cell $procmux$2707: { $procmux$2476_CMP $auto$opt_reduce.cc:134:opt_pmux$7671 }
+    New ctrl vector for $pmux cell $procmux$2607: { $procmux$2471_CMP $auto$opt_reduce.cc:134:opt_pmux$7673 }
+    New ctrl vector for $pmux cell $procmux$2747: { $procmux$2478_CMP $auto$opt_reduce.cc:134:opt_pmux$7675 }
+    New ctrl vector for $pmux cell $procmux$4225: { $procmux$2478_CMP $auto$opt_reduce.cc:134:opt_pmux$7677 }
+    New ctrl vector for $pmux cell $procmux$2687: { $procmux$2475_CMP $auto$opt_reduce.cc:134:opt_pmux$7679 }
+    New ctrl vector for $pmux cell $procmux$4245: { $procmux$2479_CMP $auto$opt_reduce.cc:134:opt_pmux$7681 }
+    New ctrl vector for $pmux cell $procmux$2627: { $procmux$2472_CMP $auto$opt_reduce.cc:134:opt_pmux$7683 }
+    New ctrl vector for $pmux cell $procmux$4265: { $procmux$2480_CMP $auto$opt_reduce.cc:134:opt_pmux$7685 }
+    New ctrl vector for $pmux cell $procmux$4305: { $procmux$2482_CMP $auto$opt_reduce.cc:134:opt_pmux$7687 }
+    New ctrl vector for $pmux cell $procmux$2647: { $procmux$2473_CMP $auto$opt_reduce.cc:134:opt_pmux$7689 }
+    New ctrl vector for $pmux cell $procmux$5543: { $procmux$2367_CMP $auto$opt_reduce.cc:134:opt_pmux$7691 }
+    New ctrl vector for $pmux cell $procmux$4285: { $procmux$2481_CMP $auto$opt_reduce.cc:134:opt_pmux$7693 }
+    New ctrl vector for $pmux cell $procmux$2667: { $procmux$2474_CMP $auto$opt_reduce.cc:134:opt_pmux$7695 }
+  Optimizing cells in module \cache_controller.
+Performed a total of 48 changes.
+
+6.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+<suppressed ~48 debug messages>
+Removed a total of 16 cells.
+
+6.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+Removed 0 unused cells and 1171 unused wires.
+<suppressed ~1 debug messages>
+
+6.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+
+6.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~105 debug messages>
+
+6.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_controller.
+Performed a total of 0 changes.
+
+6.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+
+6.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+
+6.7.16. Finished OPT passes. (There is nothing left to do.)
+
+6.8. Executing FSM pass (extract and optimize FSM).
+
+6.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking cache_controller.fwd_way as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking cache_controller.state as FSM state register:
+    Circuit seems to be self-resetting.
+
+6.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+
+6.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.9. Executing OPT pass (performing simple optimizations).
+
+6.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+
+6.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~105 debug messages>
+
+6.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_controller.
+Performed a total of 0 changes.
+
+6.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$7595 ($adff) from module cache_controller (D = $0\flushing[0:0], Q = \flushing).
+Adding EN signal on $procdff$7594 ($adff) from module cache_controller (D = $0\beat[1:0], Q = \beat).
+Adding EN signal on $procdff$7593 ($adff) from module cache_controller (D = $0\line_tag[23:0], Q = \line_tag).
+Adding EN signal on $procdff$7592 ($adff) from module cache_controller (D = $0\line_set[3:0], Q = \line_set).
+Adding EN signal on $procdff$7591 ($adff) from module cache_controller (D = $0\line_way[1:0], Q = \line_way).
+Adding EN signal on $procdff$7590 ($adff) from module cache_controller (D = $0\state[3:0], Q = \state).
+Adding EN signal on $procdff$7589 ($adff) from module cache_controller (D = \cpu_req_wstrb, Q = \s1_wstrb).
+Adding EN signal on $procdff$7588 ($adff) from module cache_controller (D = \cpu_req_wdata, Q = \s1_wdata).
+Adding EN signal on $procdff$7587 ($adff) from module cache_controller (D = \cpu_req_addr [3:2], Q = \s1_word).
+Adding EN signal on $procdff$7586 ($adff) from module cache_controller (D = \cpu_req_addr [7:4], Q = \s1_set).
+Adding EN signal on $procdff$7585 ($adff) from module cache_controller (D = \cpu_req_addr [31:8], Q = \s1_tag).
+Adding EN signal on $procdff$7584 ($adff) from module cache_controller (D = $0\s1_replayed[0:0], Q = \s1_replayed).
+Adding EN signal on $procdff$7583 ($adff) from module cache_controller (D = \cpu_req_we, Q = \s1_we).
+Adding EN signal on $procdff$7582 ($adff) from module cache_controller (D = $0\s1_valid[0:0], Q = \s1_valid).
+Adding EN signal on $procdff$7581 ($adff) from module cache_controller (D = \hit_way, Q = \fwd_way).
+Adding EN signal on $procdff$7580 ($adff) from module cache_controller (D = \s1_wdata, Q = \fwd_data).
+Adding EN signal on $procdff$7394 ($adff) from module cache_controller (D = \lru_next, Q = \lru[15]).
+Adding EN signal on $procdff$7393 ($adff) from module cache_controller (D = \lru_next, Q = \lru[14]).
+Adding EN signal on $procdff$7392 ($adff) from module cache_controller (D = \lru_next, Q = \lru[13]).
+Adding EN signal on $procdff$7391 ($adff) from module cache_controller (D = \lru_next, Q = \lru[12]).
+Adding EN signal on $procdff$7390 ($adff) from module cache_controller (D = \lru_next, Q = \lru[11]).
+Adding EN signal on $procdff$7389 ($adff) from module cache_controller (D = \lru_next, Q = \lru[10]).
+Adding EN signal on $procdff$7388 ($adff) from module cache_controller (D = \lru_next, Q = \lru[9]).
+Adding EN signal on $procdff$7387 ($adff) from module cache_controller (D = \lru_next, Q = \lru[8]).
+Adding EN signal on $procdff$7386 ($adff) from module cache_controller (D = \lru_next, Q = \lru[7]).
+Adding EN signal on $procdff$7385 ($adff) from module cache_controller (D = \lru_next, Q = \lru[6]).
+Adding EN signal on $procdff$7384 ($adff) from module cache_controller (D = \lru_next, Q = \lru[5]).
+Adding EN signal on $procdff$7383 ($adff) from module cache_controller (D = \lru_next, Q = \lru[4]).
+Adding EN signal on $procdff$7382 ($adff) from module cache_controller (D = \lru_next, Q = \lru[3]).
+Adding EN signal on $procdff$7381 ($adff) from module cache_controller (D = \lru_next, Q = \lru[2]).
+Adding EN signal on $procdff$7380 ($adff) from module cache_controller (D = \lru_next, Q = \lru[1]).
+Adding EN signal on $procdff$7379 ($adff) from module cache_controller (D = \lru_next, Q = \lru[0]).
+Adding EN signal on $procdff$7362 ($adff) from module cache_controller (D = $0$lookahead\valid[15]$333[3:0]$518, Q = \valid[15]).
+Adding EN signal on $procdff$7361 ($adff) from module cache_controller (D = $0$lookahead\valid[14]$332[3:0]$517, Q = \valid[14]).
+Adding EN signal on $procdff$7360 ($adff) from module cache_controller (D = $0$lookahead\valid[13]$331[3:0]$516, Q = \valid[13]).
+Adding EN signal on $procdff$7359 ($adff) from module cache_controller (D = $0$lookahead\valid[12]$330[3:0]$515, Q = \valid[12]).
+Adding EN signal on $procdff$7358 ($adff) from module cache_controller (D = $0$lookahead\valid[11]$329[3:0]$514, Q = \valid[11]).
+Adding EN signal on $procdff$7357 ($adff) from module cache_controller (D = $0$lookahead\valid[10]$328[3:0]$513, Q = \valid[10]).
+Adding EN signal on $procdff$7356 ($adff) from module cache_controller (D = $0$lookahead\valid[9]$327[3:0]$512, Q = \valid[9]).
+Adding EN signal on $procdff$7355 ($adff) from module cache_controller (D = $0$lookahead\valid[8]$326[3:0]$511, Q = \valid[8]).
+Adding EN signal on $procdff$7354 ($adff) from module cache_controller (D = $0$lookahead\valid[7]$325[3:0]$510, Q = \valid[7]).
+Adding EN signal on $procdff$7353 ($adff) from module cache_controller (D = $0$lookahead\valid[6]$324[3:0]$509, Q = \valid[6]).
+Adding EN signal on $procdff$7352 ($adff) from module cache_controller (D = $0$lookahead\valid[5]$323[3:0]$508, Q = \valid[5]).
+Adding EN signal on $procdff$7351 ($adff) from module cache_controller (D = $0$lookahead\valid[4]$322[3:0]$507, Q = \valid[4]).
+Adding EN signal on $procdff$7350 ($adff) from module cache_controller (D = $0$lookahead\valid[3]$321[3:0]$506, Q = \valid[3]).
+Adding EN signal on $procdff$7349 ($adff) from module cache_controller (D = $0$lookahead\valid[2]$320[3:0]$505, Q = \valid[2]).
+Adding EN signal on $procdff$7348 ($adff) from module cache_controller (D = $0$lookahead\valid[1]$319[3:0]$504, Q = \valid[1]).
+Adding EN signal on $procdff$7347 ($adff) from module cache_controller (D = $0$lookahead\valid[0]$318[3:0]$503, Q = \valid[0]).
+
+6.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+Removed 40 unused cells and 40 unused wires.
+<suppressed ~41 debug messages>
+
+6.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+<suppressed ~23 debug messages>
+
+6.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~81 debug messages>
+
+6.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_controller.
+    New ctrl vector for $pmux cell $procmux$2467: $procmux$2483_CMP
+    New ctrl vector for $pmux cell $procmux$2547: $eq$rtl/cache_controller.v:270$290_Y
+    New ctrl vector for $pmux cell $procmux$2567: $procmux$2469_CMP
+    New ctrl vector for $pmux cell $procmux$2587: $procmux$2470_CMP
+    New ctrl vector for $pmux cell $procmux$2607: $procmux$2471_CMP
+    New ctrl vector for $pmux cell $procmux$2627: $procmux$2472_CMP
+    New ctrl vector for $pmux cell $procmux$2647: $procmux$2473_CMP
+    New ctrl vector for $pmux cell $procmux$2667: $procmux$2474_CMP
+    New ctrl vector for $pmux cell $procmux$2687: $procmux$2475_CMP
+    New ctrl vector for $pmux cell $procmux$2707: $procmux$2476_CMP
+    New ctrl vector for $pmux cell $procmux$2727: $procmux$2477_CMP
+    New ctrl vector for $pmux cell $procmux$2747: $procmux$2478_CMP
+    New ctrl vector for $pmux cell $procmux$2767: $procmux$2479_CMP
+    New ctrl vector for $pmux cell $procmux$2787: $procmux$2480_CMP
+    New ctrl vector for $pmux cell $procmux$2807: $procmux$2481_CMP
+    New ctrl vector for $pmux cell $procmux$2827: $procmux$2482_CMP
+  Optimizing cells in module \cache_controller.
+Performed a total of 16 changes.
+
+6.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+6.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+Removed 0 unused cells and 24 unused wires.
+<suppressed ~1 debug messages>
+
+6.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+
+6.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~81 debug messages>
+
+6.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_controller.
+Performed a total of 0 changes.
+
+6.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+
+6.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+
+6.9.23. Finished OPT passes. (There is nothing left to do.)
+
+6.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 24 bits (of 32) from port B of cell cache_controller.$shiftx$rtl/cache_controller.v:0$185 ($shiftx).
+Removed top 2 bits (of 4) from port B of cell cache_controller.$eq$rtl/cache_controller.v:173$211 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$eq$rtl/cache_controller.v:174$213 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$eq$rtl/cache_controller.v:181$217 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$eq$rtl/cache_controller.v:181$219 ($eq).
+Removed top 3 bits (of 4) from port B of cell cache_controller.$eq$rtl/cache_controller.v:184$227 ($eq).
+Removed top 2 bits (of 4) from port B of cell cache_controller.$eq$rtl/cache_controller.v:213$240 ($eq).
+Removed top 24 bits (of 32) from port B of cell cache_controller.$shiftx$rtl/cache_controller.v:0$248 ($shiftx).
+Removed top 27 bits (of 29) from port A of cell cache_controller.$mul$rtl/cache_controller.v:240$269 ($mul).
+Removed top 25 bits (of 29) from port Y of cell cache_controller.$mul$rtl/cache_controller.v:240$269 ($mul).
+Removed top 24 bits (of 32) from port B of cell cache_controller.$shiftx$rtl/cache_controller.v:0$271 ($shiftx).
+Removed top 2 bits (of 4) from mux cell cache_controller.$ternary$rtl/cache_controller.v:241$275 ($mux).
+Removed top 1 bits (of 4) from mux cell cache_controller.$ternary$rtl/cache_controller.v:252$277 ($mux).
+Removed top 27 bits (of 29) from port A of cell cache_controller.$mul$rtl/cache_controller.v:263$284 ($mul).
+Removed top 25 bits (of 29) from port Y of cell cache_controller.$mul$rtl/cache_controller.v:263$284 ($mul).
+Removed top 24 bits (of 32) from port B of cell cache_controller.$shiftx$rtl/cache_controller.v:0$286 ($shiftx).
+Removed top 29 bits (of 32) from port A of cell cache_controller.$neg$rtl/cache_controller.v:0$839 ($neg).
+Converting cell cache_controller.$neg$rtl/cache_controller.v:0$839 ($neg) from signed to unsigned.
+Removed top 1 bits (of 3) from port A of cell cache_controller.$neg$rtl/cache_controller.v:0$839 ($neg).
+Removed top 29 bits (of 32) from port A of cell cache_controller.$neg$rtl/cache_controller.v:0$1130 ($neg).
+Converting cell cache_controller.$neg$rtl/cache_controller.v:0$1130 ($neg) from signed to unsigned.
+Removed top 1 bits (of 3) from port A of cell cache_controller.$neg$rtl/cache_controller.v:0$1130 ($neg).
+Removed top 1 bits (of 3) from port B of cell cache_controller.$auto$opt_dff.cc:195:make_patterns_logic$7753 ($ne).
+Removed top 1 bits (of 2) from port B of cell cache_controller.$auto$opt_dff.cc:195:make_patterns_logic$7771 ($ne).
+Removed top 1 bits (of 2) from port B of cell cache_controller.$auto$opt_dff.cc:195:make_patterns_logic$7709 ($ne).
+Removed top 1 bits (of 2) from port B of cell cache_controller.$eq$rtl/cache_controller.v:198$1602 ($eq).
+Removed top 3 bits (of 4) from port B of cell cache_controller.$procmux$2379_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cache_controller.$procmux$2378_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cache_controller.$procmux$2377_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$procmux$2376_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$procmux$2375_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$procmux$2374_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$procmux$2373_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell cache_controller.$procmux$2482_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cache_controller.$procmux$2481_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell cache_controller.$procmux$2480_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$procmux$2479_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$procmux$2478_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$procmux$2477_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$procmux$2476_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell cache_controller.$procmux$7162_CMP0 ($eq).
+Removed top 1 bits (of 2) from mux cell cache_controller.$procmux$7317 ($mux).
+Removed top 1 bits (of 2) from mux cell cache_controller.$procmux$7341 ($mux).
+Removed top 2 bits (of 6) from mux cell cache_controller.$flatten\genblk1.g_lru.u_repl.$procmux$2251 ($mux).
+Removed top 2 bits (of 6) from mux cell cache_controller.$flatten\genblk1.g_lru.u_repl.$procmux$2263 ($mux).
+Removed top 3 bits (of 6) from mux cell cache_controller.$flatten\genblk1.g_lru.u_repl.$procmux$2281 ($mux).
+Removed top 1 bits (of 6) from mux cell cache_controller.$flatten\genblk1.g_lru.u_repl.$procmux$2233 ($mux).
+Removed top 3 bits (of 6) from mux cell cache_controller.$flatten\genblk1.g_lru.u_repl.$procmux$2293 ($mux).
+Removed top 1 bits (of 6) from mux cell cache_controller.$flatten\genblk1.g_lru.u_repl.$procmux$2221 ($mux).
+Removed top 4 bits (of 6) from mux cell cache_controller.$flatten\genblk1.g_lru.u_repl.$procmux$2323 ($mux).
+Removed top 4 bits (of 6) from mux cell cache_controller.$flatten\genblk1.g_lru.u_repl.$procmux$2311 ($mux).
+Removed top 5 bits (of 6) from mux cell cache_controller.$flatten\genblk1.g_lru.u_repl.$procmux$2341 ($mux).
+Removed top 5 bits (of 6) from mux cell cache_controller.$flatten\genblk1.g_lru.u_repl.$procmux$2353 ($mux).
+Removed top 1 bits (of 2) from wire cache_controller.$2\hit_way[1:0].
+Removed top 1 bits (of 2) from wire cache_controller.$2\pick[1:0].
+Removed top 25 bits (of 32) from wire cache_controller.$add$rtl/cache_controller.v:0$270_Y.
+Removed top 25 bits (of 32) from wire cache_controller.$add$rtl/cache_controller.v:0$285_Y.
+Removed top 2 bits (of 4) from wire cache_controller.$ternary$rtl/cache_controller.v:241$275_Y.
+Removed top 1 bits (of 4) from wire cache_controller.$ternary$rtl/cache_controller.v:252$277_Y.
+
+6.11. Executing PEEPOPT pass (run peephole optimizers).
+
+6.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+6.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module cache_controller:
+  creating $macc model for $add$rtl/cache_controller.v:185$231 ($add).
+  creating $macc model for $add$rtl/cache_controller.v:266$288 ($add).
+  creating $macc model for $add$rtl/cache_controller.v:269$289 ($add).
+  creating $macc model for $mul$rtl/cache_controller.v:240$269 ($mul).
+  creating $macc model for $mul$rtl/cache_controller.v:263$284 ($mul).
+  creating $macc model for $neg$rtl/cache_controller.v:0$1130 ($neg).
+  creating $macc model for $neg$rtl/cache_controller.v:0$839 ($neg).
+  creating $alu model for $macc $neg$rtl/cache_controller.v:0$839.
+  creating $alu model for $macc $neg$rtl/cache_controller.v:0$1130.
+  creating $alu model for $macc $add$rtl/cache_controller.v:269$289.
+  creating $alu model for $macc $add$rtl/cache_controller.v:266$288.
+  creating $alu model for $macc $add$rtl/cache_controller.v:185$231.
+  creating $macc cell for $mul$rtl/cache_controller.v:240$269: $auto$alumacc.cc:365:replace_macc$7946
+  creating $macc cell for $mul$rtl/cache_controller.v:263$284: $auto$alumacc.cc:365:replace_macc$7947
+  creating $alu cell for $add$rtl/cache_controller.v:185$231: $auto$alumacc.cc:485:replace_alu$7948
+  creating $alu cell for $add$rtl/cache_controller.v:266$288: $auto$alumacc.cc:485:replace_alu$7951
+  creating $alu cell for $add$rtl/cache_controller.v:269$289: $auto$alumacc.cc:485:replace_alu$7954
+  creating $alu cell for $neg$rtl/cache_controller.v:0$1130: $auto$alumacc.cc:485:replace_alu$7957
+  creating $alu cell for $neg$rtl/cache_controller.v:0$839: $auto$alumacc.cc:485:replace_alu$7960
+  created 5 $alu and 2 $macc cells.
+
+6.14. Executing SHARE pass (SAT-based resource sharing).
+
+6.15. Executing OPT pass (performing simple optimizations).
+
+6.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+
+6.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~81 debug messages>
+
+6.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_controller.
+Performed a total of 0 changes.
+
+6.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+
+6.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+
+6.15.9. Finished OPT passes. (There is nothing left to do.)
+
+6.16. Executing MEMORY pass.
+
+6.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+
+6.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+
+6.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+
+6.18. Executing OPT pass (performing simple optimizations).
+
+6.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+<suppressed ~110 debug messages>
+
+6.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+Removed 1 unused cells and 63 unused wires.
+<suppressed ~2 debug messages>
+
+6.18.5. Finished fast OPT passes.
+
+6.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.20. Executing OPT pass (performing simple optimizations).
+
+6.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+<suppressed ~2 debug messages>
+
+6.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~76 debug messages>
+
+6.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_controller.
+    Consolidated identical input bits for $mux cell $flatten\genblk1.g_lru.u_repl.$procmux$2191:
+      Old ports: A=$flatten\genblk1.g_lru.u_repl.$11\next[5:0], B={ 1'0 $flatten\genblk1.g_lru.u_repl.$11\next[5:0] [4:0] }, Y=\lru_next
+      New ports: A=$flatten\genblk1.g_lru.u_repl.$11\next[5:0] [5], B=1'0, Y=\lru_next [5]
+      New connections: \lru_next [4:0] = $flatten\genblk1.g_lru.u_repl.$11\next[5:0] [4:0]
+    Consolidated identical input bits for $mux cell $flatten\genblk1.g_lru.u_repl.$procmux$2203:
+      Old ports: A={ \genblk1.g_lru.u_repl.state [5] $flatten\genblk1.g_lru.u_repl.$10\next[5:0] [4:0] }, B={ 1'1 $flatten\genblk1.g_lru.u_repl.$10\next[5:0] [4:0] }, Y=$flatten\genblk1.g_lru.u_repl.$11\next[5:0]
+      New ports: A=\genblk1.g_lru.u_repl.state [5], B=1'1, Y=$flatten\genblk1.g_lru.u_repl.$11\next[5:0] [5]
+      New connections: $flatten\genblk1.g_lru.u_repl.$11\next[5:0] [4:0] = $flatten\genblk1.g_lru.u_repl.$10\next[5:0] [4:0]
+    Consolidated identical input bits for $mux cell $flatten\genblk1.g_lru.u_repl.$procmux$2221:
+      Old ports: A=$flatten\genblk1.g_lru.u_repl.$9\next[5:0] [4:0], B={ 1'0 $flatten\genblk1.g_lru.u_repl.$9\next[5:0] [3:0] }, Y=$flatten\genblk1.g_lru.u_repl.$10\next[5:0] [4:0]
+      New ports: A=$flatten\genblk1.g_lru.u_repl.$9\next[5:0] [4], B=1'0, Y=$flatten\genblk1.g_lru.u_repl.$10\next[5:0] [4]
+      New connections: $flatten\genblk1.g_lru.u_repl.$10\next[5:0] [3:0] = $flatten\genblk1.g_lru.u_repl.$9\next[5:0] [3:0]
+    Consolidated identical input bits for $mux cell $flatten\genblk1.g_lru.u_repl.$procmux$2233:
+      Old ports: A={ \genblk1.g_lru.u_repl.state [4] $flatten\genblk1.g_lru.u_repl.$8\next[5:0] [3:0] }, B={ 1'1 $flatten\genblk1.g_lru.u_repl.$8\next[5:0] [3:0] }, Y=$flatten\genblk1.g_lru.u_repl.$9\next[5:0] [4:0]
+      New ports: A=\genblk1.g_lru.u_repl.state [4], B=1'1, Y=$flatten\genblk1.g_lru.u_repl.$9\next[5:0] [4]
+      New connections: $flatten\genblk1.g_lru.u_repl.$9\next[5:0] [3:0] = $flatten\genblk1.g_lru.u_repl.$8\next[5:0] [3:0]
+    Consolidated identical input bits for $mux cell $flatten\genblk1.g_lru.u_repl.$procmux$2251:
+      Old ports: A=$flatten\genblk1.g_lru.u_repl.$7\next[5:0] [3:0], B={ 1'0 $flatten\genblk1.g_lru.u_repl.$7\next[5:0] [2:0] }, Y=$flatten\genblk1.g_lru.u_repl.$8\next[5:0] [3:0]
+      New ports: A=$flatten\genblk1.g_lru.u_repl.$7\next[5:0] [3], B=1'0, Y=$flatten\genblk1.g_lru.u_repl.$8\next[5:0] [3]
+      New connections: $flatten\genblk1.g_lru.u_repl.$8\next[5:0] [2:0] = $flatten\genblk1.g_lru.u_repl.$7\next[5:0] [2:0]
+    Consolidated identical input bits for $mux cell $flatten\genblk1.g_lru.u_repl.$procmux$2263:
+      Old ports: A={ \genblk1.g_lru.u_repl.state [3] $flatten\genblk1.g_lru.u_repl.$6\next[5:0] [2:0] }, B={ 1'1 $flatten\genblk1.g_lru.u_repl.$6\next[5:0] [2:0] }, Y=$flatten\genblk1.g_lru.u_repl.$7\next[5:0] [3:0]
+      New ports: A=\genblk1.g_lru.u_repl.state [3], B=1'1, Y=$flatten\genblk1.g_lru.u_repl.$7\next[5:0] [3]
+      New connections: $flatten\genblk1.g_lru.u_repl.$7\next[5:0] [2:0] = $flatten\genblk1.g_lru.u_repl.$6\next[5:0] [2:0]
+    Consolidated identical input bits for $mux cell $flatten\genblk1.g_lru.u_repl.$procmux$2281:
+      Old ports: A=$flatten\genblk1.g_lru.u_repl.$5\next[5:0] [2:0], B={ 1'0 $flatten\genblk1.g_lru.u_repl.$5\next[5:0] [1:0] }, Y=$flatten\genblk1.g_lru.u_repl.$6\next[5:0] [2:0]
+      New ports: A=$flatten\genblk1.g_lru.u_repl.$5\next[5:0] [2], B=1'0, Y=$flatten\genblk1.g_lru.u_repl.$6\next[5:0] [2]
+      New connections: $flatten\genblk1.g_lru.u_repl.$6\next[5:0] [1:0] = $flatten\genblk1.g_lru.u_repl.$5\next[5:0] [1:0]
+    Consolidated identical input bits for $mux cell $flatten\genblk1.g_lru.u_repl.$procmux$2293:
+      Old ports: A={ \genblk1.g_lru.u_repl.state [2] $flatten\genblk1.g_lru.u_repl.$4\next[5:0] [1:0] }, B={ 1'1 $flatten\genblk1.g_lru.u_repl.$4\next[5:0] [1:0] }, Y=$flatten\genblk1.g_lru.u_repl.$5\next[5:0] [2:0]
+      New ports: A=\genblk1.g_lru.u_repl.state [2], B=1'1, Y=$flatten\genblk1.g_lru.u_repl.$5\next[5:0] [2]
+      New connections: $flatten\genblk1.g_lru.u_repl.$5\next[5:0] [1:0] = $flatten\genblk1.g_lru.u_repl.$4\next[5:0] [1:0]
+    Consolidated identical input bits for $mux cell $flatten\genblk1.g_lru.u_repl.$procmux$2311:
+      Old ports: A=$flatten\genblk1.g_lru.u_repl.$3\next[5:0] [1:0], B={ 1'0 $flatten\genblk1.g_lru.u_repl.$3\next[5:0] [0] }, Y=$flatten\genblk1.g_lru.u_repl.$4\next[5:0] [1:0]
+      New ports: A=$flatten\genblk1.g_lru.u_repl.$3\next[5:0] [1], B=1'0, Y=$flatten\genblk1.g_lru.u_repl.$4\next[5:0] [1]
+      New connections: $flatten\genblk1.g_lru.u_repl.$4\next[5:0] [0] = $flatten\genblk1.g_lru.u_repl.$3\next[5:0] [0]
+    Consolidated identical input bits for $mux cell $flatten\genblk1.g_lru.u_repl.$procmux$2323:
+      Old ports: A={ \genblk1.g_lru.u_repl.state [1] $flatten\genblk1.g_lru.u_repl.$2\next[5:0] [0] }, B={ 1'1 $flatten\genblk1.g_lru.u_repl.$2\next[5:0] [0] }, Y=$flatten\genblk1.g_lru.u_repl.$3\next[5:0] [1:0]
+      New ports: A=\genblk1.g_lru.u_repl.state [1], B=1'1, Y=$flatten\genblk1.g_lru.u_repl.$3\next[5:0] [1]
+      New connections: $flatten\genblk1.g_lru.u_repl.$3\next[5:0] [0] = $flatten\genblk1.g_lru.u_repl.$2\next[5:0] [0]
+    New ctrl vector for $pmux cell $procmux$7216: $auto$opt_reduce.cc:134:opt_pmux$7964
+    Consolidated identical input bits for $mux cell $procmux$7295:
+      Old ports: A=4'0110, B={ 2'00 $auto$wreduce.cc:461:run$7944 [1:0] }, Y=$procmux$7295_Y
+      New ports: A=3'110, B={ 1'0 $auto$wreduce.cc:461:run$7944 [1:0] }, Y=$procmux$7295_Y [2:0]
+      New connections: $procmux$7295_Y [3] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$7314:
+      Old ports: A={ 1'0 \genblk1.g_lru.u_repl.victim [1] }, B={ 1'1 \genblk1.g_lru.u_repl.victim [1] }, Y=$3\pick[1:0]
+      New ports: A=1'0, B=1'1, Y=$3\pick[1:0] [1]
+      New connections: $3\pick[1:0] [0] = \genblk1.g_lru.u_repl.victim [1]
+    Consolidated identical input bits for $mux cell $procmux$7338:
+      Old ports: A={ 1'0 \hit_1h [1] }, B={ 1'1 \hit_1h [1] }, Y=$3\hit_way[1:0]
+      New ports: A=1'0, B=1'1, Y=$3\hit_way[1:0] [1]
+      New connections: $3\hit_way[1:0] [0] = \hit_1h [1]
+    Consolidated identical input bits for $mux cell $ternary$rtl/cache_controller.v:241$275:
+      Old ports: A=2'11, B=2'01, Y=$auto$wreduce.cc:461:run$7944 [1:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:461:run$7944 [1]
+      New connections: $auto$wreduce.cc:461:run$7944 [0] = 1'1
+    Consolidated identical input bits for $mux cell $ternary$rtl/cache_controller.v:252$277:
+      Old ports: A=3'011, B=3'111, Y=$auto$wreduce.cc:461:run$7945 [2:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$7945 [2]
+      New connections: $auto$wreduce.cc:461:run$7945 [1:0] = 2'11
+    Consolidated identical input bits for $mux cell $ternary$rtl/cache_controller.v:270$291:
+      Old ports: A=4'0110, B=4'1000, Y=$procmux$7268_Y
+      New ports: A=2'01, B=2'10, Y={ $procmux$7268_Y [3] $procmux$7268_Y [1] }
+      New connections: { $procmux$7268_Y [2] $procmux$7268_Y [0] } = { $procmux$7268_Y [1] 1'0 }
+  Optimizing cells in module \cache_controller.
+    Consolidated identical input bits for $mux cell $procmux$7271:
+      Old ports: A=$procmux$7268_Y, B=4'0001, Y=$procmux$7271_Y
+      New ports: A={ $procmux$7268_Y [3] $procmux$7268_Y [1] 1'0 }, B=3'001, Y={ $procmux$7271_Y [3] $procmux$7271_Y [1:0] }
+      New connections: $procmux$7271_Y [2] = $procmux$7271_Y [1]
+  Optimizing cells in module \cache_controller.
+Performed a total of 18 changes.
+
+6.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $procmux$7227 in front of them:
+        $shiftx$rtl/cache_controller.v:0$286
+        $shiftx$rtl/cache_controller.v:0$271
+
+6.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+6.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+<suppressed ~10 debug messages>
+
+6.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+6.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_controller.
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$7966:
+      Old ports: A={ 1'0 $add$rtl/cache_controller.v:0$270_Y [6:3] 3'000 }, B={ 1'0 $add$rtl/cache_controller.v:0$285_Y [6:3] 3'000 }, Y=$auto$rtlil.cc:2498:Mux$7967
+      New ports: A=$add$rtl/cache_controller.v:0$270_Y [6:3], B=$add$rtl/cache_controller.v:0$285_Y [6:3], Y=$auto$rtlil.cc:2498:Mux$7967 [6:3]
+      New connections: { $auto$rtlil.cc:2498:Mux$7967 [7] $auto$rtlil.cc:2498:Mux$7967 [2:0] } = 4'0000
+  Optimizing cells in module \cache_controller.
+Performed a total of 1 changes.
+
+6.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.20.14. Executing OPT_SHARE pass.
+
+6.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+6.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+
+6.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \cache_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+6.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \cache_controller.
+Performed a total of 0 changes.
+
+6.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+Removed a total of 0 cells.
+
+6.20.22. Executing OPT_SHARE pass.
+
+6.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+
+6.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+
+6.20.26. Finished OPT passes. (There is nothing left to do.)
+
+6.21. Executing TECHMAP pass (map to technology primitives).
+
+6.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+6.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$constmap:8d725965b4345b93a463cf613bda6b40f5fc4212$paramod$9a5e85de2634293e098361b0804876bff8c5a36f\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc.
+  add 2'11 * \line_way (2x2 bits, unsigned)
+Using template $paramod$5d37c9676d77ab033e85de89a3261885cba80ce3\_90_pmux for cells of type $pmux.
+Using template $paramod$constmap:1ef046be63c9541309f2f19c4ef998a798f64488$paramod$7fe1424d9d826b3a6286885bc851fafa5143be2b\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $not.
+  add 2'11 * \pick (2x2 bits, unsigned)
+Using template $paramod$constmap:47029c91de06bce29cd63dfe22c1b9e9634bb127$paramod$aeeecc3e7a93f47d07e09f0ac347bfc1b9fd37b0\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$5b0ede14b4db92d138787fe354258a10340a14bd\_90_alu for cells of type $alu.
+Using template $paramod$constmap:b6d5011a111b4ca40e652509ef75e544f6e863e2$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $adffe.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'0
+Creating constmapped module `$paramod$constmap:9765f9dcdfc0f6ca1c3e550e5cfd8c586a7470af$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx'.
+
+6.21.31. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:9765f9dcdfc0f6ca1c3e550e5cfd8c586a7470af$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$8856.
+    dead port 2/2 on $mux $procmux$8850.
+    dead port 2/2 on $mux $procmux$8844.
+Removed 3 multiplexer ports.
+<suppressed ~990 debug messages>
+
+6.21.32. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:9765f9dcdfc0f6ca1c3e550e5cfd8c586a7470af$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx.
+<suppressed ~35 debug messages>
+Removed 55 unused cells and 69 unused wires.
+Using template $paramod$constmap:9765f9dcdfc0f6ca1c3e550e5cfd8c586a7470af$paramod$7f1320bf706f65f3ab57d088c03383e114ba1a8e\_90_shift_shiftx for cells of type $shift.
+Using template $paramod$0f9135e462124e4df5b06a269e78acf6d74fa96e\_90_pmux for cells of type $pmux.
+Using template $paramod$33afdd83bf3811dac2de7a968d39eea5718691bc\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1422 debug messages>
+
+6.22. Executing OPT pass (performing simple optimizations).
+
+6.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+<suppressed ~2318 debug messages>
+
+6.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+<suppressed ~1929 debug messages>
+Removed a total of 643 cells.
+
+6.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+Removed 500 unused cells and 1311 unused wires.
+<suppressed ~501 debug messages>
+
+6.22.5. Finished fast OPT passes.
+
+6.23. Executing ABC pass (technology mapping using ABC).
+
+6.23.1. Extracting gate netlist of module `\cache_controller' to `<abc-temp-dir>/input.blif'..
+Extracted 2759 gates and 3397 wires to a netlist network with 635 inputs and 388 outputs.
+
+6.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.23.1.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:        4
+ABC RESULTS:               AND cells:      117
+ABC RESULTS:               NOR cells:       39
+ABC RESULTS:               MUX cells:      810
+ABC RESULTS:              NAND cells:       41
+ABC RESULTS:               XOR cells:      104
+ABC RESULTS:             ORNOT cells:       38
+ABC RESULTS:            ANDNOT cells:      661
+ABC RESULTS:                OR cells:      615
+ABC RESULTS:               NOT cells:      164
+ABC RESULTS:        internal signals:     2374
+ABC RESULTS:           input signals:      635
+ABC RESULTS:          output signals:      388
+Removing temp directory.
+
+6.24. Executing OPT pass (performing simple optimizations).
+
+6.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cache_controller.
+<suppressed ~50 debug messages>
+
+6.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\cache_controller'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+6.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cache_controller..
+Removed 3 unused cells and 1725 unused wires.
+<suppressed ~20 debug messages>
+
+6.24.5. Finished fast OPT passes.
+
+6.25. Executing HIERARCHY pass (managing design hierarchy).
+
+6.25.1. Analyzing design hierarchy..
+Top module:  \cache_controller
+
+6.25.2. Analyzing design hierarchy..
+Top module:  \cache_controller
+Removed 0 unused modules.
+
+6.26. Printing statistics.
+
+=== cache_controller ===
+
+   Number of wires:               2405
+   Number of wire bits:           3589
+   Number of public wires:         123
+   Number of public wire bits:    1177
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2962
+     $_ANDNOT_                     661
+     $_AND_                        116
+     $_DFFE_PN0P_                  300
+     $_DFF_PN0_                     68
+     $_MUX_                        810
+     $_NAND_                        40
+     $_NOR_                         39
+     $_NOT_                        160
+     $_ORNOT_                       37
+     $_OR_                         615
+     $_XNOR_                         4
+     $_XOR_                        104
+     $paramod$7dccb9247aa6d916508e0b674a03ae5e86976f94\cache_ram      4
+     $paramod$86f14c91b50d5af04833a8198f6daa6141ff5026\cache_ram      4
+
+6.27. Executing CHECK pass (checking for obvious problems).
+Checking module cache_controller...
+Found and reported 0 problems.
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module cache_controller...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== cache_controller ===
+
+   Number of wires:               2405
+   Number of wire bits:           3589
+   Number of public wires:         123
+   Number of public wire bits:    1177
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2962
+     $_ANDNOT_                     661
+     $_AND_                        116
+     $_DFFE_PN0P_                  300
+     $_DFF_PN0_                     68
+     $_MUX_                        810
+     $_NAND_                        40
+     $_NOR_                         39
+     $_NOT_                        160
+     $_ORNOT_                       37
+     $_OR_                         615
+     $_XNOR_                         4
+     $_XOR_                        104
+     $paramod$7dccb9247aa6d916508e0b674a03ae5e86976f94\cache_ram      4
+     $paramod$86f14c91b50d5af04833a8198f6daa6141ff5026\cache_ram      4
+
+9. Executing Verilog backend.
+
+9.1. Executing BMUXMAP pass.
+
+9.2. Executing DEMUXMAP pass.
+Dumping module `\cache_controller'.
+
+Warnings: 3 unique messages, 3 total
+End of script. Logfile hash: cc36decf97, CPU: user 2.65s system 0.01s, MEM: 38.05 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 35% 33x opt_expr (1 sec), 11% 21x opt_clean (0 sec), ...
