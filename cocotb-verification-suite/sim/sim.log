@@ -1,0 +1,34 @@
+cocotb 2.1.0, Icarus Verilog, 1 seeds per configuration
+PASS  skid_w8       seed 1  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  skid_w37      seed 1  10/10 tests    40,504 checks       0 packets     13,545 cycles
+PASS  fifo_d8       seed 1  10/10 tests    24,201 checks   1,808 packets      9,652 cycles
+PASS  fifo_d64      seed 1  10/10 tests    83,655 checks   1,808 packets     32,691 cycles
+PASS  top_default   seed 1  22/22 tests    83,580 checks   3,775 packets    216,949 cycles
+PASS  top_small     seed 1  22/22 tests    63,109 checks   3,775 packets    108,402 cycles
+PASS  top_one_rule  seed 1  22/22 tests    52,901 checks   3,886 packets    111,179 cycles
+
+Functional coverage, merged over all runs
+  outcome                  6/6  
+  outcome_x_length        24/24 
+  outcome_x_next_gap      12/12 
+  header_words            11/11 
+  tail_bytes               8/8  
+  rule_x_action           16/16 
+  no_rule_match            2/2  
+  fragment                 4/4  
+  overflow_at              3/3  
+  bad_csum_ignored         1/1  
+  padded                   1/1  
+  output                   4/4  
+  axil_order               3/3  
+  disable                  2/2  
+  clear_vs_event           6/6  
+  reset_during_traffic     1/1  
+  total 104/104
+
+Packets compared with tcpdump: 2,160
+Latency, last beat in to first beat out: {6} cycles
+Line rate: 7,200 beats in 7,203 cycles
+
+106 tests passed, 0 failed, 388,454 checks, 15,052 packets
+RESULT: PASS
