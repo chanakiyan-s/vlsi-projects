@@ -61,12 +61,13 @@ module eth_mac_tx (
     wire       in_data = (state == DATA);
     wire       have    = is_pause | s_tvalid;
     wire       last    = is_pause ? (cnt == 6'd17) : s_tlast;
-    wire [7:0] body    = (state == PAD) ? 8'h00 : is_pause ? hdr : s_tdata;
+    wire [7:0] body    = (state == PAD) ? 8'h00 : is_pause ? hdr : s_tvalid ? s_tdata : 8'h00;
     assign s_tready = (in_data & !is_pause) | drain;
 
     crc32_d8 u_crc (.crc_in(crc), .data(body), .crc_out(crc_next));
 
-    // A cut-short frame gets its FCS inverted, so no receiver can accept it.
+    // A cut-short frame gets its FCS inverted. Its error byte (00) is part of the CRC,
+    // so the FCS is wrong with certainty and not just with high probability.
     wire [31:0] fcs = bad ? crc : ~crc;
 
     always @(posedge clk or negedge rst_n)
@@ -110,9 +111,9 @@ module eth_mac_tx (
                 end
                 DATA: begin
                     gmii_tx_en <= 1'b1;
+                    gmii_txd   <= body;
+                    crc        <= crc_next;
                     if (have) begin
-                        gmii_txd <= body;
-                        crc      <= crc_next;
                         if (cnt != MIN_BODY) cnt <= cnt + 1'b1;
                         if (last) begin
                             if (cnt >= MIN_BODY - 6'd1) begin state <= FCS; cnt <= 0; end

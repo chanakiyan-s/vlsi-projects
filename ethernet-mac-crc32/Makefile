@@ -48,12 +48,12 @@ synth:
 	  synth -flatten -top eth_mac_tx; check -assert; stat; design -load s; \
 	  synth -flatten -top eth_mac_rx; check -assert; stat"
 	yosys -q -l synth/fpga.log -p "read_verilog $(RTL); synth_xilinx -flatten -top $(TOP); check -assert; stat" 2>&1 | grep -v Resizing || true
-	@grep -E "^=== |Number of cells|_DFF|Longest" synth/yosys.log
+	@grep -E "^=== |Number of cells|\$$_DFF|Longest topo" synth/yosys.log
 	@grep -E "LUT[1-6]|FD.E|RAMB|CARRY|Estimated|End of script" synth/fpga.log | tail -14
 
 png:
 	tools/run.sh tb_wave
-	python3 tools/vcd2png.py sim/wave.vcd docs/waveform.png 645 1005 tb_wave.clk tb_wave.s_tdata tb_wave.s_tready tb_wave.gmii_tx_en tb_wave.gmii_txd tb_wave.m_tvalid tb_wave.m_tdata tb_wave.m_tlast tb_wave.stat_valid tb_wave.stat_flags
+	python3 tools/vcd2png.py sim/wave.vcd docs/waveform.png 596 924 tb_wave.clk tb_wave.s_tdata tb_wave.s_tready tb_wave.gmii_tx_en tb_wave.gmii_txd tb_wave.m_tvalid tb_wave.m_tdata tb_wave.m_tlast tb_wave.stat_valid tb_wave.stat_flags
 
 clean:
 	rm -rf sim/*.vvp sim/*.vcd sim/*.pcap sim/*.txt sim/*.hex synth/*_netlist.v

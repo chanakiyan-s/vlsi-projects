@@ -1,0 +1,68 @@
+caught  CRC: one wrong polynomial bit
+         tb_crc32: FAIL 123456789: e606883f, expected cbf43926
+caught  CRC: data enters highest bit first
+         tb_crc32: FAIL 123456789: 1898913f, expected cbf43926
+caught  TX: FCS not inverted
+         tb_eth_mac_tx: GMII violation at 676000: wrong FCS (tb_eth_mac_tx.mon.bad)
+caught  TX: FCS sent highest byte first
+         tb_eth_mac_tx: GMII violation at 676000: wrong FCS (tb_eth_mac_tx.mon.bad)
+caught  TX: padding to 59 bytes
+         tb_eth_mac_tx: GMII violation at 668000: frame shorter than 64 bytes (tb_eth_mac_tx.mon.bad)
+caught  TX: padding left out of the CRC
+         tb_eth_mac_tx: GMII violation at 676000: wrong FCS (tb_eth_mac_tx.mon.bad)
+caught  TX: gap of 11 bytes
+         tb_eth_mac_tx: GMII violation at 764000: gap shorter than 12 bytes (tb_eth_mac_tx.mon.bad)
+caught  TX: cut frame gets a valid FCS
+         tb_eth_mac_tx: GMII violation at 240340000: cut frame has a valid FCS (tb_eth_mac_tx.mon.bad)
+caught  TX: rest of a cut frame not thrown away
+         tb_eth_mac_tx: FAIL cut frame is marked bad twice at 241020000
+caught  TX: pause held 32 instead of 64 clocks per quantum
+         tb_eth_mac_tx: FAIL hold time at 365765000
+caught  TX: a pause also blocks our own pause frames
+         tb_eth_mac_tx: FAIL pause frame leaves during a pause at 475717000
+caught  TX: running pause frame picks up new quanta
+         tb_eth_mac_tx: FAIL pause quanta at 363852000
+caught  RX: FCS result ignored
+         tb_eth_mac_rx: FAIL status flags at 906220000
+caught  RX: idle flag resets to 0 (bug found while building)
+         tb_eth_mac_rx: FAIL output byte was not expected at 4680844000
+caught  RX: hunts again before the line is idle
+         tb_eth_mac_rx: FAIL output byte was not expected at 1931276000
+caught  RX: RX_ER on the last byte ignored
+         tb_eth_mac_rx: FAIL output byte, last and drop at 2024236000
+caught  RX: 63 bytes accepted
+         tb_eth_mac_rx: FAIL output byte, last and drop at 25276000
+caught  RX: 1523 bytes accepted
+         tb_eth_mac_rx: FAIL output byte, last and drop at 485916000
+caught  RX: byte counter wraps on endless frames
+         tb_eth_mac_rx: FAIL output byte, last and drop at 900420000
+caught  RX: last address byte not compared
+         tb_eth_mac_rx: FAIL output byte, last and drop at 937308000
+caught  RX: broadcast treated as multicast only
+         tb_eth_mac_rx: FAIL output byte, last and drop at 917140000
+caught  RX: damaged preamble accepted
+         tb_eth_mac_rx: FAIL output byte was not expected at 1931276000
+caught  RX: pause obeyed although the FCS is wrong
+         tb_eth_mac_rx: FAIL pause was expected at 4945116000
+caught  RX: pause opcode not checked
+         tb_eth_mac_rx: FAIL status flags at 1120756000
+caught  FIFO: bad frame not rolled back
+         tb_async_frame_fifo: FAIL byte belongs to a complete frame at 2995000 (tb_async_frame_fifo.c[6].rx.check)
+caught  FIFO: full one byte too late
+         tb_async_frame_fifo: FAIL full FIFO makes the source wait at 1464000 (tb_async_frame_fifo.c[6].tx.check)
+caught  FIFO: after an overflow the rest of the frame is stored
+         tb_async_frame_fifo: FAIL overflow pulse for a good frame only at 4215000 (tb_async_frame_fifo.c[6].tx.check)
+caught  FIFO: too long frame blocks for ever
+         tb_async_frame_fifo: FAIL overflow pulse for a good frame only at 4215000 (tb_async_frame_fifo.c[6].tx.check)
+MISSED  FIFO: binary read pointer, ordinary simulation
+         tb_async_frame_fifo: passes (expected: this is why the stress mode exists)
+caught  FIFO: binary read pointer, CDC stress
+         tb_async_frame_fifo with CDC stress: FAIL level in range at 653000 (tb_async_frame_fifo.c[6].rx.check)
+MISSED  FIFO: commit pointer in Gray code instead of a handshake
+         tb_async_frame_fifo with CDC stress: passes
+caught  CDC: data may change before it is acknowledged
+         tb_async_frame_fifo with CDC stress: RESULT tb_async_frame_fifo: FAIL, timeout
+MISSED  CDC: value arriving during a transfer is forgotten
+         tb_async_frame_fifo: passes
+caught  Flow control: no refresh of a long pause
+         tb_eth_mac: FAIL no frame lost at 8300670000

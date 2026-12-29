@@ -38,6 +38,19 @@ module fifo_bench #(parameter DROP = 0, parameter AW = 6, parameter MAXL = 64) (
         if (DROP && !sr) check(0, "receive side never waits");
     end
 
+    // The reader may skip commit pointers, but every value it sees must be one that
+    // the writer really produced, in order. A torn pointer (some bits old, some new)
+    // can stay invisible in the data, so it is checked here directly.
+    reg [AW:0] cl [0:4095]; integer cw = 0, cr = 0, cs;
+    reg [AW:0] seen_c = 0;
+    always @(dut.wcommit) if (wr) begin cl[cw % 4096] = dut.wcommit; cw = cw + 1; end
+    always @(posedge rclk) if (rr && dut.rcommit != seen_c) begin
+        cs = cr; while (cs < cw && cl[cs % 4096] != dut.rcommit) cs = cs + 1;
+        checks = checks + 1;
+        if (cs == cw) check(0, "reader sees a pointer that never existed"); else cr = cs + 1;
+        seen_c = dut.rcommit;
+    end
+
     // Writes one frame. In DROP mode the outcome depends on the synchroniser
     // delay, so the bench reads the verdict from w_overflow and checks that it
     // was justified: the FIFO must really have been (nearly) full.
@@ -96,6 +109,8 @@ module fifo_bench #(parameter DROP = 0, parameter AW = 6, parameter MAXL = 64) (
         if (DROP) begin put(1, 0, 0); check(lost == 1, "one byte more is lost"); end
         else begin sv = 1; #1 check(!sr, "full FIFO makes the source wait"); sv = 0; end
         rmode = 0; empty_out;
+        // two tiny frames, then silence: the second commit may hit a busy handshake
+        for (k = 0; k < 24; k = k + 1) begin put(1, 0, 0); repeat (k) @(posedge wclk); #1 put(1, 0, 0); empty_out; end
         for (m = 0; m < 3; m = m + 1) begin
             rmode = m;
             for (k = 0; k < 500; k = k + 1) begin
