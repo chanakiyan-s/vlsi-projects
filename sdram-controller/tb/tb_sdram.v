@@ -36,7 +36,7 @@ module tb_sdram;
             #1 go[i] = 1;  wait (d[i]);
             case (i)
                 0: begin add(mc.checks, mc.errors);
-                         $display("[checker check] %0d hand-made command sequences, %0d mistakes", mc.checks, mc.errors);
+                         $display("[checker check] %0d checks with hand-made command sequences, %0d mistakes", mc.checks, mc.errors);
                          add(ru.checks, ru.errors);
                          $display("[refresh counter] %0d clocks, %0d of them with a refresh due and done at once, %0d errors",
                                   ru.checks, ru.same, ru.errors); end

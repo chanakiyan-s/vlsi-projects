@@ -1,1 +1,29 @@
-0 of 28 bugs caught
+CAUGHT  times are rounded down instead of up                 | chip rule: tRFC: command too soon after REFRESH
+CAUGHT  tRCD one clock short                                 | chip rule: tRCD: READ or WRITE too soon after ACTIVATE
+CAUGHT  tRAS forgotten                                       | chip rule: tRAS: row closed too early
+CAUGHT  tRC forgotten                                        | chip rule: tRC: same bank activated again too soon
+CAUGHT  tRRD forgotten                                       | chip rule: tRRD: two ACTIVATEs too close together
+CAUGHT  tWR: the chip gets no time to store the last word    | chip rule: tWR: PRECHARGE before the write was finished
+CAUGHT  PRECHARGE cuts off a read burst                      | chip rule: a burst was cut off
+CAUGHT  a write shortens an older, longer wait               | chip rule: tRAS: row closed too early
+CAUGHT  auto precharge ignores tRAS                          | chip rule: tRAS: row closed too early
+CAUGHT  no empty clock between read and write data           | chip rule: both sides drive the data bus
+CAUGHT  tRFC one clock short                                 | chip rule: tRFC: command too soon after REFRESH
+CAUGHT  refresh does not wait for tRP                        | chip rule: tRP: bank used too soon after PRECHARGE
+CAUGHT  refresh interval twice as long                       | refresh counter: debt 0, should be 1
+CAUGHT  a refresh is lost when a new one falls due           | refresh counter: debt 6, should be 7
+CAUGHT  refresh waits forever for an idle moment             | chip rule: refresh too late
+CAUGHT  refresh drops the postponed ones                     | latency, row already open
+CAUGHT  row is not compared                                  | wrong read data
+CAUGHT  look-ahead steals a bank an older request needs      | PRECHARGE of a row that is still needed
+CAUGHT  look-ahead works on empty queue places               | chip rule: unknown or unsupported command
+CAUGHT  read captured one clock early                        | wrong read data
+CAUGHT  write mask has the wrong polarity                    | wrong read data
+CAUGHT  DQM stays high after a write                         | wrong read data
+CAUGHT  power-up sends only one refresh                      | chip rule: power-up sequence is wrong
+CAUGHT  power-up does not wait                               | chip rule: power-up sequence is wrong
+CAUGHT  mode register: burst length code off by one          | mode register holds the wrong value
+CAUGHT  A10 low: only one bank is precharged                 | chip rule: REFRESH or LOAD MODE with a bank open
+CAUGHT  bank and row bits swapped in map 1                   | ACTIVATE or PRECHARGE for nobody
+CAUGHT  queue overwrites an entry while it shifts            | chip rule: unknown or unsupported command
+28 of 28 bugs caught

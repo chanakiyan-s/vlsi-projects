@@ -97,6 +97,16 @@ module sdram_env #(
             err(is_act ? "ACTIVATE of the wrong row" : "PRECHARGE of a row that is still needed");
     end endtask
 
+    // Watchdog: a locked-up controller must be reported, not waited for
+    integer stuck = 0;  reg quick;  initial quick = $test$plusargs("quick");
+    always @(posedge clk) begin
+        stuck = (v && !ready) ? stuck + 1 : 0;
+        if (stuck > 3000) err("the controller accepts no more requests");
+        if (stuck > 3000 || (quick && errors + chip.errors > 20)) begin
+            $display("\n*** TEST FAILED : stopped after %0d errors ***\n", errors + chip.errors);  $finish;
+        end
+    end
+
     always @(posedge clk) begin
         cyc = cyc + 1;
         if (!rst_n) w_out = w_in;

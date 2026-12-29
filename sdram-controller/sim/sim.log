@@ -1,5 +1,5 @@
 VCD info: dumpfile sim/sdram.vcd opened for output.
-[checker check] 58 hand-made command sequences, 0 mistakes
+[checker check] 58 checks with hand-made command sequences, 0 mistakes
 [refresh counter] 200000 clocks, 391 of them with a refresh due and done at once, 0 errors
 [ 100 MHz x16 CL2 BL4 open   depth 4 map 0 ref 4 4 banks]   12934 reads    6502 writes   9060 ACT  124 refresh | look-ahead  4998, urgent  95, idle  29 | ok
 [ 133 MHz x16 CL3 BL8 open   depth 4 map 0 ref 4 4 banks]   12639 reads    6779 writes   8620 ACT  182 refresh | look-ahead  5021, urgent 144, idle  38 | ok

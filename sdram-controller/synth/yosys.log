@@ -1728,6 +1728,6 @@ Found and reported 0 problems.
 Dumping module `\sdram_ctrl'.
 
 Warnings: 1 unique messages, 2 total
-End of script. Logfile hash: 2bfd51a69d, CPU: user 1.63s system 0.04s, MEM: 40.16 MB peak
+End of script. Logfile hash: 2bfd51a69d, CPU: user 1.96s system 0.02s, MEM: 40.20 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 25% 37x opt_expr (0 sec), 17% 29x opt_clean (0 sec), ...
+Time spent: 24% 37x opt_expr (0 sec), 16% 29x opt_clean (0 sec), ...
