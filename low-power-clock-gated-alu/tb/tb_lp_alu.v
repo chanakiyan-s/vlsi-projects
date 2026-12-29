@@ -7,7 +7,8 @@
 //  T4  no multiplies / rare multiplies / only multiplies (sleep and wake-up)
 //  T5  sleep_en low: the multiplier must stay on
 //  T6  scan_en: all gated clocks run
-//  T7  reset in the middle of traffic, awake and asleep
+//  T7  reset in the middle of traffic, awake and asleep. Very short resets with
+//      an immediate wake-up request, while the supply is still going down
 //  T8  W=4 and W=8: every op with every operand pair
 // The checks that never stop (results, exact handshake timing, one gated clock
 // pulse per load, isolation, power sequence) are in alu_env.v.
@@ -34,7 +35,12 @@ module tb_lp_alu;
         k = e``IDX.sleeps; e``IDX.run(300, 1, 8, 1); e``IDX.run(300, 6, 6, 0); \
         if (k != e``IDX.sleeps) e``IDX.perr("went to sleep although sleep_en is 0"); \
         @(negedge e``IDX.clk) e``IDX.scan_en = 1; repeat (50) @(posedge e``IDX.clk); \
-        @(negedge e``IDX.clk) e``IDX.scan_en = 0; e``IDX.sleep_en = 1; e``IDX.reset; \
+        @(negedge e``IDX.clk) e``IDX.scan_en = 0; e``IDX.reset; \
+        for (k = 0; k < 20; k = k + 1) begin \
+            repeat (60) @(posedge e``IDX.clk); #3 e``IDX.rst_n = 0; #10 e``IDX.rst_n = 1; \
+        end \
+        repeat (60) @(posedge e``IDX.clk); #2 e``IDX.run(50, 8, 8, 3); \
+        e``IDX.sleep_en = 1; e``IDX.reset; \
         for (k = 0; k < 25; k = k + 1) begin \
             e``IDX.p_in = 7; e``IDX.p_out = 5; e``IDX.omode = k % 4; e``IDX.feed = 1000; \
             repeat (5 + 7*k) @(posedge e``IDX.clk); e``IDX.reset; e``IDX.run(20, 8, 8, 0); \
@@ -44,7 +50,7 @@ module tb_lp_alu;
         for (k = 0; k < 16; k = k + 1) if (e``IDX.opcnt[k] < 50) e``IDX.err("coverage: op hardly used"); \
         if (e``IDX.n_stall < 50) e``IDX.err("coverage: no stalls"); \
         if (e``IDX.PGE && (e``IDX.sleeps < 20 || e``IDX.wakes < 20 || e``IDX.turnbacks < 1 || e``IDX.stale < 1)) \
-            e``IDX.err("coverage: power states"); \
+            e``IDX.perr("coverage: power states"); \
         if (!e``IDX.PGE && !e``IDX.pwr_en) e``IDX.perr("power switched off without PG"); \
         c_err[IDX] = e``IDX.errors; c_chk[IDX] = e``IDX.checks; c_ops[IDX] = e``IDX.n_out; \
         s_perr = s_perr + e``IDX.perrors; s_sleep = s_sleep + e``IDX.sleeps; s_wake = s_wake + e``IDX.wakes; \

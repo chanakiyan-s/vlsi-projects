@@ -16,7 +16,7 @@ module tb_power;
         #2200 rst_n = 1;
     end
     always @(posedge clk) begin
-        ack <= {ack[2:0], pwr_en};
+        ack <= rst_n ? {ack[2:0], pwr_en} : 4'd0;       // pwr_en is X until the first reset clock
         if (out_valid === 1'b1) begin if ({flags, result} !== exp[o]) bad = bad + 1; o = o + 1; end
         if (rst_n) begin
             if (!s[68] || in_ready) begin
@@ -35,4 +35,5 @@ module tb_power;
             end
         end
     end
+    initial begin #10_000_000 $display("GLS FAIL timeout"); $finish; end
 endmodule

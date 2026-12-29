@@ -16,6 +16,7 @@ The unit is arbitrary, so only ratios mean anything. There is no cell library,
 no wire load and no leakage here: this is not a sign-off power report.
 """
 import json, os, random, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 W, CYC, WARM = 32, 2000, 60
 M = (1 << W) - 1
@@ -149,28 +150,34 @@ def simulate(tmp, exe, info, nexp):
             b, c = map(int, l.split()[1:])
             e[PARTS[0] if b in clocks else part.get(b, PARTS[1])] += c * (load[b] + ckload[b])
             ck2 += c * ckload[b]
-    return {k: v / cyc for k, v in e.items()}, ck2 / cyc, cyc
+    # per cycle of the instruction stream, not of the run: a variant that has to
+    # wait must not look better because the same work is spread over more cycles
+    return {k: v / CYC for k, v in e.items()}, ck2 / CYC, cyc
 
 
 def main():
     rows = {}
     with tempfile.TemporaryDirectory() as tmp:
-        print(f"Switched capacitance per clock cycle, W={W}, {CYC} cycles per workload, clock pin load {CK}\n")
-        for vn, g, i, p in VARIANTS:
-            info = build(synth(tmp, g, i, p), tmp)
-            exe = f"{tmp}/s.vvp"
-            subprocess.run(["iverilog", "-g2012", "-o", exe, f"{tmp}/net.v", "rtl/icg.v", "tools/tb_power.v"], check=True)
-            print(f"{vn:16s} {info[5]:6d} gates {info[4]:4d} flops")
+        print(f"Switched capacitance for the same work, divided by {CYC} cycles. W={W}, clock pin load {CK}\n")
+        def work(v):
+            vn, g, i, p = v
+            d = f"{tmp}/{g}{i}{p}"
+            os.mkdir(d)
+            info = build(synth(d, g, i, p), d)
+            subprocess.run(["iverilog", "-g2012", "-o", f"{d}/s.vvp", f"{d}/net.v", "rtl/icg.v", "tools/tb_power.v"], check=True)
             for s, (ln, busy, wt) in enumerate(LOADS):
-                rows[vn, ln] = simulate(tmp, exe, info, make_stream(tmp, busy, wt, 100 + s))
+                rows[vn, ln] = simulate(d, f"{d}/s.vvp", info, make_stream(d, busy, wt, 100 + s))
+            return f"{vn:16s} {info[5]:6d} gates {info[4]:4d} flops"
+        with ThreadPoolExecutor(os.cpu_count()) as pool:
+            print("\n".join(pool.map(work, VARIANTS)))
     base = VARIANTS[0][0]
     for ln, _, _ in LOADS:
-        print(f"\n{ln}\n  {'variant':16s}{'clock':>8s}{'regs':>8s}{'a/l/s':>8s}{'mul':>8s}{'total':>9s}{'% of plain':>12s}   % if clock pin = 1 / 4")
+        print(f"\n{ln}\n  {'variant':16s}{'clock':>8s}{'regs':>8s}{'a/l/s':>8s}{'mul':>8s}{'total':>9s}{'% of plain':>12s}   % if clock pin = 1 / 4   cycles")
         for vn, *_ in VARIANTS:
-            e, ck, _ = rows[vn, ln]
+            e, ck, cyc = rows[vn, ln]
             t, t0 = sum(e.values()), sum(rows[base, ln][0].values())
             sens = [100 * (t + ck * (k / CK - 1)) / (t0 + rows[base, ln][1] * (k / CK - 1)) for k in (1, 4)]
-            print(f"  {vn:16s}" + "".join(f"{e[p]:8.0f}" for p in PARTS) + f"{t:9.0f}{100*t/t0:11.1f}%   {sens[0]:5.1f}% / {sens[1]:5.1f}%")
+            print(f"  {vn:16s}" + "".join(f"{e[p]:8.0f}" for p in PARTS) + f"{t:9.0f}{100*t/t0:11.1f}%   {sens[0]:5.1f}% / {sens[1]:5.1f}%{cyc:14d}")
     print("\nEvery result of every gate-level run matched the Python model.")
     json.dump([[v, l, rows[v, l][0]] for v, l in rows], open("synth/power.json", "w"), indent=0)
     plot(rows)
@@ -203,7 +210,7 @@ def plot(rows):
         ax.grid(axis="x", color="#e1e0d9", lw=0.6)
         ax.set_axisbelow(True)
         for s in ax.spines.values(): s.set_visible(False)
-    fig.suptitle("Switched capacitance per cycle, plain ALU = 100 (lower is better)", x=0.01, ha="left", fontsize=12, color=ink)
+    fig.suptitle("Switched capacitance for the same work, plain ALU = 100 (lower is better)", x=0.01, ha="left", fontsize=12, color=ink)
     fig.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in colors], PARTS, loc="lower left", ncol=4, frameon=False, fontsize=9)
     fig.tight_layout(rect=(0, 0.05, 1, 0.97))
     fig.savefig(f"{OUT}/power.png", dpi=130)

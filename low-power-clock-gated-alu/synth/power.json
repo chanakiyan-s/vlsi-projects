@@ -1,0 +1,302 @@
+[
+[
+"Plain",
+"idle",
+{
+"clock": 426.0,
+"registers and control": 0.0,
+"adder, logic, shifter": 0.0,
+"multiplier": 0.0
+}
+],
+[
+"+ clock gating",
+"idle",
+{
+"clock": 30.0,
+"registers and control": 0.0,
+"adder, logic, shifter": 0.0,
+"multiplier": 0.0
+}
+],
+[
+"Plain",
+"light, 20% busy",
+{
+"clock": 426.0,
+"registers and control": 464.35,
+"adder, logic, shifter": 390.426,
+"multiplier": 3481.323
+}
+],
+[
+"+ clock gating",
+"light, 20% busy",
+{
+"clock": 107.456,
+"registers and control": 392.183,
+"adder, logic, shifter": 390.426,
+"multiplier": 3481.323
+}
+],
+[
+"+ clock gating",
+"integer mix",
+{
+"clock": 442.0,
+"registers and control": 2079.948,
+"adder, logic, shifter": 2126.6025,
+"multiplier": 19017.898
+}
+],
+[
+"Plain",
+"integer mix",
+{
+"clock": 426.0,
+"registers and control": 2304.743,
+"adder, logic, shifter": 2126.6025,
+"multiplier": 19017.898
+}
+],
+[
+"Plain",
+"add only",
+{
+"clock": 426.0,
+"registers and control": 2239.965,
+"adder, logic, shifter": 2124.777,
+"multiplier": 18878.3305
+}
+],
+[
+"+ clock gating",
+"add only",
+{
+"clock": 442.0,
+"registers and control": 2019.4175,
+"adder, logic, shifter": 2124.777,
+"multiplier": 18878.3305
+}
+],
+[
+"Plain",
+"equal mix",
+{
+"clock": 426.0,
+"registers and control": 2500.098,
+"adder, logic, shifter": 2071.7345,
+"multiplier": 18720.937
+}
+],
+[
+"+ clock gating",
+"equal mix",
+{
+"clock": 442.0,
+"registers and control": 2214.9725,
+"adder, logic, shifter": 2071.7345,
+"multiplier": 18720.937
+}
+],
+[
+"+ clock gating",
+"multiply only",
+{
+"clock": 442.0,
+"registers and control": 2505.603,
+"adder, logic, shifter": 2134.498,
+"multiplier": 18838.966
+}
+],
+[
+"Plain",
+"multiply only",
+{
+"clock": 426.0,
+"registers and control": 2958.3315,
+"adder, logic, shifter": 2134.498,
+"multiplier": 18838.966
+}
+],
+[
+"+ AND isolation",
+"idle",
+{
+"clock": 30.0,
+"registers and control": 0.0,
+"adder, logic, shifter": 0.0,
+"multiplier": 0.0
+}
+],
+[
+"+ AND isolation",
+"light, 20% busy",
+{
+"clock": 107.456,
+"registers and control": 215.1675,
+"adder, logic, shifter": 253.789,
+"multiplier": 165.608
+}
+],
+[
+"+ operand banks",
+"idle",
+{
+"clock": 48.0,
+"registers and control": 0.0,
+"adder, logic, shifter": 0.0,
+"multiplier": 0.0
+}
+],
+[
+"+ operand banks",
+"light, 20% busy",
+{
+"clock": 122.486,
+"registers and control": 177.2465,
+"adder, logic, shifter": 144.0125,
+"multiplier": 112.753
+}
+],
+[
+"+ AND isolation",
+"integer mix",
+{
+"clock": 442.0,
+"registers and control": 1125.956,
+"adder, logic, shifter": 1359.3745,
+"multiplier": 926.421
+}
+],
+[
+"+ operand banks",
+"integer mix",
+{
+"clock": 442.288,
+"registers and control": 893.1645,
+"adder, logic, shifter": 734.6105,
+"multiplier": 544.4775
+}
+],
+[
+"+ AND isolation",
+"add only",
+{
+"clock": 442.0,
+"registers and control": 836.603,
+"adder, logic, shifter": 980.224,
+"multiplier": 0.0
+}
+],
+[
+"+ operand banks",
+"add only",
+{
+"clock": 460.0,
+"registers and control": 770.935,
+"adder, logic, shifter": 980.224,
+"multiplier": 0.0
+}
+],
+[
+"+ operand banks",
+"equal mix",
+{
+"clock": 432.622,
+"registers and control": 1281.893,
+"adder, logic, shifter": 532.109,
+"multiplier": 4772.836
+}
+],
+[
+"+ AND isolation",
+"equal mix",
+{
+"clock": 442.0,
+"registers and control": 1818.5015,
+"adder, logic, shifter": 1106.5415,
+"multiplier": 6918.763
+}
+],
+[
+"+ operand banks",
+"multiply only",
+{
+"clock": 460.0,
+"registers and control": 2262.566,
+"adder, logic, shifter": 0.0,
+"multiplier": 18838.966
+}
+],
+[
+"+ AND isolation",
+"multiply only",
+{
+"clock": 442.0,
+"registers and control": 2329.282,
+"adder, logic, shifter": 0.0,
+"multiplier": 18838.966
+}
+],
+[
+"+ power gating",
+"idle",
+{
+"clock": 88.0,
+"registers and control": 0.0,
+"adder, logic, shifter": 0.0,
+"multiplier": 0.0
+}
+],
+[
+"+ power gating",
+"light, 20% busy",
+{
+"clock": 166.71,
+"registers and control": 187.5235,
+"adder, logic, shifter": 144.0125,
+"multiplier": 112.753
+}
+],
+[
+"+ power gating",
+"integer mix",
+{
+"clock": 495.092,
+"registers and control": 924.656,
+"adder, logic, shifter": 734.6105,
+"multiplier": 544.4775
+}
+],
+[
+"+ power gating",
+"add only",
+{
+"clock": 500.0,
+"registers and control": 770.935,
+"adder, logic, shifter": 980.224,
+"multiplier": 0.0
+}
+],
+[
+"+ power gating",
+"equal mix",
+{
+"clock": 474.03,
+"registers and control": 1396.3955,
+"adder, logic, shifter": 532.109,
+"multiplier": 4772.836
+}
+],
+[
+"+ power gating",
+"multiply only",
+{
+"clock": 500.0,
+"registers and control": 2588.37,
+"adder, logic, shifter": 0.0,
+"multiplier": 18838.966
+}
+]
+]

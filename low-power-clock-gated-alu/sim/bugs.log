@@ -1,3 +1,31 @@
 --- arithmetic
 caught func yes  power -    SUB without the +1
 caught func yes  power -    SLT ignores overflow
+caught func yes  power -    carry flag not cleared for compares
+caught func yes  power -    SRA fills with zeros
+caught func yes  power -    MULHSU treats b as signed
+--- clock gating
+caught func yes  power yes  clock gate without a latch
+caught func yes  power yes  latch open in the wrong clock phase
+caught func -    power yes  test_en not connected
+caught func yes  power yes  ICG always enabled
+caught func -    power yes  all banks load on every operation
+caught func yes  power yes  bank enable forgets in_ready
+caught func yes  power yes  result register loads during a stall
+caught func -    power yes  result register clocked when idle
+--- operand isolation
+caught func -    power yes  AND isolation missing on the shifter
+caught func yes  power yes  AND isolation of the adder uses wrong select
+--- power gating
+caught func -    power yes  multiplier output not clamped
+caught func yes  power yes  switch opened together with isolation
+caught func yes  power yes  does not wait for the supply
+caught func yes  power yes  wakes before the old supply is gone
+caught func -    power yes  ack synchroniser resets to 0
+caught func yes  power yes  sleeps with a multiply inside
+caught func -    power yes  sleep_en ignored
+caught func -    power yes  sleeps one cycle late
+caught func -    power yes  idle counter not cleared by activity
+caught func yes  power -    never sleeps
+
+25 of 25 bugs caught

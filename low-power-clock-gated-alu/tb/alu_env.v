@@ -220,7 +220,7 @@ module alu_env #(
             force dut.g_pg.u_isl.a = {W{1'bx}}; force dut.g_pg.u_isl.b = {W{1'bx}}; force dut.g_pg.u_isl.op = 2'bxx;
         end
         wire iso = dut.g_pg.iso;
-        realtime t_iso = 0, t_clk = 0; reg need_q, was_on;
+        realtime t_iso = 0, t_clk = 0; reg need_q, was_on, exp_off = 0;
         always @(posedge clk) t_clk = $realtime;
         always @(iso) if (iso) t_iso = $realtime;
         always @(rail_ok, iso) #0 if (rst_n && !rail_ok && !iso) perr("supply off but outputs not isolated");
@@ -241,7 +241,7 @@ module alu_env #(
             if (iso && dut.g_pg.gclk !== 0 && !scan_en) perr("clock running into the island");
         end
         // sleeps after exactly IDLE idle cycles, not earlier and not later
-        always @(posedge clk) if (!rst_n) begin idle = 0; was_on = 0; end else begin
+        always @(posedge clk) if (!rst_n) begin idle = 0; was_on = 0; exp_off = 0; end else begin
             checks = checks + 1;
             if (want[3] && !rail_ok) perr("multiply accepted without supply");
             if (rail_ok) on_c = on_c + 1; else off_c = off_c + 1;
@@ -252,6 +252,9 @@ module alu_env #(
             need_q = (in_valid && op[3:2] == 3) || (mv1 && mu == 3) || !sleep_en;
             if (!iso) idle = need_q ? 0 : idle + 1;
             if (iso && pwr_en && rail_ok && need_q && !dut.g_pg.u_pwr.state[2]) turnbacks = turnbacks + 1;
+            // once isolated and still not needed, the switch must open in the next cycle
+            if (exp_off && pwr_en) perr("isolated but not switched off");
+            exp_off = iso && pwr_en && was_on && !need_q;
             was_on = !iso;
         end
     end endgenerate

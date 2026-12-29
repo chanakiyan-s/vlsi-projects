@@ -1,7 +1,57 @@
-Switched capacitance per clock cycle, W=32, 2000 cycles per workload, clock pin load 2
+Switched capacitance for the same work, divided by 2000 cycles. W=32, clock pin load 2
 
 Plain              8638 gates  106 flops
 + clock gating     8536 gates  106 flops
 + AND isolation    8773 gates  106 flops
 + operand banks    8544 gates  277 flops
 + power gating     8638 gates  287 flops
+
+idle
+  variant            clock    regs   a/l/s     mul    total  % of plain   % if clock pin = 1 / 4   cycles
+  Plain                426       0       0       0      426      100.0%   100.0% / 100.0%          2001
+  + clock gating        30       0       0       0       30        7.0%     7.5% /   6.8%          2001
+  + AND isolation       30       0       0       0       30        7.0%     7.5% /   6.8%          2001
+  + operand banks       48       0       0       0       48       11.3%    11.7% /  11.1%          2001
+  + power gating        88       0       0       0       88       20.7%    21.0% /  20.5%          2001
+
+light, 20% busy
+  variant            clock    regs   a/l/s     mul    total  % of plain   % if clock pin = 1 / 4   cycles
+  Plain                426     464     390    3481     4762      100.0%   100.0% / 100.0%          2001
+  + clock gating       107     392     390    3481     4371       91.8%    94.9% /  86.3%          2001
+  + AND isolation      107     215     254     166      742       15.6%    15.2% /  16.3%          2001
+  + operand banks      122     177     144     113      556       11.7%    10.9% /  13.0%          2001
+  + power gating       167     188     144     113      611       12.8%    11.6% /  14.9%          2097
+
+integer mix
+  variant            clock    regs   a/l/s     mul    total  % of plain   % if clock pin = 1 / 4   cycles
+  Plain                426    2305    2127   19018    23875      100.0%   100.0% / 100.0%          2001
+  + clock gating       442    2080    2127   19018    23666       99.1%    99.1% /  99.2%          2001
+  + AND isolation      442    1126    1359     926     3854       16.1%    15.4% /  17.7%          2001
+  + operand banks      442     893     735     544     2615       11.0%    10.1% /  12.6%          2001
+  + power gating       495     925     735     544     2699       11.3%    10.4% /  13.1%          2292
+
+add only
+  variant            clock    regs   a/l/s     mul    total  % of plain   % if clock pin = 1 / 4   cycles
+  Plain                426    2240    2125   18878    23669      100.0%   100.0% / 100.0%          2001
+  + clock gating       442    2019    2125   18878    23465       99.1%    99.1% /  99.2%          2001
+  + AND isolation      442     837     980       0     2259        9.5%     8.7% /  11.2%          2001
+  + operand banks      460     771     980       0     2211        9.3%     8.5% /  11.1%          2001
+  + power gating       500     771     980       0     2251        9.5%     8.5% /  11.4%          2001
+
+equal mix
+  variant            clock    regs   a/l/s     mul    total  % of plain   % if clock pin = 1 / 4   cycles
+  Plain                426    2500    2072   18721    23719      100.0%   100.0% / 100.0%          2001
+  + clock gating       442    2215    2072   18721    23450       98.9%    98.8% /  98.9%          2001
+  + AND isolation      442    1819    1107    6919    10286       43.4%    42.8% /  44.4%          2001
+  + operand banks      433    1282     532    4773     7019       29.6%    29.0% /  30.8%          2001
+  + power gating       474    1396     532    4773     7175       30.3%    29.5% /  31.7%          2033
+
+multiply only
+  variant            clock    regs   a/l/s     mul    total  % of plain   % if clock pin = 1 / 4   cycles
+  Plain                426    2958    2134   18839    24358      100.0%   100.0% / 100.0%          2001
+  + clock gating       442    2506    2134   18839    23921       98.2%    98.2% /  98.3%          2001
+  + AND isolation      442    2329       0   18839    21610       88.7%    88.6% /  89.0%          2001
+  + operand banks      460    2263       0   18839    21562       88.5%    88.4% /  88.8%          2001
+  + power gating       500    2588       0   18839    21927       90.0%    89.8% /  90.5%          2001
+
+Every result of every gate-level run matched the Python model.

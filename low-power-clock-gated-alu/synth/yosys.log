@@ -1262,6 +1262,6 @@ Found and reported 0 problems.
      $_XNOR_                       625
      $_XOR_                       1913
 
-End of script. Logfile hash: f5d9eb7a79, CPU: user 2.22s system 0.02s, MEM: 48.94 MB peak
+End of script. Logfile hash: f5d9eb7a79, CPU: user 2.06s system 0.02s, MEM: 49.12 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 23% 1x abc (0 sec), 21% 24x opt_expr (0 sec), ...
+Time spent: 24% 1x abc (0 sec), 20% 24x opt_expr (0 sec), ...
