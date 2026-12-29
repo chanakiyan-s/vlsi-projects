@@ -1,0 +1,772 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `formal/equiv.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/core.v
+Parsing Verilog input from `rtl/core.v' to AST representation.
+Generating RTLIL representation for module `\core'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \core
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \core
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/core.v:88$33 in module core.
+Marked 1 switch rules as full_case in process $proc$rtl/core.v:65$21 in module core.
+Marked 1 switch rules as full_case in process $proc$rtl/core.v:56$15 in module core.
+Marked 1 switch rules as full_case in process $proc$rtl/core.v:33$1 in module core.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 1 assignment to connection.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\core.$proc$rtl/core.v:88$33'.
+Found async reset \rst_n in `\core.$proc$rtl/core.v:65$21'.
+Found async reset \rst_n in `\core.$proc$rtl/core.v:33$1'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\core.$proc$rtl/core.v:88$33'.
+     1/4: $0\tmr[13:0] [13:7]
+     2/4: $0\tmr[13:0] [6:0]
+     3/4: $0\run[0:0]
+     4/4: $0\tc[0:0]
+Creating decoders for process `\core.$proc$rtl/core.v:65$21'.
+     1/4: $0\ovf[0:0]
+     2/4: $0\zero[0:0]
+     3/4: $0\carry[0:0]
+     4/4: $0\acc[7:0]
+Creating decoders for process `\core.$proc$rtl/core.v:56$15'.
+     1/1: $1\res[7:0]
+Creating decoders for process `\core.$proc$rtl/core.v:33$1'.
+     1/3: $0\v1[0:0]
+     2/3: $0\d1[7:0]
+     3/3: $0\op1[2:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\core.\res' from process `\core.$proc$rtl/core.v:56$15'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\core.\tmr' using process `\core.$proc$rtl/core.v:88$33'.
+  created $adff cell `$procdff$82' with positive edge clock and negative level reset.
+Creating register for signal `\core.\run' using process `\core.$proc$rtl/core.v:88$33'.
+  created $adff cell `$procdff$83' with positive edge clock and negative level reset.
+Creating register for signal `\core.\tc' using process `\core.$proc$rtl/core.v:88$33'.
+  created $adff cell `$procdff$84' with positive edge clock and negative level reset.
+Creating register for signal `\core.\acc' using process `\core.$proc$rtl/core.v:65$21'.
+  created $adff cell `$procdff$85' with positive edge clock and negative level reset.
+Creating register for signal `\core.\carry' using process `\core.$proc$rtl/core.v:65$21'.
+  created $adff cell `$procdff$86' with positive edge clock and negative level reset.
+Creating register for signal `\core.\zero' using process `\core.$proc$rtl/core.v:65$21'.
+  created $adff cell `$procdff$87' with positive edge clock and negative level reset.
+Creating register for signal `\core.\ovf' using process `\core.$proc$rtl/core.v:65$21'.
+  created $adff cell `$procdff$88' with positive edge clock and negative level reset.
+Creating register for signal `\core.\v1' using process `\core.$proc$rtl/core.v:33$1'.
+  created $adff cell `$procdff$89' with positive edge clock and negative level reset.
+Creating register for signal `\core.\op1' using process `\core.$proc$rtl/core.v:33$1'.
+  created $adff cell `$procdff$90' with positive edge clock and negative level reset.
+Creating register for signal `\core.\d1' using process `\core.$proc$rtl/core.v:33$1'.
+  created $adff cell `$procdff$91' with positive edge clock and negative level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\core.$proc$rtl/core.v:88$33'.
+Removing empty process `core.$proc$rtl/core.v:88$33'.
+Found and cleaned up 2 empty switches in `\core.$proc$rtl/core.v:65$21'.
+Removing empty process `core.$proc$rtl/core.v:65$21'.
+Found and cleaned up 1 empty switch in `\core.$proc$rtl/core.v:56$15'.
+Removing empty process `core.$proc$rtl/core.v:56$15'.
+Found and cleaned up 1 empty switch in `\core.$proc$rtl/core.v:33$1'.
+Removing empty process `core.$proc$rtl/core.v:33$1'.
+Cleaned up 8 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+<suppressed ~2 debug messages>
+
+2.3. Executing FLATTEN pass (flatten design).
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 3 unused cells and 46 unused wires.
+<suppressed ~4 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module core...
+Found and reported 0 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \core.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.7.14. Finished OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell core.$eq$rtl/core.v:47$3 ($eq).
+Removed top 2 bits (of 3) from port B of cell core.$eq$rtl/core.v:50$6 ($eq).
+Removed top 1 bits (of 9) from port A of cell core.$add$rtl/core.v:53$13 ($add).
+Removed top 1 bits (of 9) from port B of cell core.$add$rtl/core.v:53$13 ($add).
+Removed top 8 bits (of 9) from port B of cell core.$add$rtl/core.v:53$14 ($add).
+Removed top 6 bits (of 7) from port B of cell core.$add$rtl/core.v:98$36 ($add).
+Removed top 6 bits (of 7) from port B of cell core.$add$rtl/core.v:99$37 ($add).
+Removed top 1 bits (of 3) from port B of cell core.$procmux$76_CMP0 ($eq).
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module core.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\core'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \core..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Printing statistics.
+
+=== core ===
+
+   Number of wires:                 67
+   Number of wire bits:            216
+   Number of public wires:          30
+   Number of public wire bits:      90
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 62
+     $add                            4
+     $adff                          10
+     $and                            9
+     $eq                             8
+     $logic_not                      2
+     $mux                           17
+     $ne                             1
+     $not                            2
+     $or                             4
+     $pmux                           1
+     $reduce_and                     2
+     $reduce_xor                     1
+     $xor                            1
+
+2.13. Executing CHECK pass (checking for obvious problems).
+Checking module core...
+Found and reported 0 problems.
+
+3. Executing SPLITNETS pass (splitting up multi-bit signals).
+Added wire \scan_in to module \core.
+
+4. Executing Verilog-2005 frontend: rtl/scan_dff.v
+Parsing Verilog input from `rtl/scan_dff.v' to AST representation.
+Generating RTLIL representation for module `\scan_dff'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/scan_wrap_in.v
+Parsing Verilog input from `rtl/scan_wrap_in.v' to AST representation.
+Generating RTLIL representation for module `\scan_wrap_in'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: netlist/core_scan.v
+Parsing Verilog input from `netlist/core_scan.v' to AST representation.
+Generating RTLIL representation for module `\core_scan'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: formal/gate_wrap.v
+Parsing Verilog input from `formal/gate_wrap.v' to AST representation.
+Generating RTLIL representation for module `\gate_wrap'.
+Successfully finished Verilog frontend.
+
+8. Executing PREP pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \gate_wrap
+Used module:     \core_scan
+Used module:         \scan_dff
+Used module:         \scan_wrap_in
+
+8.1.2. Analyzing design hierarchy..
+Top module:  \gate_wrap
+Used module:     \core_scan
+Used module:         \scan_dff
+Used module:         \scan_wrap_in
+Removed 0 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/scan_wrap_in.v:17$96 in module scan_wrap_in.
+Marked 1 switch rules as full_case in process $proc$rtl/scan_dff.v:12$92 in module scan_dff.
+Removed a total of 0 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 0 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\scan_wrap_in.$proc$rtl/scan_wrap_in.v:17$96'.
+Found async reset \rst_n in `\scan_dff.$proc$rtl/scan_dff.v:12$92'.
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\scan_wrap_in.$proc$rtl/scan_wrap_in.v:17$96'.
+     1/1: $0\q[0:0]
+Creating decoders for process `\scan_dff.$proc$rtl/scan_dff.v:12$92'.
+     1/1: $0\q[0:0]
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\scan_wrap_in.\q' using process `\scan_wrap_in.$proc$rtl/scan_wrap_in.v:17$96'.
+  created $adff cell `$procdff$632' with positive edge clock and negative level reset.
+Creating register for signal `\scan_dff.\q' using process `\scan_dff.$proc$rtl/scan_dff.v:12$92'.
+  created $adff cell `$procdff$633' with positive edge clock and negative level reset.
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\scan_wrap_in.$proc$rtl/scan_wrap_in.v:17$96'.
+Removing empty process `scan_wrap_in.$proc$rtl/scan_wrap_in.v:17$96'.
+Removing empty process `scan_dff.$proc$rtl/scan_dff.v:12$92'.
+Cleaned up 2 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate_wrap.
+Optimizing module core_scan.
+<suppressed ~2 debug messages>
+Optimizing module scan_wrap_in.
+<suppressed ~1 debug messages>
+Optimizing module scan_dff.
+
+8.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module core_scan.
+Deleting now unused module scan_wrap_in.
+Deleting now unused module scan_dff.
+<suppressed ~57 debug messages>
+
+8.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate_wrap.
+<suppressed ~97 debug messages>
+
+8.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate_wrap..
+Removed 74 unused cells and 584 unused wires.
+<suppressed ~87 debug messages>
+
+8.6. Executing CHECK pass (checking for obvious problems).
+Checking module gate_wrap...
+Found and reported 0 problems.
+
+8.7. Executing OPT pass (performing simple optimizations).
+
+8.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate_wrap.
+
+8.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate_wrap'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate_wrap..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate_wrap.
+Performed a total of 0 changes.
+
+8.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate_wrap'.
+Removed a total of 0 cells.
+
+8.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate_wrap..
+Removed 0 unused cells and 41 unused wires.
+<suppressed ~40 debug messages>
+
+8.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate_wrap.
+
+8.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gate_wrap..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gate_wrap.
+Performed a total of 0 changes.
+
+8.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate_wrap'.
+Removed a total of 0 cells.
+
+8.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate_wrap..
+
+8.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate_wrap.
+
+8.7.14. Finished OPT passes. (There is nothing left to do.)
+
+8.8. Executing WREDUCE pass (reducing word size of cells).
+
+8.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate_wrap..
+
+8.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.11. Executing OPT pass (performing simple optimizations).
+
+8.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gate_wrap.
+
+8.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gate_wrap'.
+Removed a total of 0 cells.
+
+8.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gate_wrap..
+
+8.11.4. Finished fast OPT passes.
+
+8.12. Printing statistics.
+
+=== gate_wrap ===
+
+   Number of wires:                950
+   Number of wire bits:           1014
+   Number of public wires:         763
+   Number of public wire bits:     827
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                560
+     $adff                          39
+     $and                          234
+     $not                          195
+     $or                            61
+     $xor                           31
+
+8.13. Executing CHECK pass (checking for obvious problems).
+Checking module gate_wrap...
+Found and reported 0 problems.
+Renaming wire u.v1 to v1 in module gate_wrap.
+Renaming wire u.run to run in module gate_wrap.
+Renaming wire u.tc to tc in module gate_wrap.
+Renaming wire u.op1_0 to op1_0 in module gate_wrap.
+Renaming wire u.op1_1 to op1_1 in module gate_wrap.
+Renaming wire u.op1_2 to op1_2 in module gate_wrap.
+Renaming wire u.d1_0 to d1_0 in module gate_wrap.
+Renaming wire u.d1_1 to d1_1 in module gate_wrap.
+Renaming wire u.d1_2 to d1_2 in module gate_wrap.
+Renaming wire u.d1_3 to d1_3 in module gate_wrap.
+Renaming wire u.d1_4 to d1_4 in module gate_wrap.
+Renaming wire u.d1_5 to d1_5 in module gate_wrap.
+Renaming wire u.d1_6 to d1_6 in module gate_wrap.
+Renaming wire u.d1_7 to d1_7 in module gate_wrap.
+
+9. Executing ASYNC2SYNC pass.
+Replacing gate.$flatten\u.\u_acc_0.$procdff$633 ($adff): ARST=\rst_n, D=\u.n208, Q=\u.u_acc_0.q
+Replacing gate.$flatten\u.\u_acc_1.$procdff$633 ($adff): ARST=\rst_n, D=\u.n228, Q=\u.u_acc_1.q
+Replacing gate.$flatten\u.\u_acc_2.$procdff$633 ($adff): ARST=\rst_n, D=\u.n249, Q=\u.u_acc_2.q
+Replacing gate.$flatten\u.\u_acc_3.$procdff$633 ($adff): ARST=\rst_n, D=\u.n270, Q=\u.u_acc_3.q
+Replacing gate.$flatten\u.\u_acc_4.$procdff$633 ($adff): ARST=\rst_n, D=\u.n291, Q=\u.u_acc_4.q
+Replacing gate.$flatten\u.\u_acc_5.$procdff$633 ($adff): ARST=\rst_n, D=\u.n312, Q=\u.u_acc_5.q
+Replacing gate.$flatten\u.\u_acc_6.$procdff$633 ($adff): ARST=\rst_n, D=\u.n333, Q=\u.u_acc_6.q
+Replacing gate.$flatten\u.\u_acc_7.$procdff$633 ($adff): ARST=\rst_n, D=\u.n355, Q=\u.u_acc_7.q
+Replacing gate.$flatten\u.\u_carry.$procdff$633 ($adff): ARST=\rst_n, D=\u.n366, Q=\u.u_carry.q
+Replacing gate.$flatten\u.\u_d1_0.$procdff$633 ($adff): ARST=\rst_n, D=\u.n71, Q=\u.u_d1_0.q
+Replacing gate.$flatten\u.\u_d1_1.$procdff$633 ($adff): ARST=\rst_n, D=\u.n75, Q=\u.u_d1_1.q
+Replacing gate.$flatten\u.\u_d1_2.$procdff$633 ($adff): ARST=\rst_n, D=\u.n79, Q=\u.u_d1_2.q
+Replacing gate.$flatten\u.\u_d1_3.$procdff$633 ($adff): ARST=\rst_n, D=\u.n83, Q=\u.u_d1_3.q
+Replacing gate.$flatten\u.\u_d1_4.$procdff$633 ($adff): ARST=\rst_n, D=\u.n87, Q=\u.u_d1_4.q
+Replacing gate.$flatten\u.\u_d1_5.$procdff$633 ($adff): ARST=\rst_n, D=\u.n91, Q=\u.u_d1_5.q
+Replacing gate.$flatten\u.\u_d1_6.$procdff$633 ($adff): ARST=\rst_n, D=\u.n95, Q=\u.u_d1_6.q
+Replacing gate.$flatten\u.\u_d1_7.$procdff$633 ($adff): ARST=\rst_n, D=\u.n99, Q=\u.u_d1_7.q
+Replacing gate.$flatten\u.\u_op1_0.$procdff$633 ($adff): ARST=\rst_n, D=\u.n384, Q=\u.u_op1_0.q
+Replacing gate.$flatten\u.\u_op1_1.$procdff$633 ($adff): ARST=\rst_n, D=\u.n387, Q=\u.u_op1_1.q
+Replacing gate.$flatten\u.\u_op1_2.$procdff$633 ($adff): ARST=\rst_n, D=\u.n390, Q=\u.u_op1_2.q
+Replacing gate.$flatten\u.\u_ovf.$procdff$633 ($adff): ARST=\rst_n, D=\u.n381, Q=\u.u_ovf.q
+Replacing gate.$flatten\u.\u_run.$procdff$633 ($adff): ARST=\rst_n, D=\u.n171, Q=\u.u_run.q
+Replacing gate.$flatten\u.\u_tc.$procdff$633 ($adff): ARST=\rst_n, D=\u.n173, Q=\u.u_tc.q
+Replacing gate.$flatten\u.\u_tmr_0.$procdff$633 ($adff): ARST=\rst_n, D=\u.n106, Q=\u.u_tmr_0.q
+Replacing gate.$flatten\u.\u_tmr_1.$procdff$633 ($adff): ARST=\rst_n, D=\u.n108, Q=\u.u_tmr_1.q
+Replacing gate.$flatten\u.\u_tmr_10.$procdff$633 ($adff): ARST=\rst_n, D=\u.n148, Q=\u.u_tmr_10.q
+Replacing gate.$flatten\u.\u_tmr_11.$procdff$633 ($adff): ARST=\rst_n, D=\u.n155, Q=\u.u_tmr_11.q
+Replacing gate.$flatten\u.\u_tmr_12.$procdff$633 ($adff): ARST=\rst_n, D=\u.n162, Q=\u.u_tmr_12.q
+Replacing gate.$flatten\u.\u_tmr_13.$procdff$633 ($adff): ARST=\rst_n, D=\u.n169, Q=\u.u_tmr_13.q
+Replacing gate.$flatten\u.\u_tmr_2.$procdff$633 ($adff): ARST=\rst_n, D=\u.n110, Q=\u.u_tmr_2.q
+Replacing gate.$flatten\u.\u_tmr_3.$procdff$633 ($adff): ARST=\rst_n, D=\u.n112, Q=\u.u_tmr_3.q
+Replacing gate.$flatten\u.\u_tmr_4.$procdff$633 ($adff): ARST=\rst_n, D=\u.n114, Q=\u.u_tmr_4.q
+Replacing gate.$flatten\u.\u_tmr_5.$procdff$633 ($adff): ARST=\rst_n, D=\u.n116, Q=\u.u_tmr_5.q
+Replacing gate.$flatten\u.\u_tmr_6.$procdff$633 ($adff): ARST=\rst_n, D=\u.n121, Q=\u.u_tmr_6.q
+Replacing gate.$flatten\u.\u_tmr_7.$procdff$633 ($adff): ARST=\rst_n, D=\u.n127, Q=\u.u_tmr_7.q
+Replacing gate.$flatten\u.\u_tmr_8.$procdff$633 ($adff): ARST=\rst_n, D=\u.n134, Q=\u.u_tmr_8.q
+Replacing gate.$flatten\u.\u_tmr_9.$procdff$633 ($adff): ARST=\rst_n, D=\u.n141, Q=\u.u_tmr_9.q
+Replacing gate.$flatten\u.\u_v1.$procdff$633 ($adff): ARST=\rst_n, D=\cmd_valid, Q=\u.u_v1.q
+Replacing gate.$flatten\u.\u_zero.$procdff$633 ($adff): ARST=\rst_n, D=\u.n375, Q=\u.u_zero.q
+Replacing gold.$procdff$82 ($adff): ARST=\rst_n, D={ $0\tmr[13:0]_13 $0\tmr[13:0]_12 $0\tmr[13:0]_11 $0\tmr[13:0]_10 $0\tmr[13:0]_9 $0\tmr[13:0]_8 $0\tmr[13:0]_7 $0\tmr[13:0]_6 $0\tmr[13:0]_5 $0\tmr[13:0]_4 $0\tmr[13:0]_3 $0\tmr[13:0]_2 $0\tmr[13:0]_1 $0\tmr[13:0]_0 }, Q=\tmr
+Replacing gold.$procdff$83 ($adff): ARST=\rst_n, D=$0\run[0:0], Q=\run
+Replacing gold.$procdff$84 ($adff): ARST=\rst_n, D=$0\tc[0:0], Q=\tc
+Replacing gold.$procdff$85 ($adff): ARST=\rst_n, D={ $0\acc[7:0]_7 $0\acc[7:0]_6 $0\acc[7:0]_5 $0\acc[7:0]_4 $0\acc[7:0]_3 $0\acc[7:0]_2 $0\acc[7:0]_1 $0\acc[7:0]_0 }, Q=\acc
+Replacing gold.$procdff$86 ($adff): ARST=\rst_n, D=$0\carry[0:0], Q=\carry
+Replacing gold.$procdff$87 ($adff): ARST=\rst_n, D=$0\zero[0:0], Q=\zero
+Replacing gold.$procdff$88 ($adff): ARST=\rst_n, D=$0\ovf[0:0], Q=\ovf
+Replacing gold.$procdff$89 ($adff): ARST=\rst_n, D=\cmd_valid, Q=\v1
+Replacing gold.$procdff$90 ($adff): ARST=\rst_n, D={ $0\op1[2:0]_2 $0\op1[2:0]_1 $0\op1[2:0]_0 }, Q={ \op1_2 \op1_1 \op1_0 }
+Replacing gold.$procdff$91 ($adff): ARST=\rst_n, D={ $0\d1[7:0]_7 $0\d1[7:0]_6 $0\d1[7:0]_5 $0\d1[7:0]_4 $0\d1[7:0]_3 $0\d1[7:0]_2 $0\d1[7:0]_1 $0\d1[7:0]_0 }, Q={ \d1_7 \d1_6 \d1_5 \d1_4 \d1_3 \d1_2 \d1_1 \d1_0 }
+
+10. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: scan_in_gold (\scan_in_gold), scan_in_gate (\scan_in_gate) -> scan_in
+Presumably equivalent wires: d1_7_gold (\d1_7_gold), d1_7_gate (\u.u_d1_7.q_gate) -> d1_7
+Presumably equivalent wires: d1_6_gold (\d1_6_gold), d1_6_gate (\u.u_d1_6.q_gate) -> d1_6
+Presumably equivalent wires: d1_5_gold (\d1_5_gold), d1_5_gate (\u.u_d1_5.q_gate) -> d1_5
+Presumably equivalent wires: d1_4_gold (\d1_4_gold), d1_4_gate (\u.u_d1_4.q_gate) -> d1_4
+Presumably equivalent wires: d1_3_gold (\d1_3_gold), d1_3_gate (\u.u_d1_3.q_gate) -> d1_3
+Presumably equivalent wires: d1_2_gold (\d1_2_gold), d1_2_gate (\u.u_d1_2.q_gate) -> d1_2
+Presumably equivalent wires: d1_1_gold (\d1_1_gold), d1_1_gate (\u.u_d1_1.q_gate) -> d1_1
+Presumably equivalent wires: d1_0_gold (\d1_0_gold), d1_0_gate (\u.u_d1_0.q_gate) -> d1_0
+Presumably equivalent wires: op1_2_gold (\op1_2_gold), op1_2_gate (\u.u_op1_2.q_gate) -> op1_2
+Presumably equivalent wires: op1_1_gold (\op1_1_gold), op1_1_gate (\u.u_op1_1.q_gate) -> op1_1
+Presumably equivalent wires: op1_0_gold (\op1_0_gold), op1_0_gate (\u.u_op1_0.q_gate) -> op1_0
+Presumably equivalent wires: acc_gold (\acc_gold), acc_gate ({ \u.u_acc_7.q_gate \u.u_acc_6.q_gate \u.u_acc_5.q_gate \u.u_acc_4.q_gate \u.u_acc_3.q_gate \u.u_acc_2.q_gate \u.u_acc_1.q_gate \u.u_acc_0.q_gate }) -> acc
+Presumably equivalent wires: carry_gold (\carry_gold), carry_gate (\u.u_carry.q_gate) -> carry
+Presumably equivalent wires: clk_gold (\clk_gold), clk_gate (\clk_gate) -> clk
+Presumably equivalent wires: cmd_data_gold (\cmd_data_gold), cmd_data_gate (\cmd_data_gate) -> cmd_data
+Presumably equivalent wires: cmd_op_gold (\cmd_op_gold), cmd_op_gate (\cmd_op_gate) -> cmd_op
+Presumably equivalent wires: cmd_valid_gold (\cmd_valid_gold), cmd_valid_gate (\cmd_valid_gate) -> cmd_valid
+Presumably equivalent wires: irq_gold (\irq_gold), irq_gate (\irq_gate) -> irq
+Presumably equivalent wires: ovf_gold (\ovf_gold), ovf_gate (\u.u_ovf.q_gate) -> ovf
+Presumably equivalent wires: parity_gold (\parity_gold), parity_gate (\parity_gate) -> parity
+Presumably equivalent wires: rst_n_gold (\rst_n_gold), rst_n_gate (\rst_n_gate) -> rst_n
+Presumably equivalent wires: run_gold (\run_gold), run_gate (\u.u_run.q_gate) -> run
+Presumably equivalent wires: tc_gold (\tc_gold), tc_gate (\u.u_tc.q_gate) -> tc
+Presumably equivalent wires: tmr_gold (\tmr_gold), tmr_gate ({ \u.u_tmr_13.q_gate \u.u_tmr_12.q_gate \u.u_tmr_11.q_gate \u.u_tmr_10.q_gate \u.u_tmr_9.q_gate \u.u_tmr_8.q_gate \u.u_tmr_7.q_gate \u.u_tmr_6.q_gate \u.u_tmr_5.q_gate \u.u_tmr_4.q_gate \u.u_tmr_3.q_gate \u.u_tmr_2.q_gate \u.u_tmr_1.q_gate \u.u_tmr_0.q_gate }) -> tmr
+Presumably equivalent wires: tmr_en_gold (\tmr_en_gold), tmr_en_gate (\tmr_en_gate) -> tmr_en
+Presumably equivalent wires: v1_gold (\v1_gold), v1_gate (\u.u_v1.q_gate) -> v1
+Presumably equivalent wires: zero_gold (\zero_gold), zero_gate (\u.u_zero.q_gate) -> zero
+Changing input B of cell $flatten\u.$and$netlist/core_scan.v:100$142_gate ($and): \u.u_acc_2.q_gate -> \acc [2]
+Changing input B of cell $flatten\u.$and$netlist/core_scan.v:103$145_gate ($and): \u.u_acc_3.q_gate -> \acc [3]
+Changing input B of cell $flatten\u.$and$netlist/core_scan.v:105$147_gate ($and): \u.u_acc_4.q_gate -> \acc [4]
+Changing input B of cell $flatten\u.$and$netlist/core_scan.v:107$149_gate ($and): \u.u_acc_5.q_gate -> \acc [5]
+Changing input B of cell $flatten\u.$and$netlist/core_scan.v:109$151_gate ($and): \u.u_acc_6.q_gate -> \acc [6]
+Changing input B of cell $flatten\u.$and$netlist/core_scan.v:111$153_gate ($and): \u.u_acc_7.q_gate -> \acc [7]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:118$165_gate ($and): \u.u_tmr_0.q_gate -> \tmr [0]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:129$185_gate ($and): \u.u_tmr_9.q_gate -> \tmr [9]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:140$204_gate ($and): \u.u_tmr_1.q_gate -> \tmr [1]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:151$225_gate ($and): \u.u_tmr_10.q_gate -> \tmr [10]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:174$269_gate ($and): \u.u_tmr_2.q_gate -> \tmr [2]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:177$274_gate ($and): \u.u_tmr_11.q_gate -> \tmr [11]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:207$313_gate ($and): \u.u_tmr_3.q_gate -> \tmr [3]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:224$339_gate ($and): \u.u_tmr_12.q_gate -> \tmr [12]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:227$344_gate ($and): \u.u_acc_0.q_gate -> \acc [0]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:231$351_gate ($and): \u.u_acc_1.q_gate -> \acc [1]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:232$353_gate ($and): \u.u_acc_1.q_gate -> \acc [1]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:235$359_gate ($and): \u.u_acc_2.q_gate -> \acc [2]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:236$361_gate ($and): \u.u_acc_2.q_gate -> \acc [2]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:239$367_gate ($and): \u.u_acc_3.q_gate -> \acc [3]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:240$369_gate ($and): \u.u_acc_3.q_gate -> \acc [3]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:243$375_gate ($and): \u.u_acc_4.q_gate -> \acc [4]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:244$377_gate ($and): \u.u_acc_4.q_gate -> \acc [4]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:247$383_gate ($and): \u.u_acc_5.q_gate -> \acc [5]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:248$385_gate ($and): \u.u_acc_5.q_gate -> \acc [5]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:251$391_gate ($and): \u.u_acc_6.q_gate -> \acc [6]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:252$393_gate ($and): \u.u_acc_6.q_gate -> \acc [6]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:255$399_gate ($and): \u.u_acc_7.q_gate -> \acc [7]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:257$403_gate ($and): \u.u_acc_7.q_gate -> \acc [7]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:262$412_gate ($and): \u.u_zero.q_gate -> \zero
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:263$414_gate ($and): \u.u_tmr_4.q_gate -> \tmr [4]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:267$418_gate ($and): \u.u_tmr_13.q_gate -> \tmr [13]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:278$437_gate ($and): \u.u_carry.q_gate -> \carry
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:280$440_gate ($and): \u.u_ovf.q_gate -> \ovf
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:281$442_gate ($and): \u.u_tmr_5.q_gate -> \tmr [5]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:295$457_gate ($and): \u.u_tmr_6.q_gate -> \tmr [6]
+Changing input A of cell $flatten\u.$and$netlist/core_scan.v:91$129_gate ($and): \u.u_tmr_7.q_gate -> \tmr [7]
+Changing input B of cell $flatten\u.$and$netlist/core_scan.v:91$129_gate ($and): \u.u_tmr_8.q_gate -> \tmr [8]
+Changing input B of cell $flatten\u.$and$netlist/core_scan.v:93$132_gate ($and): \u.u_carry.q_gate -> \carry
+Changing input B of cell $flatten\u.$and$netlist/core_scan.v:97$139_gate ($and): \u.u_acc_0.q_gate -> \acc [0]
+Changing input B of cell $flatten\u.$and$netlist/core_scan.v:99$141_gate ($and): \u.u_acc_1.q_gate -> \acc [1]
+Changing input B of cell $flatten\u.$or$netlist/core_scan.v:101$143_gate ($or): \u.u_acc_2.q_gate -> \acc [2]
+Changing input B of cell $flatten\u.$or$netlist/core_scan.v:102$144_gate ($or): \u.u_acc_3.q_gate -> \acc [3]
+Changing input B of cell $flatten\u.$or$netlist/core_scan.v:104$146_gate ($or): \u.u_acc_4.q_gate -> \acc [4]
+Changing input B of cell $flatten\u.$or$netlist/core_scan.v:106$148_gate ($or): \u.u_acc_5.q_gate -> \acc [5]
+Changing input B of cell $flatten\u.$or$netlist/core_scan.v:108$150_gate ($or): \u.u_acc_6.q_gate -> \acc [6]
+Changing input B of cell $flatten\u.$or$netlist/core_scan.v:110$152_gate ($or): \u.u_acc_7.q_gate -> \acc [7]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:215$326_gate ($or): \u.u_tmr_7.q_gate -> \tmr [7]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:230$350_gate ($or): \u.u_acc_0.q_gate -> \acc [0]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:256$401_gate ($or): \u.u_acc_7.q_gate -> \acc [7]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:297$459_gate ($or): \u.u_tmr_6.q_gate -> \tmr [6]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:312$480_gate ($or): \u.u_tmr_7.q_gate -> \tmr [7]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:328$502_gate ($or): \u.u_tmr_8.q_gate -> \tmr [8]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:330$505_gate ($or): \u.u_tmr_9.q_gate -> \tmr [9]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:332$508_gate ($or): \u.u_tmr_10.q_gate -> \tmr [10]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:334$511_gate ($or): \u.u_tmr_11.q_gate -> \tmr [11]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:336$514_gate ($or): \u.u_tmr_12.q_gate -> \tmr [12]
+Changing input A of cell $flatten\u.$or$netlist/core_scan.v:338$517_gate ($or): \u.u_tmr_13.q_gate -> \tmr [13]
+Changing input B of cell $flatten\u.$or$netlist/core_scan.v:96$138_gate ($or): \u.u_acc_0.q_gate -> \acc [0]
+Changing input B of cell $flatten\u.$or$netlist/core_scan.v:98$140_gate ($or): \u.u_acc_1.q_gate -> \acc [1]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:128$183_gate ($xor): \u.u_tmr_0.q_gate -> \tmr [0]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:150$223_gate ($xor): \u.u_tmr_1.q_gate -> \tmr [1]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:176$272_gate ($xor): \u.u_tmr_2.q_gate -> \tmr [2]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:212$321_gate ($xor): \u.u_tmr_3.q_gate -> \tmr [3]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:228$346_gate ($xor): \u.u_acc_0.q_gate -> \acc [0]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:233$355_gate ($xor): \u.u_acc_1.q_gate -> \acc [1]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:237$363_gate ($xor): \u.u_acc_2.q_gate -> \acc [2]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:241$371_gate ($xor): \u.u_acc_3.q_gate -> \acc [3]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:245$379_gate ($xor): \u.u_acc_4.q_gate -> \acc [4]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:249$387_gate ($xor): \u.u_acc_5.q_gate -> \acc [5]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:253$395_gate ($xor): \u.u_acc_6.q_gate -> \acc [6]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:258$405_gate ($xor): \u.u_acc_7.q_gate -> \acc [7]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:265$416_gate ($xor): \u.u_tmr_4.q_gate -> \tmr [4]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:283$444_gate ($xor): \u.u_tmr_5.q_gate -> \tmr [5]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:78$105_gate ($xor): \u.u_acc_6.q_gate -> \acc [6]
+Changing input B of cell $flatten\u.$xor$netlist/core_scan.v:78$105_gate ($xor): \u.u_acc_7.q_gate -> \acc [7]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:79$107_gate ($xor): \u.u_acc_5.q_gate -> \acc [5]
+Changing input B of cell $flatten\u.$xor$netlist/core_scan.v:79$107_gate ($xor): \u.u_acc_4.q_gate -> \acc [4]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:80$109_gate ($xor): \u.u_acc_3.q_gate -> \acc [3]
+Changing input B of cell $flatten\u.$xor$netlist/core_scan.v:80$109_gate ($xor): \u.u_acc_2.q_gate -> \acc [2]
+Changing input A of cell $flatten\u.$xor$netlist/core_scan.v:81$110_gate ($xor): \u.u_acc_1.q_gate -> \acc [1]
+Changing input B of cell $flatten\u.$xor$netlist/core_scan.v:81$110_gate ($xor): \u.u_acc_0.q_gate -> \acc [0]
+Changing input A of cell $add$rtl/core.v:53$13_gold ($add): \acc_gold -> \acc
+Changing input A of cell $add$rtl/core.v:98$36_gold ($add): \tmr_gold [6:0] -> \tmr [6:0]
+Changing input A of cell $add$rtl/core.v:99$37_gold ($add): \tmr_gold [13:7] -> \tmr [13:7]
+Changing input A of cell $and$rtl/core.v:107$39_gold ($and): \tc_gold -> \tc
+Changing input B of cell $and$rtl/core.v:52$11_gold ($and): \carry_gold -> \carry
+Changing input A of cell $and$rtl/core.v:58$16_gold ($and): \acc_gold -> \acc
+Changing input B of cell $and$rtl/core.v:58$16_gold ($and): { \d1_7_gold \d1_6_gold \d1_5_gold \d1_4_gold \d1_3_gold \d1_2_gold \d1_1_gold \d1_0_gold } -> { \d1_7 \d1_6 \d1_5 \d1_4 \d1_3 \d1_2 \d1_1 \d1_0 }
+Changing input A of cell $and$rtl/core.v:64$20_gold ($and): \v1_gold -> \v1
+Changing input A of cell $and$rtl/core.v:84$27_gold ($and): \run_gold -> \run
+Changing input A of cell $and$rtl/core.v:86$32_gold ($and): \v1_gold -> \v1
+Changing input A of cell $eq$rtl/core.v:47$3_gold ($eq): { \op1_2_gold \op1_1_gold \op1_0_gold } -> { \op1_2 \op1_1 \op1_0 }
+Changing input A of cell $eq$rtl/core.v:48$4_gold ($eq): { \op1_2_gold \op1_1_gold \op1_0_gold } -> { \op1_2 \op1_1 \op1_0 }
+Changing input A of cell $eq$rtl/core.v:49$5_gold ($eq): { \op1_2_gold \op1_1_gold \op1_0_gold } -> { \op1_2 \op1_1 \op1_0 }
+Changing input A of cell $eq$rtl/core.v:50$6_gold ($eq): { \op1_2_gold \op1_1_gold \op1_0_gold } -> { \op1_2 \op1_1 \op1_0 }
+Changing input A of cell $eq$rtl/core.v:76$24_gold ($eq): \acc_gold [7] -> \acc [7]
+Changing input B of cell $ne$rtl/core.v:76$25_gold ($ne): \acc_gold [7] -> \acc [7]
+Changing input A of cell $not$rtl/core.v:51$9_gold ($not): { \d1_7_gold \d1_6_gold \d1_5_gold \d1_4_gold \d1_3_gold \d1_2_gold \d1_1_gold \d1_0_gold } -> { \d1_7 \d1_6 \d1_5 \d1_4 \d1_3 \d1_2 \d1_1 \d1_0 }
+Changing input A of cell $or$rtl/core.v:59$17_gold ($or): \acc_gold -> \acc
+Changing input B of cell $or$rtl/core.v:59$17_gold ($or): { \d1_7_gold \d1_6_gold \d1_5_gold \d1_4_gold \d1_3_gold \d1_2_gold \d1_1_gold \d1_0_gold } -> { \d1_7 \d1_6 \d1_5 \d1_4 \d1_3 \d1_2 \d1_1 \d1_0 }
+Changing input A of cell $procmux$40_gold ($mux): \tmr_gold [13:7] -> \tmr [13:7]
+Changing input B of cell $procmux$43_gold ($mux): { \d1_7_gold \d1_6_gold \d1_5_gold \d1_4_gold \d1_3_gold \d1_2_gold \d1_1_gold } -> { \d1_7 \d1_6 \d1_5 \d1_4 \d1_3 \d1_2 \d1_1 }
+Changing input A of cell $procmux$45_gold ($mux): \tmr_gold [6:0] -> \tmr [6:0]
+Changing input B of cell $procmux$48_gold ($mux): { \d1_0_gold 6'000000 } -> { \d1_0 6'000000 }
+Changing input A of cell $procmux$50_gold ($mux): \run_gold -> \run
+Changing input A of cell $procmux$55_gold ($mux): \tc_gold -> \tc
+Changing input A of cell $procmux$60_gold ($mux): \ovf_gold -> \ovf
+Changing input A of cell $procmux$62_gold ($mux): \ovf_gold -> \ovf
+Changing input A of cell $procmux$64_gold ($mux): \zero_gold -> \zero
+Changing input A of cell $procmux$66_gold ($mux): \carry_gold -> \carry
+Changing input A of cell $procmux$68_gold ($mux): \carry_gold -> \carry
+Changing input A of cell $procmux$70_gold ($mux): \acc_gold -> \acc
+Changing input B of cell $procmux$73_gold ($pmux): { \d1_7_gold \d1_6_gold \d1_5_gold \d1_4_gold \d1_3_gold \d1_2_gold \d1_1_gold \d1_0_gold $and$rtl/core.v:58$16_Y_7_gold $and$rtl/core.v:58$16_Y_6_gold $and$rtl/core.v:58$16_Y_5_gold $and$rtl/core.v:58$16_Y_4_gold $and$rtl/core.v:58$16_Y_3_gold $and$rtl/core.v:58$16_Y_2_gold $and$rtl/core.v:58$16_Y_1_gold $and$rtl/core.v:58$16_Y_0_gold $or$rtl/core.v:59$17_Y_7_gold $or$rtl/core.v:59$17_Y_6_gold $or$rtl/core.v:59$17_Y_5_gold $or$rtl/core.v:59$17_Y_4_gold $or$rtl/core.v:59$17_Y_3_gold $or$rtl/core.v:59$17_Y_2_gold $or$rtl/core.v:59$17_Y_1_gold $or$rtl/core.v:59$17_Y_0_gold $xor$rtl/core.v:60$18_Y_7_gold $xor$rtl/core.v:60$18_Y_6_gold $xor$rtl/core.v:60$18_Y_5_gold $xor$rtl/core.v:60$18_Y_4_gold $xor$rtl/core.v:60$18_Y_3_gold $xor$rtl/core.v:60$18_Y_2_gold $xor$rtl/core.v:60$18_Y_1_gold $xor$rtl/core.v:60$18_Y_0_gold } -> { \d1_7 \d1_6 \d1_5 \d1_4 \d1_3 \d1_2 \d1_1 \d1_0 $and$rtl/core.v:58$16_Y_7_gold $and$rtl/core.v:58$16_Y_6_gold $and$rtl/core.v:58$16_Y_5_gold $and$rtl/core.v:58$16_Y_4_gold $and$rtl/core.v:58$16_Y_3_gold $and$rtl/core.v:58$16_Y_2_gold $and$rtl/core.v:58$16_Y_1_gold $and$rtl/core.v:58$16_Y_0_gold $or$rtl/core.v:59$17_Y_7_gold $or$rtl/core.v:59$17_Y_6_gold $or$rtl/core.v:59$17_Y_5_gold $or$rtl/core.v:59$17_Y_4_gold $or$rtl/core.v:59$17_Y_3_gold $or$rtl/core.v:59$17_Y_2_gold $or$rtl/core.v:59$17_Y_1_gold $or$rtl/core.v:59$17_Y_0_gold $xor$rtl/core.v:60$18_Y_7_gold $xor$rtl/core.v:60$18_Y_6_gold $xor$rtl/core.v:60$18_Y_5_gold $xor$rtl/core.v:60$18_Y_4_gold $xor$rtl/core.v:60$18_Y_3_gold $xor$rtl/core.v:60$18_Y_2_gold $xor$rtl/core.v:60$18_Y_1_gold $xor$rtl/core.v:60$18_Y_0_gold }
+Changing input A of cell $procmux$74_CMP0_gold ($eq): { \op1_2_gold \op1_1_gold \op1_0_gold } -> { \op1_2 \op1_1 \op1_0 }
+Changing input A of cell $procmux$75_CMP0_gold ($eq): { \op1_2_gold \op1_1_gold \op1_0_gold } -> { \op1_2 \op1_1 \op1_0 }
+Changing input A of cell $procmux$76_CMP0_gold ($eq): { \op1_2_gold \op1_1_gold \op1_0_gold } -> { \op1_2 \op1_1 \op1_0 }
+Changing input A of cell $procmux$77_CMP0_gold ($logic_not): { \op1_2_gold \op1_1_gold \op1_0_gold } -> { \op1_2 \op1_1 \op1_0 }
+Changing input A of cell $procmux$78_gold ($mux): { \d1_7_gold \d1_6_gold \d1_5_gold \d1_4_gold \d1_3_gold \d1_2_gold \d1_1_gold \d1_0_gold } -> { \d1_7 \d1_6 \d1_5 \d1_4 \d1_3 \d1_2 \d1_1 \d1_0 }
+Changing input A of cell $procmux$80_gold ($mux): { \op1_2_gold \op1_1_gold \op1_0_gold } -> { \op1_2 \op1_1 \op1_0 }
+Changing input A of cell $reduce_and$rtl/core.v:84$28_gold ($reduce_and): \tmr_gold [6:0] -> \tmr [6:0]
+Changing input A of cell $reduce_and$rtl/core.v:85$30_gold ($reduce_and): \tmr_gold [13:7] -> \tmr [13:7]
+Changing input A of cell $reduce_xor$rtl/core.v:106$38_gold ($reduce_xor): \acc_gold -> \acc
+Changing input A of cell $ternary$rtl/core.v:51$10_gold ($mux): { \d1_7_gold \d1_6_gold \d1_5_gold \d1_4_gold \d1_3_gold \d1_2_gold \d1_1_gold \d1_0_gold } -> { \d1_7 \d1_6 \d1_5 \d1_4 \d1_3 \d1_2 \d1_1 \d1_0 }
+Changing input A of cell $xor$rtl/core.v:60$18_gold ($xor): \acc_gold -> \acc
+Changing input B of cell $xor$rtl/core.v:60$18_gold ($xor): { \d1_7_gold \d1_6_gold \d1_5_gold \d1_4_gold \d1_3_gold \d1_2_gold \d1_1_gold \d1_0_gold } -> { \d1_7 \d1_6 \d1_5 \d1_4 \d1_3 \d1_2 \d1_1 \d1_0 }
+
+11. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+11.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \equiv..
+
+13. Executing EQUIV_SIMPLE pass.
+Found 41 unproven $equiv cells (21 groups) in equiv:
+ Grouping SAT models for \acc:
+  Trying to prove $equiv for \acc [0]: failed.
+  Trying to prove $equiv for \acc [1]: failed.
+  Trying to prove $equiv for \acc [2]: failed.
+  Trying to prove $equiv for \acc [3]: failed.
+  Trying to prove $equiv for \acc [4]: failed.
+  Trying to prove $equiv for \acc [5]: failed.
+  Trying to prove $equiv for \acc [6]: failed.
+  Trying to prove $equiv for \acc [7]: failed.
+  Trying to prove $equiv for \carry: failed.
+  Trying to prove $equiv for \zero: failed.
+  Trying to prove $equiv for \ovf: failed.
+ Grouping SAT models for \tmr:
+  Trying to prove $equiv for \tmr [0]: failed.
+  Trying to prove $equiv for \tmr [1]: failed.
+  Trying to prove $equiv for \tmr [2]: failed.
+  Trying to prove $equiv for \tmr [3]: failed.
+  Trying to prove $equiv for \tmr [4]: failed.
+  Trying to prove $equiv for \tmr [5]: failed.
+  Trying to prove $equiv for \tmr [6]: failed.
+  Trying to prove $equiv for \tmr [7]: failed.
+  Trying to prove $equiv for \tmr [8]: failed.
+  Trying to prove $equiv for \tmr [9]: failed.
+  Trying to prove $equiv for \tmr [10]: failed.
+  Trying to prove $equiv for \tmr [11]: failed.
+  Trying to prove $equiv for \tmr [12]: failed.
+  Trying to prove $equiv for \tmr [13]: failed.
+  Trying to prove $equiv for \parity: success!
+  Trying to prove $equiv for \irq: failed.
+  Trying to prove $equiv for \v1: failed.
+  Trying to prove $equiv for \run: failed.
+  Trying to prove $equiv for \tc: failed.
+  Trying to prove $equiv for \d1_7: failed.
+  Trying to prove $equiv for \d1_6: failed.
+  Trying to prove $equiv for \d1_5: failed.
+  Trying to prove $equiv for \d1_4: failed.
+  Trying to prove $equiv for \d1_3: failed.
+  Trying to prove $equiv for \d1_2: failed.
+  Trying to prove $equiv for \d1_1: failed.
+  Trying to prove $equiv for \d1_0: failed.
+  Trying to prove $equiv for \op1_2: failed.
+  Trying to prove $equiv for \op1_1: failed.
+  Trying to prove $equiv for \op1_0: failed.
+Proved 1 previously unproven $equiv cells.
+
+14. Executing EQUIV_INDUCT pass.
+Found 40 unproven $equiv cells in module equiv:
+  Undef modelling: force def on 78 initial reg values and 15 inputs.
+  Proving existence of base case for step 1. (37341 clauses over 14165 variables)
+  Proving induction step 1. (79352 clauses over 29912 variables)
+  Proof for induction step holds. Entire workset of 40 cells proven!
+Proved 40 previously unproven $equiv cells.
+
+15. Executing EQUIV_STATUS pass.
+Found 41 $equiv cells in equiv:
+  Of those cells 41 are proven and 0 are unproven.
+  Equivalence successfully proven!
+
+End of script. Logfile hash: e31f0be0d0, CPU: user 0.40s system 0.01s, MEM: 36.44 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 45% 1x equiv_induct (0 sec), 10% 11x opt_clean (0 sec), ...

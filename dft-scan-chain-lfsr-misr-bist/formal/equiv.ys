@@ -1,0 +1,40 @@
+# Proof that scan insertion did not change the function: with test_mode = 0 the
+# scan netlist and the original RTL give the same outputs for every input
+# sequence. The registers of both designs are paired by name, then each pair is
+# proved equal by induction (equal now => equal after the next clock).
+read_verilog -Irtl rtl/core.v
+prep -flatten -top core
+splitnets -format _
+add -input scan_in 4   # unused input, only to match the port list
+design -stash gold
+
+read_verilog -Irtl rtl/scan_dff.v rtl/scan_wrap_in.v netlist/core_scan.v formal/gate_wrap.v
+prep -flatten -top gate_wrap
+cd gate_wrap
+# give the internal registers the same names on both sides
+rename u.v1 v1
+rename u.run run
+rename u.tc tc
+rename u.op1_0 op1_0
+rename u.op1_1 op1_1
+rename u.op1_2 op1_2
+rename u.d1_0 d1_0
+rename u.d1_1 d1_1
+rename u.d1_2 d1_2
+rename u.d1_3 d1_3
+rename u.d1_4 d1_4
+rename u.d1_5 d1_5
+rename u.d1_6 d1_6
+rename u.d1_7 d1_7
+cd ..
+design -stash gate
+
+design -copy-from gold -as gold core
+design -copy-from gate -as gate gate_wrap
+async2sync
+equiv_make gold gate equiv
+hierarchy -top equiv
+opt_clean
+equiv_simple -undef
+equiv_induct -undef
+equiv_status -assert

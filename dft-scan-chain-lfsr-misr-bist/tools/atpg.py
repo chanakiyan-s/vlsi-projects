@@ -110,7 +110,7 @@ def flush_pattern(d):
 def line(d, s, p, o):
     img = lambda b: sum(b[i] << (c.chain * d.length + c.pos) for i, c in enumerate(d.cells))
     pin = sum(p[i] << i for i, c in enumerate(d.cells) if c.kind == "WI")
-    return f"{pin:04x}_{img(s):014x}_{img(o):014x}"
+    return f"{pin:04x} {img(s):014x} {img(o):014x}"
 
 def generate(d, targets, path):
     pats = [flush_pattern(d)]
@@ -170,5 +170,8 @@ if __name__ == "__main__":
     assert all(d.sites[f >> 1][2] == "HOLD" and not f & 1 for f in only_bist), only_bist
     print(f"\nstand-alone pattern set: {len(pats)} deterministic patterns detect {len(det)} of {n} faults "
           f"(all that the external scan mode can test; {len(only_bist)} pin-blocking faults show only in BIST), {len(pats) * (L + 1) + L} clocks, {len(pats) * d.nchain * L * 2} bits of tester memory")
+    rep, hit = d.collapse(), set(det)
+    with open("build/full_det.hex", "w") as fo:
+        for r in rep: fo.write(f"{int(r in hit)}\n")
     with open("build/ate_faults.hex", "w") as fo:
         for f in miss: fo.write(f"{f + 2:04x}{int(f in un):02x}{int(f in red):02x}\n")
