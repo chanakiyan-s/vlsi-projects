@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Two complete MACs joined by a "cable" that can damage bits. All six clocks are
+// Two complete MACs joined by a "cable" that can damage bits. All four clocks are
 // different. Every payload byte is a function of (frame number, position), so the
 // scoreboard can check a received frame and see exactly which ones are missing.
 module tb_eth_mac;
@@ -116,6 +116,10 @@ module tb_eth_mac;
     always @(posedge ca) if (long_p[0]) sent_long[0] = sent_long[0] + 1;
     always @(posedge cb) if (long_p[1]) sent_long[1] = sent_long[1] + 1;
 
+    // last pause time that B put on the wire
+    integer lastq = -1;
+    always @(posedge gb) if (mb.done && {mb.f[12], mb.f[13]} == 16'h8808) lastq = {mb.f[16], mb.f[17]};
+
     // ---- cable faults: flip one random bit, or raise rx_er, now and then ----
     integer rate = 0, faults = 0;
     always @(posedge ga) begin #0.5 flip0 = 0; ferr[0] = 0;
@@ -195,6 +199,7 @@ module tb_eth_mac;
         fork for (i = 0; i < 300; i = i + 1) send(0, 16 + rnd(1000), 0);
              for (j = 0; j < 100; j = j + 1) begin send(1, 1514, 0); if (rnd(2)) #(rnd(20000)); end join
         settle; none_lost; check(over[0] == 0, "no overflow with flow control"); check(pz[1] >= 4, "pause frames were used");
+        check(lastq == 0, "the last pause frame says go on");
         $display("T6 slow reader, flow control ON: 0 of %0d frames lost, %0d pause frames, FIFO peak %0d of 8192", sent[0], pz[1], maxlvl);
 
         // reader stopped completely, longer than one pause lasts
@@ -203,6 +208,7 @@ module tb_eth_mac;
              for (j = 0; j < 60; j = j + 1) send(1, 1514, 0);
              begin #400000 check(got[0] == 0, "reader is stopped"); f0 = pz[1]; rmode[1] = 0; end join
         settle; none_lost; check(over[0] == 0, "no overflow in a long stop");
+        check(lastq == 0, "the last pause frame says go on");
         if (Q == 16'd128) check(f0 >= 8, "pause was refreshed");
         $display("T7 reader stopped for 50,000 clocks: none lost, %0d pause frames during the stop, FIFO peak %0d", f0, maxlvl);
 

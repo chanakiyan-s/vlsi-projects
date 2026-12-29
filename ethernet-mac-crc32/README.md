@@ -105,7 +105,7 @@ Two complete MACs, joined by a cable, with all four of their clocks different:
 A binary read pointer passes the ordinary simulation and fails with the stress model. That is the only injected bug with an expected miss, and it is kept in the list to show the point.
 
 ## Waveform
-The end of one frame and the start of the next. On `gmii_txd`: the last padding byte `00`, the FCS `C4 98 B8 F7`, 12 idle clocks, the preamble `55`, the delimiter `D5`, then the destination address. `m_tlast` and the status pulse appear once the line is idle. The first data byte comes out of the receiver only after five bytes have arrived. The old FCS seen on `m_tdata` before that is harmless, because `m_tvalid` is low.
+The end of one frame and the start of the next. On `gmii_txd`: the last padding byte `00`, the FCS `C4 98 B8 F7`, 12 idle clocks, the preamble `55`, the delimiter `D5`, then the destination address. `m_tlast` and the status pulse appear once the line is idle. The first data byte comes out of the receiver only after five more bytes have arrived. The old FCS seen on `m_tdata` before that is harmless, because `m_tvalid` is low.
 
 ![waveform](docs/waveform.png)
 
