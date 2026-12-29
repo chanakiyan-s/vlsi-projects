@@ -1,0 +1,43 @@
+  cfg 0 V=2 D=4 DW=32 O1TURN=0: 25 paths in 3 clocks; 5 ports busy, 4-flit packets: 0.999 flits/clock/port
+  cfg 0 one VC, 16-flit packets: 0.941 flits/clock
+  cfg 0 hot output: least and most served input 200 and 200 flits in 1000 clocks
+  cfg 1 V=1 D=4 DW=32 O1TURN=0: 25 paths in 3 clocks; 5 ports busy, 4-flit packets: 0.800 flits/clock/port
+  cfg 1 one VC, 16-flit packets: 0.941 flits/clock
+  cfg 1 hot output: least and most served input 100 and 100 flits in 1000 clocks
+  cfg 2 V=1 D=5 DW=64 O1TURN=0: 25 paths in 3 clocks; 5 ports busy, 4-flit packets: 0.800 flits/clock/port
+  cfg 2 one VC, 16-flit packets: 0.941 flits/clock
+  cfg 2 hot output: least and most served input 100 and 100 flits in 1000 clocks
+  cfg 3 V=2 D=2 DW=32 O1TURN=1: 25 paths in 3 clocks; 5 ports busy, 4-flit packets: 1.000 flits/clock/port
+  cfg 3 one VC, 16-flit packets: 0.640 flits/clock
+  cfg 3 hot output: least and most served input 200 and 200 flits in 1000 clocks
+  cfg 4 V=4 D=4 DW=32 O1TURN=1: 25 paths in 3 clocks; 5 ports busy, 4-flit packets: 0.998 flits/clock/port
+  cfg 4 one VC, 16-flit packets: 0.941 flits/clock
+  cfg 4 hot output: least and most served input 200 and 200 flits in 1000 clocks
+  cfg 5 V=3 D=3 DW=24 O1TURN=0: 25 paths in 3 clocks; 5 ports busy, 4-flit packets: 0.999 flits/clock/port
+  cfg 5 one VC, 16-flit packets: 0.941 flits/clock
+  cfg 5 hot output: least and most served input 198 and 201 flits in 1000 clocks
+  cfg 6 V=2 D=1 DW=32 O1TURN=0: 25 paths in 3 clocks; 5 ports busy, 4-flit packets: 0.615 flits/clock/port
+  cfg 6 one VC, 16-flit packets: 0.326 flits/clock
+  cfg 6 hot output: least and most served input 132 and 134 flits in 1000 clocks
+*** ROUTER TESTS PASSED : 10002988 checks, 0 errors ***
+- tb/tb_router.v:20: Verilog $finish
+  mesh 0 4x4 V=2 D=4 O1TURN=0 YX=0: 256 paths at 3 clocks per router; one stream 0.800 flits/clock
+  mesh 0 23546 packets delivered, 2716 overtook an older one
+  mesh 1 4x4 V=1 D=5 O1TURN=0 YX=0: 256 paths at 3 clocks per router; one stream 0.941 flits/clock
+  mesh 1 23480 packets delivered, 0 overtook an older one
+  mesh 2 4x4 V=2 D=4 O1TURN=1 YX=0: 256 paths at 3 clocks per router; one stream 0.800 flits/clock
+  mesh 2 23524 packets delivered, 3260 overtook an older one
+  mesh 3 3x5 V=1 D=2 O1TURN=0 YX=1: 225 paths at 3 clocks per router; one stream 0.422 flits/clock
+  mesh 3 23231 packets delivered, 0 overtook an older one
+  mesh 4 5x3 V=4 D=3 O1TURN=1 YX=0: 225 paths at 3 clocks per router; one stream 0.593 flits/clock
+  mesh 4 23441 packets delivered, 4269 overtook an older one
+  mesh 5 2x2 V=3 D=1 O1TURN=0 YX=0: 16 paths at 3 clocks per router; one stream 0.242 flits/clock
+  mesh 5 22935 packets delivered, 1630 overtook an older one
+  mesh 6 6x1 V=1 D=3 O1TURN=0 YX=0: 36 paths at 3 clocks per router; one stream 0.592 flits/clock
+  mesh 6 23047 packets delivered, 0 overtook an older one
+  mesh 7 1x1 V=2 D=4 O1TURN=0 YX=0: 1 paths at 3 clocks per router; one stream 0.000 flits/clock
+  mesh 7 22832 packets delivered, 1690 overtook an older one
+  mesh 8 3x2 V=2 D=5 O1TURN=1 YX=0: 36 paths at 3 clocks per router; one stream 0.941 flits/clock
+  mesh 8 23169 packets delivered, 2592 overtook an older one
+*** MESH TESTS PASSED : 6603532 checks, 0 errors ***
+- tb/tb_mesh.v:22: Verilog $finish
