@@ -4,3 +4,4 @@
 == separable
    Number of cells:                379
      $_DFFE_PP_                     75
+both forms always give the same Gx and Gy: Induction step proven: SUCCESS!

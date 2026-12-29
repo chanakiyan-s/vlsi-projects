@@ -4,7 +4,7 @@
 #         make bugs     -> inject deliberate bugs, the testbench must catch each
 #         make lint     -> Verilator lint, 7 configurations
 #         make synth    -> Yosys generic synthesis, line buffers kept as memories
-#         make compare  -> gates of the direct and the separable 3x3 filter
+#         make compare  -> gates of the direct and the separable 3x3 filter, and a proof that they agree
 #         make fpga     -> LUTs, block RAMs and clock estimate for an iCE40 HX8K
 #         make png      -> redraw docs/waveform.png
 #         make wave     -> open waveform in GTKWave
@@ -50,12 +50,14 @@ compare:
 	@for k in direct separable; do echo "== $$k"; \
 	  yosys -q -p "read_verilog tools/kernel_compare.v; synth -flatten -top kernel_$$k; tee -a /dev/stdout stat" \
 	  | grep -E "Number of cells|DFF"; done | tee synth/compare.log
+	yosys -p "read_verilog tools/kernel_compare.v; proc; miter -equiv -flatten -make_assert kernel_direct kernel_separable mi; hierarchy -top mi; opt; sat -seq 5 -prove-asserts -tempinduct -set in_en 1 -maxsteps 12 mi" \
+	  | grep "Induction step proven: SUCCESS" | sed 's/^/both forms always give the same Gx and Gy: /' | tee -a synth/compare.log
 
 fpga:
 	@mkdir -p obj_dir synth
 	yosys -q -p "read_verilog $(RTL); synth_ice40 -device hx -top $(TOP) -json obj_dir/fpga.json"
 	nextpnr-ice40 --hx8k --package ct256 --json obj_dir/fpga.json --pcf-allow-unconstrained --freq 100 --timing-allow-fail --seed 1 > obj_dir/pnr.log 2>&1
-	@grep -E "ICESTORM_LC:|ICESTORM_RAM:|Max frequency" obj_dir/pnr.log | tail -3 | tee synth/fpga.log
+	@grep -E "ICESTORM_(LC|RAM): |Warning: Max frequency" obj_dir/pnr.log | tee synth/fpga.log
 
 png:
 	python3 tools/vcd2png.py sim/sobel.vcd docs/waveform.png 30 500 clk rst_n s_valid s_ready s_user s_last s_data u_ctrl.x u_ctrl.y u_ctrl.tail u_ctrl.flush u_window.emit m_valid m_user m_last m_data m_edge
