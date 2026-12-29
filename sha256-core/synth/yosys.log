@@ -1501,6 +1501,6 @@ Found and reported 0 problems.
 9.2. Executing DEMUXMAP pass.
 Dumping module `\sha256_top'.
 
-End of script. Logfile hash: 4b9a7bb070, CPU: user 4.36s system 0.01s, MEM: 64.29 MB peak
+End of script. Logfile hash: 4b9a7bb070, CPU: user 4.54s system 0.01s, MEM: 64.43 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 20% 33x opt_expr (0 sec), 16% 26x opt_clean (0 sec), ...
+Time spent: 22% 33x opt_expr (1 sec), 16% 20x opt_dff (0 sec), ...

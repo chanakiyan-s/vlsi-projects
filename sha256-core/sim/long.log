@@ -9,3 +9,19 @@ UNROLL PRECOMP CSA   messages    checks  errors
      1       1   1       6684   7080986       0
   U2 P0 C0: 1,000,000 bytes in 515675 clocks
      2       0   0       6620   3614859       0
+  U2 P0 C1: 1,000,000 bytes in 515675 clocks
+     2       0   1       6620   3614618       0
+  U2 P1 C0: 1,000,000 bytes in 515675 clocks
+     2       1   0       6620   3615229       0
+  U2 P1 C1: 1,000,000 bytes in 515675 clocks
+     2       1   1       6620   3614260       0
+  U4 P0 C0: 1,000,000 bytes in 265659 clocks
+     4       0   0       6589   2160235       0
+  U4 P0 C1: 1,000,000 bytes in 265659 clocks
+     4       0   1       6589   1899117       0
+  U4 P1 C0: 1,000,000 bytes in 265659 clocks
+     4       1   0       6589   1898897       0
+  U4 P1 C1: 1,000,000 bytes in 265659 clocks
+     4       1   1       6589   2162126       0
+TOTAL: 79572 messages, 50867161 checks, 0 errors in 12 configurations
+ALL TESTS PASSED

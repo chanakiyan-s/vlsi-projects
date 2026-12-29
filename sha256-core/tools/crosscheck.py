@@ -3,7 +3,8 @@
 
 "M" lines hold a message sent to the design, "D" lines a digest that came out.
 Messages dropped by a clear or reset have no D line. Digests without an M line
-are the length-counter tests and the million-byte test, which this script skips.
+belong to the length-counter, clear/reset and million-byte tests. They are
+checked in the testbench only, and this script skips them.
 """
 import glob
 import hashlib

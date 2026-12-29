@@ -7,8 +7,8 @@ You stream message bytes in and get the 256-bit fingerprint out. Padding is done
 | Standard | FIPS 180-4, SHA-256 and SHA-224, selected per message |
 | Input | 32-bit words with `valid/ready`, byte-exact message length, empty message allowed |
 | Speed | 65, 33 or 17 clocks per 64-byte block (`UNROLL` = 1, 2, 4) |
-| Verification | @SIM@ in `make sim`, @LONG@ in `make long`, 12 configurations |
-| Second opinion | @CROSS@ |
+| Verification | **1,586,007 checks, 0 errors** in `make sim`, 50,867,161 in `make long`, 12 configurations |
+| Second opinion | 79,400 digests (26 million message bytes) recomputed with Python's `hashlib`, 0 mismatches |
 | Bug injection | 28 deliberate bugs, all caught |
 | Lint | Verilator `-Wall`: clean in all 12 configurations |
 | Synthesis (Yosys) | 11,537 generic cells, 1,652 of them flip-flops (default configuration) |
@@ -147,7 +147,7 @@ make lint
 make synth
 make bugs         # about 3 minutes
 make compare
-make long         # needs Verilator 5, about 15 minutes, mostly compiling
+make long         # needs Verilator 5, about 11 minutes, mostly compiling
 make crosscheck   # after sim or long
 ```
 
