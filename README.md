@@ -30,6 +30,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 24 | [UVM-style FIFO verification](uvm-style-fifo-verification) | Verification methodology, UVM concepts, functional coverage | 74,040,250 checks in 810 runs over 6 configurations, own mini-UVM class library, scoreboard, cycle-accurate model and SVA compared, 100% functional and RTL code coverage, 26 injected bugs caught |
 | 25 | [cocotb verification suite: IPv4 packet filter](cocotb-verification-suite) | Python verification (cocotb), AXI4-Stream, networking | 1,956,210 checks over 7 configurations, 10,799 packets matched with tcpdump, reusable drivers, register model and coverage, 40 injected bugs caught |
 | 26 | [SHA-256 and SHA-224 hash engine](sha256-core) | Cryptography hardware, critical-path optimisation | 50,867,161 checks over 12 configurations, 79,400 digests matched with hashlib, exact clock counts, carry-save and unrolling compared, 28 injected bugs caught |
+| 27 | [SECDED ECC memory: Hamming and Hsiao codes](hamming-secded-ecc-memory) | Memory reliability, error correction, formal | 2,163,608 checks over 19 codes and 12 memory configurations, every single and double error tested and formally proved, scrubbing and triple errors measured, 29 injected bugs caught |
 
 ## Run a project
 

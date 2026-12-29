@@ -31,7 +31,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [~] vga-controller-pattern-generator (started 2026-12-30 02:21 IST)
 - [~] ethernet-mac-crc32 (started 2026-12-30 03:05 IST)
 - [~] viterbi-decoder (started 2026-12-30 03:05 IST)
-- [~] hamming-secded-ecc-memory (started 2026-12-30 03:12 IST)
+- [x] hamming-secded-ecc-memory
 - [ ] radix2-fft-processor
 - [ ] ahb-lite-to-apb-bridge
 - [ ] axi4-full-memory-slave-bursts
