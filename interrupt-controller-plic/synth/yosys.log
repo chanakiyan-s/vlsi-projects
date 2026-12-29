@@ -254,47 +254,46 @@ Removed 3 unused modules.
 Cleaned up 0 empty switches.
 
 5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 1 switch rules as full_case in process $proc$rtl/irq_sync.v:17$833 in module $paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.
-Marked 3 switch rules as full_case in process $proc$rtl/plic_gateway.v:49$831 in module $paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.
-Marked 1 switch rules as full_case in process $proc$rtl/plic.v:122$566 in module plic.
-Marked 2 switch rules as full_case in process $proc$rtl/plic.v:106$526 in module plic.
-Marked 1 switch rules as full_case in process $proc$rtl/plic.v:122$523 in module plic.
-Marked 2 switch rules as full_case in process $proc$rtl/plic.v:106$483 in module plic.
-Marked 132 switch rules as full_case in process $proc$rtl/plic.v:145$77 in module plic.
-Marked 2 switch rules as full_case in process $proc$rtl/plic.v:72$68 in module plic.
-Marked 2 switch rules as full_case in process $proc$rtl/plic.v:61$34 in module plic.
-Marked 1 switch rules as full_case in process $proc$rtl/plic_select.v:45$825 in module $paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.
+Marked 1 switch rules as full_case in process $proc$rtl/irq_sync.v:17$987 in module $paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.
+Marked 3 switch rules as full_case in process $proc$rtl/plic_gateway.v:49$985 in module $paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.
+Marked 1 switch rules as full_case in process $proc$rtl/plic.v:122$720 in module plic.
+Marked 2 switch rules as full_case in process $proc$rtl/plic.v:106$680 in module plic.
+Marked 1 switch rules as full_case in process $proc$rtl/plic.v:122$677 in module plic.
+Marked 2 switch rules as full_case in process $proc$rtl/plic.v:106$637 in module plic.
+Marked 1 switch rules as full_case in process $proc$rtl/plic.v:149$85 in module plic.
+Marked 2 switch rules as full_case in process $proc$rtl/plic.v:61$31 in module plic.
+Marked 1 switch rules as full_case in process $proc$rtl/plic_select.v:45$979 in module $paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.
 Removed a total of 0 dead cases.
 
 5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
 Removed 5 redundant assignments.
-Promoted 9 assignments to connections.
+Promoted 42 assignments to connections.
 
 5.2.4. Executing PROC_INIT pass (extract init attributes).
 
 5.2.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst_n in `$paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.$proc$rtl/irq_sync.v:17$833'.
-Found async reset \rst_n in `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$831'.
-Found async reset \rst_n in `\plic.$proc$rtl/plic.v:122$566'.
-Found async reset \rst_n in `\plic.$proc$rtl/plic.v:106$526'.
-Found async reset \rst_n in `\plic.$proc$rtl/plic.v:122$523'.
-Found async reset \rst_n in `\plic.$proc$rtl/plic.v:106$483'.
-Found async reset \rst_n in `\plic.$proc$rtl/plic.v:61$34'.
-Found async reset \rst_n in `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.$proc$rtl/plic_select.v:45$825'.
+Found async reset \rst_n in `$paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.$proc$rtl/irq_sync.v:17$987'.
+Found async reset \rst_n in `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$985'.
+Found async reset \rst_n in `\plic.$proc$rtl/plic.v:122$720'.
+Found async reset \rst_n in `\plic.$proc$rtl/plic.v:106$680'.
+Found async reset \rst_n in `\plic.$proc$rtl/plic.v:122$677'.
+Found async reset \rst_n in `\plic.$proc$rtl/plic.v:106$637'.
+Found async reset \rst_n in `\plic.$proc$rtl/plic.v:61$31'.
+Found async reset \rst_n in `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.$proc$rtl/plic_select.v:45$979'.
 
 5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
-<suppressed ~236 debug messages>
+<suppressed ~103 debug messages>
 
 5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `$paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.$proc$rtl/irq_sync.v:17$833'.
+Creating decoders for process `$paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.$proc$rtl/irq_sync.v:17$987'.
      1/1: $0\genblk1.g_many.s[1:0]
-Creating decoders for process `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$831'.
+Creating decoders for process `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$985'.
      1/2: $0\busy[0:0]
      2/2: $0\pending[0:0]
-Creating decoders for process `\plic.$proc$rtl/plic.v:122$566'.
+Creating decoders for process `\plic.$proc$rtl/plic.v:122$720'.
      1/1: $0\eip[1:1]
-Creating decoders for process `\plic.$proc$rtl/plic.v:106$526'.
+Creating decoders for process `\plic.$proc$rtl/plic.v:106$680'.
      1/35: $0\g_ctx[1].en[31:0] [31]
      2/35: $0\g_ctx[1].en[31:0] [30]
      3/35: $0\g_ctx[1].en[31:0] [29]
@@ -330,9 +329,9 @@ Creating decoders for process `\plic.$proc$rtl/plic.v:106$526'.
     33/35: $1\g_ctx[1].p_regs.e[31:0]
     34/35: $0\g_ctx[1].thr[2:0]
     35/35: $2\g_ctx[1].p_regs.e[31:0]
-Creating decoders for process `\plic.$proc$rtl/plic.v:122$523'.
+Creating decoders for process `\plic.$proc$rtl/plic.v:122$677'.
      1/1: $0\eip[0:0]
-Creating decoders for process `\plic.$proc$rtl/plic.v:106$483'.
+Creating decoders for process `\plic.$proc$rtl/plic.v:106$637'.
      1/35: $0\g_ctx[0].en[31:0] [31]
      2/35: $0\g_ctx[0].en[31:0] [30]
      3/35: $0\g_ctx[0].en[31:0] [29]
@@ -368,213 +367,10 @@ Creating decoders for process `\plic.$proc$rtl/plic.v:106$483'.
     33/35: $1\g_ctx[0].p_regs.e[31:0]
     34/35: $0\g_ctx[0].thr[2:0]
     35/35: $2\g_ctx[0].p_regs.e[31:0]
-Creating decoders for process `\plic.$proc$rtl/plic.v:145$77'.
-     1/200: $1\prdata[31:0] [31:5]
-     2/200: $131\prdata[2:0]
-     3/200: $130\prdata[2:0]
-     4/200: $3\p_read.c[31:0]
-     5/200: $129\prdata[2:0]
-     6/200: $66\prdata[31:1] [30]
-     7/200: $127\prdata[30:30]
-     8/200: $126\prdata[29:29]
-     9/200: $125\prdata[28:28]
-    10/200: $124\prdata[27:27]
-    11/200: $123\prdata[26:26]
-    12/200: $122\prdata[25:25]
-    13/200: $121\prdata[24:24]
-    14/200: $120\prdata[23:23]
-    15/200: $119\prdata[22:22]
-    16/200: $118\prdata[21:21]
-    17/200: $117\prdata[20:20]
-    18/200: $116\prdata[19:19]
-    19/200: $115\prdata[18:18]
-    20/200: $114\prdata[17:17]
-    21/200: $113\prdata[16:16]
-    22/200: $112\prdata[15:15]
-    23/200: $111\prdata[14:14]
-    24/200: $110\prdata[13:13]
-    25/200: $109\prdata[12:12]
-    26/200: $108\prdata[11:11]
-    27/200: $107\prdata[10:10]
-    28/200: $106\prdata[9:9]
-    29/200: $105\prdata[8:8]
-    30/200: $104\prdata[7:7]
-    31/200: $103\prdata[6:6]
-    32/200: $102\prdata[5:5]
-    33/200: $101\prdata[4:4]
-    34/200: $100\prdata[3:3]
-    35/200: $99\prdata[2:2]
-    36/200: $98\prdata[1:1]
-    37/200: $97\prdata[31:31]
-    38/200: $96\prdata[30:30]
-    39/200: $95\prdata[29:29]
-    40/200: $94\prdata[28:28]
-    41/200: $93\prdata[27:27]
-    42/200: $92\prdata[26:26]
-    43/200: $91\prdata[25:25]
-    44/200: $90\prdata[24:24]
-    45/200: $89\prdata[23:23]
-    46/200: $88\prdata[22:22]
-    47/200: $87\prdata[21:21]
-    48/200: $86\prdata[20:20]
-    49/200: $85\prdata[19:19]
-    50/200: $84\prdata[18:18]
-    51/200: $83\prdata[17:17]
-    52/200: $82\prdata[16:16]
-    53/200: $81\prdata[15:15]
-    54/200: $80\prdata[14:14]
-    55/200: $79\prdata[13:13]
-    56/200: $78\prdata[12:12]
-    57/200: $77\prdata[11:11]
-    58/200: $76\prdata[10:10]
-    59/200: $75\prdata[9:9]
-    60/200: $74\prdata[8:8]
-    61/200: $73\prdata[7:7]
-    62/200: $72\prdata[6:6]
-    63/200: $71\prdata[5:5]
-    64/200: $70\prdata[4:4]
-    65/200: $69\prdata[3:3]
-    66/200: $68\prdata[2:2]
-    67/200: $67\prdata[1:1]
-    68/200: $2\p_read.c[31:0]
-    69/200: $4\p_read.i[31:0]
-    70/200: $66\prdata[31:1] [29]
-    71/200: $66\prdata[31:1] [28]
-    72/200: $66\prdata[31:1] [27]
-    73/200: $66\prdata[31:1] [26]
-    74/200: $66\prdata[31:1] [25]
-    75/200: $66\prdata[31:1] [24]
-    76/200: $66\prdata[31:1] [23]
-    77/200: $66\prdata[31:1] [22]
-    78/200: $66\prdata[31:1] [21]
-    79/200: $66\prdata[31:1] [20]
-    80/200: $66\prdata[31:1] [19]
-    81/200: $66\prdata[31:1] [18]
-    82/200: $66\prdata[31:1] [17]
-    83/200: $66\prdata[31:1] [16]
-    84/200: $66\prdata[31:1] [15]
-    85/200: $66\prdata[31:1] [14]
-    86/200: $66\prdata[31:1] [13]
-    87/200: $66\prdata[31:1] [12]
-    88/200: $66\prdata[31:1] [11]
-    89/200: $66\prdata[31:1] [10]
-    90/200: $66\prdata[31:1] [9]
-    91/200: $66\prdata[31:1] [8]
-    92/200: $66\prdata[31:1] [7]
-    93/200: $66\prdata[31:1] [6]
-    94/200: $66\prdata[31:1] [5]
-    95/200: $66\prdata[31:1] [4]
-    96/200: $66\prdata[31:1] [3]
-    97/200: $66\prdata[31:1] [2]
-    98/200: $66\prdata[31:1] [1]
-    99/200: $66\prdata[31:1] [0]
-   100/200: $128\prdata[31:31]
-   101/200: $34\prdata[31:1] [30]
-   102/200: $64\prdata[30:30]
-   103/200: $63\prdata[29:29]
-   104/200: $62\prdata[28:28]
-   105/200: $61\prdata[27:27]
-   106/200: $60\prdata[26:26]
-   107/200: $59\prdata[25:25]
-   108/200: $58\prdata[24:24]
-   109/200: $57\prdata[23:23]
-   110/200: $56\prdata[22:22]
-   111/200: $55\prdata[21:21]
-   112/200: $54\prdata[20:20]
-   113/200: $53\prdata[19:19]
-   114/200: $52\prdata[18:18]
-   115/200: $51\prdata[17:17]
-   116/200: $50\prdata[16:16]
-   117/200: $49\prdata[15:15]
-   118/200: $48\prdata[14:14]
-   119/200: $47\prdata[13:13]
-   120/200: $46\prdata[12:12]
-   121/200: $45\prdata[11:11]
-   122/200: $44\prdata[10:10]
-   123/200: $43\prdata[9:9]
-   124/200: $42\prdata[8:8]
-   125/200: $41\prdata[7:7]
-   126/200: $40\prdata[6:6]
-   127/200: $39\prdata[5:5]
-   128/200: $38\prdata[4:4]
-   129/200: $37\prdata[3:3]
-   130/200: $36\prdata[2:2]
-   131/200: $35\prdata[1:1]
-   132/200: $3\p_read.i[31:0]
-   133/200: $34\prdata[31:1] [29]
-   134/200: $34\prdata[31:1] [28]
-   135/200: $34\prdata[31:1] [27]
-   136/200: $34\prdata[31:1] [26]
-   137/200: $34\prdata[31:1] [25]
-   138/200: $34\prdata[31:1] [24]
-   139/200: $34\prdata[31:1] [23]
-   140/200: $34\prdata[31:1] [22]
-   141/200: $34\prdata[31:1] [21]
-   142/200: $34\prdata[31:1] [20]
-   143/200: $34\prdata[31:1] [19]
-   144/200: $34\prdata[31:1] [18]
-   145/200: $34\prdata[31:1] [17]
-   146/200: $34\prdata[31:1] [16]
-   147/200: $34\prdata[31:1] [15]
-   148/200: $34\prdata[31:1] [14]
-   149/200: $34\prdata[31:1] [13]
-   150/200: $34\prdata[31:1] [12]
-   151/200: $34\prdata[31:1] [11]
-   152/200: $34\prdata[31:1] [10]
-   153/200: $34\prdata[31:1] [9]
-   154/200: $34\prdata[31:1] [8]
-   155/200: $34\prdata[31:1] [7]
-   156/200: $34\prdata[31:1] [6]
-   157/200: $34\prdata[31:1] [5]
-   158/200: $34\prdata[31:1] [4]
-   159/200: $34\prdata[31:1] [3]
-   160/200: $34\prdata[31:1] [2]
-   161/200: $34\prdata[31:1] [1]
-   162/200: $34\prdata[31:1] [0]
-   163/200: $65\prdata[31:31]
-   164/200: $33\prdata[2:0]
-   165/200: $32\prdata[2:0]
-   166/200: $31\prdata[2:0]
-   167/200: $30\prdata[2:0]
-   168/200: $29\prdata[2:0]
-   169/200: $28\prdata[2:0]
-   170/200: $27\prdata[2:0]
-   171/200: $26\prdata[2:0]
-   172/200: $25\prdata[2:0]
-   173/200: $24\prdata[2:0]
-   174/200: $23\prdata[2:0]
-   175/200: $22\prdata[2:0]
-   176/200: $21\prdata[2:0]
-   177/200: $20\prdata[2:0]
-   178/200: $19\prdata[2:0]
-   179/200: $18\prdata[2:0]
-   180/200: $17\prdata[2:0]
-   181/200: $16\prdata[2:0]
-   182/200: $15\prdata[2:0]
-   183/200: $14\prdata[2:0]
-   184/200: $13\prdata[2:0]
-   185/200: $12\prdata[2:0]
-   186/200: $11\prdata[2:0]
-   187/200: $10\prdata[2:0]
-   188/200: $9\prdata[2:0]
-   189/200: $8\prdata[2:0]
-   190/200: $7\prdata[2:0]
-   191/200: $6\prdata[2:0]
-   192/200: $5\prdata[2:0]
-   193/200: $4\prdata[2:0]
-   194/200: $3\prdata[2:0]
-   195/200: $2\p_read.i[31:0]
-   196/200: $2\prdata[2:0]
-   197/200: $132\prdata[4:0]
-   198/200: $1\p_read.c[31:0]
-   199/200: $1\p_read.i[31:0]
-   200/200: $1\prdata[31:0] [4:0]
-Creating decoders for process `\plic.$proc$rtl/plic.v:72$68'.
-     1/4: $2\ctx_en[31:0]
-     2/4: $2\claim_id[4:0]
-     3/4: $1\ctx_en[31:0]
-     4/4: $1\claim_id[4:0]
-Creating decoders for process `\plic.$proc$rtl/plic.v:61$34'.
+Creating decoders for process `\plic.$proc$rtl/plic.v:149$85'.
+     1/1: $1\prdata[31:0]
+Creating decoders for process `\plic.$proc$rtl/plic.v:73$66'.
+Creating decoders for process `\plic.$proc$rtl/plic.v:61$31'.
      1/34: $0\prio[95:0] [95:93]
      2/34: $0\prio[95:0] [92:90]
      3/34: $0\prio[95:0] [89:87]
@@ -609,76 +405,77 @@ Creating decoders for process `\plic.$proc$rtl/plic.v:61$34'.
     32/34: $0\prio[95:0] [2:0]
     33/34: $1\p_prio.i[31:0]
     34/34: $2\p_prio.i[31:0]
-Creating decoders for process `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.$proc$rtl/plic_select.v:45$825'.
+Creating decoders for process `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.$proc$rtl/plic_select.v:45$979'.
      1/2: $0\lv[0].g_reg.id_q[4:0]
      2/2: $0\lv[0].g_reg.p_q[2:0]
 
 5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `\plic.\prdata' from process `\plic.$proc$rtl/plic.v:145$77'.
-Latch inferred for signal `\plic.\p_read.i' from process `\plic.$proc$rtl/plic.v:145$77': $auto$proc_dlatch.cc:427:proc_dlatch$2957
-Latch inferred for signal `\plic.\p_read.c' from process `\plic.$proc$rtl/plic.v:145$77': $auto$proc_dlatch.cc:427:proc_dlatch$2994
-No latch inferred for signal `\plic.\claim_id' from process `\plic.$proc$rtl/plic.v:72$68'.
-No latch inferred for signal `\plic.\ctx_en' from process `\plic.$proc$rtl/plic.v:72$68'.
-No latch inferred for signal `\plic.\p_claim.c' from process `\plic.$proc$rtl/plic.v:72$68'.
+No latch inferred for signal `\plic.\prdata' from process `\plic.$proc$rtl/plic.v:149$85'.
+No latch inferred for signal `\plic.\r_field' from process `\plic.$proc$rtl/plic.v:149$85'.
+No latch inferred for signal `\plic.\r_bits' from process `\plic.$proc$rtl/plic.v:149$85'.
+No latch inferred for signal `\plic.\p_read.i' from process `\plic.$proc$rtl/plic.v:149$85'.
+No latch inferred for signal `\plic.\p_read.c' from process `\plic.$proc$rtl/plic.v:149$85'.
+No latch inferred for signal `\plic.\claim_id' from process `\plic.$proc$rtl/plic.v:73$66'.
+No latch inferred for signal `\plic.\ctx_en' from process `\plic.$proc$rtl/plic.v:73$66'.
+No latch inferred for signal `\plic.\p_claim.c' from process `\plic.$proc$rtl/plic.v:73$66'.
 
 5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `$paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.\genblk1.g_many.s' using process `$paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.$proc$rtl/irq_sync.v:17$833'.
-  created $adff cell `$procdff$2995' with positive edge clock and negative level reset.
-Creating register for signal `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.\pending' using process `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$831'.
-  created $adff cell `$procdff$2996' with positive edge clock and negative level reset.
-Creating register for signal `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.\busy' using process `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$831'.
-  created $adff cell `$procdff$2997' with positive edge clock and negative level reset.
-Creating register for signal `\plic.\eip [1]' using process `\plic.$proc$rtl/plic.v:122$566'.
-  created $adff cell `$procdff$2998' with positive edge clock and negative level reset.
-Creating register for signal `\plic.\g_ctx[1].en' using process `\plic.$proc$rtl/plic.v:106$526'.
-  created $adff cell `$procdff$2999' with positive edge clock and negative level reset.
-Creating register for signal `\plic.\g_ctx[1].thr' using process `\plic.$proc$rtl/plic.v:106$526'.
-  created $adff cell `$procdff$3000' with positive edge clock and negative level reset.
-Creating register for signal `\plic.\g_ctx[1].p_regs.e' using process `\plic.$proc$rtl/plic.v:106$526'.
-  created $dff cell `$procdff$3003' with positive edge clock.
-Creating register for signal `\plic.\eip [0]' using process `\plic.$proc$rtl/plic.v:122$523'.
-  created $adff cell `$procdff$3004' with positive edge clock and negative level reset.
-Creating register for signal `\plic.\g_ctx[0].en' using process `\plic.$proc$rtl/plic.v:106$483'.
-  created $adff cell `$procdff$3005' with positive edge clock and negative level reset.
-Creating register for signal `\plic.\g_ctx[0].thr' using process `\plic.$proc$rtl/plic.v:106$483'.
-  created $adff cell `$procdff$3006' with positive edge clock and negative level reset.
-Creating register for signal `\plic.\g_ctx[0].p_regs.e' using process `\plic.$proc$rtl/plic.v:106$483'.
-  created $dff cell `$procdff$3009' with positive edge clock.
-Creating register for signal `\plic.\prio' using process `\plic.$proc$rtl/plic.v:61$34'.
-  created $adff cell `$procdff$3010' with positive edge clock and negative level reset.
-Creating register for signal `\plic.\p_prio.i' using process `\plic.$proc$rtl/plic.v:61$34'.
-  created $dff cell `$procdff$3013' with positive edge clock.
-Creating register for signal `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.\lv[0].g_reg.p_q' using process `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.$proc$rtl/plic_select.v:45$825'.
-  created $adff cell `$procdff$3014' with positive edge clock and negative level reset.
-Creating register for signal `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.\lv[0].g_reg.id_q' using process `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.$proc$rtl/plic_select.v:45$825'.
-  created $adff cell `$procdff$3015' with positive edge clock and negative level reset.
+Creating register for signal `$paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.\genblk1.g_many.s' using process `$paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.$proc$rtl/irq_sync.v:17$987'.
+  created $adff cell `$procdff$1480' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.\pending' using process `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$985'.
+  created $adff cell `$procdff$1481' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.\busy' using process `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$985'.
+  created $adff cell `$procdff$1482' with positive edge clock and negative level reset.
+Creating register for signal `\plic.\eip [1]' using process `\plic.$proc$rtl/plic.v:122$720'.
+  created $adff cell `$procdff$1483' with positive edge clock and negative level reset.
+Creating register for signal `\plic.\g_ctx[1].en' using process `\plic.$proc$rtl/plic.v:106$680'.
+  created $adff cell `$procdff$1484' with positive edge clock and negative level reset.
+Creating register for signal `\plic.\g_ctx[1].thr' using process `\plic.$proc$rtl/plic.v:106$680'.
+  created $adff cell `$procdff$1485' with positive edge clock and negative level reset.
+Creating register for signal `\plic.\g_ctx[1].p_regs.e' using process `\plic.$proc$rtl/plic.v:106$680'.
+  created $dff cell `$procdff$1488' with positive edge clock.
+Creating register for signal `\plic.\eip [0]' using process `\plic.$proc$rtl/plic.v:122$677'.
+  created $adff cell `$procdff$1489' with positive edge clock and negative level reset.
+Creating register for signal `\plic.\g_ctx[0].en' using process `\plic.$proc$rtl/plic.v:106$637'.
+  created $adff cell `$procdff$1490' with positive edge clock and negative level reset.
+Creating register for signal `\plic.\g_ctx[0].thr' using process `\plic.$proc$rtl/plic.v:106$637'.
+  created $adff cell `$procdff$1491' with positive edge clock and negative level reset.
+Creating register for signal `\plic.\g_ctx[0].p_regs.e' using process `\plic.$proc$rtl/plic.v:106$637'.
+  created $dff cell `$procdff$1494' with positive edge clock.
+Creating register for signal `\plic.\prio' using process `\plic.$proc$rtl/plic.v:61$31'.
+  created $adff cell `$procdff$1495' with positive edge clock and negative level reset.
+Creating register for signal `\plic.\p_prio.i' using process `\plic.$proc$rtl/plic.v:61$31'.
+  created $dff cell `$procdff$1498' with positive edge clock.
+Creating register for signal `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.\lv[0].g_reg.p_q' using process `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.$proc$rtl/plic_select.v:45$979'.
+  created $adff cell `$procdff$1499' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.\lv[0].g_reg.id_q' using process `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.$proc$rtl/plic_select.v:45$979'.
+  created $adff cell `$procdff$1500' with positive edge clock and negative level reset.
 
 5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Removing empty process `$paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.$proc$rtl/irq_sync.v:17$833'.
-Found and cleaned up 4 empty switches in `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$831'.
-Removing empty process `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$831'.
-Removing empty process `plic.$proc$rtl/plic.v:122$566'.
-Found and cleaned up 33 empty switches in `\plic.$proc$rtl/plic.v:106$526'.
-Removing empty process `plic.$proc$rtl/plic.v:106$526'.
-Removing empty process `plic.$proc$rtl/plic.v:122$523'.
-Found and cleaned up 33 empty switches in `\plic.$proc$rtl/plic.v:106$483'.
-Removing empty process `plic.$proc$rtl/plic.v:106$483'.
-Found and cleaned up 132 empty switches in `\plic.$proc$rtl/plic.v:145$77'.
-Removing empty process `plic.$proc$rtl/plic.v:145$77'.
-Found and cleaned up 2 empty switches in `\plic.$proc$rtl/plic.v:72$68'.
-Removing empty process `plic.$proc$rtl/plic.v:72$68'.
-Found and cleaned up 32 empty switches in `\plic.$proc$rtl/plic.v:61$34'.
-Removing empty process `plic.$proc$rtl/plic.v:61$34'.
-Removing empty process `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.$proc$rtl/plic_select.v:45$825'.
-Cleaned up 236 empty switches.
+Removing empty process `$paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.$proc$rtl/irq_sync.v:17$987'.
+Found and cleaned up 4 empty switches in `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$985'.
+Removing empty process `$paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.$proc$rtl/plic_gateway.v:49$985'.
+Removing empty process `plic.$proc$rtl/plic.v:122$720'.
+Found and cleaned up 33 empty switches in `\plic.$proc$rtl/plic.v:106$680'.
+Removing empty process `plic.$proc$rtl/plic.v:106$680'.
+Removing empty process `plic.$proc$rtl/plic.v:122$677'.
+Found and cleaned up 33 empty switches in `\plic.$proc$rtl/plic.v:106$637'.
+Removing empty process `plic.$proc$rtl/plic.v:106$637'.
+Found and cleaned up 1 empty switch in `\plic.$proc$rtl/plic.v:149$85'.
+Removing empty process `plic.$proc$rtl/plic.v:149$85'.
+Removing empty process `plic.$proc$rtl/plic.v:73$66'.
+Found and cleaned up 32 empty switches in `\plic.$proc$rtl/plic.v:61$31'.
+Removing empty process `plic.$proc$rtl/plic.v:61$31'.
+Removing empty process `$paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.$proc$rtl/plic_select.v:45$979'.
+Cleaned up 103 empty switches.
 
 5.2.12. Executing OPT_EXPR pass (perform const folding).
 Optimizing module $paramod\irq_sync\STAGES=s32'00000000000000000000000000000010.
 Optimizing module $paramod$cd937f31ddbfe2fde6300b655e4a65a1b97a2339\plic_gateway.
 Optimizing module plic.
-<suppressed ~238 debug messages>
+<suppressed ~178 debug messages>
 Optimizing module $paramod$8d7a888e414d9f5bddf92f616aec73a4e1c19533\plic_select.
 
 5.3. Executing FLATTEN pass (flatten design).
@@ -692,8 +489,8 @@ Optimizing module plic.
 
 5.5. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \plic..
-Removed 100 unused cells and 1787 unused wires.
-<suppressed ~106 debug messages>
+Removed 81 unused cells and 1075 unused wires.
+<suppressed ~85 debug messages>
 
 5.6. Executing CHECK pass (checking for obvious problems).
 Checking module plic...
@@ -706,333 +503,16 @@ Optimizing module plic.
 
 5.7.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\plic'.
-<suppressed ~942 debug messages>
-Removed a total of 314 cells.
+<suppressed ~576 debug messages>
+Removed a total of 192 cells.
 
 5.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \plic..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 2/2 on $mux $procmux$1173.
-    dead port 2/2 on $mux $procmux$1175.
-    dead port 2/2 on $mux $procmux$1182.
-    dead port 2/2 on $mux $procmux$1184.
-    dead port 2/2 on $mux $procmux$1196.
-    dead port 2/2 on $mux $procmux$1202.
-    dead port 2/2 on $mux $procmux$1209.
-    dead port 2/2 on $mux $procmux$1211.
-    dead port 2/2 on $mux $procmux$1218.
-    dead port 2/2 on $mux $procmux$1220.
-    dead port 2/2 on $mux $procmux$1227.
-    dead port 2/2 on $mux $procmux$1229.
-    dead port 2/2 on $mux $procmux$1236.
-    dead port 2/2 on $mux $procmux$1238.
-    dead port 2/2 on $mux $procmux$1245.
-    dead port 2/2 on $mux $procmux$1247.
-    dead port 2/2 on $mux $procmux$1254.
-    dead port 2/2 on $mux $procmux$1256.
-    dead port 2/2 on $mux $procmux$1263.
-    dead port 2/2 on $mux $procmux$1265.
-    dead port 2/2 on $mux $procmux$1272.
-    dead port 2/2 on $mux $procmux$1274.
-    dead port 2/2 on $mux $procmux$1281.
-    dead port 2/2 on $mux $procmux$1283.
-    dead port 2/2 on $mux $procmux$1290.
-    dead port 2/2 on $mux $procmux$1292.
-    dead port 2/2 on $mux $procmux$1299.
-    dead port 2/2 on $mux $procmux$1301.
-    dead port 2/2 on $mux $procmux$1308.
-    dead port 2/2 on $mux $procmux$1310.
-    dead port 2/2 on $mux $procmux$1317.
-    dead port 2/2 on $mux $procmux$1319.
-    dead port 2/2 on $mux $procmux$1326.
-    dead port 2/2 on $mux $procmux$1328.
-    dead port 2/2 on $mux $procmux$1335.
-    dead port 2/2 on $mux $procmux$1337.
-    dead port 2/2 on $mux $procmux$1344.
-    dead port 2/2 on $mux $procmux$1346.
-    dead port 2/2 on $mux $procmux$1353.
-    dead port 2/2 on $mux $procmux$1355.
-    dead port 2/2 on $mux $procmux$1362.
-    dead port 2/2 on $mux $procmux$1364.
-    dead port 2/2 on $mux $procmux$1371.
-    dead port 2/2 on $mux $procmux$1373.
-    dead port 2/2 on $mux $procmux$1380.
-    dead port 2/2 on $mux $procmux$1382.
-    dead port 2/2 on $mux $procmux$1389.
-    dead port 2/2 on $mux $procmux$1391.
-    dead port 2/2 on $mux $procmux$1398.
-    dead port 2/2 on $mux $procmux$1400.
-    dead port 2/2 on $mux $procmux$1407.
-    dead port 2/2 on $mux $procmux$1409.
-    dead port 2/2 on $mux $procmux$1416.
-    dead port 2/2 on $mux $procmux$1418.
-    dead port 2/2 on $mux $procmux$1425.
-    dead port 2/2 on $mux $procmux$1427.
-    dead port 2/2 on $mux $procmux$1434.
-    dead port 2/2 on $mux $procmux$1436.
-    dead port 2/2 on $mux $procmux$1443.
-    dead port 2/2 on $mux $procmux$1445.
-    dead port 2/2 on $mux $procmux$1452.
-    dead port 2/2 on $mux $procmux$1454.
-    dead port 2/2 on $mux $procmux$1461.
-    dead port 2/2 on $mux $procmux$1463.
-    dead port 2/2 on $mux $procmux$1470.
-    dead port 2/2 on $mux $procmux$1472.
-    dead port 2/2 on $mux $procmux$1479.
-    dead port 2/2 on $mux $procmux$1481.
-    dead port 2/2 on $mux $procmux$1488.
-    dead port 2/2 on $mux $procmux$1490.
-    dead port 2/2 on $mux $procmux$1497.
-    dead port 2/2 on $mux $procmux$1499.
-    dead port 2/2 on $mux $procmux$1506.
-    dead port 2/2 on $mux $procmux$1508.
-    dead port 2/2 on $mux $procmux$1515.
-    dead port 2/2 on $mux $procmux$1517.
-    dead port 2/2 on $mux $procmux$1524.
-    dead port 2/2 on $mux $procmux$1526.
-    dead port 2/2 on $mux $procmux$1533.
-    dead port 2/2 on $mux $procmux$1535.
-    dead port 2/2 on $mux $procmux$1542.
-    dead port 2/2 on $mux $procmux$1544.
-    dead port 2/2 on $mux $procmux$1551.
-    dead port 2/2 on $mux $procmux$1553.
-    dead port 2/2 on $mux $procmux$1560.
-    dead port 2/2 on $mux $procmux$1562.
-    dead port 2/2 on $mux $procmux$1569.
-    dead port 2/2 on $mux $procmux$1571.
-    dead port 2/2 on $mux $procmux$1578.
-    dead port 2/2 on $mux $procmux$1580.
-    dead port 2/2 on $mux $procmux$1587.
-    dead port 2/2 on $mux $procmux$1589.
-    dead port 2/2 on $mux $procmux$1596.
-    dead port 2/2 on $mux $procmux$1598.
-    dead port 2/2 on $mux $procmux$1605.
-    dead port 2/2 on $mux $procmux$1607.
-    dead port 2/2 on $mux $procmux$1614.
-    dead port 2/2 on $mux $procmux$1616.
-    dead port 2/2 on $mux $procmux$1623.
-    dead port 2/2 on $mux $procmux$1625.
-    dead port 2/2 on $mux $procmux$1632.
-    dead port 2/2 on $mux $procmux$1634.
-    dead port 2/2 on $mux $procmux$1641.
-    dead port 2/2 on $mux $procmux$1643.
-    dead port 2/2 on $mux $procmux$1650.
-    dead port 2/2 on $mux $procmux$1652.
-    dead port 2/2 on $mux $procmux$1659.
-    dead port 2/2 on $mux $procmux$1661.
-    dead port 2/2 on $mux $procmux$1668.
-    dead port 2/2 on $mux $procmux$1670.
-    dead port 2/2 on $mux $procmux$1677.
-    dead port 2/2 on $mux $procmux$1679.
-    dead port 2/2 on $mux $procmux$1686.
-    dead port 2/2 on $mux $procmux$1688.
-    dead port 2/2 on $mux $procmux$1695.
-    dead port 2/2 on $mux $procmux$1697.
-    dead port 2/2 on $mux $procmux$1704.
-    dead port 2/2 on $mux $procmux$1706.
-    dead port 2/2 on $mux $procmux$1713.
-    dead port 2/2 on $mux $procmux$1715.
-    dead port 2/2 on $mux $procmux$1722.
-    dead port 2/2 on $mux $procmux$1724.
-    dead port 2/2 on $mux $procmux$1731.
-    dead port 2/2 on $mux $procmux$1733.
-    dead port 2/2 on $mux $procmux$1740.
-    dead port 2/2 on $mux $procmux$1742.
-    dead port 2/2 on $mux $procmux$1749.
-    dead port 2/2 on $mux $procmux$1751.
-    dead port 2/2 on $mux $procmux$1769.
-    dead port 2/2 on $mux $procmux$1775.
-    dead port 2/2 on $mux $procmux$1781.
-    dead port 2/2 on $mux $procmux$1787.
-    dead port 2/2 on $mux $procmux$1793.
-    dead port 2/2 on $mux $procmux$1799.
-    dead port 2/2 on $mux $procmux$1805.
-    dead port 2/2 on $mux $procmux$1811.
-    dead port 2/2 on $mux $procmux$1817.
-    dead port 2/2 on $mux $procmux$1823.
-    dead port 2/2 on $mux $procmux$1829.
-    dead port 2/2 on $mux $procmux$1835.
-    dead port 2/2 on $mux $procmux$1841.
-    dead port 2/2 on $mux $procmux$1847.
-    dead port 2/2 on $mux $procmux$1853.
-    dead port 2/2 on $mux $procmux$1859.
-    dead port 2/2 on $mux $procmux$1865.
-    dead port 2/2 on $mux $procmux$1871.
-    dead port 2/2 on $mux $procmux$1877.
-    dead port 2/2 on $mux $procmux$1883.
-    dead port 2/2 on $mux $procmux$1889.
-    dead port 2/2 on $mux $procmux$1895.
-    dead port 2/2 on $mux $procmux$1901.
-    dead port 2/2 on $mux $procmux$1907.
-    dead port 2/2 on $mux $procmux$1913.
-    dead port 2/2 on $mux $procmux$1919.
-    dead port 2/2 on $mux $procmux$1925.
-    dead port 2/2 on $mux $procmux$1931.
-    dead port 2/2 on $mux $procmux$1937.
-    dead port 2/2 on $mux $procmux$1943.
-    dead port 2/2 on $mux $procmux$1950.
-    dead port 2/2 on $mux $procmux$1952.
-    dead port 2/2 on $mux $procmux$1958.
-    dead port 2/2 on $mux $procmux$1965.
-    dead port 2/2 on $mux $procmux$1967.
-    dead port 2/2 on $mux $procmux$1974.
-    dead port 2/2 on $mux $procmux$1976.
-    dead port 2/2 on $mux $procmux$1983.
-    dead port 2/2 on $mux $procmux$1985.
-    dead port 2/2 on $mux $procmux$1992.
-    dead port 2/2 on $mux $procmux$1994.
-    dead port 2/2 on $mux $procmux$2001.
-    dead port 2/2 on $mux $procmux$2003.
-    dead port 2/2 on $mux $procmux$2010.
-    dead port 2/2 on $mux $procmux$2012.
-    dead port 2/2 on $mux $procmux$2019.
-    dead port 2/2 on $mux $procmux$2021.
-    dead port 2/2 on $mux $procmux$2028.
-    dead port 2/2 on $mux $procmux$2030.
-    dead port 2/2 on $mux $procmux$2037.
-    dead port 2/2 on $mux $procmux$2039.
-    dead port 2/2 on $mux $procmux$2046.
-    dead port 2/2 on $mux $procmux$2048.
-    dead port 2/2 on $mux $procmux$2055.
-    dead port 2/2 on $mux $procmux$2057.
-    dead port 2/2 on $mux $procmux$2064.
-    dead port 2/2 on $mux $procmux$2066.
-    dead port 2/2 on $mux $procmux$2073.
-    dead port 2/2 on $mux $procmux$2075.
-    dead port 2/2 on $mux $procmux$2082.
-    dead port 2/2 on $mux $procmux$2084.
-    dead port 2/2 on $mux $procmux$2091.
-    dead port 2/2 on $mux $procmux$2093.
-    dead port 2/2 on $mux $procmux$2100.
-    dead port 2/2 on $mux $procmux$2102.
-    dead port 2/2 on $mux $procmux$2109.
-    dead port 2/2 on $mux $procmux$2111.
-    dead port 2/2 on $mux $procmux$2118.
-    dead port 2/2 on $mux $procmux$2120.
-    dead port 2/2 on $mux $procmux$2127.
-    dead port 2/2 on $mux $procmux$2129.
-    dead port 2/2 on $mux $procmux$2136.
-    dead port 2/2 on $mux $procmux$2138.
-    dead port 2/2 on $mux $procmux$2145.
-    dead port 2/2 on $mux $procmux$2147.
-    dead port 2/2 on $mux $procmux$2154.
-    dead port 2/2 on $mux $procmux$2156.
-    dead port 2/2 on $mux $procmux$2163.
-    dead port 2/2 on $mux $procmux$2165.
-    dead port 2/2 on $mux $procmux$2172.
-    dead port 2/2 on $mux $procmux$2174.
-    dead port 2/2 on $mux $procmux$2181.
-    dead port 2/2 on $mux $procmux$2183.
-    dead port 2/2 on $mux $procmux$2190.
-    dead port 2/2 on $mux $procmux$2192.
-    dead port 2/2 on $mux $procmux$2199.
-    dead port 2/2 on $mux $procmux$2201.
-    dead port 2/2 on $mux $procmux$2208.
-    dead port 2/2 on $mux $procmux$2210.
-    dead port 2/2 on $mux $procmux$2217.
-    dead port 2/2 on $mux $procmux$2219.
-    dead port 2/2 on $mux $procmux$2226.
-    dead port 2/2 on $mux $procmux$2228.
-    dead port 2/2 on $mux $procmux$2240.
-    dead port 2/2 on $mux $procmux$2246.
-    dead port 2/2 on $mux $procmux$2252.
-    dead port 2/2 on $mux $procmux$2258.
-    dead port 2/2 on $mux $procmux$2264.
-    dead port 2/2 on $mux $procmux$2270.
-    dead port 2/2 on $mux $procmux$2276.
-    dead port 2/2 on $mux $procmux$2282.
-    dead port 2/2 on $mux $procmux$2288.
-    dead port 2/2 on $mux $procmux$2294.
-    dead port 2/2 on $mux $procmux$2300.
-    dead port 2/2 on $mux $procmux$2306.
-    dead port 2/2 on $mux $procmux$2312.
-    dead port 2/2 on $mux $procmux$2318.
-    dead port 2/2 on $mux $procmux$2324.
-    dead port 2/2 on $mux $procmux$2330.
-    dead port 2/2 on $mux $procmux$2336.
-    dead port 2/2 on $mux $procmux$2342.
-    dead port 2/2 on $mux $procmux$2348.
-    dead port 2/2 on $mux $procmux$2354.
-    dead port 2/2 on $mux $procmux$2360.
-    dead port 2/2 on $mux $procmux$2366.
-    dead port 2/2 on $mux $procmux$2372.
-    dead port 2/2 on $mux $procmux$2378.
-    dead port 2/2 on $mux $procmux$2384.
-    dead port 2/2 on $mux $procmux$2390.
-    dead port 2/2 on $mux $procmux$2396.
-    dead port 2/2 on $mux $procmux$2402.
-    dead port 2/2 on $mux $procmux$2408.
-    dead port 2/2 on $mux $procmux$2414.
-    dead port 2/2 on $mux $procmux$2421.
-    dead port 2/2 on $mux $procmux$2423.
-    dead port 2/2 on $mux $procmux$2430.
-    dead port 2/2 on $mux $procmux$2432.
-    dead port 2/2 on $mux $procmux$2439.
-    dead port 2/2 on $mux $procmux$2441.
-    dead port 2/2 on $mux $procmux$2448.
-    dead port 2/2 on $mux $procmux$2450.
-    dead port 2/2 on $mux $procmux$2457.
-    dead port 2/2 on $mux $procmux$2459.
-    dead port 2/2 on $mux $procmux$2466.
-    dead port 2/2 on $mux $procmux$2468.
-    dead port 2/2 on $mux $procmux$2475.
-    dead port 2/2 on $mux $procmux$2477.
-    dead port 2/2 on $mux $procmux$2484.
-    dead port 2/2 on $mux $procmux$2486.
-    dead port 2/2 on $mux $procmux$2493.
-    dead port 2/2 on $mux $procmux$2495.
-    dead port 2/2 on $mux $procmux$2502.
-    dead port 2/2 on $mux $procmux$2504.
-    dead port 2/2 on $mux $procmux$2511.
-    dead port 2/2 on $mux $procmux$2513.
-    dead port 2/2 on $mux $procmux$2520.
-    dead port 2/2 on $mux $procmux$2522.
-    dead port 2/2 on $mux $procmux$2529.
-    dead port 2/2 on $mux $procmux$2531.
-    dead port 2/2 on $mux $procmux$2538.
-    dead port 2/2 on $mux $procmux$2540.
-    dead port 2/2 on $mux $procmux$2547.
-    dead port 2/2 on $mux $procmux$2549.
-    dead port 2/2 on $mux $procmux$2556.
-    dead port 2/2 on $mux $procmux$2558.
-    dead port 2/2 on $mux $procmux$2565.
-    dead port 2/2 on $mux $procmux$2567.
-    dead port 2/2 on $mux $procmux$2574.
-    dead port 2/2 on $mux $procmux$2576.
-    dead port 2/2 on $mux $procmux$2583.
-    dead port 2/2 on $mux $procmux$2585.
-    dead port 2/2 on $mux $procmux$2592.
-    dead port 2/2 on $mux $procmux$2594.
-    dead port 2/2 on $mux $procmux$2601.
-    dead port 2/2 on $mux $procmux$2603.
-    dead port 2/2 on $mux $procmux$2610.
-    dead port 2/2 on $mux $procmux$2612.
-    dead port 2/2 on $mux $procmux$2619.
-    dead port 2/2 on $mux $procmux$2621.
-    dead port 2/2 on $mux $procmux$2628.
-    dead port 2/2 on $mux $procmux$2630.
-    dead port 2/2 on $mux $procmux$2637.
-    dead port 2/2 on $mux $procmux$2639.
-    dead port 2/2 on $mux $procmux$2646.
-    dead port 2/2 on $mux $procmux$2648.
-    dead port 2/2 on $mux $procmux$2655.
-    dead port 2/2 on $mux $procmux$2657.
-    dead port 2/2 on $mux $procmux$2664.
-    dead port 2/2 on $mux $procmux$2666.
-    dead port 2/2 on $mux $procmux$2673.
-    dead port 2/2 on $mux $procmux$2675.
-    dead port 2/2 on $mux $procmux$2682.
-    dead port 2/2 on $mux $procmux$2684.
-    dead port 2/2 on $mux $procmux$2691.
-    dead port 2/2 on $mux $procmux$2693.
-    dead port 2/2 on $mux $procmux$2700.
-    dead port 2/2 on $mux $procmux$2702.
-    dead port 2/2 on $mux $procmux$2714.
-    dead port 2/2 on $mux $procmux$2720.
-Removed 317 multiplexer ports.
-<suppressed ~321 debug messages>
+Removed 0 multiplexer ports.
+<suppressed ~285 debug messages>
 
 5.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \plic.
@@ -1046,7 +526,7 @@ Removed a total of 0 cells.
 
 5.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \plic..
-Removed 0 unused cells and 631 unused wires.
+Removed 0 unused cells and 192 unused wires.
 <suppressed ~1 debug messages>
 
 5.7.8. Executing OPT_EXPR pass (perform const folding).
@@ -1060,7 +540,7 @@ Running muxtree optimizer on module \plic..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~321 debug messages>
+<suppressed ~285 debug messages>
 
 5.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \plic.
@@ -1118,7 +598,7 @@ Running muxtree optimizer on module \plic..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~321 debug messages>
+<suppressed ~285 debug messages>
 
 5.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \plic.
@@ -1129,114 +609,114 @@ Finding identical cells in module `\plic'.
 Removed a total of 0 cells.
 
 5.9.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [5:3]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [8:6]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [11:9]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [14:12]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [17:15]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [20:18]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [23:21]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [26:24]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [29:27]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [32:30]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [35:33]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [38:36]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [41:39]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [44:42]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [47:45]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [50:48]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [53:51]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [56:54]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [59:57]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [62:60]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [65:63]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [68:66]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [71:69]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [74:72]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [77:75]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [80:78]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [83:81]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [86:84]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [89:87]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [92:90]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [95:93]).
-Adding EN signal on $procdff$3010 ($adff) from module plic (D = \prio [2:0], Q = \prio [2:0]).
-Handling D = Q on $auto$ff.cc:266:slice$3109 ($adffe) from module plic (removing D path).
-Adding EN signal on $procdff$3006 ($adff) from module plic (D = \pwdata [2:0], Q = \g_ctx[0].thr).
-Adding EN signal on $procdff$3005 ($adff) from module plic (D = \pwdata [31:1], Q = \g_ctx[0].en [31:1]).
-Adding EN signal on $procdff$3005 ($adff) from module plic (D = \g_ctx[0].en [0], Q = \g_ctx[0].en [0]).
-Handling D = Q on $auto$ff.cc:266:slice$3116 ($adffe) from module plic (removing D path).
-Adding EN signal on $procdff$3000 ($adff) from module plic (D = \pwdata [2:0], Q = \g_ctx[1].thr).
-Adding EN signal on $procdff$2999 ($adff) from module plic (D = \pwdata [31:1], Q = \g_ctx[1].en [31:1]).
-Adding EN signal on $procdff$2999 ($adff) from module plic (D = \g_ctx[1].en [0], Q = \g_ctx[1].en [0]).
-Handling D = Q on $auto$ff.cc:266:slice$3123 ($adffe) from module plic (removing D path).
-Adding EN signal on $flatten\g_src[9].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[9].u_gw.$0\busy[0:0], Q = \g_src[9].u_gw.busy).
-Adding EN signal on $flatten\g_src[9].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[9].u_gw.$0\pending[0:0], Q = \g_src[9].u_gw.pending).
-Adding EN signal on $flatten\g_src[8].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[8].u_gw.$0\busy[0:0], Q = \g_src[8].u_gw.busy).
-Adding EN signal on $flatten\g_src[8].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[8].u_gw.$0\pending[0:0], Q = \g_src[8].u_gw.pending).
-Adding EN signal on $flatten\g_src[7].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[7].u_gw.$0\busy[0:0], Q = \g_src[7].u_gw.busy).
-Adding EN signal on $flatten\g_src[7].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[7].u_gw.$0\pending[0:0], Q = \g_src[7].u_gw.pending).
-Adding EN signal on $flatten\g_src[6].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[6].u_gw.$0\busy[0:0], Q = \g_src[6].u_gw.busy).
-Adding EN signal on $flatten\g_src[6].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[6].u_gw.$0\pending[0:0], Q = \g_src[6].u_gw.pending).
-Adding EN signal on $flatten\g_src[5].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[5].u_gw.$0\busy[0:0], Q = \g_src[5].u_gw.busy).
-Adding EN signal on $flatten\g_src[5].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[5].u_gw.$0\pending[0:0], Q = \g_src[5].u_gw.pending).
-Adding EN signal on $flatten\g_src[4].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[4].u_gw.$0\busy[0:0], Q = \g_src[4].u_gw.busy).
-Adding EN signal on $flatten\g_src[4].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[4].u_gw.$0\pending[0:0], Q = \g_src[4].u_gw.pending).
-Adding EN signal on $flatten\g_src[3].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[3].u_gw.$0\busy[0:0], Q = \g_src[3].u_gw.busy).
-Adding EN signal on $flatten\g_src[3].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[3].u_gw.$0\pending[0:0], Q = \g_src[3].u_gw.pending).
-Adding EN signal on $flatten\g_src[31].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[31].u_gw.$0\busy[0:0], Q = \g_src[31].u_gw.busy).
-Adding EN signal on $flatten\g_src[31].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[31].u_gw.$0\pending[0:0], Q = \g_src[31].u_gw.pending).
-Adding EN signal on $flatten\g_src[30].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[30].u_gw.$0\busy[0:0], Q = \g_src[30].u_gw.busy).
-Adding EN signal on $flatten\g_src[30].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[30].u_gw.$0\pending[0:0], Q = \g_src[30].u_gw.pending).
-Adding EN signal on $flatten\g_src[2].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[2].u_gw.$0\busy[0:0], Q = \g_src[2].u_gw.busy).
-Adding EN signal on $flatten\g_src[2].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[2].u_gw.$0\pending[0:0], Q = \g_src[2].u_gw.pending).
-Adding EN signal on $flatten\g_src[29].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[29].u_gw.$0\busy[0:0], Q = \g_src[29].u_gw.busy).
-Adding EN signal on $flatten\g_src[29].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[29].u_gw.$0\pending[0:0], Q = \g_src[29].u_gw.pending).
-Adding EN signal on $flatten\g_src[28].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[28].u_gw.$0\busy[0:0], Q = \g_src[28].u_gw.busy).
-Adding EN signal on $flatten\g_src[28].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[28].u_gw.$0\pending[0:0], Q = \g_src[28].u_gw.pending).
-Adding EN signal on $flatten\g_src[27].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[27].u_gw.$0\busy[0:0], Q = \g_src[27].u_gw.busy).
-Adding EN signal on $flatten\g_src[27].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[27].u_gw.$0\pending[0:0], Q = \g_src[27].u_gw.pending).
-Adding EN signal on $flatten\g_src[26].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[26].u_gw.$0\busy[0:0], Q = \g_src[26].u_gw.busy).
-Adding EN signal on $flatten\g_src[26].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[26].u_gw.$0\pending[0:0], Q = \g_src[26].u_gw.pending).
-Adding EN signal on $flatten\g_src[25].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[25].u_gw.$0\busy[0:0], Q = \g_src[25].u_gw.busy).
-Adding EN signal on $flatten\g_src[25].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[25].u_gw.$0\pending[0:0], Q = \g_src[25].u_gw.pending).
-Adding EN signal on $flatten\g_src[24].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[24].u_gw.$0\busy[0:0], Q = \g_src[24].u_gw.busy).
-Adding EN signal on $flatten\g_src[24].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[24].u_gw.$0\pending[0:0], Q = \g_src[24].u_gw.pending).
-Adding EN signal on $flatten\g_src[23].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[23].u_gw.$0\busy[0:0], Q = \g_src[23].u_gw.busy).
-Adding EN signal on $flatten\g_src[23].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[23].u_gw.$0\pending[0:0], Q = \g_src[23].u_gw.pending).
-Adding EN signal on $flatten\g_src[22].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[22].u_gw.$0\busy[0:0], Q = \g_src[22].u_gw.busy).
-Adding EN signal on $flatten\g_src[22].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[22].u_gw.$0\pending[0:0], Q = \g_src[22].u_gw.pending).
-Adding EN signal on $flatten\g_src[21].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[21].u_gw.$0\busy[0:0], Q = \g_src[21].u_gw.busy).
-Adding EN signal on $flatten\g_src[21].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[21].u_gw.$0\pending[0:0], Q = \g_src[21].u_gw.pending).
-Adding EN signal on $flatten\g_src[20].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[20].u_gw.$0\busy[0:0], Q = \g_src[20].u_gw.busy).
-Adding EN signal on $flatten\g_src[20].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[20].u_gw.$0\pending[0:0], Q = \g_src[20].u_gw.pending).
-Adding EN signal on $flatten\g_src[1].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[1].u_gw.$0\busy[0:0], Q = \g_src[1].u_gw.busy).
-Adding EN signal on $flatten\g_src[1].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[1].u_gw.$0\pending[0:0], Q = \g_src[1].u_gw.pending).
-Adding EN signal on $flatten\g_src[19].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[19].u_gw.$0\busy[0:0], Q = \g_src[19].u_gw.busy).
-Adding EN signal on $flatten\g_src[19].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[19].u_gw.$0\pending[0:0], Q = \g_src[19].u_gw.pending).
-Adding EN signal on $flatten\g_src[18].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[18].u_gw.$0\busy[0:0], Q = \g_src[18].u_gw.busy).
-Adding EN signal on $flatten\g_src[18].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[18].u_gw.$0\pending[0:0], Q = \g_src[18].u_gw.pending).
-Adding EN signal on $flatten\g_src[17].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[17].u_gw.$0\busy[0:0], Q = \g_src[17].u_gw.busy).
-Adding EN signal on $flatten\g_src[17].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[17].u_gw.$0\pending[0:0], Q = \g_src[17].u_gw.pending).
-Adding EN signal on $flatten\g_src[16].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[16].u_gw.$0\busy[0:0], Q = \g_src[16].u_gw.busy).
-Adding EN signal on $flatten\g_src[16].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[16].u_gw.$0\pending[0:0], Q = \g_src[16].u_gw.pending).
-Adding EN signal on $flatten\g_src[15].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[15].u_gw.$0\busy[0:0], Q = \g_src[15].u_gw.busy).
-Adding EN signal on $flatten\g_src[15].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[15].u_gw.$0\pending[0:0], Q = \g_src[15].u_gw.pending).
-Adding EN signal on $flatten\g_src[14].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[14].u_gw.$0\busy[0:0], Q = \g_src[14].u_gw.busy).
-Adding EN signal on $flatten\g_src[14].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[14].u_gw.$0\pending[0:0], Q = \g_src[14].u_gw.pending).
-Adding EN signal on $flatten\g_src[13].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[13].u_gw.$0\busy[0:0], Q = \g_src[13].u_gw.busy).
-Adding EN signal on $flatten\g_src[13].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[13].u_gw.$0\pending[0:0], Q = \g_src[13].u_gw.pending).
-Adding EN signal on $flatten\g_src[12].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[12].u_gw.$0\busy[0:0], Q = \g_src[12].u_gw.busy).
-Adding EN signal on $flatten\g_src[12].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[12].u_gw.$0\pending[0:0], Q = \g_src[12].u_gw.pending).
-Adding EN signal on $flatten\g_src[11].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[11].u_gw.$0\busy[0:0], Q = \g_src[11].u_gw.busy).
-Adding EN signal on $flatten\g_src[11].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[11].u_gw.$0\pending[0:0], Q = \g_src[11].u_gw.pending).
-Adding EN signal on $flatten\g_src[10].u_gw.$procdff$2997 ($adff) from module plic (D = $flatten\g_src[10].u_gw.$0\busy[0:0], Q = \g_src[10].u_gw.busy).
-Adding EN signal on $flatten\g_src[10].u_gw.$procdff$2996 ($adff) from module plic (D = $flatten\g_src[10].u_gw.$0\pending[0:0], Q = \g_src[10].u_gw.pending).
-Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$3123 ($dlatch) from module plic.
-Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$3116 ($dlatch) from module plic.
-Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$3109 ($dlatch) from module plic.
-Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$3109 ($dlatch) from module plic.
-Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$3109 ($dlatch) from module plic.
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [5:3]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [8:6]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [11:9]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [14:12]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [17:15]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [20:18]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [23:21]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [26:24]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [29:27]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [32:30]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [35:33]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [38:36]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [41:39]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [44:42]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [47:45]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [50:48]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [53:51]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [56:54]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [59:57]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [62:60]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [65:63]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [68:66]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [71:69]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [74:72]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [77:75]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [80:78]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [83:81]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [86:84]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [89:87]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [92:90]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \pwdata [2:0], Q = \prio [95:93]).
+Adding EN signal on $procdff$1495 ($adff) from module plic (D = \prio [2:0], Q = \prio [2:0]).
+Handling D = Q on $auto$ff.cc:266:slice$1594 ($adffe) from module plic (removing D path).
+Adding EN signal on $procdff$1491 ($adff) from module plic (D = \pwdata [2:0], Q = \g_ctx[0].thr).
+Adding EN signal on $procdff$1490 ($adff) from module plic (D = \pwdata [31:1], Q = \g_ctx[0].en [31:1]).
+Adding EN signal on $procdff$1490 ($adff) from module plic (D = \g_ctx[0].en [0], Q = \g_ctx[0].en [0]).
+Handling D = Q on $auto$ff.cc:266:slice$1601 ($adffe) from module plic (removing D path).
+Adding EN signal on $procdff$1485 ($adff) from module plic (D = \pwdata [2:0], Q = \g_ctx[1].thr).
+Adding EN signal on $procdff$1484 ($adff) from module plic (D = \pwdata [31:1], Q = \g_ctx[1].en [31:1]).
+Adding EN signal on $procdff$1484 ($adff) from module plic (D = \g_ctx[1].en [0], Q = \g_ctx[1].en [0]).
+Handling D = Q on $auto$ff.cc:266:slice$1608 ($adffe) from module plic (removing D path).
+Adding EN signal on $flatten\g_src[9].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[9].u_gw.$0\busy[0:0], Q = \g_src[9].u_gw.busy).
+Adding EN signal on $flatten\g_src[9].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[9].u_gw.$0\pending[0:0], Q = \g_src[9].u_gw.pending).
+Adding EN signal on $flatten\g_src[8].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[8].u_gw.$0\busy[0:0], Q = \g_src[8].u_gw.busy).
+Adding EN signal on $flatten\g_src[8].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[8].u_gw.$0\pending[0:0], Q = \g_src[8].u_gw.pending).
+Adding EN signal on $flatten\g_src[7].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[7].u_gw.$0\busy[0:0], Q = \g_src[7].u_gw.busy).
+Adding EN signal on $flatten\g_src[7].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[7].u_gw.$0\pending[0:0], Q = \g_src[7].u_gw.pending).
+Adding EN signal on $flatten\g_src[6].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[6].u_gw.$0\busy[0:0], Q = \g_src[6].u_gw.busy).
+Adding EN signal on $flatten\g_src[6].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[6].u_gw.$0\pending[0:0], Q = \g_src[6].u_gw.pending).
+Adding EN signal on $flatten\g_src[5].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[5].u_gw.$0\busy[0:0], Q = \g_src[5].u_gw.busy).
+Adding EN signal on $flatten\g_src[5].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[5].u_gw.$0\pending[0:0], Q = \g_src[5].u_gw.pending).
+Adding EN signal on $flatten\g_src[4].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[4].u_gw.$0\busy[0:0], Q = \g_src[4].u_gw.busy).
+Adding EN signal on $flatten\g_src[4].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[4].u_gw.$0\pending[0:0], Q = \g_src[4].u_gw.pending).
+Adding EN signal on $flatten\g_src[3].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[3].u_gw.$0\busy[0:0], Q = \g_src[3].u_gw.busy).
+Adding EN signal on $flatten\g_src[3].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[3].u_gw.$0\pending[0:0], Q = \g_src[3].u_gw.pending).
+Adding EN signal on $flatten\g_src[31].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[31].u_gw.$0\busy[0:0], Q = \g_src[31].u_gw.busy).
+Adding EN signal on $flatten\g_src[31].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[31].u_gw.$0\pending[0:0], Q = \g_src[31].u_gw.pending).
+Adding EN signal on $flatten\g_src[30].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[30].u_gw.$0\busy[0:0], Q = \g_src[30].u_gw.busy).
+Adding EN signal on $flatten\g_src[30].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[30].u_gw.$0\pending[0:0], Q = \g_src[30].u_gw.pending).
+Adding EN signal on $flatten\g_src[2].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[2].u_gw.$0\busy[0:0], Q = \g_src[2].u_gw.busy).
+Adding EN signal on $flatten\g_src[2].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[2].u_gw.$0\pending[0:0], Q = \g_src[2].u_gw.pending).
+Adding EN signal on $flatten\g_src[29].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[29].u_gw.$0\busy[0:0], Q = \g_src[29].u_gw.busy).
+Adding EN signal on $flatten\g_src[29].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[29].u_gw.$0\pending[0:0], Q = \g_src[29].u_gw.pending).
+Adding EN signal on $flatten\g_src[28].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[28].u_gw.$0\busy[0:0], Q = \g_src[28].u_gw.busy).
+Adding EN signal on $flatten\g_src[28].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[28].u_gw.$0\pending[0:0], Q = \g_src[28].u_gw.pending).
+Adding EN signal on $flatten\g_src[27].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[27].u_gw.$0\busy[0:0], Q = \g_src[27].u_gw.busy).
+Adding EN signal on $flatten\g_src[27].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[27].u_gw.$0\pending[0:0], Q = \g_src[27].u_gw.pending).
+Adding EN signal on $flatten\g_src[26].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[26].u_gw.$0\busy[0:0], Q = \g_src[26].u_gw.busy).
+Adding EN signal on $flatten\g_src[26].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[26].u_gw.$0\pending[0:0], Q = \g_src[26].u_gw.pending).
+Adding EN signal on $flatten\g_src[25].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[25].u_gw.$0\busy[0:0], Q = \g_src[25].u_gw.busy).
+Adding EN signal on $flatten\g_src[25].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[25].u_gw.$0\pending[0:0], Q = \g_src[25].u_gw.pending).
+Adding EN signal on $flatten\g_src[24].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[24].u_gw.$0\busy[0:0], Q = \g_src[24].u_gw.busy).
+Adding EN signal on $flatten\g_src[24].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[24].u_gw.$0\pending[0:0], Q = \g_src[24].u_gw.pending).
+Adding EN signal on $flatten\g_src[23].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[23].u_gw.$0\busy[0:0], Q = \g_src[23].u_gw.busy).
+Adding EN signal on $flatten\g_src[23].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[23].u_gw.$0\pending[0:0], Q = \g_src[23].u_gw.pending).
+Adding EN signal on $flatten\g_src[22].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[22].u_gw.$0\busy[0:0], Q = \g_src[22].u_gw.busy).
+Adding EN signal on $flatten\g_src[22].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[22].u_gw.$0\pending[0:0], Q = \g_src[22].u_gw.pending).
+Adding EN signal on $flatten\g_src[21].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[21].u_gw.$0\busy[0:0], Q = \g_src[21].u_gw.busy).
+Adding EN signal on $flatten\g_src[21].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[21].u_gw.$0\pending[0:0], Q = \g_src[21].u_gw.pending).
+Adding EN signal on $flatten\g_src[20].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[20].u_gw.$0\busy[0:0], Q = \g_src[20].u_gw.busy).
+Adding EN signal on $flatten\g_src[20].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[20].u_gw.$0\pending[0:0], Q = \g_src[20].u_gw.pending).
+Adding EN signal on $flatten\g_src[1].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[1].u_gw.$0\busy[0:0], Q = \g_src[1].u_gw.busy).
+Adding EN signal on $flatten\g_src[1].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[1].u_gw.$0\pending[0:0], Q = \g_src[1].u_gw.pending).
+Adding EN signal on $flatten\g_src[19].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[19].u_gw.$0\busy[0:0], Q = \g_src[19].u_gw.busy).
+Adding EN signal on $flatten\g_src[19].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[19].u_gw.$0\pending[0:0], Q = \g_src[19].u_gw.pending).
+Adding EN signal on $flatten\g_src[18].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[18].u_gw.$0\busy[0:0], Q = \g_src[18].u_gw.busy).
+Adding EN signal on $flatten\g_src[18].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[18].u_gw.$0\pending[0:0], Q = \g_src[18].u_gw.pending).
+Adding EN signal on $flatten\g_src[17].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[17].u_gw.$0\busy[0:0], Q = \g_src[17].u_gw.busy).
+Adding EN signal on $flatten\g_src[17].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[17].u_gw.$0\pending[0:0], Q = \g_src[17].u_gw.pending).
+Adding EN signal on $flatten\g_src[16].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[16].u_gw.$0\busy[0:0], Q = \g_src[16].u_gw.busy).
+Adding EN signal on $flatten\g_src[16].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[16].u_gw.$0\pending[0:0], Q = \g_src[16].u_gw.pending).
+Adding EN signal on $flatten\g_src[15].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[15].u_gw.$0\busy[0:0], Q = \g_src[15].u_gw.busy).
+Adding EN signal on $flatten\g_src[15].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[15].u_gw.$0\pending[0:0], Q = \g_src[15].u_gw.pending).
+Adding EN signal on $flatten\g_src[14].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[14].u_gw.$0\busy[0:0], Q = \g_src[14].u_gw.busy).
+Adding EN signal on $flatten\g_src[14].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[14].u_gw.$0\pending[0:0], Q = \g_src[14].u_gw.pending).
+Adding EN signal on $flatten\g_src[13].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[13].u_gw.$0\busy[0:0], Q = \g_src[13].u_gw.busy).
+Adding EN signal on $flatten\g_src[13].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[13].u_gw.$0\pending[0:0], Q = \g_src[13].u_gw.pending).
+Adding EN signal on $flatten\g_src[12].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[12].u_gw.$0\busy[0:0], Q = \g_src[12].u_gw.busy).
+Adding EN signal on $flatten\g_src[12].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[12].u_gw.$0\pending[0:0], Q = \g_src[12].u_gw.pending).
+Adding EN signal on $flatten\g_src[11].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[11].u_gw.$0\busy[0:0], Q = \g_src[11].u_gw.busy).
+Adding EN signal on $flatten\g_src[11].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[11].u_gw.$0\pending[0:0], Q = \g_src[11].u_gw.pending).
+Adding EN signal on $flatten\g_src[10].u_gw.$procdff$1482 ($adff) from module plic (D = $flatten\g_src[10].u_gw.$0\busy[0:0], Q = \g_src[10].u_gw.busy).
+Adding EN signal on $flatten\g_src[10].u_gw.$procdff$1481 ($adff) from module plic (D = $flatten\g_src[10].u_gw.$0\pending[0:0], Q = \g_src[10].u_gw.pending).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1608 ($dlatch) from module plic.
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1601 ($dlatch) from module plic.
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1594 ($dlatch) from module plic.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$1594 ($dlatch) from module plic.
+Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$1594 ($dlatch) from module plic.
 
 5.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \plic..
@@ -1245,7 +725,7 @@ Removed 191 unused cells and 101 unused wires.
 
 5.9.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module plic.
-<suppressed ~62 debug messages>
+<suppressed ~64 debug messages>
 
 5.9.9. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -1255,7 +735,7 @@ Running muxtree optimizer on module \plic..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~226 debug messages>
+<suppressed ~190 debug messages>
 
 5.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \plic.
@@ -1269,129 +749,158 @@ Removed a total of 0 cells.
 
 5.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \plic..
+Removed 1 unused cells and 3 unused wires.
+<suppressed ~2 debug messages>
 
 5.9.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module plic.
 
-5.9.16. Finished OPT passes. (There is nothing left to do.)
+5.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \plic..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~190 debug messages>
+
+5.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \plic.
+Performed a total of 0 changes.
+
+5.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\plic'.
+Removed a total of 0 cells.
+
+5.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \plic..
+
+5.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module plic.
+
+5.9.23. Finished OPT passes. (There is nothing left to do.)
 
 5.10. Executing WREDUCE pass (reducing word size of cells).
-Removed top 13 bits (of 14) from port B of cell plic.$eq$rtl/plic.v:42$18 ($eq).
-Removed top 7 bits (of 14) from port B of cell plic.$sub$rtl/plic.v:44$22 ($sub).
-Removed top 4 bits (of 14) from port B of cell plic.$sub$rtl/plic.v:45$23 ($sub).
-Removed top 9 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$78 ($eq).
-Removed top 8 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$79 ($eq).
-Removed top 8 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$80 ($eq).
-Removed top 7 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$81 ($eq).
-Removed top 7 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$82 ($eq).
-Removed top 7 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$83 ($eq).
-Removed top 7 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$84 ($eq).
-Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$85 ($eq).
-Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$86 ($eq).
-Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$87 ($eq).
-Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$88 ($eq).
-Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$89 ($eq).
-Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$90 ($eq).
-Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$91 ($eq).
-Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$92 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$93 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$94 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$95 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$96 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$97 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$98 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$99 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$100 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$101 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$102 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$103 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$104 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$105 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$106 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$107 ($eq).
-Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:151$108 ($eq).
-Removed top 4 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$328 ($eq).
-Removed top 31 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$330 ($eq).
-Removed top 3 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$333 ($eq).
-Removed top 30 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$335 ($eq).
-Removed top 3 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$338 ($eq).
-Removed top 30 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$340 ($eq).
-Removed top 2 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$343 ($eq).
-Removed top 29 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$345 ($eq).
-Removed top 2 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$348 ($eq).
-Removed top 29 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$350 ($eq).
-Removed top 2 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$353 ($eq).
-Removed top 29 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$355 ($eq).
-Removed top 2 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$358 ($eq).
-Removed top 29 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$360 ($eq).
-Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$363 ($eq).
-Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$365 ($eq).
-Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$368 ($eq).
-Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$370 ($eq).
-Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$373 ($eq).
-Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$375 ($eq).
-Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$378 ($eq).
-Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$380 ($eq).
-Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$383 ($eq).
-Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$385 ($eq).
-Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$388 ($eq).
-Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$390 ($eq).
-Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$393 ($eq).
-Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$395 ($eq).
-Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$398 ($eq).
-Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$400 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$405 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$410 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$415 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$420 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$425 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$430 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$435 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$440 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$445 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$450 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$455 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$460 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$465 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$470 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$475 ($eq).
-Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$480 ($eq).
-Removed top 13 bits (of 14) from port B of cell plic.$eq$rtl/plic.v:112$529 ($eq).
-Removed top 13 bits (of 14) from port B of cell plic.$eq$rtl/plic.v:115$563 ($eq).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$779 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$776 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$773 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$770 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$767 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$764 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$761 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$758 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$755 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$752 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$749 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$746 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$743 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$740 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$737 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$734 ($mux).
-Removed top 2 bits (of 3) from port B of cell plic.$flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$732 ($gt).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$779 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$776 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$773 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$770 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$767 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$764 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$761 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$758 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$755 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$752 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$749 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$746 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$743 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$740 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$737 ($mux).
-Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$734 ($mux).
-Removed top 2 bits (of 3) from port B of cell plic.$flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$732 ($gt).
+Removed top 13 bits (of 14) from port B of cell plic.$eq$rtl/plic.v:42$15 ($eq).
+Removed top 7 bits (of 14) from port B of cell plic.$sub$rtl/plic.v:44$19 ($sub).
+Removed top 4 bits (of 14) from port B of cell plic.$sub$rtl/plic.v:45$20 ($sub).
+Removed top 13 bits (of 14) from port B of cell plic.$eq$rtl/plic.v:79$76 ($eq).
+Removed top 9 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$98 ($eq).
+Removed top 8 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$110 ($eq).
+Removed top 8 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$122 ($eq).
+Removed top 7 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$134 ($eq).
+Removed top 7 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$146 ($eq).
+Removed top 7 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$158 ($eq).
+Removed top 7 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$170 ($eq).
+Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$182 ($eq).
+Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$194 ($eq).
+Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$206 ($eq).
+Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$218 ($eq).
+Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$230 ($eq).
+Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$242 ($eq).
+Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$254 ($eq).
+Removed top 6 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$266 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$278 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$290 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$302 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$314 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$326 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$338 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$350 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$362 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$374 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$386 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$398 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$410 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$422 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$434 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$446 ($eq).
+Removed top 5 bits (of 10) from port B of cell plic.$eq$rtl/plic.v:154$458 ($eq).
+Removed top 4 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$482 ($eq).
+Removed top 31 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$484 ($eq).
+Removed top 3 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$487 ($eq).
+Removed top 30 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$489 ($eq).
+Removed top 3 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$492 ($eq).
+Removed top 30 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$494 ($eq).
+Removed top 2 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$497 ($eq).
+Removed top 29 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$499 ($eq).
+Removed top 2 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$502 ($eq).
+Removed top 29 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$504 ($eq).
+Removed top 2 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$507 ($eq).
+Removed top 29 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$509 ($eq).
+Removed top 2 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$512 ($eq).
+Removed top 29 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$514 ($eq).
+Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$517 ($eq).
+Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$519 ($eq).
+Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$522 ($eq).
+Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$524 ($eq).
+Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$527 ($eq).
+Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$529 ($eq).
+Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$532 ($eq).
+Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$534 ($eq).
+Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$537 ($eq).
+Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$539 ($eq).
+Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$542 ($eq).
+Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$544 ($eq).
+Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$547 ($eq).
+Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$549 ($eq).
+Removed top 1 bits (of 5) from port B of cell plic.$eq$rtl/plic.v:94$552 ($eq).
+Removed top 28 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$554 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$559 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$564 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$569 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$574 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$579 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$584 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$589 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$594 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$599 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$604 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$609 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$614 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$619 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$624 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$629 ($eq).
+Removed top 27 bits (of 32) from port B of cell plic.$eq$rtl/plic.v:96$634 ($eq).
+Removed top 13 bits (of 14) from port B of cell plic.$eq$rtl/plic.v:112$683 ($eq).
+Removed top 13 bits (of 14) from port B of cell plic.$eq$rtl/plic.v:115$717 ($eq).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$933 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$930 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$927 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$924 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$921 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$918 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$915 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$912 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$909 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$906 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$903 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$900 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$897 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$894 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$891 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$888 ($mux).
+Removed top 2 bits (of 3) from port B of cell plic.$flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$886 ($gt).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$933 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$930 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$927 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$924 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$921 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$918 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$915 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$912 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$909 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$906 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$903 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$900 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$897 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$894 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$891 ($mux).
+Removed top 4 bits (of 5) from mux cell plic.$flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$888 ($mux).
+Removed top 2 bits (of 3) from port B of cell plic.$flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$886 ($gt).
 
 5.11. Executing PEEPOPT pass (run peephole optimizers).
 
@@ -1400,140 +909,140 @@ Finding unused cells or wires in module \plic..
 
 5.13. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module plic:
-  creating $macc model for $sub$rtl/plic.v:44$22 ($sub).
-  creating $macc model for $sub$rtl/plic.v:45$23 ($sub).
-  creating $alu model for $macc $sub$rtl/plic.v:45$23.
-  creating $alu model for $macc $sub$rtl/plic.v:44$22.
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$732 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$735 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$738 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$741 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$744 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$747 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$750 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$753 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$756 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$759 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$762 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$765 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$768 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$771 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$774 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$777 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$780 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$783 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$786 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$789 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$792 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$795 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$798 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$801 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$804 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$807 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$810 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$813 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$816 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$819 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$822 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$732 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$735 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$738 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$741 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$744 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$747 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$750 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$753 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$756 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$759 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$762 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$765 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$768 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$771 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$774 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$777 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$780 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$783 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$786 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$789 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$792 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$795 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$798 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$801 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$804 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$807 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$810 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$813 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$816 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$819 ($gt): new $alu
-  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$822 ($gt): new $alu
-  creating $alu model for $gt$rtl/plic.v:124$525 ($gt): new $alu
-  creating $alu model for $gt$rtl/plic.v:124$568 ($gt): new $alu
-  creating $alu cell for $gt$rtl/plic.v:124$568: $auto$alumacc.cc:485:replace_alu$3376
-  creating $alu cell for $gt$rtl/plic.v:124$525: $auto$alumacc.cc:485:replace_alu$3387
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$822: $auto$alumacc.cc:485:replace_alu$3398
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$819: $auto$alumacc.cc:485:replace_alu$3403
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$816: $auto$alumacc.cc:485:replace_alu$3414
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$813: $auto$alumacc.cc:485:replace_alu$3419
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$810: $auto$alumacc.cc:485:replace_alu$3430
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$807: $auto$alumacc.cc:485:replace_alu$3435
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$804: $auto$alumacc.cc:485:replace_alu$3446
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$801: $auto$alumacc.cc:485:replace_alu$3451
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$798: $auto$alumacc.cc:485:replace_alu$3462
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$795: $auto$alumacc.cc:485:replace_alu$3467
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$792: $auto$alumacc.cc:485:replace_alu$3478
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$789: $auto$alumacc.cc:485:replace_alu$3483
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$786: $auto$alumacc.cc:485:replace_alu$3494
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$783: $auto$alumacc.cc:485:replace_alu$3499
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$780: $auto$alumacc.cc:485:replace_alu$3504
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$777: $auto$alumacc.cc:485:replace_alu$3509
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$774: $auto$alumacc.cc:485:replace_alu$3520
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$771: $auto$alumacc.cc:485:replace_alu$3525
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$768: $auto$alumacc.cc:485:replace_alu$3530
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$765: $auto$alumacc.cc:485:replace_alu$3535
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$762: $auto$alumacc.cc:485:replace_alu$3546
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$759: $auto$alumacc.cc:485:replace_alu$3551
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$756: $auto$alumacc.cc:485:replace_alu$3556
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$753: $auto$alumacc.cc:485:replace_alu$3561
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$750: $auto$alumacc.cc:485:replace_alu$3572
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$747: $auto$alumacc.cc:485:replace_alu$3577
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$744: $auto$alumacc.cc:485:replace_alu$3582
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$741: $auto$alumacc.cc:485:replace_alu$3587
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$738: $auto$alumacc.cc:485:replace_alu$3598
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$735: $auto$alumacc.cc:485:replace_alu$3603
-  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$732: $auto$alumacc.cc:485:replace_alu$3614
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$822: $auto$alumacc.cc:485:replace_alu$3619
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$819: $auto$alumacc.cc:485:replace_alu$3624
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$816: $auto$alumacc.cc:485:replace_alu$3635
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$813: $auto$alumacc.cc:485:replace_alu$3640
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$810: $auto$alumacc.cc:485:replace_alu$3651
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$807: $auto$alumacc.cc:485:replace_alu$3656
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$804: $auto$alumacc.cc:485:replace_alu$3667
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$801: $auto$alumacc.cc:485:replace_alu$3672
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$798: $auto$alumacc.cc:485:replace_alu$3683
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$795: $auto$alumacc.cc:485:replace_alu$3688
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$792: $auto$alumacc.cc:485:replace_alu$3699
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$789: $auto$alumacc.cc:485:replace_alu$3704
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$786: $auto$alumacc.cc:485:replace_alu$3709
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$783: $auto$alumacc.cc:485:replace_alu$3714
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$780: $auto$alumacc.cc:485:replace_alu$3725
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$777: $auto$alumacc.cc:485:replace_alu$3730
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$774: $auto$alumacc.cc:485:replace_alu$3735
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$771: $auto$alumacc.cc:485:replace_alu$3740
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$768: $auto$alumacc.cc:485:replace_alu$3751
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$765: $auto$alumacc.cc:485:replace_alu$3756
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$762: $auto$alumacc.cc:485:replace_alu$3761
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$759: $auto$alumacc.cc:485:replace_alu$3766
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$756: $auto$alumacc.cc:485:replace_alu$3777
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$753: $auto$alumacc.cc:485:replace_alu$3782
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$750: $auto$alumacc.cc:485:replace_alu$3787
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$747: $auto$alumacc.cc:485:replace_alu$3792
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$744: $auto$alumacc.cc:485:replace_alu$3803
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$741: $auto$alumacc.cc:485:replace_alu$3808
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$738: $auto$alumacc.cc:485:replace_alu$3819
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$735: $auto$alumacc.cc:485:replace_alu$3824
-  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$732: $auto$alumacc.cc:485:replace_alu$3835
-  creating $alu cell for $sub$rtl/plic.v:44$22: $auto$alumacc.cc:485:replace_alu$3840
-  creating $alu cell for $sub$rtl/plic.v:45$23: $auto$alumacc.cc:485:replace_alu$3843
+  creating $macc model for $sub$rtl/plic.v:44$19 ($sub).
+  creating $macc model for $sub$rtl/plic.v:45$20 ($sub).
+  creating $alu model for $macc $sub$rtl/plic.v:45$20.
+  creating $alu model for $macc $sub$rtl/plic.v:44$19.
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$886 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$889 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$892 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$895 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$898 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$901 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$904 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$907 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$910 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$913 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$916 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$919 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$922 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$925 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$928 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$931 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$934 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$937 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$940 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$943 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$946 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$949 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$952 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$955 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$958 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$961 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$964 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$967 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$970 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$973 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$976 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$886 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$889 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$892 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$895 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$898 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$901 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$904 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$907 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$910 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$913 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$916 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$919 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$922 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$925 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$928 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$931 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$934 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$937 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$940 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$943 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$946 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$949 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$952 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$955 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$958 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$961 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$964 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$967 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$970 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$973 ($gt): new $alu
+  creating $alu model for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$976 ($gt): new $alu
+  creating $alu model for $gt$rtl/plic.v:124$679 ($gt): new $alu
+  creating $alu model for $gt$rtl/plic.v:124$722 ($gt): new $alu
+  creating $alu cell for $gt$rtl/plic.v:124$722: $auto$alumacc.cc:485:replace_alu$1861
+  creating $alu cell for $gt$rtl/plic.v:124$679: $auto$alumacc.cc:485:replace_alu$1872
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$976: $auto$alumacc.cc:485:replace_alu$1883
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$973: $auto$alumacc.cc:485:replace_alu$1894
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$970: $auto$alumacc.cc:485:replace_alu$1899
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$967: $auto$alumacc.cc:485:replace_alu$1910
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$964: $auto$alumacc.cc:485:replace_alu$1915
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$961: $auto$alumacc.cc:485:replace_alu$1926
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$958: $auto$alumacc.cc:485:replace_alu$1931
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$955: $auto$alumacc.cc:485:replace_alu$1942
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$952: $auto$alumacc.cc:485:replace_alu$1947
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$949: $auto$alumacc.cc:485:replace_alu$1958
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$946: $auto$alumacc.cc:485:replace_alu$1963
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$943: $auto$alumacc.cc:485:replace_alu$1974
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$940: $auto$alumacc.cc:485:replace_alu$1979
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$937: $auto$alumacc.cc:485:replace_alu$1990
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$934: $auto$alumacc.cc:485:replace_alu$1995
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$931: $auto$alumacc.cc:485:replace_alu$2000
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$928: $auto$alumacc.cc:485:replace_alu$2005
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$925: $auto$alumacc.cc:485:replace_alu$2016
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$922: $auto$alumacc.cc:485:replace_alu$2021
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$919: $auto$alumacc.cc:485:replace_alu$2026
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$916: $auto$alumacc.cc:485:replace_alu$2031
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$913: $auto$alumacc.cc:485:replace_alu$2042
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$910: $auto$alumacc.cc:485:replace_alu$2047
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$907: $auto$alumacc.cc:485:replace_alu$2058
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$904: $auto$alumacc.cc:485:replace_alu$2063
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$901: $auto$alumacc.cc:485:replace_alu$2074
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$898: $auto$alumacc.cc:485:replace_alu$2079
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$895: $auto$alumacc.cc:485:replace_alu$2084
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$892: $auto$alumacc.cc:485:replace_alu$2089
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$889: $auto$alumacc.cc:485:replace_alu$2100
+  creating $alu cell for $flatten\g_ctx[1].u_sel.$gt$rtl/plic_select.v:37$886: $auto$alumacc.cc:485:replace_alu$2105
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$976: $auto$alumacc.cc:485:replace_alu$2110
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$973: $auto$alumacc.cc:485:replace_alu$2115
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$970: $auto$alumacc.cc:485:replace_alu$2120
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$967: $auto$alumacc.cc:485:replace_alu$2131
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$964: $auto$alumacc.cc:485:replace_alu$2136
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$961: $auto$alumacc.cc:485:replace_alu$2147
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$958: $auto$alumacc.cc:485:replace_alu$2152
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$955: $auto$alumacc.cc:485:replace_alu$2163
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$952: $auto$alumacc.cc:485:replace_alu$2168
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$949: $auto$alumacc.cc:485:replace_alu$2179
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$946: $auto$alumacc.cc:485:replace_alu$2184
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$943: $auto$alumacc.cc:485:replace_alu$2195
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$940: $auto$alumacc.cc:485:replace_alu$2200
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$937: $auto$alumacc.cc:485:replace_alu$2205
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$934: $auto$alumacc.cc:485:replace_alu$2210
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$931: $auto$alumacc.cc:485:replace_alu$2221
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$928: $auto$alumacc.cc:485:replace_alu$2226
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$925: $auto$alumacc.cc:485:replace_alu$2231
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$922: $auto$alumacc.cc:485:replace_alu$2236
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$919: $auto$alumacc.cc:485:replace_alu$2247
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$916: $auto$alumacc.cc:485:replace_alu$2252
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$913: $auto$alumacc.cc:485:replace_alu$2263
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$910: $auto$alumacc.cc:485:replace_alu$2268
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$907: $auto$alumacc.cc:485:replace_alu$2279
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$904: $auto$alumacc.cc:485:replace_alu$2284
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$901: $auto$alumacc.cc:485:replace_alu$2289
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$898: $auto$alumacc.cc:485:replace_alu$2294
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$895: $auto$alumacc.cc:485:replace_alu$2305
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$892: $auto$alumacc.cc:485:replace_alu$2310
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$889: $auto$alumacc.cc:485:replace_alu$2321
+  creating $alu cell for $flatten\g_ctx[0].u_sel.$gt$rtl/plic_select.v:37$886: $auto$alumacc.cc:485:replace_alu$2326
+  creating $alu cell for $sub$rtl/plic.v:44$19: $auto$alumacc.cc:485:replace_alu$2331
+  creating $alu cell for $sub$rtl/plic.v:45$20: $auto$alumacc.cc:485:replace_alu$2334
   created 66 $alu and 0 $macc cells.
 
 5.14. Executing SHARE pass (SAT-based resource sharing).
@@ -1554,7 +1063,7 @@ Running muxtree optimizer on module \plic..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~226 debug messages>
+<suppressed ~190 debug messages>
 
 5.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \plic.
@@ -1582,7 +1091,7 @@ Running muxtree optimizer on module \plic..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~226 debug messages>
+<suppressed ~190 debug messages>
 
 5.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \plic.
@@ -1636,7 +1145,7 @@ Finding unused cells or wires in module \plic..
 
 5.18.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module plic.
-<suppressed ~294 debug messages>
+<suppressed ~267 debug messages>
 
 5.18.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\plic'.
@@ -1647,7 +1156,7 @@ Removed a total of 1 cells.
 
 5.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \plic..
-Removed 14 unused cells and 143 unused wires.
+Removed 14 unused cells and 152 unused wires.
 <suppressed ~15 debug messages>
 
 5.18.5. Finished fast OPT passes.
@@ -1669,134 +1178,126 @@ Running muxtree optimizer on module \plic..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~135 debug messages>
+<suppressed ~128 debug messages>
 
 5.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \plic.
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$782:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$936:
       Old ports: A={ 4'0001 \g_ctx[0].u_sel.lv[4].id [5] }, B={ 4'0000 \g_ctx[0].u_sel.lv[4].id [0] }, Y=\g_ctx[0].u_sel.lv[3].id [4:0]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[4].id [5] }, B={ 1'0 \g_ctx[0].u_sel.lv[4].id [0] }, Y=\g_ctx[0].u_sel.lv[3].id [1:0]
       New connections: \g_ctx[0].u_sel.lv[3].id [4:2] = 3'000
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$785:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$939:
       Old ports: A={ 4'0011 \g_ctx[0].u_sel.lv[4].id [15] }, B={ 4'0010 \g_ctx[0].u_sel.lv[4].id [10] }, Y=\g_ctx[0].u_sel.lv[3].id [9:5]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[4].id [15] }, B={ 1'0 \g_ctx[0].u_sel.lv[4].id [10] }, Y=\g_ctx[0].u_sel.lv[3].id [6:5]
       New connections: \g_ctx[0].u_sel.lv[3].id [9:7] = 3'001
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$788:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$942:
       Old ports: A={ 4'0101 \g_ctx[0].u_sel.lv[4].id [25] }, B={ 4'0100 \g_ctx[0].u_sel.lv[4].id [20] }, Y=\g_ctx[0].u_sel.lv[3].id [14:10]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[4].id [25] }, B={ 1'0 \g_ctx[0].u_sel.lv[4].id [20] }, Y=\g_ctx[0].u_sel.lv[3].id [11:10]
       New connections: \g_ctx[0].u_sel.lv[3].id [14:12] = 3'010
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$791:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$945:
       Old ports: A={ 4'0111 \g_ctx[0].u_sel.lv[4].id [35] }, B={ 4'0110 \g_ctx[0].u_sel.lv[4].id [30] }, Y=\g_ctx[0].u_sel.lv[3].id [19:15]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[4].id [35] }, B={ 1'0 \g_ctx[0].u_sel.lv[4].id [30] }, Y=\g_ctx[0].u_sel.lv[3].id [16:15]
       New connections: \g_ctx[0].u_sel.lv[3].id [19:17] = 3'011
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$794:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$948:
       Old ports: A={ 4'1001 \g_ctx[0].u_sel.lv[4].id [45] }, B={ 4'1000 \g_ctx[0].u_sel.lv[4].id [40] }, Y=\g_ctx[0].u_sel.lv[3].id [24:20]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[4].id [45] }, B={ 1'0 \g_ctx[0].u_sel.lv[4].id [40] }, Y=\g_ctx[0].u_sel.lv[3].id [21:20]
       New connections: \g_ctx[0].u_sel.lv[3].id [24:22] = 3'100
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$797:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$951:
       Old ports: A={ 4'1011 \g_ctx[0].u_sel.lv[4].id [55] }, B={ 4'1010 \g_ctx[0].u_sel.lv[4].id [50] }, Y=\g_ctx[0].u_sel.lv[3].id [29:25]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[4].id [55] }, B={ 1'0 \g_ctx[0].u_sel.lv[4].id [50] }, Y=\g_ctx[0].u_sel.lv[3].id [26:25]
       New connections: \g_ctx[0].u_sel.lv[3].id [29:27] = 3'101
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$800:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$954:
       Old ports: A={ 4'1101 \g_ctx[0].u_sel.lv[4].id [65] }, B={ 4'1100 \g_ctx[0].u_sel.lv[4].id [60] }, Y=\g_ctx[0].u_sel.lv[3].id [34:30]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[4].id [65] }, B={ 1'0 \g_ctx[0].u_sel.lv[4].id [60] }, Y=\g_ctx[0].u_sel.lv[3].id [31:30]
       New connections: \g_ctx[0].u_sel.lv[3].id [34:32] = 3'110
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$803:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$957:
       Old ports: A={ 4'1111 \g_ctx[0].u_sel.lv[4].id [75] }, B={ 4'1110 \g_ctx[0].u_sel.lv[4].id [70] }, Y=\g_ctx[0].u_sel.lv[3].id [39:35]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[4].id [75] }, B={ 1'0 \g_ctx[0].u_sel.lv[4].id [70] }, Y=\g_ctx[0].u_sel.lv[3].id [36:35]
       New connections: \g_ctx[0].u_sel.lv[3].id [39:37] = 3'111
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$782:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$936:
       Old ports: A={ 4'0001 \g_ctx[1].u_sel.lv[4].id [5] }, B={ 4'0000 \g_ctx[1].u_sel.lv[4].id [0] }, Y=\g_ctx[1].u_sel.lv[3].id [4:0]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[4].id [5] }, B={ 1'0 \g_ctx[1].u_sel.lv[4].id [0] }, Y=\g_ctx[1].u_sel.lv[3].id [1:0]
       New connections: \g_ctx[1].u_sel.lv[3].id [4:2] = 3'000
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$785:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$939:
       Old ports: A={ 4'0011 \g_ctx[1].u_sel.lv[4].id [15] }, B={ 4'0010 \g_ctx[1].u_sel.lv[4].id [10] }, Y=\g_ctx[1].u_sel.lv[3].id [9:5]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[4].id [15] }, B={ 1'0 \g_ctx[1].u_sel.lv[4].id [10] }, Y=\g_ctx[1].u_sel.lv[3].id [6:5]
       New connections: \g_ctx[1].u_sel.lv[3].id [9:7] = 3'001
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$788:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$942:
       Old ports: A={ 4'0101 \g_ctx[1].u_sel.lv[4].id [25] }, B={ 4'0100 \g_ctx[1].u_sel.lv[4].id [20] }, Y=\g_ctx[1].u_sel.lv[3].id [14:10]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[4].id [25] }, B={ 1'0 \g_ctx[1].u_sel.lv[4].id [20] }, Y=\g_ctx[1].u_sel.lv[3].id [11:10]
       New connections: \g_ctx[1].u_sel.lv[3].id [14:12] = 3'010
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$791:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$945:
       Old ports: A={ 4'0111 \g_ctx[1].u_sel.lv[4].id [35] }, B={ 4'0110 \g_ctx[1].u_sel.lv[4].id [30] }, Y=\g_ctx[1].u_sel.lv[3].id [19:15]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[4].id [35] }, B={ 1'0 \g_ctx[1].u_sel.lv[4].id [30] }, Y=\g_ctx[1].u_sel.lv[3].id [16:15]
       New connections: \g_ctx[1].u_sel.lv[3].id [19:17] = 3'011
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$794:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$948:
       Old ports: A={ 4'1001 \g_ctx[1].u_sel.lv[4].id [45] }, B={ 4'1000 \g_ctx[1].u_sel.lv[4].id [40] }, Y=\g_ctx[1].u_sel.lv[3].id [24:20]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[4].id [45] }, B={ 1'0 \g_ctx[1].u_sel.lv[4].id [40] }, Y=\g_ctx[1].u_sel.lv[3].id [21:20]
       New connections: \g_ctx[1].u_sel.lv[3].id [24:22] = 3'100
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$797:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$951:
       Old ports: A={ 4'1011 \g_ctx[1].u_sel.lv[4].id [55] }, B={ 4'1010 \g_ctx[1].u_sel.lv[4].id [50] }, Y=\g_ctx[1].u_sel.lv[3].id [29:25]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[4].id [55] }, B={ 1'0 \g_ctx[1].u_sel.lv[4].id [50] }, Y=\g_ctx[1].u_sel.lv[3].id [26:25]
       New connections: \g_ctx[1].u_sel.lv[3].id [29:27] = 3'101
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$800:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$954:
       Old ports: A={ 4'1101 \g_ctx[1].u_sel.lv[4].id [65] }, B={ 4'1100 \g_ctx[1].u_sel.lv[4].id [60] }, Y=\g_ctx[1].u_sel.lv[3].id [34:30]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[4].id [65] }, B={ 1'0 \g_ctx[1].u_sel.lv[4].id [60] }, Y=\g_ctx[1].u_sel.lv[3].id [31:30]
       New connections: \g_ctx[1].u_sel.lv[3].id [34:32] = 3'110
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$803:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$957:
       Old ports: A={ 4'1111 \g_ctx[1].u_sel.lv[4].id [75] }, B={ 4'1110 \g_ctx[1].u_sel.lv[4].id [70] }, Y=\g_ctx[1].u_sel.lv[3].id [39:35]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[4].id [75] }, B={ 1'0 \g_ctx[1].u_sel.lv[4].id [70] }, Y=\g_ctx[1].u_sel.lv[3].id [36:35]
       New connections: \g_ctx[1].u_sel.lv[3].id [39:37] = 3'111
-    Consolidated identical input bits for $mux cell $procmux$2738:
-      Old ports: A=0, B={ \g_ctx[0].en [31:1] 1'0 }, Y=$1\ctx_en[31:0]
-      New ports: A=31'0000000000000000000000000000000, B=\g_ctx[0].en [31:1], Y=$1\ctx_en[31:0] [31:1]
-      New connections: $1\ctx_en[31:0] [0] = 1'0
   Optimizing cells in module \plic.
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$806:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$960:
       Old ports: A=\g_ctx[0].u_sel.lv[3].id [9:5], B=\g_ctx[0].u_sel.lv[3].id [4:0], Y=\g_ctx[0].u_sel.lv[2].id [4:0]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[3].id [6:5] }, B={ 1'0 \g_ctx[0].u_sel.lv[3].id [1:0] }, Y=\g_ctx[0].u_sel.lv[2].id [2:0]
       New connections: \g_ctx[0].u_sel.lv[2].id [4:3] = 2'00
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$809:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$963:
       Old ports: A=\g_ctx[0].u_sel.lv[3].id [19:15], B=\g_ctx[0].u_sel.lv[3].id [14:10], Y=\g_ctx[0].u_sel.lv[2].id [9:5]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[3].id [16:15] }, B={ 1'0 \g_ctx[0].u_sel.lv[3].id [11:10] }, Y=\g_ctx[0].u_sel.lv[2].id [7:5]
       New connections: \g_ctx[0].u_sel.lv[2].id [9:8] = 2'01
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$812:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$966:
       Old ports: A=\g_ctx[0].u_sel.lv[3].id [29:25], B=\g_ctx[0].u_sel.lv[3].id [24:20], Y=\g_ctx[0].u_sel.lv[2].id [14:10]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[3].id [26:25] }, B={ 1'0 \g_ctx[0].u_sel.lv[3].id [21:20] }, Y=\g_ctx[0].u_sel.lv[2].id [12:10]
       New connections: \g_ctx[0].u_sel.lv[2].id [14:13] = 2'10
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$815:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$969:
       Old ports: A=\g_ctx[0].u_sel.lv[3].id [39:35], B=\g_ctx[0].u_sel.lv[3].id [34:30], Y=\g_ctx[0].u_sel.lv[2].id [19:15]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[3].id [36:35] }, B={ 1'0 \g_ctx[0].u_sel.lv[3].id [31:30] }, Y=\g_ctx[0].u_sel.lv[2].id [17:15]
       New connections: \g_ctx[0].u_sel.lv[2].id [19:18] = 2'11
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$806:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$960:
       Old ports: A=\g_ctx[1].u_sel.lv[3].id [9:5], B=\g_ctx[1].u_sel.lv[3].id [4:0], Y=\g_ctx[1].u_sel.lv[2].id [4:0]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[3].id [6:5] }, B={ 1'0 \g_ctx[1].u_sel.lv[3].id [1:0] }, Y=\g_ctx[1].u_sel.lv[2].id [2:0]
       New connections: \g_ctx[1].u_sel.lv[2].id [4:3] = 2'00
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$809:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$963:
       Old ports: A=\g_ctx[1].u_sel.lv[3].id [19:15], B=\g_ctx[1].u_sel.lv[3].id [14:10], Y=\g_ctx[1].u_sel.lv[2].id [9:5]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[3].id [16:15] }, B={ 1'0 \g_ctx[1].u_sel.lv[3].id [11:10] }, Y=\g_ctx[1].u_sel.lv[2].id [7:5]
       New connections: \g_ctx[1].u_sel.lv[2].id [9:8] = 2'01
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$812:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$966:
       Old ports: A=\g_ctx[1].u_sel.lv[3].id [29:25], B=\g_ctx[1].u_sel.lv[3].id [24:20], Y=\g_ctx[1].u_sel.lv[2].id [14:10]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[3].id [26:25] }, B={ 1'0 \g_ctx[1].u_sel.lv[3].id [21:20] }, Y=\g_ctx[1].u_sel.lv[2].id [12:10]
       New connections: \g_ctx[1].u_sel.lv[2].id [14:13] = 2'10
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$815:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$969:
       Old ports: A=\g_ctx[1].u_sel.lv[3].id [39:35], B=\g_ctx[1].u_sel.lv[3].id [34:30], Y=\g_ctx[1].u_sel.lv[2].id [19:15]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[3].id [36:35] }, B={ 1'0 \g_ctx[1].u_sel.lv[3].id [31:30] }, Y=\g_ctx[1].u_sel.lv[2].id [17:15]
       New connections: \g_ctx[1].u_sel.lv[2].id [19:18] = 2'11
-    Consolidated identical input bits for $mux cell $procmux$2732:
-      Old ports: A=$1\ctx_en[31:0], B={ \g_ctx[1].en [31:1] 1'0 }, Y=\ctx_en
-      New ports: A=$1\ctx_en[31:0] [31:1], B=\g_ctx[1].en [31:1], Y=\ctx_en [31:1]
-      New connections: \ctx_en [0] = 1'0
   Optimizing cells in module \plic.
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$818:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$972:
       Old ports: A=\g_ctx[0].u_sel.lv[2].id [9:5], B=\g_ctx[0].u_sel.lv[2].id [4:0], Y=\g_ctx[0].u_sel.lv[1].id [4:0]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[2].id [7:5] }, B={ 1'0 \g_ctx[0].u_sel.lv[2].id [2:0] }, Y=\g_ctx[0].u_sel.lv[1].id [3:0]
       New connections: \g_ctx[0].u_sel.lv[1].id [4] = 1'0
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$821:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[0].u_sel.$ternary$rtl/plic_select.v:39$975:
       Old ports: A=\g_ctx[0].u_sel.lv[2].id [19:15], B=\g_ctx[0].u_sel.lv[2].id [14:10], Y=\g_ctx[0].u_sel.lv[1].id [9:5]
       New ports: A={ 1'1 \g_ctx[0].u_sel.lv[2].id [17:15] }, B={ 1'0 \g_ctx[0].u_sel.lv[2].id [12:10] }, Y=\g_ctx[0].u_sel.lv[1].id [8:5]
       New connections: \g_ctx[0].u_sel.lv[1].id [9] = 1'1
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$818:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$972:
       Old ports: A=\g_ctx[1].u_sel.lv[2].id [9:5], B=\g_ctx[1].u_sel.lv[2].id [4:0], Y=\g_ctx[1].u_sel.lv[1].id [4:0]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[2].id [7:5] }, B={ 1'0 \g_ctx[1].u_sel.lv[2].id [2:0] }, Y=\g_ctx[1].u_sel.lv[1].id [3:0]
       New connections: \g_ctx[1].u_sel.lv[1].id [4] = 1'0
-    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$821:
+    Consolidated identical input bits for $mux cell $flatten\g_ctx[1].u_sel.$ternary$rtl/plic_select.v:39$975:
       Old ports: A=\g_ctx[1].u_sel.lv[2].id [19:15], B=\g_ctx[1].u_sel.lv[2].id [14:10], Y=\g_ctx[1].u_sel.lv[1].id [9:5]
       New ports: A={ 1'1 \g_ctx[1].u_sel.lv[2].id [17:15] }, B={ 1'0 \g_ctx[1].u_sel.lv[2].id [12:10] }, Y=\g_ctx[1].u_sel.lv[1].id [8:5]
       New connections: \g_ctx[1].u_sel.lv[1].id [9] = 1'1
   Optimizing cells in module \plic.
-Performed a total of 30 changes.
+Performed a total of 28 changes.
 
 5.20.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\plic'.
@@ -1820,7 +1321,7 @@ Running muxtree optimizer on module \plic..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~135 debug messages>
+<suppressed ~128 debug messages>
 
 5.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \plic.
@@ -1881,39 +1382,39 @@ Using extmapper simplemap for cells of type $logic_not.
 Using extmapper simplemap for cells of type $eq.
 Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $adffe.
-Using extmapper simplemap for cells of type $reduce_and.
 Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
 Using extmapper simplemap for cells of type $not.
-Using extmapper simplemap for cells of type $and.
-Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
 Using extmapper simplemap for cells of type $adff.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
 Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
 Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
 Using extmapper simplemap for cells of type $xor.
 Using extmapper simplemap for cells of type $pos.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
 No more expansions possible.
-<suppressed ~2535 debug messages>
+<suppressed ~2576 debug messages>
 
 5.22. Executing OPT pass (performing simple optimizations).
 
 5.22.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module plic.
-<suppressed ~2145 debug messages>
+<suppressed ~1981 debug messages>
 
 5.22.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\plic'.
-<suppressed ~4047 debug messages>
-Removed a total of 1349 cells.
+<suppressed ~4083 debug messages>
+Removed a total of 1361 cells.
 
 5.22.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 5.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \plic..
-Removed 200 unused cells and 2414 unused wires.
+Removed 200 unused cells and 2419 unused wires.
 <suppressed ~201 debug messages>
 
 5.22.5. Finished fast OPT passes.
@@ -1921,7 +1422,7 @@ Removed 200 unused cells and 2414 unused wires.
 5.23. Executing ABC pass (technology mapping using ABC).
 
 5.23.1. Extracting gate netlist of module `\plic' to `<abc-temp-dir>/input.blif'..
-Extracted 2754 gates and 3090 wires to a netlist network with 335 inputs and 210 outputs.
+Extracted 2928 gates and 3264 wires to a netlist network with 335 inputs and 210 outputs.
 
 5.23.1.1. Executing ABC.
 Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
@@ -1936,17 +1437,17 @@ ABC: + map
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 5.23.1.2. Re-integrating ABC results.
-ABC RESULTS:              NAND cells:       74
-ABC RESULTS:               AND cells:       41
-ABC RESULTS:               NOR cells:      131
-ABC RESULTS:               NOT cells:      179
-ABC RESULTS:               MUX cells:      409
+ABC RESULTS:              NAND cells:       83
+ABC RESULTS:               NOT cells:       15
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:               NOR cells:      100
+ABC RESULTS:               MUX cells:      186
 ABC RESULTS:              XNOR cells:       79
-ABC RESULTS:             ORNOT cells:      118
-ABC RESULTS:               XOR cells:       79
-ABC RESULTS:                OR cells:      519
-ABC RESULTS:            ANDNOT cells:      711
-ABC RESULTS:        internal signals:     2545
+ABC RESULTS:             ORNOT cells:      134
+ABC RESULTS:               XOR cells:       81
+ABC RESULTS:                OR cells:      662
+ABC RESULTS:            ANDNOT cells:     1000
+ABC RESULTS:        internal signals:     2719
 ABC RESULTS:           input signals:      335
 ABC RESULTS:          output signals:      210
 Removing temp directory.
@@ -1958,15 +1459,15 @@ Optimizing module plic.
 
 5.24.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\plic'.
-<suppressed ~30 debug messages>
-Removed a total of 10 cells.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
 
 5.24.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 5.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \plic..
-Removed 0 unused cells and 1909 unused wires.
-<suppressed ~215 debug messages>
+Removed 0 unused cells and 1990 unused wires.
+<suppressed ~217 debug messages>
 
 5.24.5. Finished fast OPT passes.
 
@@ -1983,26 +1484,26 @@ Removed 0 unused modules.
 
 === plic ===
 
-   Number of wires:               2731
-   Number of wire bits:           5148
-   Number of public wires:         512
-   Number of public wire bits:    2929
+   Number of wires:               2742
+   Number of wire bits:           5252
+   Number of public wires:         515
+   Number of public wire bits:    3025
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:               2633
-     $_ANDNOT_                     705
-     $_AND_                         41
+   Number of cells:               2641
+     $_ANDNOT_                     994
+     $_AND_                          7
      $_DFFE_PN0P_                  223
      $_DFF_PN0_                     80
-     $_MUX_                        409
-     $_NAND_                        74
-     $_NOR_                        127
-     $_NOT_                        179
-     $_ORNOT_                      118
-     $_OR_                         519
+     $_MUX_                        186
+     $_NAND_                        83
+     $_NOR_                         97
+     $_NOT_                         15
+     $_ORNOT_                      134
+     $_OR_                         662
      $_XNOR_                        79
-     $_XOR_                         79
+     $_XOR_                         81
 
 5.27. Executing CHECK pass (checking for obvious problems).
 Checking module plic...
@@ -2016,26 +1517,26 @@ Found and reported 0 problems.
 
 === plic ===
 
-   Number of wires:               2731
-   Number of wire bits:           5148
-   Number of public wires:         512
-   Number of public wire bits:    2929
+   Number of wires:               2742
+   Number of wire bits:           5252
+   Number of public wires:         515
+   Number of public wire bits:    3025
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:               2633
-     $_ANDNOT_                     705
-     $_AND_                         41
+   Number of cells:               2641
+     $_ANDNOT_                     994
+     $_AND_                          7
      $_DFFE_PN0P_                  223
      $_DFF_PN0_                     80
-     $_MUX_                        409
-     $_NAND_                        74
-     $_NOR_                        127
-     $_NOT_                        179
-     $_ORNOT_                      118
-     $_OR_                         519
+     $_MUX_                        186
+     $_NAND_                        83
+     $_NOR_                         97
+     $_NOT_                         15
+     $_ORNOT_                      134
+     $_OR_                         662
      $_XNOR_                        79
-     $_XOR_                         79
+     $_XOR_                         81
 
 8. Executing Verilog backend.
 
@@ -2044,6 +1545,6 @@ Found and reported 0 problems.
 8.2. Executing DEMUXMAP pass.
 Dumping module `\plic'.
 
-End of script. Logfile hash: e44258b464, CPU: user 2.55s system 0.02s, MEM: 42.50 MB peak
+End of script. Logfile hash: a946ff8c28, CPU: user 3.27s system 0.03s, MEM: 43.27 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 31% 23x opt_expr (0 sec), 16% 20x opt_clean (0 sec), ...
+Time spent: 31% 24x opt_expr (1 sec), 16% 21x opt_clean (0 sec), ...

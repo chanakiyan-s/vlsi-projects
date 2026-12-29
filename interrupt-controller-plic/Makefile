@@ -34,7 +34,7 @@ quick: sim/$(TB).vvp
 
 # The same settings as in tb/tb_plic.v
 lint:
-	set -e; for g in "-GEDGE_SRC=$(MIX)" "-GEDGE_SRC=$(MIX) -GPIPE=0" "-GEDGE_SRC=$(MIX) -GPIPE=2" \
+	@set -e; for g in "-GEDGE_SRC=$(MIX)" "-GEDGE_SRC=$(MIX) -GPIPE=0" "-GEDGE_SRC=$(MIX) -GPIPE=2" \
 	  "-GNSRC=1 -GNCTX=1 -GPRIO_W=1 -GPIPE=2 -GSYNC=0" "-GNSRC=7 -GNCTX=4 -GPRIO_W=2 -GPIPE=0 -GSYNC=0 -GCNT_W=0 -GEDGE_SRC=$(ALL)" \
 	  "-GNSRC=95 -GEDGE_SRC=$(MIX) -GCNT_W=1" "-GNSRC=127 -GNCTX=4 -GPRIO_W=4 -GPIPE=2 -GEDGE_SRC=$(MIX)" "-GNSRC=32 -GNCTX=3 -GPRIO_W=8 -GSYNC=1" \
 	  "-GNSRC=1023 -GNCTX=1 -GPIPE=2 -GEDGE_SRC=$(MIX)" "-GNSRC=10 -GNCTX=16 -GSYNC=3 -GCNT_W=4 -GEDGE_SRC=$(MIX)"; do \

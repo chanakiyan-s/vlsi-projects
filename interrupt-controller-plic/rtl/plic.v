@@ -68,16 +68,16 @@ module plic #(
 
     // ---------------------------------------------------------------- claim and complete
     reg  [IDW-1:0] claim_id;                            // answer for the addressed context
-    reg  [NSRC:0]  ctx_en;                              // its enable bits
+    reg  [NSRC:0]  ctx_en;                              // enable bits of the addressed context
+    wire [13:0]    ctx = in_ctx ? cc_ctx : en_ctx;
     always @* begin : p_claim
         integer c;
         claim_id = {IDW{1'b0}};
         ctx_en   = {(NSRC+1){1'b0}};
-        for (c = 0; c < NCTX; c = c + 1)
-            if (cc_ctx == c[13:0]) begin
-                claim_id = best_id[IDW*c +: IDW];
-                ctx_en   = enable[(NSRC+1)*c +: NSRC+1];
-            end
+        for (c = 0; c < NCTX; c = c + 1) begin
+            claim_id = claim_id | ({IDW{cc_ctx == c[13:0]}}    & best_id[IDW*c +: IDW]);
+            ctx_en   = ctx_en   | ({(NSRC+1){ctx == c[13:0]}} & enable[(NSRC+1)*c +: NSRC+1]);
+        end
     end
     wire do_claim    = rd && at_cc && (claim_id != 0);
     wire do_complete = wr && at_cc;
@@ -141,25 +141,24 @@ module plic #(
     endgenerate
 
     // ---------------------------------------------------------------- read data
+    // AND-OR multiplexers. A loop of "if (...) prdata = ..." means "the last one wins" and becomes
+    // a chain as long as the number of sources. That was the longest path of the first version.
     assign pslverr = access && pready && bad;
+    reg [PRIO_W-1:0] r_field;                           // priority or threshold
+    reg [31:0]       r_bits;                            // pending or enable bits
     always @* begin : p_read
         integer i, c;
-        prdata = 32'd0;
-        if (rd) begin
-            if (in_pri)
-                for (i = 1; i <= NSRC; i = i + 1)
-                    if (paddr[11:2] == i[9:0]) prdata[PRIO_W-1:0] = prio[PRIO_W*i +: PRIO_W];
-            if (in_pnd)
-                for (i = 1; i <= NSRC; i = i + 1)
-                    if (paddr[11:2] == {5'd0, i[9:5]}) prdata[i[4:0]] = pending[i];
-            if (in_en)
-                for (c = 0; c < NCTX; c = c + 1)
-                    for (i = 1; i <= NSRC; i = i + 1)
-                        if (en_ctx == c[13:0] && paddr[6:2] == i[9:5]) prdata[i[4:0]] = enable[(NSRC+1)*c + i];
-            if (at_thr)
-                for (c = 0; c < NCTX; c = c + 1)
-                    if (cc_ctx == c[13:0]) prdata[PRIO_W-1:0] = thresh[PRIO_W*c +: PRIO_W];
-            if (at_cc) prdata[IDW-1:0] = claim_id;
+        r_field = {PRIO_W{1'b0}};
+        r_bits  = 32'd0;
+        for (i = 0; i <= NSRC; i = i + 1) begin
+            r_field = r_field | ({PRIO_W{in_pri && paddr[11:2] == i[9:0]}} & prio[PRIO_W*i +: PRIO_W]);
+            r_bits[i[4:0]] = r_bits[i[4:0]] | (paddr[6:2] == i[9:5] && ((in_en && ctx_en[i]) || (in_pnd && paddr[11:7] == 5'd0 && pending[i])));
         end
+        for (c = 0; c < NCTX; c = c + 1)
+            r_field = r_field | ({PRIO_W{at_thr && cc_ctx == c[13:0]}} & thresh[PRIO_W*c +: PRIO_W]);
+        prdata = r_bits;
+        prdata[PRIO_W-1:0] = prdata[PRIO_W-1:0] | r_field;
+        prdata[IDW-1:0]    = prdata[IDW-1:0]    | (claim_id & {IDW{at_cc}});
+        if (!rd) prdata = 32'd0;
     end
 endmodule

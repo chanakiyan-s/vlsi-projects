@@ -1,0 +1,9 @@
+NSRC=7 PIPE=0: 789 cells, 71 flip-flops, longest path 31 gates
+NSRC=7 PIPE=1: 776 cells, 83 flip-flops, longest path 21 gates
+NSRC=7 PIPE=2: 815 cells, 106 flip-flops, longest path 19 gates
+NSRC=31 PIPE=0: 2772 cells, 287 flip-flops, longest path 42 gates
+NSRC=31 PIPE=1: 2714 cells, 303 flip-flops, longest path 33 gates
+NSRC=31 PIPE=2: 2748 cells, 354 flip-flops, longest path 21 gates
+NSRC=127 PIPE=0: 10491 cells, 1151 flip-flops, longest path 53 gates
+NSRC=127 PIPE=1: 10365 cells, 1171 flip-flops, longest path 46 gates
+NSRC=127 PIPE=2: 10545 cells, 1286 flip-flops, longest path 28 gates

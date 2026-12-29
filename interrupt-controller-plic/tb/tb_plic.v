@@ -154,6 +154,7 @@ module cfg_run #(parameter ID = 0, NSRC = 31, NCTX = 2, PRIO_W = 3, PIPE = 1, SY
 
         // ------------------------------------------------------------ T3
         setup(1); e.lines(~0); e.idle(SET);                     // all the same: claims in order of the ID
+        for (k = 128; k < 4096; k = k * 2) get(26'h001000 + k, 0, "reserved address while all sources are pending");
         n = NSRC > 40 ? 40 : NSRC;
         for (s = 1; s <= n; s = s + 1) begin e.claim(0, id); expect_eq(id, s, "equal priorities: lowest ID first"); end
         setup(1); for (s = 1; s <= NSRC; s = s + 1) e.wr(e.A_PRIO(s), s);   // priority = lower bits of the ID

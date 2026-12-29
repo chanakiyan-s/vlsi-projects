@@ -1,0 +1,9 @@
+PIPE=0 CNT_W=1  claims, completions, interrupt outputs, all reads: PROVED (base 10 clocks, induction 5 clocks)
+PIPE=1 CNT_W=1  claims, completions, interrupt outputs, all reads: PROVED (base 10 clocks, induction 5 clocks)
+PIPE=2 CNT_W=1  claims, completions, interrupt outputs, all reads: PROVED (base 10 clocks, induction 5 clocks)
+PIPE=1 CNT_W=0  claims, completions, interrupt outputs, all reads: PROVED (base 10 clocks, induction 5 clocks)
+PIPE=2 cover points: all 5 reached
+broken RTL, no wait state for a claim: found by p_enabled
+broken RTL, completion of a disabled source accepted: found by i_serv
+broken RTL, equal priorities: highest ID wins: found by p_claim
+FORMAL PASSED
