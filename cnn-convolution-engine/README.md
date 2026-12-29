@@ -8,13 +8,13 @@ Computes complete INT8 convolution layers: many input and output channels, paddi
 | Numbers | int8 pixels with zero point, int8 weights, int32 bias, one scale per output channel |
 | Parallelism | `PO` lanes (default 4) with 9 multipliers each. One lane computes one output channel |
 | Speed | 16 -> 32 channels: **99.1% of the multipliers busy** with 4 lanes (measured) |
-| Simulation | **@SIM@ checks, 0 errors** in 6 configurations, **@LONG@** in the long run |
+| Simulation | **219,572 checks, 0 errors** in 6 configurations, **9,630,204** in the long run |
 | Against ONNX Runtime | 600 random layers, **1,198,845 output values, 0 differences** |
 | Digit recognition | 99.00% of 400 test images on the RTL (99.25% in floating point) |
-| Bug injection | @BUGS@ deliberate bugs, all caught |
+| Bug injection | 37 deliberate bugs, all caught |
 | Lint | Verilator `-Wall`: clean in 6 configurations |
-| Synthesis (Yosys) | @CELLS@ generic cells, @FF@ of them flip-flops, plus 11 memories |
-| FPGA estimate (Lattice ECP5) | @COMB@ logic cells, 39 DSP multipliers, 10 block RAMs, @MHZ@ MHz |
+| Synthesis (Yosys) | 30,567 generic cells, 2,494 of them flip-flops, plus 11 memories |
+| FPGA estimate (Lattice ECP5) | 4,552 logic cells, 39 DSP multipliers, 10 block RAMs, 81 to 91 MHz |
 
 ![digits](docs/digits.png)
 
@@ -84,7 +84,7 @@ clocks per window = sum over the groups of max(cin, results in the group)
 ```
 
 ## Timing lessons from this project
-The first version reached 68 MHz in the ECP5 estimate, the final one @MHZ@ MHz. Each step came from reading the critical path report:
+The first version reached 68 MHz in the ECP5 estimate (one placement), the final one 81 to 91 MHz. Each step came from reading the critical path report:
 
 | Slow path | Fix |
 |---|---|
@@ -102,7 +102,7 @@ The reference model stores the whole image and evaluates the formula with nested
 |---|---|
 | T1 | A single weight at each of the nine kernel positions: orientation is right |
 | T2 | Largest possible sums of both signs, and rounding at exact halves |
-| T3 | Every image size from 1x1 to 7x7 in all legal modes |
+| T3 | Every image size from 1x1 to 7x7 in all legal modes, and pooling with a completely full memory |
 | T4 | **Exact clock count** of random layers, predicted by a separate timing model |
 | T5 | Random layers at nine mixes of input and output speed, with stray writes and `start` pulses during the run |
 | T6, T7 | Weights reused for several images. `s_last` in the wrong place |
@@ -115,6 +115,11 @@ The settings inputs carry random garbage except during `start`. The test also fa
 The constants of the timing model (pipeline depth) were taken from a first measurement. Everything that depends on sizes and modes is predicted.
 
 `make onnx` builds the same random layers as ONNX models and compares every value, first with the integer sums of `ConvInteger`, then with the complete chain `QLinearConv`, `Clip`, `MaxPool`.
+
+### A real bug that only the long run found
+The short run passed, and so did ONNX Runtime and 35 injected bugs. Then the long run showed 3 wrong values in 9.5 million checks. All were in layers with pooling, an odd width and a **nearly full** pool memory. The odd last column is dropped, but its values were still written. Normally they land in unused words. With a full memory their address wrapped around to word 0 and destroyed the first block of the row.
+
+The size check was right, the arithmetic was right, and only a rare mix of three conditions showed the problem. The fix is one signal, `b_keep`. A directed test now fills the pool memory in every configuration, so the short run finds it too. Two more injected bugs confirm this.
 
 ### Two surviving bugs that improved the design
 * *"Accumulator one bit too narrow"* was not caught at first. The test was right: the accumulator was one bit wider than any possible sum. The largest product is 255 x 128 = 32,640, so nine fit in 20 bits, not 21. The products, the tree and the accumulators became narrower.
@@ -136,14 +141,14 @@ The last layer is a **fully connected layer**: a 3x3 convolution on a 3x3 image 
 
 ## Run it
 ```bash
-make sim       # Icarus Verilog, about a minute
+make sim       # Icarus Verilog, 1 to 2 minutes
 make lint      # Verilator
 make synth     # Yosys
 make long      # many more random layers, Verilator
 make onnx      # needs: pip install onnx onnxruntime
 make digits    # needs: pip install scikit-learn matplotlib
 make bench     # clocks for 1 to 16 lanes
-make bugs      # @BUGS@ deliberate bugs, takes some minutes
+make bugs      # 37 deliberate bugs, takes some minutes
 make fpga      # needs nextpnr-ecp5
 ```
 

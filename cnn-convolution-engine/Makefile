@@ -1,4 +1,4 @@
-# Usage:  make sim      -> self-checking testbench, Icarus Verilog (about a minute)
+# Usage:  make sim      -> self-checking testbench, Icarus Verilog (1 to 2 minutes)
 #         make long     -> the same tests with many more random cases (Verilator)
 #         make onnx     -> 600 random layers against ONNX Runtime
 #         make digits   -> classify 400 handwritten digits on the RTL, redraw docs/digits.png

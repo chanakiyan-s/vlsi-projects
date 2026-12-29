@@ -27,10 +27,12 @@ caught  ReLU ignored                                  first sign: wrong value
 caught  result scaled with the next channel           first sign: wrong value
 caught  pooling without write-back forwarding         first sign: wrong value
 caught  pooling without the second forwarding path    first sign: wrong value
+caught  dropped column overwrites the pool memory     first sign: wrong value
+caught  dropped column is forwarded                   first sign: wrong value
 caught  pooling compares unsigned                     first sign: wrong value
 caught  m_last too early when pooling odd sizes       first sign: m_last
 caught  done before all input was read                first sign: done before all input was read
 caught  weights writable during a run                 first sign: wrong value
 caught  settings used without storing them            first sign: wrong value
 caught  weight memory limit not checked               first sign: input taken for illegal settings
-35 of 35 deliberate bugs caught
+37 of 37 deliberate bugs caught

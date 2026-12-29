@@ -22,6 +22,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 16 | [Branch predictor with BTB and return stack](branch-predictor-bht-btb) | Processor design, branch prediction | 5,657,125 checks over 8 configurations, 4,482,376 CPU instructions matched with a simulator, CPI 1.547 to 1.138, 31 injected bugs caught |
 | 17 | [SDRAM controller with bank look-ahead](sdram-controller) | Memory controller | 1,013,800 checks over 12 configurations, chip model with 20 timing rules, 99% bus use in sequential traffic, 28 injected bugs caught |
 | 18 | [Booth-Wallace multiplier](booth-wallace-multiplier) | Computer arithmetic, formal | 1,909,048 checks over 72 configurations, widths 4 to 64, 40 million results matched with a real CPU, six architectures compared, 24 injected bugs caught |
+| 19 | [CNN convolution engine](cnn-convolution-engine) | AI hardware, INT8 inference | 9,630,204 checks over 6 configurations, 1,198,845 outputs matched with ONNX Runtime, 99% of 400 digits recognised on the RTL, 37 injected bugs caught |
 
 ## Run a project
 
