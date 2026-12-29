@@ -140,7 +140,7 @@ module tb_eth_mac_tx;
         check(last_start - t0 <= 4, "quanta 0 ends the pause");
         fork send(400, 0, 0); begin repeat (100) @(posedge clk); #1 hear_pause(16'd20); end join
         drain_all;                                        // checked as a whole, uncut frame
-        $display("T4 received pause is obeyed, exact to the clock");
+        $display("T4 received pause is obeyed, hold time right to within 4 clocks");
 
         repeat (1280) @(posedge clk); #1;
         for (k = 0; k < 1200; k = k + 1) begin

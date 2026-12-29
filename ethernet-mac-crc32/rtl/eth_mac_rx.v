@@ -27,10 +27,12 @@ module eth_mac_rx #(parameter MAX_FRAME = 1522) (   // with FCS; 1518 + 4 for a 
     localparam [47:0] PAUSE_DA = 48'h0180C2000001;
     localparam [13:0] MAXF = MAX_FRAME[13:0];
 
-    reg [7:0] d;                          // input registers
+    // Input registers. dv resets to 1 ("busy"): with 0, the first clock after reset
+    // would look like an idle line and the hunt could start inside a frame.
+    reg [7:0] d;
     reg       dv, er;
     always @(posedge clk or negedge rst_n)
-        if (!rst_n) begin d <= 0; dv <= 1'b0; er <= 1'b0; end
+        if (!rst_n) begin d <= 0; dv <= 1'b1; er <= 1'b0; end
         else        begin d <= gmii_rxd; dv <= gmii_rx_dv; er <= gmii_rx_er; end
 
     reg  [1:0]  state;
@@ -53,7 +55,7 @@ module eth_mac_rx #(parameter MAX_FRAME = 1522) (   // with FCS; 1518 + 4 for a 
     wire bad_fcs  = (crc != 32'hDEBB20E3);
     wire runt     = (cnt < 14'd64);
     wire too_long = (cnt > MAXF);
-    wire pause    = is_ctrl & (da_pause | da_me) & cfg_pause_en;
+    wire pause    = is_ctrl & !runt & (da_pause | da_me) & cfg_pause_en;
     wire ours     = cfg_promisc | da_me | da_bc | (da_mc & cfg_multicast);
     wire broken   = bad_fcs | err | runt | too_long;
 
