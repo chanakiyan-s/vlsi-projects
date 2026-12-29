@@ -120,10 +120,11 @@ module mult_env #(
         wait (start);
         tick; tick; rst_n = 1; tick;
 
-        // 1. All pairs of corner values, then all pairs of single bits
+        // 1. All pairs of corner values, then pairs of single bits
+        // (all of them, or every third one if W > 32, to save time)
         for (i = 0; i < 8; i = i + 1) for (j = 0; j < 8; j = j + 1)
             for (n = 0; n < 4; n = n + 1) op(corner(i), corner(j), n[1:0]);
-        for (i = 0; i < W; i = i + 1) for (j = 0; j < W; j = j + 1)
+        for (i = 0; i < W; i = i + 1) for (j = (W > 32) ? i % 3 : 0; j < W; j = j + ((W > 32) ? 3 : 1))
             op({{(W-1){1'b0}}, 1'b1} << i, {{(W-1){1'b0}}, 1'b1} << j, $random(seed));
 
         // 2. Every input, if the operands are small

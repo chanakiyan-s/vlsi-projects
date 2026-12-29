@@ -1,0 +1,25 @@
+CAUGHT  encoder: +2 not recognised                           | known answer: result 0 is ffffffe7, want 000000af
+CAUGHT  encoder: 111 counts as negative                      | known answer: result 3 is ffff0001, want 00000001
+CAUGHT  Booth: the +1 of negative rows is forgotten          | known answer: result 0 is 000000ae, want 000000af
+CAUGHT  Booth: the +1 lands one column too high              | known answer: result 0 is 000000b0, want 000000af
+CAUGHT  Booth: odd width loses the last +1                   | result: W=5 BOOTH=1 TREE=0 MAC=0 PIPE=1 a=00 b=10 signs=10 got 1 3f0, want 1 000
+CAUGHT  Booth: sign bit not inverted                         | known answer: result 0 is 555800af, want 000000af
+CAUGHT  Booth: constant 1 for the sign missing               | known answer: result 0 is aab000af, want 000000af
+CAUGHT  Booth: first row uses the pattern of the others      | known answer: result 0 is fffe00af, want 000000af
+CAUGHT  AND: sign row of a not inverted                      | known answer: core 0 0012d687 x 0074cbb1 signs 11 = 00000899324f6057, want 00000898324f6057
+CAUGHT  AND: correction constant in the wrong column         | known answer: core 0 0012d687 x 0074cbb1 signs 11 = 00000896324f6057, want 00000898324f6057
+CAUGHT  full adder (Dadda): carry misses one case            | known answer: core 2 0012d687 x 0074cbb1 signs 11 = 0000076b2a5f6017, want 00000898324f6057
+CAUGHT  half adder (Dadda): OR instead of XOR                | known answer: core 5 0012d687 x 0074cbb1 signs 11 = 00000c98324f6057, want 00000898324f6057
+CAUGHT  carry-save row: carries not shifted                  | known answer: result 0 is ffffffef, want 000000af
+CAUGHT  carry-save row: carry misses one case                | known answer: core 0 0012d687 x 0074cbb1 signs 11 = 00000785b14d5a57, want 00000898324f6057
+CAUGHT  linear: one row added twice, one left out            | known answer: core 0 0012d687 x 0074cbb1 signs 11 = 00000899326236de, want 00000898324f6057
+CAUGHT  Wallace: left-over rows taken from the wrong place   | known answer: result 0 is 1ffffc0d, want 000000af
+CAUGHT  Dadda: carries stay in their own column              | known answer: core 2 0012d687 x 0074cbb1 signs 11 = fffffffffffffff7, want 00000898324f6057
+CAUGHT  Dadda: half adder takes the wrong bit                | known answer: core 2 0012d687 x 0074cbb1 signs 11 = 000008983530213b, want 00000898324f6057
+CAUGHT  Dadda: mask misses the last +1 of an odd width       | row bit outside the mask: W=5 BOOTH=1 TREE=0 MAC=0 PIPE=1 a=00 b=10 signs=01 got 1 000, want 1 000
+CAUGHT  top: b treated as unsigned                           | known answer: result 3 is ffff0001, want 00000001
+CAUGHT  top: sign flags swapped                              | known answer: result 4 is fffe0001, want ffff0001
+CAUGHT  top: addend is ignored                               | known answer: result 5 is 000000af, want 00000497
+CAUGHT  pipeline: tree register ignores the stall            | result: W=4 BOOTH=1 TREE=2 MAC=0 PIPE=2 a=2 b=8 signs=01 got 1 04, want 1 f8
+CAUGHT  pipeline: a valid bit is not reset                   | valid: W=4 BOOTH=1 TREE=2 MAC=0 PIPE=2 a=a b=5 signs=01 got 1 fa, want 0 fa
+24 of 24 bugs caught

@@ -51,7 +51,7 @@ sat:
 	bash tools/sat_growth.sh | tee sim/sat.log
 
 png:
-	python3 tools/vcd2png.py sim/mult.vcd docs/waveform.png 0 130 clk demo.rst_n demo.in_valid demo.a demo.b demo.a_signed demo.b_signed demo.c demo.ts_q demo.tc_q demo.out_valid demo.p
+	python3 tools/vcd2png.py sim/mult.vcd docs/waveform.png 10 115 clk demo.rst_n demo.in_valid demo.a demo.b demo.a_signed demo.b_signed demo.c demo.ts_q demo.tc_q demo.out_valid demo.p
 
 wave:
 	gtkwave sim/*.vcd &

@@ -1,2 +1,4 @@
-W=32 BOOTH=1 TREE=1: 1000000 random a*b+c, 0 errors
-W=32 BOOTH=0 TREE=2: 1000000 random a*b+c, 0 errors
+W=32 BOOTH=1 TREE=1: 10000000 random a*b+c, 0 errors
+W=32 BOOTH=0 TREE=2: 10000000 random a*b+c, 0 errors
+W=64 BOOTH=1 TREE=1: 10000000 random a*b+c, 0 errors
+W=64 BOOTH=0 TREE=2: 10000000 random a*b+c, 0 errors
