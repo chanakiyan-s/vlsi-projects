@@ -1,0 +1,72 @@
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module fft_r2sdf...
+Found and reported 0 problems.
+
+10. Printing statistics.
+
+=== fft_r2sdf ===
+
+   Number of wires:              70486
+   Number of wire bits:         102965
+   Number of public wires:        1223
+   Number of public wire bits:   25698
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              91691
+     $_ANDNOT_                   16058
+     $_AND_                       4311
+     $_DFFE_PN0N_                   54
+     $_DFFE_PN0P_                  151
+     $_DFFE_PN_                   2701
+     $_DFFE_PP_                  17338
+     $_DFF_P_                       35
+     $_MUX_                      19342
+     $_NAND_                      2639
+     $_NOR_                       3286
+     $_NOT_                       1012
+     $_ORNOT_                      739
+     $_OR_                        7450
+     $_SDFFCE_PN0N_                146
+     $_SDFFCE_PN1N_                  6
+     $_SDFFCE_PP0N_                  2
+     $_SDFFCE_PP1N_                  6
+     $_XNOR_                      3854
+     $_XOR_                      12561
+
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module fft_iter...
+Found and reported 0 problems.
+
+10. Printing statistics.
+
+=== fft_iter ===
+
+   Number of wires:              18861
+   Number of wire bits:          30009
+   Number of public wires:         382
+   Number of public wire bits:   10045
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              28085
+     $_ANDNOT_                    2991
+     $_AND_                        837
+     $_DFFE_PN0N_                    1
+     $_DFFE_PN0P_                   35
+     $_DFFE_PP_                   8515
+     $_DFF_PN0_                      5
+     $_DFF_P_                      538
+     $_MUX_                       9255
+     $_NAND_                       536
+     $_NOR_                        555
+     $_NOT_                        288
+     $_ORNOT_                      150
+     $_OR_                        1545
+     $_SDFF_PN0_                     1
+     $_SDFF_PP1_                     1
+     $_XNOR_                       648
+     $_XOR_                       2184
+

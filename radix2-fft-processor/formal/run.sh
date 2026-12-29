@@ -17,7 +17,7 @@ for n in 2 3 4 6 8 10; do
     "read_verilog -formal rtl/bitrev_buffer.v; chparam -set LOGN $n -set DW 1 bitrev_buffer; prep -top bitrev_buffer; delete t:\$mem*; async2sync; opt -full; $IND"
 done
 for w in 3 4; do
-  prove "3 and 4 multiplier products are equal for all inputs, $w x $w bits (4 clocks from reset)" \
+  prove "3 and 4 multiplier products are equal for all inputs, $w x $w bits (induction)" \
     "read_verilog -formal formal/cmul_miter.v rtl/cmul.v; chparam -set AW $w -set BW $w cmul_miter; hierarchy -top cmul_miter; $PREP; sat -verify -tempinduct -prove-asserts -set-init-zero -maxsteps 6"
 done
 [ $bad -eq 0 ] && echo "ALL PROOFS DONE"

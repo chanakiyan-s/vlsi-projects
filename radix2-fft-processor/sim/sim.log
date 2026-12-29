@@ -1,3 +1,4 @@
+RESULT round_sat, all inputs, 11904 exact ties, 67680 clamped: 73728 checks, 0 errors
   directed tests done: 184 checks, 0 errors
   latency 14 clocks, one frame every 4 clocks
   frames 474, schedules 4 of 4, clamped bins 504, input gaps 1972, output stalls 674
@@ -130,5 +131,5 @@ RESULT arch=1 N=1024 W=16 TW=18 RND=2 MUL3=0: 160287 checks, 0 errors
   latency 6195 clocks, one frame every 7219 clocks
   frames 119, schedules 18 of 1024, clamped bins 55913, input gaps 93622, output stalls 14647
 RESULT arch=2 N=1024 W=16 TW=18 RND=2 MUL3=0: 143710 checks, 0 errors
-TOTAL: 33 runs, 1278390 checks, 0 errors
+TOTAL: 34 runs, 1352118 checks, 0 errors
 ALL TESTS PASSED
