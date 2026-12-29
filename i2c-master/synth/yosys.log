@@ -1252,6 +1252,6 @@ Found and reported 0 problems.
 7.2. Executing DEMUXMAP pass.
 Dumping module `\i2c_master'.
 
-End of script. Logfile hash: e9160e6224, CPU: user 1.03s system 0.02s, MEM: 29.42 MB peak
+End of script. Logfile hash: e9160e6224, CPU: user 1.03s system 0.04s, MEM: 29.56 MB peak
 Yosys 0.33 (git sha1 2584903a060)
 Time spent: 29% 24x opt_expr (0 sec), 13% 22x opt_clean (0 sec), ...

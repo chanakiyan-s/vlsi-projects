@@ -11,6 +11,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 5 | [AXI4-Lite slave with protocol checker](axi4-lite-slave-regfile) | SoC bus | 4147 checks, 0 protocol violations, 4 injected bugs caught |
 | 6 | [Asynchronous FIFO](async-fifo-cdc) | Clock-domain crossing | 36,116 words over 6 clock ratios with 34,995 injected synchroniser delays |
 | 7 | [APB timer/PWM and GPIO](apb-slave-timer-gpio) | SoC peripheral | 89,796 transfers over 3 configurations, exact clock timing, 9 injected bugs caught |
+| 8 | [I2C master](i2c-master) | Communication protocol | 7,855 checks in 3 speeds, two-master arbitration, 0 timing violations, 14 injected bugs caught |
 
 ## Run a project
 

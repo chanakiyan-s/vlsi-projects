@@ -38,6 +38,12 @@ module tb_i2c_master;
     reg [1:0] mode = 1; reg chk_en = 1;
     i2c_checker chk (.scl(scl), .sda(sda), .mode(mode), .enable(chk_en));
 
+    // The master must keep SDA still for a while after it pulls SCL low, because
+    // other chips may see the slow falling edge of SCL late (UM10204, tHD;DAT note)
+    real t_ascl = 0; integer hold_errors = 0;
+    always @(posedge a_scl) t_ascl = $realtime;
+    always @(a_sda) if (a_scl && chk_en && $realtime - t_ascl < (mode == 2 ? 120 : 300)) hold_errors = hold_errors + 1;
+
     // ---------------- scoreboard ----------------
     integer errors = 0, checks = 0, seed = 32'h1234;
     reg [7:0] ref_mem [0:511];
@@ -61,7 +67,7 @@ module tb_i2c_master;
     task set_mode(input [1:0] m); begin
         mode = m;
         case (m)
-            0: begin A.t_low = 250; A.t_high = 240; t_rise = 600; end
+            0: begin A.t_low = 265; A.t_high = 205; t_rise = 600; end
             1: begin A.t_low = 70;  A.t_high = 50;  t_rise = 200; end
             2: begin A.t_low = 27;  A.t_high = 17;  t_rise = 80;  end
         endcase
@@ -212,6 +218,16 @@ module tb_i2c_master;
         #2000 x_sda = 1; #2000; s_cnt = chk.n_start;
         fork A.cmd(S|W|P, {A0, 1'b0}); begin #100000 check(chk.n_start, s_cnt, "START waits"); x_sda = 0; end join
         check(A.st, OK, "START after the other STOP"); check(chk.n_start, s_cnt + 1, "one START");
+        // Harder: the other master sends a long 1, so both lines are high but the bus is taken
+        #5000 x_sda = 1; #2000 x_scl = 1; #1000 x_sda = 0; #1000 x_scl = 0; s_cnt = chk.n_start;
+        fork
+            A.cmd(S|W|P, {A0, 1'b0});
+            begin
+                #30000 check(chk.n_start, s_cnt, "START waits, lines high");
+                x_scl = 1; #1000 x_sda = 1; #1000 x_scl = 0; #1000 x_sda = 0;
+            end
+        join
+        check(A.st, OK, "START after a long 1"); check(chk.n_start, s_cnt + 1, "one START after a long 1");
         $display("[T4] arbitration lost in 8 data bits, NACK, repeated START and STOP");
 
         // ---- T5 ---- reset the master in the middle of a transfer, at every bit
@@ -316,9 +332,9 @@ module tb_i2c_master;
         check(A.n_retry > 50 && B.n_retry > 50, 1, "both masters lose sometimes");
         $display("[T8] 600 transfers from two masters, arbitration lost %0d times by A, %0d by B", A.n_retry, B.n_retry);
 
-        errors = errors + chk.errors;
+        errors = errors + chk.errors + hold_errors;
         $display("%0d checks, %0d STARTs and %0d STOPs on the bus, %0d timing violations",
-                 checks, chk.n_start, chk.n_stop, chk.errors);
+                 checks, chk.n_start, chk.n_stop, chk.errors + hold_errors);
         if (errors == 0) $display("*** ALL TESTS PASSED ***");
         else             $display("*** TEST FAILED: %0d errors ***", errors);
         $finish;

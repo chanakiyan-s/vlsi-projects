@@ -1,0 +1,15 @@
+CAUGHT  arbitration never checked | first: [ERR] arbitration lost, data bit: got 0, expected 2, t=7864471000
+CAUGHT  NACK bit not included in arbitration | first: [ERR] arbitration lost, NACK bit: got 0, expected 2, t=8023931000
+CAUGHT  slave ACK mistaken for lost arbitration | first: *** TEST FAILED: watchdog, the design hangs ***
+CAUGHT  clock stretching ignored | first: *** TEST FAILED: watchdog, the design hangs ***
+CAUGHT  repeated-START setup uses the short time | first: [TIMING] tSU;STA = 4220 ns, needs 4700 ns, t=1967770000
+CAUGHT  SDA moves together with SCL (no hold) | first: *** TEST FAILED: 27585 errors ***
+CAUGHT  NACK forgotten when STOP follows | first: [ERR] write status: got 0, expected 1, t=5727251000
+CAUGHT  last byte of a read is ACKed | first: *** TEST FAILED: watchdog, the design hangs ***
+CAUGHT  STOP does not check that SDA rises | first: [ERR] STOPs in a write: got 0, expected 1, t=106951000
+CAUGHT  timeout keeps SCL and SDA pulled | first: [ERR] bus released after timeout: got 3, expected 0, t=7458231000
+CAUGHT  recovery sends only 8 clocks | first: [ERR] nine recovery clocks: got 8, expected 9, t=13097811000
+CAUGHT  glitch filter removed | first: [TIMING] tHIGH = 140 ns, needs 600 ns, t=13013450000
+CAUGHT  START ignores a busy bus | first: [ERR] START waits, lines high: got 3c, expected 3b, t=8201771000
+CAUGHT  bus-free time not waited for | first: [TIMING] tBUF = 180 ns, needs 500 ns, t=1080310000
+14 of 14 bugs caught
