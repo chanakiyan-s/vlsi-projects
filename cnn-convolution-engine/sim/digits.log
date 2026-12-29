@@ -1,0 +1,6 @@
+layer 1:  1 ->  8 channels,   4608 MACs, 557 clocks per image
+layer 2:  8 -> 16 channels,  41472 MACs, 1414 clocks per image
+layer 3: 16 -> 10 channels,   1440 MACs, 220 clocks per image
+values different from the numpy model: 0
+accuracy: float 99.25%, RTL int8 99.00% (396 of 400)
+2191 clocks per image, without loading weights

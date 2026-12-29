@@ -1,0 +1,6 @@
+28 x 28 image, padding 1, stride 1. Use = share of the 9 x PO multipliers busy
+PO= 1: 16 -> 32 channels: 402348 clocks, 99.8% | 1 -> 16 channels: 12629 clocks, 99.3% | depthwise, 32 channels: 26940 clocks, 93.1%
+PO= 2: 16 -> 32 channels: 201645 clocks, 99.5% | 1 -> 16 channels: 12629 clocks, 49.7% | depthwise, 32 channels: 26940 clocks, 46.6%
+PO= 4: 16 -> 32 channels: 101295 clocks, 99.1% | 1 -> 16 channels: 12629 clocks, 24.8% | depthwise, 32 channels: 26940 clocks, 23.3%
+PO= 8: 16 -> 32 channels: 51123 clocks, 98.1% | 1 -> 16 channels: 12629 clocks, 12.4% | depthwise, 32 channels: 26940 clocks, 11.6%
+PO=16: 16 -> 32 channels: 26043 clocks, 96.3% | 1 -> 16 channels: 12629 clocks, 6.2% | depthwise, 32 channels: 26940 clocks, 5.8%

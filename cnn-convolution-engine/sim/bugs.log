@@ -5,3 +5,32 @@ caught  zero point subtracted as unsigned             first sign: wrong value
 caught  left padding not blanked                      first sign: wrong value
 caught  bottom padding not blanked                    first sign: wrong value
 caught  top padding blanked one row late              first sign: wrong value
+caught  stride starts at the wrong column             first sign: engine hangs
+caught  last padding column missing for stride 1      first sign: wrong value
+caught  line memory holds the wrong row               first sign: wrong value
+caught  loader does not wait for the window           first sign: wrong value
+caught  s_last not checked                            first sign: err flags
+caught  accumulator not cleared                       first sign: wrong value
+caught  accumulator one bit too narrow                first sign: wrong value
+caught  product one bit too narrow                    first sign: wrong value
+caught  group too short for its results               first sign: results overwritten
+caught  no credit check                               first sign: wrong value
+caught  credits lost                                  first sign: clock count
+caught  last group always full                        first sign: results overwritten
+caught  depthwise uses input channel 0                first sign: wrong value
+caught  weight address not restarted                  first sign: wrong value
+caught  rounds down instead of half up                first sign: wrong value
+caught  multiplier treated as signed                  first sign: wrong value
+caught  shift is logical                              first sign: wrong value
+caught  no saturation of large results                first sign: wrong value
+caught  ReLU ignored                                  first sign: wrong value
+caught  result scaled with the next channel           first sign: wrong value
+caught  pooling without write-back forwarding         first sign: wrong value
+caught  pooling without the second forwarding path    first sign: wrong value
+caught  pooling compares unsigned                     first sign: wrong value
+caught  m_last too early when pooling odd sizes       first sign: m_last
+caught  done before all input was read                first sign: done before all input was read
+caught  weights writable during a run                 first sign: wrong value
+caught  settings used without storing them            first sign: wrong value
+caught  weight memory limit not checked               first sign: input taken for illegal settings
+35 of 35 deliberate bugs caught

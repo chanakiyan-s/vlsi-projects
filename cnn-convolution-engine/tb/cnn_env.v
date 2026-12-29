@@ -324,9 +324,13 @@ module cnn_env #(
                 feed(NIN);
                 begin
                     guard = 0;
-                    while (!done && guard < 400000) begin @(posedge clk); #1 guard = guard + 1; end
+                    while (!done && guard < 100000) begin @(posedge clk); #1 guard = guard + 1; end
                     t_done = cyc;
-                    check(guard < 400000, "timeout");
+                    if (!done) begin
+                        check(0, "engine hangs");
+                        $display("TEST FAILED");
+                        $finish;
+                    end
                     check(ip == NIN, "done before all input was read");
                 end
             join

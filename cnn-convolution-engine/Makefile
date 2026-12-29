@@ -64,8 +64,9 @@ synth:
 fpga:
 	@mkdir -p obj_dir synth
 	yosys -q -p "read_verilog -sv $(RTL); synth_ecp5 -top $(TOP) -json obj_dir/fpga.json"
-	nextpnr-ecp5 --85k --package CABGA756 --json obj_dir/fpga.json --lpf-allow-unconstrained --freq 150 --timing-allow-fail --seed 1 > obj_dir/pnr.log 2>&1
-	@grep -E "TRELLIS_(COMB|FF|RAMW): |DP16KD: |MULT18X18D: |Warning: Max frequency" obj_dir/pnr.log | tee synth/fpga.log
+	for s in 1 2 3 4 5; do nextpnr-ecp5 --85k --package CABGA756 --json obj_dir/fpga.json --lpf-allow-unconstrained --freq 150 --timing-allow-fail --seed $$s > obj_dir/pnr$$s.log 2>&1; done
+	@(grep -E "TRELLIS_(COMB|FF|RAMW): |DP16KD: |MULT18X18D: " obj_dir/pnr1.log; \
+	  for s in 1 2 3 4 5; do echo "placement seed $$s: $$(grep 'Max frequency' obj_dir/pnr$$s.log | tail -1 | grep -oE '[0-9.]+ MHz' | head -1)"; done) | tee synth/fpga.log
 
 png:
 	python3 tools/vcd2png.py sim/conv.vcd docs/waveform.png 550 850 clk s_ready s_data win_valid win_take iss_valid iss_ci iss_wa land ser_n m_valid m_data

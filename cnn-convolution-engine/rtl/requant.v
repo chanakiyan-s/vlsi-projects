@@ -2,7 +2,7 @@
 //   out = clamp( round((acc + bias) * mult / 2^shift) + zp_out, act_min, act_max )
 // round() is "half up". With act_min = zp_out the clamp is a ReLU.
 module requant #(
-    parameter AW      = 26,
+    parameter AW      = 25,
     parameter MAXCOUT = 32,
     parameter OA      = (MAXCOUT > 1) ? $clog2(MAXCOUT) : 1
 ) (

@@ -1,0 +1,3 @@
+onnxruntime 1.29.0: 600 random layers in 16 of 16 modes, 1198845 output values
+ConvInteger sums, exact scaling:   0 differences
+QLinearConv + Clip + MaxPool:      0 differences (0.0000%), largest 0

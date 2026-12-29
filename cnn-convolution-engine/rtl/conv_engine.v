@@ -60,7 +60,7 @@ module conv_engine #(
 );
     localparam BA  = (MAXCIN > 1) ? $clog2(MAXCIN) : 1;
     localparam NW  = $clog2(PO + 1);
-    localparam AW  = 21 + BA;                       // nine products times MAXCIN
+    localparam AW  = 20 + BA;                       // nine products (20 bits) times MAXCIN
     localparam FD  = (PO > 8) ? 4 * PO : 32;
     localparam PRW = DIMW + ((OW > CW) ? OW : CW);  // width of the size products
 
