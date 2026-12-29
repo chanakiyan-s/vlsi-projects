@@ -1,0 +1,64 @@
+original, architecture 0: 0 errors
+original, architecture 1: 0 errors
+original, architecture 2: 0 errors
+original, architecture 3: 0 errors
+original, rounder unit test: 0 errors
+CAUGHT  round_sat     arch 0   1085 errors  round half up instead of half to even
+CAUGHT  round_sat     arch 1   1023 errors  round half up instead of half to even
+CAUGHT  round_sat     arch 2    944 errors  round half up instead of half to even
+CAUGHT  round_sat     arch u     32 errors  lowest dropped bit ignored in tie test
+CAUGHT  round_sat     arch 0   2831 errors  scaling without sign extension
+CAUGHT  round_sat     arch 1   2727 errors  scaling without sign extension
+CAUGHT  round_sat     arch 2   2564 errors  scaling without sign extension
+CAUGHT  round_sat     arch 0    589 errors  clamps to the wrong end
+CAUGHT  round_sat     arch 1    627 errors  clamps to the wrong end
+CAUGHT  round_sat     arch 2    614 errors  clamps to the wrong end
+CAUGHT  round_sat     arch 0    785 errors  overflow test misses the sign bit
+CAUGHT  round_sat     arch 1    866 errors  overflow test misses the sign bit
+CAUGHT  round_sat     arch 2    852 errors  overflow test misses the sign bit
+CAUGHT  cmul          arch 0   1726 errors  4-mult: ac + bd
+CAUGHT  cmul          arch 1   1531 errors  4-mult: ac + bd
+CAUGHT  cmul          arch 2   1646 errors  4-mult: ac + bd
+CAUGHT  cmul          arch 3   2648 errors  3-mult: wrong sign
+CAUGHT  twiddle_rom   arch 0   1696 errors  conjugated twiddles
+CAUGHT  twiddle_rom   arch 1   1498 errors  conjugated twiddles
+CAUGHT  twiddle_rom   arch 2   1603 errors  conjugated twiddles
+CAUGHT  twiddle_rom   arch 0    657 errors  sine truncated instead of rounded
+CAUGHT  twiddle_rom   arch 1    579 errors  sine truncated instead of rounded
+CAUGHT  twiddle_rom   arch 2    666 errors  sine truncated instead of rounded
+CAUGHT  sdf_stage     arch 0     62 errors  overflow flag forgets im
+CAUGHT  sdf_stage     arch 1     56 errors  overflow flag forgets im
+CAUGHT  sdf_stage     arch 0   2729 errors  no forwarding in the last stage
+CAUGHT  sdf_stage     arch 1   2712 errors  no forwarding in the last stage
+CAUGHT  sdf_stage     arch 0   1940 errors  drained words use the next frame's settings
+CAUGHT  sdf_stage     arch 1   1685 errors  drained words use the next frame's settings
+CAUGHT  sdf_stage     arch 0   1184 errors  drain waits for the next frame
+CAUGHT  sdf_stage     arch 1    880 errors  drain waits for the next frame
+CAUGHT  sdf_stage     arch 0    897 errors  +j instead of -j
+CAUGHT  sdf_stage     arch 1    805 errors  +j instead of -j
+CAUGHT  sdf_stage     arch 0    701 errors  1.0 replaced by the largest value below 1.0
+CAUGHT  sdf_stage     arch 1    727 errors  1.0 replaced by the largest value below 1.0
+CAUGHT  sdf_stage     arch 0    247 errors  counter ignores the stall
+CAUGHT  sdf_stage     arch 1     58 errors  counter ignores the stall
+CAUGHT  sdf_stage     arch 0    694 errors  memory ignores the stall
+CAUGHT  sdf_stage     arch 1   1135 errors  memory ignores the stall
+CAUGHT  sdf_stage     arch 0    175 errors  overflow mark of word a lost
+CAUGHT  sdf_stage     arch 1    174 errors  overflow mark of word a lost
+CAUGHT  bitrev_buffer arch 0   1085 errors  every frame written in the same order
+CAUGHT  bitrev_buffer arch 0      1 errors  last word dropped
+CAUGHT  fft_r2sdf     arch 0   3599 errors  settings read on every sample
+CAUGHT  fft_r2sdf     arch 1   3665 errors  settings read on every sample
+CAUGHT  fft_r2sdf     arch 0     45 errors  no back-pressure
+CAUGHT  fft_r2sdf     arch 1     62 errors  no back-pressure
+CAUGHT  fft_r2sdf     arch 0   1021 errors  inverse: input half swapped
+CAUGHT  fft_r2sdf     arch 1    882 errors  inverse: input half swapped
+CAUGHT  fft_r2sdf     arch 1   2879 errors  bit-reversed index not reversed
+CAUGHT  fft_iter      arch 2      3 errors  next stage starts one clock early
+CAUGHT  fft_iter      arch 2   2300 errors  bank chosen by the lowest address bit
+CAUGHT  fft_iter      arch 2   2033 errors  results written to swapped banks
+CAUGHT  fft_iter      arch 2   1460 errors  twiddle index not scaled by the stage
+CAUGHT  fft_iter      arch 2    892 errors  output not held during a stall
+CAUGHT  fft_iter      arch 2   1844 errors  output not reordered
+CAUGHT  fft_iter      arch 2   2429 errors  first sample uses the last frame's direction
+CAUGHT  fft_iter      arch 2    187 errors  overflow mark of word b lost
+32 bugs in 58 runs, 0 missed

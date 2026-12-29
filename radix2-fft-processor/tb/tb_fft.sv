@@ -205,17 +205,22 @@ module tb_fft;
         end
     end
 
+    // Waits until everything has come out. Gives up after a long time without
+    // any progress, so that a hung design ends the run quickly.
     task drain;
-        integer guard;
+        integer idle, last;
         begin
-            guard = 0;
-            while ((inq.size() > 0 || exq.size() > 0) && guard < 40*N*(LOGN+4)*FRAMES + 20000) begin
+            idle = 0;
+            last = -1;
+            while ((inq.size() > 0 || exq.size() > 0) && idle < 4*N*(LOGN+4) + 1000) begin
                 @(negedge clk);
-                guard = guard + 1;
+                idle = (inq.size() + exq.size() == last) ? idle + 1 : 0;
+                last = inq.size() + exq.size();
             end
             if (exq.size() > 0) begin
                 fail("timeout, outputs missing");
-                inq.delete(); exq.delete();
+                $display("RESULT hung: %0d checks, %0d errors", checks, errors);
+                $finish;
             end
             repeat (3) @(negedge clk);
         end

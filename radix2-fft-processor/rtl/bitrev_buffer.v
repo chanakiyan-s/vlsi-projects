@@ -61,4 +61,12 @@ module bitrev_buffer #(
         out_data <= mem[raddr];
         if (in_valid) mem[waddr] <= in_data;
     end
+
+`ifdef FORMAL
+    // While a frame is read, the next one may only fill places already read
+    always @(*) if (rst_n && reading) begin
+        assert (wcnt <= rcnt);
+        assert (wflip != rflip);               // so waddr(l) == raddr(l)
+    end
+`endif
 endmodule
