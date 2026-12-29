@@ -1,0 +1,6 @@
+VCD info: dumpfile sim/sha256.vcd opened for output.
+UNROLL PRECOMP CSA   messages    checks  errors
+     1       1   1        541    169370       0
+TOTAL: 541 messages, 169370 checks, 0 errors
+ALL TESTS PASSED
+tb/tb_sha256.v:57: $finish called at 882800000 (1ps)

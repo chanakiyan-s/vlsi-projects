@@ -75,12 +75,14 @@ module sha256_core #(
             assign ext[i+16] = sig1 + ext[i+9] + sig0 + ext[i];
         end
     endgenerate
-    wire [511:0] w_next;
+    // The window moves up by UNROLL words, the new words enter at the bottom
+    wire [32*UNROLL-1:0] w_new;
     generate
-        for (i = 0; i < 16; i = i + 1) begin : g_shift
-            assign w_next[511 - 32*i -: 32] = ext[i+UNROLL];
+        for (i = 0; i < UNROLL; i = i + 1) begin : g_new
+            assign w_new[32*(UNROLL-1-i) +: 32] = ext[i+16];
         end
     endgenerate
+    wire [511:0] w_next = {w[511-32*UNROLL:0], w_new};
 
     // ------------------------------------------------------------ rounds
     // With PRECOMP the constants are looked up for the NEXT clock.
