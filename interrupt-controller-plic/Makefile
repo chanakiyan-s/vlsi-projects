@@ -65,7 +65,7 @@ png:
 	@mkdir -p sim docs
 	iverilog -g2012 $(WARN) -s tb_wave -o sim/tb_wave.vvp $(RTL) $(ENV) tb/tb_wave.v
 	vvp sim/tb_wave.vvp
-	python3 tools/vcd2png.py sim/plic.vcd docs/waveform.png 75 325 clk irq2 irq5 tb_wave.pending eip psel penable pwrite paddr pready prdata pwdata
+	python3 tools/vcd2png.py sim/plic.vcd docs/waveform.png 75 303 clk irq2 irq5 pend_bits eip psel penable pwrite prdata pwdata
 
 wave:
 	gtkwave sim/*.vcd &

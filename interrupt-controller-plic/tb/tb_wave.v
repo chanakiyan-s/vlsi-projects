@@ -4,7 +4,7 @@
 module tb_wave;
     plic_env #(.NSRC(7), .NCTX(1), .PIPE(1), .EDGE_SRC(1024'h20)) e ();
     wire irq2 = e.irq[2], irq5 = e.irq[5];
-    wire [7:0] pending = e.dut.pending;
+    wire [7:0] pend_bits = e.dut.pending;
     initial begin
         $dumpfile("sim/plic.vcd"); $dumpvars(0, tb_wave);
         e.run = 1; e.reset;
