@@ -23,6 +23,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 17 | [SDRAM controller with bank look-ahead](sdram-controller) | Memory controller | 1,013,800 checks over 12 configurations, chip model with 20 timing rules, 99% bus use in sequential traffic, 28 injected bugs caught |
 | 18 | [Booth-Wallace multiplier](booth-wallace-multiplier) | Computer arithmetic, formal | 1,909,048 checks over 72 configurations, widths 4 to 64, 40 million results matched with a real CPU, six architectures compared, 24 injected bugs caught |
 | 19 | [CNN convolution engine](cnn-convolution-engine) | AI hardware, INT8 inference | 9,630,204 checks over 6 configurations, 1,198,845 outputs matched with ONNX Runtime, 99% of 400 digits recognised on the RTL, 37 injected bugs caught |
+| 20 | [Low-power ALU with clock and power gating](low-power-clock-gated-alu) | Low-power design | 31,833,740 checks over 11 configurations, gated clock pulses and power sequence checked, bounded SAT equivalence proof, switching activity down to 11% in an instruction mix, 25 injected bugs caught |
 
 ## Run a project
 

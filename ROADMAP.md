@@ -22,7 +22,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] sdram-controller
 - [~] network-on-chip-router (started 2026-12-30 00:18 IST)
 - [x] cnn-convolution-engine
-- [~] low-power-clock-gated-alu (started 2026-12-30 01:14 IST)
+- [x] low-power-clock-gated-alu
 - [~] dft-scan-chain-lfsr-misr-bist (started 2026-12-30 01:23 IST)
 - [~] axi-stream-dma-engine (started 2026-12-30 01:48 IST)
 - [ ] sha256-core
