@@ -1,0 +1,4 @@
+# Verilator build of "make long" and the message dumps of "+vec"
+sim/obj_dir*/
+sim/build.txt
+sim/vec_*.txt
