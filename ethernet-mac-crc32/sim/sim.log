@@ -1,0 +1,40 @@
+T1 published check values: 6 checks
+T2 single-bit basis and random steps: 20047 checks
+T3 random messages and residue: 20847 checks
+RESULT tb_crc32: PASS, 20847 checks, 0 errors
+T1 every length 1..200 back to back, gap exactly 12: 205 frames
+T2 underrun after 1..90 bytes: 90 cut frames, all with TX_ER and a wrong FCS
+T3 pause frames sent: 24, byte exact
+T4 received pause is obeyed, hold time right to within 4 clocks
+T5 random mix: 1304 data, 253 cut, 163 pause frames
+RESULT tb_eth_mac_tx: PASS, 7492 checks, 0 errors
+T1 lengths 6..200, 1500..1540, 9000, 17000: 239 frames, 161 good
+T2 address filter and pause decode in all 8 settings: 1563 frames so far
+T3 short, long and damaged preambles, gap of 1 clock: ok
+T4 RX_ER in each of 90 byte positions: 90 frames flagged
+T5 burst errors of 1..32 bits: 3200 of 3200 caught
+T6 reset inside a frame: ok
+T7 random: 8994 frames in total, 2105 good; flags fcs 4714, er 584, runt 1364, long 43, not ours 1433, pause 201
+RESULT tb_eth_mac_rx: PASS, 1015311 checks, 0 errors
+clocks 8.002 / 3.400 ns: wait mode 1223 frames, 291 discarded, 38 too long, 6928 stall clocks | loss mode 1145 frames, 291 discarded, 117 lost
+clocks 10.000 / 10.000 ns: wait mode 1191 frames, 310 discarded, 51 too long, 31514 stall clocks | loss mode 1024 frames, 267 discarded, 262 lost
+clocks 8.000 / 10.000 ns: wait mode 1218 frames, 290 discarded, 44 too long, 50295 stall clocks | loss mode 973 frames, 287 discarded, 293 lost
+clocks 10.000 / 10.006 ns: wait mode 1186 frames, 305 discarded, 61 too long, 31112 stall clocks | loss mode 1019 frames, 281 discarded, 253 lost
+clocks 20.000 / 6.200 ns: wait mode 1221 frames, 284 discarded, 47 too long, 1849 stall clocks | loss mode 1170 frames, 290 discarded, 93 lost
+clocks 6.400 / 20.000 ns: wait mode 1209 frames, 289 discarded, 54 too long, 145134 stall clocks | loss mode 732 frames, 264 discarded, 557 lost
+RESULT tb_async_frame_fifo: PASS, 220636 checks, 0 errors
+--- the same with random synchroniser delays
+clocks 8.002 / 3.400 ns: wait mode 1217 frames, 285 discarded, 50 too long, 6552 stall clocks | loss mode 1134 frames, 281 discarded, 138 lost
+clocks 8.000 / 10.000 ns: wait mode 1210 frames, 300 discarded, 42 too long, 44070 stall clocks | loss mode 972 frames, 287 discarded, 294 lost
+clocks 10.000 / 10.000 ns: wait mode 1187 frames, 309 discarded, 56 too long, 31661 stall clocks | loss mode 1022 frames, 267 discarded, 264 lost
+clocks 10.000 / 10.006 ns: wait mode 1200 frames, 314 discarded, 38 too long, 36646 stall clocks | loss mode 1018 frames, 297 discarded, 238 lost
+clocks 20.000 / 6.200 ns: wait mode 1199 frames, 302 discarded, 51 too long, 2579 stall clocks | loss mode 1155 frames, 305 discarded, 93 lost
+clocks 6.400 / 20.000 ns: wait mode 1220 frames, 286 discarded, 46 too long, 152087 stall clocks | loss mode 728 frames, 260 discarded, 565 lost
+RESULT tb_async_frame_fifo: PASS, 219167 checks, 0 errors
+--- two MACs, pause time 65535 quanta, random synchroniser delays
+T1 random traffic both ways: 400 + 400 frames, 160465 bytes, none lost
+T2 line rate: 250 frames of 64 bytes in 21000 clocks = 1488095 frames/s
+   40 frames of 1518 bytes in 61520 clocks = 98.43% of the line for user data
+T3 noisy cable: 65 faults, 64 of 1000 frames rejected, 0 damaged frames delivered
+T4 aborted and too long frames never reach the cable: 100 good ones pass, 50 too long
+T5 slow reader, flow control OFF: 135 of 300 frames lost, FIFO peak 8192

@@ -1,0 +1,12 @@
+packets in 401, out 401, frames on the wire 485, violations 0
+  ok    401 data frames on the wire equal the scapy packets plus padding
+  ok    401 delivered frames equal the scapy packets plus padding, no pause frame among them
+  ok    FCS of all 485 frames equals zlib.crc32
+  ok    tshark: FCS good in 485 of 485 frames
+  ok    tshark: IP checksum good in 286 frames
+  ok    tshark: UDP checksum good in 229 frames
+  ok    tshark: TCP checksum good in 57 frames
+  ok    tshark: no malformed frame
+  ok    tshark: 84 pause frames decoded, quanta {'200': 56, '0': 28}
+  ok    control: with one bit flipped, tshark calls all 485 frames bad
+RESULT real packets: PASS

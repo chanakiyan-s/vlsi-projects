@@ -231,14 +231,14 @@ Optimizing module crc32_d8.
 
 10.10. Executing WREDUCE pass (reducing word size of cells).
 Removed top 24 bits (of 32) from port B of cell crc32_d8.$xor$rtl/crc32_d8.v:15$71 ($xor).
-Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$221 ($not).
-Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$223 ($not).
-Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$225 ($not).
-Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$227 ($not).
-Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$229 ($not).
-Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$231 ($not).
-Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$233 ($not).
-Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$235 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$222 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$224 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$226 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$228 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$230 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$232 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$234 ($not).
+Removed top 1 bits (of 14) from port A of cell crc32_d8.$auto$opt_expr.cc:706:replace_const_cells$236 ($not).
 Removed top 1 bits (of 32) from wire crc32_d8.$shr$rtl/crc32_d8.v:17$100_Y.
 Removed top 1 bits (of 32) from wire crc32_d8.$shr$rtl/crc32_d8.v:17$72_Y.
 Removed top 1 bits (of 32) from wire crc32_d8.$shr$rtl/crc32_d8.v:17$76_Y.
@@ -364,37 +364,37 @@ Removed 0 multiplexer ports.
 10.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \crc32_d8.
     Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$103:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$237 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$273 [12:11] $auto$wreduce.cc:461:run$237 [28] $auto$opt_expr.cc:205:group_cell_inputs$273 [10:9] $auto$wreduce.cc:461:run$237 [25] $auto$opt_expr.cc:205:group_cell_inputs$273 [8:7] $auto$wreduce.cc:461:run$237 [22] $auto$opt_expr.cc:205:group_cell_inputs$273 [6:4] $auto$wreduce.cc:461:run$237 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$273 [3] $auto$wreduce.cc:461:run$237 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$273 [2:1] $auto$wreduce.cc:461:run$237 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$273 [0] $auto$wreduce.cc:461:run$237 [4:0] }, Y=\crc_out
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$237 [30:29] $auto$wreduce.cc:461:run$237 [27:26] $auto$wreduce.cc:461:run$237 [24:23] $auto$wreduce.cc:461:run$237 [21:19] $auto$wreduce.cc:461:run$237 [15] $auto$wreduce.cc:461:run$237 [9:8] $auto$wreduce.cc:461:run$237 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$273 }, Y={ \crc_out [31:29] \crc_out [27:26] \crc_out [24:23] \crc_out [21:19] \crc_out [15] \crc_out [9:8] \crc_out [5] }
-      New connections: { \crc_out [28] \crc_out [25] \crc_out [22] \crc_out [18:16] \crc_out [14:10] \crc_out [7:6] \crc_out [4:0] } = { $auto$wreduce.cc:461:run$237 [28] $auto$wreduce.cc:461:run$237 [25] $auto$wreduce.cc:461:run$237 [22] $auto$wreduce.cc:461:run$237 [18:16] $auto$wreduce.cc:461:run$237 [14:10] $auto$wreduce.cc:461:run$237 [7:6] $auto$wreduce.cc:461:run$237 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$238 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$274 [12:11] $auto$wreduce.cc:461:run$238 [28] $auto$opt_expr.cc:205:group_cell_inputs$274 [10:9] $auto$wreduce.cc:461:run$238 [25] $auto$opt_expr.cc:205:group_cell_inputs$274 [8:7] $auto$wreduce.cc:461:run$238 [22] $auto$opt_expr.cc:205:group_cell_inputs$274 [6:4] $auto$wreduce.cc:461:run$238 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$274 [3] $auto$wreduce.cc:461:run$238 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$274 [2:1] $auto$wreduce.cc:461:run$238 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$274 [0] $auto$wreduce.cc:461:run$238 [4:0] }, Y=\crc_out
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$238 [30:29] $auto$wreduce.cc:461:run$238 [27:26] $auto$wreduce.cc:461:run$238 [24:23] $auto$wreduce.cc:461:run$238 [21:19] $auto$wreduce.cc:461:run$238 [15] $auto$wreduce.cc:461:run$238 [9:8] $auto$wreduce.cc:461:run$238 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$274 }, Y={ \crc_out [31:29] \crc_out [27:26] \crc_out [24:23] \crc_out [21:19] \crc_out [15] \crc_out [9:8] \crc_out [5] }
+      New connections: { \crc_out [28] \crc_out [25] \crc_out [22] \crc_out [18:16] \crc_out [14:10] \crc_out [7:6] \crc_out [4:0] } = { $auto$wreduce.cc:461:run$238 [28] $auto$wreduce.cc:461:run$238 [25] $auto$wreduce.cc:461:run$238 [22] $auto$wreduce.cc:461:run$238 [18:16] $auto$wreduce.cc:461:run$238 [14:10] $auto$wreduce.cc:461:run$238 [7:6] $auto$wreduce.cc:461:run$238 [4:0] }
     Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$75:
-      Old ports: A={ 1'0 \crc_in [31:8] $auto$opt_expr.cc:205:group_cell_inputs$242 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$245 [12:11] \crc_in [29] $auto$opt_expr.cc:205:group_cell_inputs$245 [10:9] \crc_in [26] $auto$opt_expr.cc:205:group_cell_inputs$245 [8:7] \crc_in [23] $auto$opt_expr.cc:205:group_cell_inputs$245 [6:4] \crc_in [19:17] $auto$opt_expr.cc:205:group_cell_inputs$245 [3] \crc_in [15:11] $auto$opt_expr.cc:205:group_cell_inputs$245 [2:1] \crc_in [8] $auto$opt_expr.cc:205:group_cell_inputs$242 [7] $auto$opt_expr.cc:205:group_cell_inputs$245 [0] $auto$opt_expr.cc:205:group_cell_inputs$242 [5:1] }, Y={ $auto$wreduce.cc:461:run$239 [30:0] $ternary$rtl/crc32_d8.v:17$75_Y [0] }
-      New ports: A={ 1'0 \crc_in [31:30] \crc_in [28:27] \crc_in [25:24] \crc_in [22:20] \crc_in [16] \crc_in [10:9] $auto$opt_expr.cc:205:group_cell_inputs$242 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$245 }, Y={ $auto$wreduce.cc:461:run$239 [30:28] $auto$wreduce.cc:461:run$239 [26:25] $auto$wreduce.cc:461:run$239 [23:22] $auto$wreduce.cc:461:run$239 [20:18] $auto$wreduce.cc:461:run$239 [14] $auto$wreduce.cc:461:run$239 [8:7] $auto$wreduce.cc:461:run$239 [4] }
-      New connections: { $auto$wreduce.cc:461:run$239 [27] $auto$wreduce.cc:461:run$239 [24] $auto$wreduce.cc:461:run$239 [21] $auto$wreduce.cc:461:run$239 [17:15] $auto$wreduce.cc:461:run$239 [13:9] $auto$wreduce.cc:461:run$239 [6:5] $auto$wreduce.cc:461:run$239 [3:0] $ternary$rtl/crc32_d8.v:17$75_Y [0] } = { \crc_in [29] \crc_in [26] \crc_in [23] \crc_in [19:17] \crc_in [15:11] \crc_in [8] $auto$opt_expr.cc:205:group_cell_inputs$242 [7] $auto$opt_expr.cc:205:group_cell_inputs$242 [5:1] }
+      Old ports: A={ 1'0 \crc_in [31:8] $auto$opt_expr.cc:205:group_cell_inputs$243 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$246 [12:11] \crc_in [29] $auto$opt_expr.cc:205:group_cell_inputs$246 [10:9] \crc_in [26] $auto$opt_expr.cc:205:group_cell_inputs$246 [8:7] \crc_in [23] $auto$opt_expr.cc:205:group_cell_inputs$246 [6:4] \crc_in [19:17] $auto$opt_expr.cc:205:group_cell_inputs$246 [3] \crc_in [15:11] $auto$opt_expr.cc:205:group_cell_inputs$246 [2:1] \crc_in [8] $auto$opt_expr.cc:205:group_cell_inputs$243 [7] $auto$opt_expr.cc:205:group_cell_inputs$246 [0] $auto$opt_expr.cc:205:group_cell_inputs$243 [5:1] }, Y={ $auto$wreduce.cc:461:run$240 [30:0] $ternary$rtl/crc32_d8.v:17$75_Y [0] }
+      New ports: A={ 1'0 \crc_in [31:30] \crc_in [28:27] \crc_in [25:24] \crc_in [22:20] \crc_in [16] \crc_in [10:9] $auto$opt_expr.cc:205:group_cell_inputs$243 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$246 }, Y={ $auto$wreduce.cc:461:run$240 [30:28] $auto$wreduce.cc:461:run$240 [26:25] $auto$wreduce.cc:461:run$240 [23:22] $auto$wreduce.cc:461:run$240 [20:18] $auto$wreduce.cc:461:run$240 [14] $auto$wreduce.cc:461:run$240 [8:7] $auto$wreduce.cc:461:run$240 [4] }
+      New connections: { $auto$wreduce.cc:461:run$240 [27] $auto$wreduce.cc:461:run$240 [24] $auto$wreduce.cc:461:run$240 [21] $auto$wreduce.cc:461:run$240 [17:15] $auto$wreduce.cc:461:run$240 [13:9] $auto$wreduce.cc:461:run$240 [6:5] $auto$wreduce.cc:461:run$240 [3:0] $ternary$rtl/crc32_d8.v:17$75_Y [0] } = { \crc_in [29] \crc_in [26] \crc_in [23] \crc_in [19:17] \crc_in [15:11] \crc_in [8] $auto$opt_expr.cc:205:group_cell_inputs$243 [7] $auto$opt_expr.cc:205:group_cell_inputs$243 [5:1] }
     Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$79:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$239 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$249 [12:11] $auto$wreduce.cc:461:run$239 [28] $auto$opt_expr.cc:205:group_cell_inputs$249 [10:9] $auto$wreduce.cc:461:run$239 [25] $auto$opt_expr.cc:205:group_cell_inputs$249 [8:7] $auto$wreduce.cc:461:run$239 [22] $auto$opt_expr.cc:205:group_cell_inputs$249 [6:4] $auto$wreduce.cc:461:run$239 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$249 [3] $auto$wreduce.cc:461:run$239 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$249 [2:1] $auto$wreduce.cc:461:run$239 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$249 [0] $auto$wreduce.cc:461:run$239 [4:0] }, Y={ $auto$wreduce.cc:461:run$240 [30:0] $ternary$rtl/crc32_d8.v:17$79_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$239 [30:29] $auto$wreduce.cc:461:run$239 [27:26] $auto$wreduce.cc:461:run$239 [24:23] $auto$wreduce.cc:461:run$239 [21:19] $auto$wreduce.cc:461:run$239 [15] $auto$wreduce.cc:461:run$239 [9:8] $auto$wreduce.cc:461:run$239 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$249 }, Y={ $auto$wreduce.cc:461:run$240 [30:28] $auto$wreduce.cc:461:run$240 [26:25] $auto$wreduce.cc:461:run$240 [23:22] $auto$wreduce.cc:461:run$240 [20:18] $auto$wreduce.cc:461:run$240 [14] $auto$wreduce.cc:461:run$240 [8:7] $auto$wreduce.cc:461:run$240 [4] }
-      New connections: { $auto$wreduce.cc:461:run$240 [27] $auto$wreduce.cc:461:run$240 [24] $auto$wreduce.cc:461:run$240 [21] $auto$wreduce.cc:461:run$240 [17:15] $auto$wreduce.cc:461:run$240 [13:9] $auto$wreduce.cc:461:run$240 [6:5] $auto$wreduce.cc:461:run$240 [3:0] $ternary$rtl/crc32_d8.v:17$79_Y [0] } = { $auto$wreduce.cc:461:run$239 [28] $auto$wreduce.cc:461:run$239 [25] $auto$wreduce.cc:461:run$239 [22] $auto$wreduce.cc:461:run$239 [18:16] $auto$wreduce.cc:461:run$239 [14:10] $auto$wreduce.cc:461:run$239 [7:6] $auto$wreduce.cc:461:run$239 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$240 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$250 [12:11] $auto$wreduce.cc:461:run$240 [28] $auto$opt_expr.cc:205:group_cell_inputs$250 [10:9] $auto$wreduce.cc:461:run$240 [25] $auto$opt_expr.cc:205:group_cell_inputs$250 [8:7] $auto$wreduce.cc:461:run$240 [22] $auto$opt_expr.cc:205:group_cell_inputs$250 [6:4] $auto$wreduce.cc:461:run$240 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$250 [3] $auto$wreduce.cc:461:run$240 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$250 [2:1] $auto$wreduce.cc:461:run$240 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$250 [0] $auto$wreduce.cc:461:run$240 [4:0] }, Y={ $auto$wreduce.cc:461:run$241 [30:0] $ternary$rtl/crc32_d8.v:17$79_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$240 [30:29] $auto$wreduce.cc:461:run$240 [27:26] $auto$wreduce.cc:461:run$240 [24:23] $auto$wreduce.cc:461:run$240 [21:19] $auto$wreduce.cc:461:run$240 [15] $auto$wreduce.cc:461:run$240 [9:8] $auto$wreduce.cc:461:run$240 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$250 }, Y={ $auto$wreduce.cc:461:run$241 [30:28] $auto$wreduce.cc:461:run$241 [26:25] $auto$wreduce.cc:461:run$241 [23:22] $auto$wreduce.cc:461:run$241 [20:18] $auto$wreduce.cc:461:run$241 [14] $auto$wreduce.cc:461:run$241 [8:7] $auto$wreduce.cc:461:run$241 [4] }
+      New connections: { $auto$wreduce.cc:461:run$241 [27] $auto$wreduce.cc:461:run$241 [24] $auto$wreduce.cc:461:run$241 [21] $auto$wreduce.cc:461:run$241 [17:15] $auto$wreduce.cc:461:run$241 [13:9] $auto$wreduce.cc:461:run$241 [6:5] $auto$wreduce.cc:461:run$241 [3:0] $ternary$rtl/crc32_d8.v:17$79_Y [0] } = { $auto$wreduce.cc:461:run$240 [28] $auto$wreduce.cc:461:run$240 [25] $auto$wreduce.cc:461:run$240 [22] $auto$wreduce.cc:461:run$240 [18:16] $auto$wreduce.cc:461:run$240 [14:10] $auto$wreduce.cc:461:run$240 [7:6] $auto$wreduce.cc:461:run$240 [4:0] }
     Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$83:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$240 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$253 [12:11] $auto$wreduce.cc:461:run$240 [28] $auto$opt_expr.cc:205:group_cell_inputs$253 [10:9] $auto$wreduce.cc:461:run$240 [25] $auto$opt_expr.cc:205:group_cell_inputs$253 [8:7] $auto$wreduce.cc:461:run$240 [22] $auto$opt_expr.cc:205:group_cell_inputs$253 [6:4] $auto$wreduce.cc:461:run$240 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$253 [3] $auto$wreduce.cc:461:run$240 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$253 [2:1] $auto$wreduce.cc:461:run$240 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$253 [0] $auto$wreduce.cc:461:run$240 [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$84_Y [30:0] $ternary$rtl/crc32_d8.v:17$83_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$240 [30:29] $auto$wreduce.cc:461:run$240 [27:26] $auto$wreduce.cc:461:run$240 [24:23] $auto$wreduce.cc:461:run$240 [21:19] $auto$wreduce.cc:461:run$240 [15] $auto$wreduce.cc:461:run$240 [9:8] $auto$wreduce.cc:461:run$240 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$253 }, Y={ $shr$rtl/crc32_d8.v:17$84_Y [30:28] $shr$rtl/crc32_d8.v:17$84_Y [26:25] $shr$rtl/crc32_d8.v:17$84_Y [23:22] $shr$rtl/crc32_d8.v:17$84_Y [20:18] $shr$rtl/crc32_d8.v:17$84_Y [14] $shr$rtl/crc32_d8.v:17$84_Y [8:7] $shr$rtl/crc32_d8.v:17$84_Y [4] }
-      New connections: { $shr$rtl/crc32_d8.v:17$84_Y [27] $shr$rtl/crc32_d8.v:17$84_Y [24] $shr$rtl/crc32_d8.v:17$84_Y [21] $shr$rtl/crc32_d8.v:17$84_Y [17:15] $shr$rtl/crc32_d8.v:17$84_Y [13:9] $shr$rtl/crc32_d8.v:17$84_Y [6:5] $shr$rtl/crc32_d8.v:17$84_Y [3:0] $ternary$rtl/crc32_d8.v:17$83_Y [0] } = { $auto$wreduce.cc:461:run$240 [28] $auto$wreduce.cc:461:run$240 [25] $auto$wreduce.cc:461:run$240 [22] $auto$wreduce.cc:461:run$240 [18:16] $auto$wreduce.cc:461:run$240 [14:10] $auto$wreduce.cc:461:run$240 [7:6] $auto$wreduce.cc:461:run$240 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$241 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$254 [12:11] $auto$wreduce.cc:461:run$241 [28] $auto$opt_expr.cc:205:group_cell_inputs$254 [10:9] $auto$wreduce.cc:461:run$241 [25] $auto$opt_expr.cc:205:group_cell_inputs$254 [8:7] $auto$wreduce.cc:461:run$241 [22] $auto$opt_expr.cc:205:group_cell_inputs$254 [6:4] $auto$wreduce.cc:461:run$241 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$254 [3] $auto$wreduce.cc:461:run$241 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$254 [2:1] $auto$wreduce.cc:461:run$241 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$254 [0] $auto$wreduce.cc:461:run$241 [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$84_Y [30:0] $ternary$rtl/crc32_d8.v:17$83_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$241 [30:29] $auto$wreduce.cc:461:run$241 [27:26] $auto$wreduce.cc:461:run$241 [24:23] $auto$wreduce.cc:461:run$241 [21:19] $auto$wreduce.cc:461:run$241 [15] $auto$wreduce.cc:461:run$241 [9:8] $auto$wreduce.cc:461:run$241 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$254 }, Y={ $shr$rtl/crc32_d8.v:17$84_Y [30:28] $shr$rtl/crc32_d8.v:17$84_Y [26:25] $shr$rtl/crc32_d8.v:17$84_Y [23:22] $shr$rtl/crc32_d8.v:17$84_Y [20:18] $shr$rtl/crc32_d8.v:17$84_Y [14] $shr$rtl/crc32_d8.v:17$84_Y [8:7] $shr$rtl/crc32_d8.v:17$84_Y [4] }
+      New connections: { $shr$rtl/crc32_d8.v:17$84_Y [27] $shr$rtl/crc32_d8.v:17$84_Y [24] $shr$rtl/crc32_d8.v:17$84_Y [21] $shr$rtl/crc32_d8.v:17$84_Y [17:15] $shr$rtl/crc32_d8.v:17$84_Y [13:9] $shr$rtl/crc32_d8.v:17$84_Y [6:5] $shr$rtl/crc32_d8.v:17$84_Y [3:0] $ternary$rtl/crc32_d8.v:17$83_Y [0] } = { $auto$wreduce.cc:461:run$241 [28] $auto$wreduce.cc:461:run$241 [25] $auto$wreduce.cc:461:run$241 [22] $auto$wreduce.cc:461:run$241 [18:16] $auto$wreduce.cc:461:run$241 [14:10] $auto$wreduce.cc:461:run$241 [7:6] $auto$wreduce.cc:461:run$241 [4:0] }
     Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$87:
-      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$84_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$257 [12:11] $shr$rtl/crc32_d8.v:17$84_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$257 [10:9] $shr$rtl/crc32_d8.v:17$84_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$257 [8:7] $shr$rtl/crc32_d8.v:17$84_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$257 [6:4] $shr$rtl/crc32_d8.v:17$84_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$257 [3] $shr$rtl/crc32_d8.v:17$84_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$257 [2:1] $shr$rtl/crc32_d8.v:17$84_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$257 [0] $shr$rtl/crc32_d8.v:17$84_Y [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$88_Y [30:0] $ternary$rtl/crc32_d8.v:17$87_Y [0] }
-      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$84_Y [30:29] $shr$rtl/crc32_d8.v:17$84_Y [27:26] $shr$rtl/crc32_d8.v:17$84_Y [24:23] $shr$rtl/crc32_d8.v:17$84_Y [21:19] $shr$rtl/crc32_d8.v:17$84_Y [15] $shr$rtl/crc32_d8.v:17$84_Y [9:8] $shr$rtl/crc32_d8.v:17$84_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$257 }, Y={ $shr$rtl/crc32_d8.v:17$88_Y [30:28] $shr$rtl/crc32_d8.v:17$88_Y [26:25] $shr$rtl/crc32_d8.v:17$88_Y [23:22] $shr$rtl/crc32_d8.v:17$88_Y [20:18] $shr$rtl/crc32_d8.v:17$88_Y [14] $shr$rtl/crc32_d8.v:17$88_Y [8:7] $shr$rtl/crc32_d8.v:17$88_Y [4] }
+      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$84_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$258 [12:11] $shr$rtl/crc32_d8.v:17$84_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$258 [10:9] $shr$rtl/crc32_d8.v:17$84_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$258 [8:7] $shr$rtl/crc32_d8.v:17$84_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$258 [6:4] $shr$rtl/crc32_d8.v:17$84_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$258 [3] $shr$rtl/crc32_d8.v:17$84_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$258 [2:1] $shr$rtl/crc32_d8.v:17$84_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$258 [0] $shr$rtl/crc32_d8.v:17$84_Y [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$88_Y [30:0] $ternary$rtl/crc32_d8.v:17$87_Y [0] }
+      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$84_Y [30:29] $shr$rtl/crc32_d8.v:17$84_Y [27:26] $shr$rtl/crc32_d8.v:17$84_Y [24:23] $shr$rtl/crc32_d8.v:17$84_Y [21:19] $shr$rtl/crc32_d8.v:17$84_Y [15] $shr$rtl/crc32_d8.v:17$84_Y [9:8] $shr$rtl/crc32_d8.v:17$84_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$258 }, Y={ $shr$rtl/crc32_d8.v:17$88_Y [30:28] $shr$rtl/crc32_d8.v:17$88_Y [26:25] $shr$rtl/crc32_d8.v:17$88_Y [23:22] $shr$rtl/crc32_d8.v:17$88_Y [20:18] $shr$rtl/crc32_d8.v:17$88_Y [14] $shr$rtl/crc32_d8.v:17$88_Y [8:7] $shr$rtl/crc32_d8.v:17$88_Y [4] }
       New connections: { $shr$rtl/crc32_d8.v:17$88_Y [27] $shr$rtl/crc32_d8.v:17$88_Y [24] $shr$rtl/crc32_d8.v:17$88_Y [21] $shr$rtl/crc32_d8.v:17$88_Y [17:15] $shr$rtl/crc32_d8.v:17$88_Y [13:9] $shr$rtl/crc32_d8.v:17$88_Y [6:5] $shr$rtl/crc32_d8.v:17$88_Y [3:0] $ternary$rtl/crc32_d8.v:17$87_Y [0] } = { $shr$rtl/crc32_d8.v:17$84_Y [28] $shr$rtl/crc32_d8.v:17$84_Y [25] $shr$rtl/crc32_d8.v:17$84_Y [22] $shr$rtl/crc32_d8.v:17$84_Y [18:16] $shr$rtl/crc32_d8.v:17$84_Y [14:10] $shr$rtl/crc32_d8.v:17$84_Y [7:6] $shr$rtl/crc32_d8.v:17$84_Y [4:0] }
     Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$91:
-      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$88_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$261 [12:11] $shr$rtl/crc32_d8.v:17$88_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$261 [10:9] $shr$rtl/crc32_d8.v:17$88_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$261 [8:7] $shr$rtl/crc32_d8.v:17$88_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$261 [6:4] $shr$rtl/crc32_d8.v:17$88_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$261 [3] $shr$rtl/crc32_d8.v:17$88_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$261 [2:1] $shr$rtl/crc32_d8.v:17$88_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$261 [0] $shr$rtl/crc32_d8.v:17$88_Y [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$92_Y [30:0] $ternary$rtl/crc32_d8.v:17$91_Y [0] }
-      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$88_Y [30:29] $shr$rtl/crc32_d8.v:17$88_Y [27:26] $shr$rtl/crc32_d8.v:17$88_Y [24:23] $shr$rtl/crc32_d8.v:17$88_Y [21:19] $shr$rtl/crc32_d8.v:17$88_Y [15] $shr$rtl/crc32_d8.v:17$88_Y [9:8] $shr$rtl/crc32_d8.v:17$88_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$261 }, Y={ $shr$rtl/crc32_d8.v:17$92_Y [30:28] $shr$rtl/crc32_d8.v:17$92_Y [26:25] $shr$rtl/crc32_d8.v:17$92_Y [23:22] $shr$rtl/crc32_d8.v:17$92_Y [20:18] $shr$rtl/crc32_d8.v:17$92_Y [14] $shr$rtl/crc32_d8.v:17$92_Y [8:7] $shr$rtl/crc32_d8.v:17$92_Y [4] }
+      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$88_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$262 [12:11] $shr$rtl/crc32_d8.v:17$88_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$262 [10:9] $shr$rtl/crc32_d8.v:17$88_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$262 [8:7] $shr$rtl/crc32_d8.v:17$88_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$262 [6:4] $shr$rtl/crc32_d8.v:17$88_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$262 [3] $shr$rtl/crc32_d8.v:17$88_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$262 [2:1] $shr$rtl/crc32_d8.v:17$88_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$262 [0] $shr$rtl/crc32_d8.v:17$88_Y [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$92_Y [30:0] $ternary$rtl/crc32_d8.v:17$91_Y [0] }
+      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$88_Y [30:29] $shr$rtl/crc32_d8.v:17$88_Y [27:26] $shr$rtl/crc32_d8.v:17$88_Y [24:23] $shr$rtl/crc32_d8.v:17$88_Y [21:19] $shr$rtl/crc32_d8.v:17$88_Y [15] $shr$rtl/crc32_d8.v:17$88_Y [9:8] $shr$rtl/crc32_d8.v:17$88_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$262 }, Y={ $shr$rtl/crc32_d8.v:17$92_Y [30:28] $shr$rtl/crc32_d8.v:17$92_Y [26:25] $shr$rtl/crc32_d8.v:17$92_Y [23:22] $shr$rtl/crc32_d8.v:17$92_Y [20:18] $shr$rtl/crc32_d8.v:17$92_Y [14] $shr$rtl/crc32_d8.v:17$92_Y [8:7] $shr$rtl/crc32_d8.v:17$92_Y [4] }
       New connections: { $shr$rtl/crc32_d8.v:17$92_Y [27] $shr$rtl/crc32_d8.v:17$92_Y [24] $shr$rtl/crc32_d8.v:17$92_Y [21] $shr$rtl/crc32_d8.v:17$92_Y [17:15] $shr$rtl/crc32_d8.v:17$92_Y [13:9] $shr$rtl/crc32_d8.v:17$92_Y [6:5] $shr$rtl/crc32_d8.v:17$92_Y [3:0] $ternary$rtl/crc32_d8.v:17$91_Y [0] } = { $shr$rtl/crc32_d8.v:17$88_Y [28] $shr$rtl/crc32_d8.v:17$88_Y [25] $shr$rtl/crc32_d8.v:17$88_Y [22] $shr$rtl/crc32_d8.v:17$88_Y [18:16] $shr$rtl/crc32_d8.v:17$88_Y [14:10] $shr$rtl/crc32_d8.v:17$88_Y [7:6] $shr$rtl/crc32_d8.v:17$88_Y [4:0] }
     Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$95:
-      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$92_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$265 [12:11] $shr$rtl/crc32_d8.v:17$92_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$265 [10:9] $shr$rtl/crc32_d8.v:17$92_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$265 [8:7] $shr$rtl/crc32_d8.v:17$92_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$265 [6:4] $shr$rtl/crc32_d8.v:17$92_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$265 [3] $shr$rtl/crc32_d8.v:17$92_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$265 [2:1] $shr$rtl/crc32_d8.v:17$92_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$265 [0] $shr$rtl/crc32_d8.v:17$92_Y [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$96_Y [30:0] $ternary$rtl/crc32_d8.v:17$95_Y [0] }
-      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$92_Y [30:29] $shr$rtl/crc32_d8.v:17$92_Y [27:26] $shr$rtl/crc32_d8.v:17$92_Y [24:23] $shr$rtl/crc32_d8.v:17$92_Y [21:19] $shr$rtl/crc32_d8.v:17$92_Y [15] $shr$rtl/crc32_d8.v:17$92_Y [9:8] $shr$rtl/crc32_d8.v:17$92_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$265 }, Y={ $shr$rtl/crc32_d8.v:17$96_Y [30:28] $shr$rtl/crc32_d8.v:17$96_Y [26:25] $shr$rtl/crc32_d8.v:17$96_Y [23:22] $shr$rtl/crc32_d8.v:17$96_Y [20:18] $shr$rtl/crc32_d8.v:17$96_Y [14] $shr$rtl/crc32_d8.v:17$96_Y [8:7] $shr$rtl/crc32_d8.v:17$96_Y [4] }
+      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$92_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$266 [12:11] $shr$rtl/crc32_d8.v:17$92_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$266 [10:9] $shr$rtl/crc32_d8.v:17$92_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$266 [8:7] $shr$rtl/crc32_d8.v:17$92_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$266 [6:4] $shr$rtl/crc32_d8.v:17$92_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$266 [3] $shr$rtl/crc32_d8.v:17$92_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$266 [2:1] $shr$rtl/crc32_d8.v:17$92_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$266 [0] $shr$rtl/crc32_d8.v:17$92_Y [4:0] }, Y={ $shr$rtl/crc32_d8.v:17$96_Y [30:0] $ternary$rtl/crc32_d8.v:17$95_Y [0] }
+      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$92_Y [30:29] $shr$rtl/crc32_d8.v:17$92_Y [27:26] $shr$rtl/crc32_d8.v:17$92_Y [24:23] $shr$rtl/crc32_d8.v:17$92_Y [21:19] $shr$rtl/crc32_d8.v:17$92_Y [15] $shr$rtl/crc32_d8.v:17$92_Y [9:8] $shr$rtl/crc32_d8.v:17$92_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$266 }, Y={ $shr$rtl/crc32_d8.v:17$96_Y [30:28] $shr$rtl/crc32_d8.v:17$96_Y [26:25] $shr$rtl/crc32_d8.v:17$96_Y [23:22] $shr$rtl/crc32_d8.v:17$96_Y [20:18] $shr$rtl/crc32_d8.v:17$96_Y [14] $shr$rtl/crc32_d8.v:17$96_Y [8:7] $shr$rtl/crc32_d8.v:17$96_Y [4] }
       New connections: { $shr$rtl/crc32_d8.v:17$96_Y [27] $shr$rtl/crc32_d8.v:17$96_Y [24] $shr$rtl/crc32_d8.v:17$96_Y [21] $shr$rtl/crc32_d8.v:17$96_Y [17:15] $shr$rtl/crc32_d8.v:17$96_Y [13:9] $shr$rtl/crc32_d8.v:17$96_Y [6:5] $shr$rtl/crc32_d8.v:17$96_Y [3:0] $ternary$rtl/crc32_d8.v:17$95_Y [0] } = { $shr$rtl/crc32_d8.v:17$92_Y [28] $shr$rtl/crc32_d8.v:17$92_Y [25] $shr$rtl/crc32_d8.v:17$92_Y [22] $shr$rtl/crc32_d8.v:17$92_Y [18:16] $shr$rtl/crc32_d8.v:17$92_Y [14:10] $shr$rtl/crc32_d8.v:17$92_Y [7:6] $shr$rtl/crc32_d8.v:17$92_Y [4:0] }
     Consolidated identical input bits for $mux cell $ternary$rtl/crc32_d8.v:17$99:
-      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$96_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$269 [12:11] $shr$rtl/crc32_d8.v:17$96_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$269 [10:9] $shr$rtl/crc32_d8.v:17$96_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$269 [8:7] $shr$rtl/crc32_d8.v:17$96_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$269 [6:4] $shr$rtl/crc32_d8.v:17$96_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$269 [3] $shr$rtl/crc32_d8.v:17$96_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$269 [2:1] $shr$rtl/crc32_d8.v:17$96_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$269 [0] $shr$rtl/crc32_d8.v:17$96_Y [4:0] }, Y={ $auto$wreduce.cc:461:run$237 [30:0] $ternary$rtl/crc32_d8.v:17$99_Y [0] }
-      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$96_Y [30:29] $shr$rtl/crc32_d8.v:17$96_Y [27:26] $shr$rtl/crc32_d8.v:17$96_Y [24:23] $shr$rtl/crc32_d8.v:17$96_Y [21:19] $shr$rtl/crc32_d8.v:17$96_Y [15] $shr$rtl/crc32_d8.v:17$96_Y [9:8] $shr$rtl/crc32_d8.v:17$96_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$269 }, Y={ $auto$wreduce.cc:461:run$237 [30:28] $auto$wreduce.cc:461:run$237 [26:25] $auto$wreduce.cc:461:run$237 [23:22] $auto$wreduce.cc:461:run$237 [20:18] $auto$wreduce.cc:461:run$237 [14] $auto$wreduce.cc:461:run$237 [8:7] $auto$wreduce.cc:461:run$237 [4] }
-      New connections: { $auto$wreduce.cc:461:run$237 [27] $auto$wreduce.cc:461:run$237 [24] $auto$wreduce.cc:461:run$237 [21] $auto$wreduce.cc:461:run$237 [17:15] $auto$wreduce.cc:461:run$237 [13:9] $auto$wreduce.cc:461:run$237 [6:5] $auto$wreduce.cc:461:run$237 [3:0] $ternary$rtl/crc32_d8.v:17$99_Y [0] } = { $shr$rtl/crc32_d8.v:17$96_Y [28] $shr$rtl/crc32_d8.v:17$96_Y [25] $shr$rtl/crc32_d8.v:17$96_Y [22] $shr$rtl/crc32_d8.v:17$96_Y [18:16] $shr$rtl/crc32_d8.v:17$96_Y [14:10] $shr$rtl/crc32_d8.v:17$96_Y [7:6] $shr$rtl/crc32_d8.v:17$96_Y [4:0] }
+      Old ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$96_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$270 [12:11] $shr$rtl/crc32_d8.v:17$96_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$270 [10:9] $shr$rtl/crc32_d8.v:17$96_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$270 [8:7] $shr$rtl/crc32_d8.v:17$96_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$270 [6:4] $shr$rtl/crc32_d8.v:17$96_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$270 [3] $shr$rtl/crc32_d8.v:17$96_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$270 [2:1] $shr$rtl/crc32_d8.v:17$96_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$270 [0] $shr$rtl/crc32_d8.v:17$96_Y [4:0] }, Y={ $auto$wreduce.cc:461:run$238 [30:0] $ternary$rtl/crc32_d8.v:17$99_Y [0] }
+      New ports: A={ 1'0 $shr$rtl/crc32_d8.v:17$96_Y [30:29] $shr$rtl/crc32_d8.v:17$96_Y [27:26] $shr$rtl/crc32_d8.v:17$96_Y [24:23] $shr$rtl/crc32_d8.v:17$96_Y [21:19] $shr$rtl/crc32_d8.v:17$96_Y [15] $shr$rtl/crc32_d8.v:17$96_Y [9:8] $shr$rtl/crc32_d8.v:17$96_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$270 }, Y={ $auto$wreduce.cc:461:run$238 [30:28] $auto$wreduce.cc:461:run$238 [26:25] $auto$wreduce.cc:461:run$238 [23:22] $auto$wreduce.cc:461:run$238 [20:18] $auto$wreduce.cc:461:run$238 [14] $auto$wreduce.cc:461:run$238 [8:7] $auto$wreduce.cc:461:run$238 [4] }
+      New connections: { $auto$wreduce.cc:461:run$238 [27] $auto$wreduce.cc:461:run$238 [24] $auto$wreduce.cc:461:run$238 [21] $auto$wreduce.cc:461:run$238 [17:15] $auto$wreduce.cc:461:run$238 [13:9] $auto$wreduce.cc:461:run$238 [6:5] $auto$wreduce.cc:461:run$238 [3:0] $ternary$rtl/crc32_d8.v:17$99_Y [0] } = { $shr$rtl/crc32_d8.v:17$96_Y [28] $shr$rtl/crc32_d8.v:17$96_Y [25] $shr$rtl/crc32_d8.v:17$96_Y [22] $shr$rtl/crc32_d8.v:17$96_Y [18:16] $shr$rtl/crc32_d8.v:17$96_Y [14:10] $shr$rtl/crc32_d8.v:17$96_Y [7:6] $shr$rtl/crc32_d8.v:17$96_Y [4:0] }
   Optimizing cells in module \crc32_d8.
 Performed a total of 8 changes.
 
@@ -595,13 +595,13 @@ Found and reported 0 problems.
 
 Longest topological path in crc32_d8 (length=7):
     0: \data [0]
-    1: $abc$578$new_n80_ (via $abc$578$auto$blifparse.cc:386:parse_blif$586)
-    2: $abc$578$new_n169_ (via $abc$578$auto$blifparse.cc:386:parse_blif$675)
-    3: $abc$578$new_n170_ (via $abc$578$auto$blifparse.cc:386:parse_blif$676)
-    4: $abc$578$new_n171_ (via $abc$578$auto$blifparse.cc:386:parse_blif$677)
-    5: $abc$578$new_n172_ (via $abc$578$auto$blifparse.cc:386:parse_blif$678)
-    6: $abc$578$new_n173_ (via $abc$578$auto$blifparse.cc:386:parse_blif$679)
-    7: \crc_out [23] (via $abc$578$auto$blifparse.cc:386:parse_blif$680)
+    1: $abc$579$new_n80_ (via $abc$579$auto$blifparse.cc:386:parse_blif$587)
+    2: $abc$579$new_n169_ (via $abc$579$auto$blifparse.cc:386:parse_blif$676)
+    3: $abc$579$new_n170_ (via $abc$579$auto$blifparse.cc:386:parse_blif$677)
+    4: $abc$579$new_n171_ (via $abc$579$auto$blifparse.cc:386:parse_blif$678)
+    5: $abc$579$new_n172_ (via $abc$579$auto$blifparse.cc:386:parse_blif$679)
+    6: $abc$579$new_n173_ (via $abc$579$auto$blifparse.cc:386:parse_blif$680)
+    7: \crc_out [23] (via $abc$579$auto$blifparse.cc:386:parse_blif$681)
 
 14. Executing SYNTH pass.
 
@@ -629,7 +629,7 @@ Removed 7 unused modules.
 Cleaned up 0 empty switches.
 
 14.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 6 switch rules as full_case in process $proc$rtl/eth_mac_tx.v:72$173 in module eth_mac_tx.
+Marked 6 switch rules as full_case in process $proc$rtl/eth_mac_tx.v:73$174 in module eth_mac_tx.
 Marked 1 switch rules as full_case in process $proc$rtl/eth_mac_tx.v:41$160 in module eth_mac_tx.
 Removed a total of 0 dead cases.
 
@@ -640,14 +640,14 @@ Promoted 3 assignments to connections.
 14.2.4. Executing PROC_INIT pass (extract init attributes).
 
 14.2.5. Executing PROC_ARST pass (detect async resets in processes).
-Found async reset \rst_n in `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Found async reset \rst_n in `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
 
 14.2.6. Executing PROC_ROM pass (convert switches to ROMs).
 Converted 0 switches.
 <suppressed ~16 debug messages>
 
 14.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating decoders for process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
      1/16: $0\stat_valid[0:0]
      2/16: $0\gmii_tx_er[0:0]
      3/16: $0\gmii_tx_en[0:0]
@@ -674,44 +674,44 @@ No latch inferred for signal `\crc32_d8.\i' from process `\crc32_d8.$proc$rtl/cr
 No latch inferred for signal `\crc32_d8.\crc_out' from process `\crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
 
 14.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\eth_mac_tx.\hold' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\hold' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
+  created $adff cell `$procdff$864' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\gmii_txd' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
+  created $adff cell `$procdff$865' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\gmii_tx_en' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
+  created $adff cell `$procdff$866' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\gmii_tx_er' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
+  created $adff cell `$procdff$867' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\stat_valid' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
+  created $adff cell `$procdff$868' with positive edge clock and negative level reset.
+Creating register for signal `\eth_mac_tx.\stat_pause' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$869' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\gmii_txd' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\stat_underrun' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$870' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\gmii_tx_en' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\state' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$871' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\gmii_tx_er' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\cnt' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$872' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\stat_valid' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\crc' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$873' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\stat_pause' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\is_pause' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$874' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\stat_underrun' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\bad' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$875' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\state' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\drain' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$876' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\cnt' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\pause_pend' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$877' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\crc' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\pend_quanta' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$878' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\is_pause' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Creating register for signal `\eth_mac_tx.\frame_quanta' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
   created $adff cell `$procdff$879' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\bad' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
-  created $adff cell `$procdff$880' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\drain' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
-  created $adff cell `$procdff$881' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\pause_pend' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
-  created $adff cell `$procdff$882' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\pend_quanta' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
-  created $adff cell `$procdff$883' with positive edge clock and negative level reset.
-Creating register for signal `\eth_mac_tx.\frame_quanta' using process `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
-  created $adff cell `$procdff$884' with positive edge clock and negative level reset.
 
 14.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 14.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 15 empty switches in `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
-Removing empty process `eth_mac_tx.$proc$rtl/eth_mac_tx.v:72$173'.
+Found and cleaned up 15 empty switches in `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
+Removing empty process `eth_mac_tx.$proc$rtl/eth_mac_tx.v:73$174'.
 Found and cleaned up 1 empty switch in `\eth_mac_tx.$proc$rtl/eth_mac_tx.v:41$160'.
 Removing empty process `eth_mac_tx.$proc$rtl/eth_mac_tx.v:41$160'.
 Removing empty process `crc32_d8.$proc$rtl/crc32_d8.v:14$70'.
@@ -733,7 +733,7 @@ Optimizing module eth_mac_tx.
 
 14.5. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_tx..
-Removed 1 unused cells and 79 unused wires.
+Removed 1 unused cells and 77 unused wires.
 <suppressed ~3 debug messages>
 
 14.6. Executing CHECK pass (checking for obvious problems).
@@ -754,27 +754,30 @@ Removed a total of 37 cells.
 Running muxtree optimizer on module \eth_mac_tx..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
-      Replacing known input bits on port A of cell $procmux$742: \pause_pend -> 1'0
+      Replacing known input bits on port A of cell $procmux$740: \pause_pend -> 1'0
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~29 debug messages>
+<suppressed ~28 debug messages>
 
 14.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \eth_mac_tx.
-    New ctrl vector for $pmux cell $procmux$710: $auto$opt_reduce.cc:134:opt_pmux$902
-    New ctrl vector for $pmux cell $procmux$853: { $procmux$867_CMP $procmux$866_CMP $procmux$864_CMP $eq$rtl/eth_mac_tx.v:107$183_Y $procmux$862_CMP $procmux$861_CMP $eq$rtl/eth_mac_tx.v:150$200_Y $procmux$859_CMP $procmux$858_CMP $procmux$857_CMP $auto$opt_reduce.cc:134:opt_pmux$904 $procmux$855_CMP $eq$rtl/eth_mac_tx.v:63$163_Y }
+    New ctrl vector for $pmux cell $procmux$711: $auto$opt_reduce.cc:134:opt_pmux$897
+    New ctrl vector for $pmux cell $procmux$717: { $procmux$715_CMP $auto$opt_reduce.cc:134:opt_pmux$899 $procmux$701_CMP }
+    New ctrl vector for $pmux cell $procmux$779: { $procmux$731_CMP $auto$opt_reduce.cc:134:opt_pmux$901 }
+    New ctrl vector for $pmux cell $procmux$848: { $procmux$862_CMP $procmux$861_CMP $procmux$859_CMP $eq$rtl/eth_mac_tx.v:108$184_Y $procmux$857_CMP $procmux$856_CMP $eq$rtl/eth_mac_tx.v:151$201_Y $procmux$854_CMP $procmux$853_CMP $procmux$852_CMP $auto$opt_reduce.cc:134:opt_pmux$903 $procmux$850_CMP $eq$rtl/eth_mac_tx.v:63$163_Y }
   Optimizing cells in module \eth_mac_tx.
-Performed a total of 3 changes.
+Performed a total of 5 changes.
 
 14.7.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\eth_mac_tx'.
-Removed a total of 0 cells.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
 
 14.7.6. Executing OPT_DFF pass (perform DFF optimizations).
 
 14.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_tx..
-Removed 0 unused cells and 38 unused wires.
+Removed 0 unused cells and 39 unused wires.
 <suppressed ~1 debug messages>
 
 14.7.8. Executing OPT_EXPR pass (perform const folding).
@@ -788,7 +791,7 @@ Running muxtree optimizer on module \eth_mac_tx..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~29 debug messages>
+<suppressed ~28 debug messages>
 
 14.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \eth_mac_tx.
@@ -815,35 +818,35 @@ Found FSM state register eth_mac_tx.state.
 
 14.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
 Extracting FSM `\state' from module `\eth_mac_tx'.
-  found $adff cell for state register: $procdff$876
+  found $adff cell for state register: $procdff$871
   root of input selection tree: $0\state[2:0]
   found reset state: 3'000 (from async reset)
-  found ctrl input: $procmux$700_CMP
+  found ctrl input: $procmux$701_CMP
   found ctrl input: $eq$rtl/eth_mac_tx.v:64$165_Y
   found ctrl input: \in_data
-  found ctrl input: $procmux$714_CMP
-  found ctrl input: $procmux$733_CMP
-  found ctrl input: $eq$rtl/eth_mac_tx.v:150$200_Y
-  found ctrl input: $eq$rtl/eth_mac_tx.v:140$198_Y
+  found ctrl input: $procmux$715_CMP
+  found ctrl input: $procmux$731_CMP
+  found ctrl input: $eq$rtl/eth_mac_tx.v:151$201_Y
+  found ctrl input: $eq$rtl/eth_mac_tx.v:141$199_Y
   found state code: 3'101
-  found ctrl input: $eq$rtl/eth_mac_tx.v:134$193_Y
+  found ctrl input: $eq$rtl/eth_mac_tx.v:135$194_Y
   found state code: 3'100
   found ctrl input: \have
   found ctrl input: \last
-  found ctrl input: $ge$rtl/eth_mac_tx.v:118$191_Y
+  found ctrl input: $ge$rtl/eth_mac_tx.v:119$192_Y
   found state code: 3'011
-  found ctrl input: $eq$rtl/eth_mac_tx.v:107$183_Y
+  found ctrl input: $eq$rtl/eth_mac_tx.v:108$184_Y
   found state code: 3'010
   found ctrl input: \pause_pend
-  found ctrl input: $and$rtl/eth_mac_tx.v:100$182_Y
+  found ctrl input: $and$rtl/eth_mac_tx.v:101$183_Y
   found state code: 3'001
   found ctrl output: \in_data
   found ctrl output: $eq$rtl/eth_mac_tx.v:64$165_Y
-  found ctrl output: $procmux$733_CMP
-  found ctrl output: $procmux$714_CMP
-  found ctrl output: $procmux$700_CMP
-  ctrl inputs: { $eq$rtl/eth_mac_tx.v:150$200_Y $eq$rtl/eth_mac_tx.v:140$198_Y $eq$rtl/eth_mac_tx.v:134$193_Y $ge$rtl/eth_mac_tx.v:118$191_Y $eq$rtl/eth_mac_tx.v:107$183_Y $and$rtl/eth_mac_tx.v:100$182_Y \last \have \pause_pend }
-  ctrl outputs: { $procmux$700_CMP $procmux$714_CMP $procmux$733_CMP $0\state[2:0] $eq$rtl/eth_mac_tx.v:64$165_Y \in_data }
+  found ctrl output: $procmux$731_CMP
+  found ctrl output: $procmux$715_CMP
+  found ctrl output: $procmux$701_CMP
+  ctrl inputs: { $eq$rtl/eth_mac_tx.v:151$201_Y $eq$rtl/eth_mac_tx.v:141$199_Y $eq$rtl/eth_mac_tx.v:135$194_Y $ge$rtl/eth_mac_tx.v:119$192_Y $eq$rtl/eth_mac_tx.v:108$184_Y $and$rtl/eth_mac_tx.v:101$183_Y \last \have \pause_pend }
+  ctrl outputs: { $procmux$701_CMP $procmux$715_CMP $procmux$731_CMP $0\state[2:0] $eq$rtl/eth_mac_tx.v:64$165_Y \in_data }
   transition:      3'000 9'-----0--0 ->      3'000 8'00100000
   transition:      3'000 9'-----1--0 ->      3'001 8'00100100
   transition:      3'000 9'--------1 ->      3'001 8'00100100
@@ -861,7 +864,7 @@ Extracting FSM `\state' from module `\eth_mac_tx'.
   transition:      3'011 9'--1------ ->      3'100 8'00010010
 
 14.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
-Optimizing FSM `$fsm$\state$905' from module `\eth_mac_tx'.
+Optimizing FSM `$fsm$\state$904' from module `\eth_mac_tx'.
 
 14.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_tx..
@@ -869,13 +872,13 @@ Removed 16 unused cells and 16 unused wires.
 <suppressed ~17 debug messages>
 
 14.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
-Optimizing FSM `$fsm$\state$905' from module `\eth_mac_tx'.
+Optimizing FSM `$fsm$\state$904' from module `\eth_mac_tx'.
   Removing unused output signal $0\state[2:0] [0].
   Removing unused output signal $0\state[2:0] [1].
   Removing unused output signal $0\state[2:0] [2].
 
 14.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
-Recoding FSM `$fsm$\state$905' from module `\eth_mac_tx' using `auto' encoding:
+Recoding FSM `$fsm$\state$904' from module `\eth_mac_tx' using `auto' encoding:
   mapping auto encoding to `one-hot` for this FSM.
   000 -> -----1
   100 -> ----1-
@@ -886,10 +889,10 @@ Recoding FSM `$fsm$\state$905' from module `\eth_mac_tx' using `auto' encoding:
 
 14.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
 
-FSM `$fsm$\state$905' from module `eth_mac_tx':
+FSM `$fsm$\state$904' from module `eth_mac_tx':
 -------------------------------------
 
-  Information on FSM $fsm$\state$905 (\state):
+  Information on FSM $fsm$\state$904 (\state):
 
   Number of input signals:    9
   Number of output signals:   5
@@ -899,19 +902,19 @@ FSM `$fsm$\state$905' from module `eth_mac_tx':
     0: \pause_pend
     1: \have
     2: \last
-    3: $and$rtl/eth_mac_tx.v:100$182_Y
-    4: $eq$rtl/eth_mac_tx.v:107$183_Y
-    5: $ge$rtl/eth_mac_tx.v:118$191_Y
-    6: $eq$rtl/eth_mac_tx.v:134$193_Y
-    7: $eq$rtl/eth_mac_tx.v:140$198_Y
-    8: $eq$rtl/eth_mac_tx.v:150$200_Y
+    3: $and$rtl/eth_mac_tx.v:101$183_Y
+    4: $eq$rtl/eth_mac_tx.v:108$184_Y
+    5: $ge$rtl/eth_mac_tx.v:119$192_Y
+    6: $eq$rtl/eth_mac_tx.v:135$194_Y
+    7: $eq$rtl/eth_mac_tx.v:141$199_Y
+    8: $eq$rtl/eth_mac_tx.v:151$201_Y
 
   Output signals:
     0: \in_data
     1: $eq$rtl/eth_mac_tx.v:64$165_Y
-    2: $procmux$733_CMP
-    3: $procmux$714_CMP
-    4: $procmux$700_CMP
+    2: $procmux$731_CMP
+    3: $procmux$715_CMP
+    4: $procmux$701_CMP
 
   State encoding:
     0:   6'-----1  <RESET STATE>
@@ -941,7 +944,7 @@ FSM `$fsm$\state$905' from module `eth_mac_tx':
 -------------------------------------
 
 14.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
-Mapping FSM `$fsm$\state$905' from module `\eth_mac_tx'.
+Mapping FSM `$fsm$\state$904' from module `\eth_mac_tx'.
 
 14.9. Executing OPT pass (performing simple optimizations).
 
@@ -959,7 +962,7 @@ Running muxtree optimizer on module \eth_mac_tx..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~28 debug messages>
+<suppressed ~27 debug messages>
 
 14.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \eth_mac_tx.
@@ -970,15 +973,15 @@ Finding identical cells in module `\eth_mac_tx'.
 Removed a total of 0 cells.
 
 14.9.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding EN signal on $procdff$884 ($adff) from module eth_mac_tx (D = \pend_quanta, Q = \frame_quanta).
-Adding EN signal on $procdff$883 ($adff) from module eth_mac_tx (D = \send_quanta, Q = \pend_quanta).
-Adding EN signal on $procdff$882 ($adff) from module eth_mac_tx (D = $0\pause_pend[0:0], Q = \pause_pend).
-Adding EN signal on $procdff$880 ($adff) from module eth_mac_tx (D = $0\bad[0:0], Q = \bad).
-Adding EN signal on $procdff$879 ($adff) from module eth_mac_tx (D = $procmux$775_Y, Q = \is_pause).
-Adding EN signal on $procdff$878 ($adff) from module eth_mac_tx (D = $0\crc[31:0], Q = \crc).
-Adding EN signal on $procdff$875 ($adff) from module eth_mac_tx (D = \bad, Q = \stat_underrun).
-Adding EN signal on $procdff$874 ($adff) from module eth_mac_tx (D = \is_pause, Q = \stat_pause).
-Adding EN signal on $procdff$869 ($adff) from module eth_mac_tx (D = $0\hold[21:0], Q = \hold).
+Adding EN signal on $procdff$879 ($adff) from module eth_mac_tx (D = \pend_quanta, Q = \frame_quanta).
+Adding EN signal on $procdff$878 ($adff) from module eth_mac_tx (D = \send_quanta, Q = \pend_quanta).
+Adding EN signal on $procdff$877 ($adff) from module eth_mac_tx (D = $0\pause_pend[0:0], Q = \pause_pend).
+Adding EN signal on $procdff$875 ($adff) from module eth_mac_tx (D = $0\bad[0:0], Q = \bad).
+Adding EN signal on $procdff$874 ($adff) from module eth_mac_tx (D = $procmux$773_Y, Q = \is_pause).
+Adding EN signal on $procdff$873 ($adff) from module eth_mac_tx (D = $0\crc[31:0], Q = \crc).
+Adding EN signal on $procdff$870 ($adff) from module eth_mac_tx (D = \bad, Q = \stat_underrun).
+Adding EN signal on $procdff$869 ($adff) from module eth_mac_tx (D = \is_pause, Q = \stat_pause).
+Adding EN signal on $procdff$864 ($adff) from module eth_mac_tx (D = $0\hold[21:0], Q = \hold).
 
 14.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_tx..
@@ -997,7 +1000,7 @@ Running muxtree optimizer on module \eth_mac_tx..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~24 debug messages>
+<suppressed ~23 debug messages>
 
 14.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \eth_mac_tx.
@@ -1026,7 +1029,7 @@ Running muxtree optimizer on module \eth_mac_tx..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~24 debug messages>
+<suppressed ~23 debug messages>
 
 14.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \eth_mac_tx.
@@ -1048,42 +1051,41 @@ Optimizing module eth_mac_tx.
 
 14.10. Executing WREDUCE pass (reducing word size of cells).
 Removed top 1 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:63$163 ($eq).
-Removed top 3 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:107$183 ($eq).
-Removed top 26 bits (of 32) from port B of cell eth_mac_tx.$shiftx$rtl/eth_mac_tx.v:0$196 ($shiftx).
-Removed top 4 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:140$198 ($eq).
-Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:150$200 ($eq).
-Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$889 ($not).
-Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$895 ($not).
-Removed top 1 bits (of 2) from port B of cell eth_mac_tx.$auto$opt_dff.cc:195:make_patterns_logic$1005 ($ne).
-Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$893 ($not).
-Removed top 1 bits (of 2) from port B of cell eth_mac_tx.$auto$fsm_map.cc:77:implement_pattern_cache$943 ($eq).
-Removed top 5 bits (of 6) from port B of cell eth_mac_tx.$procmux$867_CMP0 ($eq).
-Removed top 3 bits (of 6) from port B of cell eth_mac_tx.$procmux$865_CMP0 ($eq).
-Removed top 3 bits (of 6) from port B of cell eth_mac_tx.$procmux$864_CMP0 ($eq).
-Removed top 4 bits (of 6) from port B of cell eth_mac_tx.$procmux$866_CMP0 ($eq).
-Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$891 ($not).
-Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$897 ($not).
-Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$885 ($not).
+Removed top 3 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:108$184 ($eq).
+Removed top 26 bits (of 32) from port B of cell eth_mac_tx.$shiftx$rtl/eth_mac_tx.v:0$197 ($shiftx).
+Removed top 4 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:141$199 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$eq$rtl/eth_mac_tx.v:151$201 ($eq).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$886 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$894 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$880 ($not).
+Removed top 1 bits (of 2) from port B of cell eth_mac_tx.$auto$fsm_map.cc:77:implement_pattern_cache$942 ($eq).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$882 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$884 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$890 ($not).
+Removed top 4 bits (of 6) from port B of cell eth_mac_tx.$procmux$861_CMP0 ($eq).
+Removed top 5 bits (of 6) from port B of cell eth_mac_tx.$procmux$862_CMP0 ($eq).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$892 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$888 ($not).
 Removed top 24 bits (of 32) from port B of cell eth_mac_tx.$flatten\u_crc.$xor$rtl/crc32_d8.v:15$71 ($xor).
-Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$887 ($not).
-Removed top 1 bits (of 14) from port A of cell eth_mac_tx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$899 ($not).
-Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$862_CMP0 ($eq).
-Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$861_CMP0 ($eq).
-Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$859_CMP0 ($eq).
-Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$858_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell eth_mac_tx.$procmux$860_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell eth_mac_tx.$procmux$859_CMP0 ($eq).
 Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$857_CMP0 ($eq).
 Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$856_CMP0 ($eq).
-Removed top 1 bits (of 6) from port B of cell eth_mac_tx.$procmux$855_CMP0 ($eq).
-Removed top 1 bits (of 3) from port B of cell eth_mac_tx.$auto$fsm_map.cc:77:implement_pattern_cache$974 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$854_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$853_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$852_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell eth_mac_tx.$procmux$851_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell eth_mac_tx.$procmux$850_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell eth_mac_tx.$auto$fsm_map.cc:77:implement_pattern_cache$973 ($eq).
 Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$100_Y.
 Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$72_Y.
-Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$76_Y.
+Removed top 12 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$76_Y.
 Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$80_Y.
 Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$84_Y.
-Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y.
-Removed top 1 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y.
-Removed top 12 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$96_Y.
-Removed top 31 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99_Y.
+Removed top 10 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y.
+Removed top 10 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$96_Y.
+Removed top 31 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y.
+Removed top 31 bits (of 32) from wire eth_mac_tx.$flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83_Y.
 
 14.11. Executing PEEPOPT pass (run peephole optimizers).
 
@@ -1094,15 +1096,15 @@ Removed 0 unused cells and 9 unused wires.
 
 14.13. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module eth_mac_tx:
-  creating $macc model for $add$rtl/eth_mac_tx.v:108$186 ($add).
-  creating $macc model for $sub$rtl/eth_mac_tx.v:86$176 ($sub).
-  creating $alu model for $macc $sub$rtl/eth_mac_tx.v:86$176.
-  creating $alu model for $macc $add$rtl/eth_mac_tx.v:108$186.
-  creating $alu model for $ge$rtl/eth_mac_tx.v:118$191 ($ge): new $alu
-  creating $alu model for $eq$rtl/eth_mac_tx.v:134$193 ($eq): merged with $ge$rtl/eth_mac_tx.v:118$191.
-  creating $alu cell for $ge$rtl/eth_mac_tx.v:118$191, $eq$rtl/eth_mac_tx.v:134$193: $auto$alumacc.cc:485:replace_alu$1027
-  creating $alu cell for $add$rtl/eth_mac_tx.v:108$186: $auto$alumacc.cc:485:replace_alu$1036
-  creating $alu cell for $sub$rtl/eth_mac_tx.v:86$176: $auto$alumacc.cc:485:replace_alu$1039
+  creating $macc model for $add$rtl/eth_mac_tx.v:109$187 ($add).
+  creating $macc model for $sub$rtl/eth_mac_tx.v:87$177 ($sub).
+  creating $alu model for $macc $sub$rtl/eth_mac_tx.v:87$177.
+  creating $alu model for $macc $add$rtl/eth_mac_tx.v:109$187.
+  creating $alu model for $ge$rtl/eth_mac_tx.v:119$192 ($ge): new $alu
+  creating $alu model for $eq$rtl/eth_mac_tx.v:135$194 ($eq): merged with $ge$rtl/eth_mac_tx.v:119$192.
+  creating $alu cell for $ge$rtl/eth_mac_tx.v:119$192, $eq$rtl/eth_mac_tx.v:135$194: $auto$alumacc.cc:485:replace_alu$1022
+  creating $alu cell for $add$rtl/eth_mac_tx.v:109$187: $auto$alumacc.cc:485:replace_alu$1031
+  creating $alu cell for $sub$rtl/eth_mac_tx.v:87$177: $auto$alumacc.cc:485:replace_alu$1034
   created 3 $alu and 0 $macc cells.
 
 14.14. Executing SHARE pass (SAT-based resource sharing).
@@ -1122,7 +1124,7 @@ Running muxtree optimizer on module \eth_mac_tx..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~24 debug messages>
+<suppressed ~23 debug messages>
 
 14.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \eth_mac_tx.
@@ -1150,7 +1152,7 @@ Running muxtree optimizer on module \eth_mac_tx..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~24 debug messages>
+<suppressed ~23 debug messages>
 
 14.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \eth_mac_tx.
@@ -1204,7 +1206,7 @@ Finding unused cells or wires in module \eth_mac_tx..
 
 14.18.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module eth_mac_tx.
-<suppressed ~72 debug messages>
+<suppressed ~71 debug messages>
 
 14.18.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\eth_mac_tx'.
@@ -1215,7 +1217,7 @@ Removed a total of 3 cells.
 
 14.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_tx..
-Removed 2 unused cells and 34 unused wires.
+Removed 2 unused cells and 33 unused wires.
 <suppressed ~3 debug messages>
 
 14.18.5. Finished fast OPT passes.
@@ -1242,44 +1244,43 @@ Removed 0 multiplexer ports.
 14.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \eth_mac_tx.
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$103:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1017 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1077 [12:11] $auto$wreduce.cc:461:run$1017 [28] $auto$opt_expr.cc:205:group_cell_inputs$1077 [10:9] $auto$wreduce.cc:461:run$1017 [25] $auto$opt_expr.cc:205:group_cell_inputs$1077 [8:7] $auto$wreduce.cc:461:run$1017 [22] $auto$opt_expr.cc:205:group_cell_inputs$1077 [6:4] $auto$wreduce.cc:461:run$1017 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1077 [3] $auto$wreduce.cc:461:run$1017 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1077 [2:1] $auto$wreduce.cc:461:run$1017 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1077 [0] $auto$wreduce.cc:461:run$1017 [4:0] }, Y=\crc_next
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1017 [30:29] $auto$wreduce.cc:461:run$1017 [27:26] $auto$wreduce.cc:461:run$1017 [24:23] $auto$wreduce.cc:461:run$1017 [21:19] $auto$wreduce.cc:461:run$1017 [15] $auto$wreduce.cc:461:run$1017 [9:8] $auto$wreduce.cc:461:run$1017 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1077 }, Y={ \crc_next [31:29] \crc_next [27:26] \crc_next [24:23] \crc_next [21:19] \crc_next [15] \crc_next [9:8] \crc_next [5] }
-      New connections: { \crc_next [28] \crc_next [25] \crc_next [22] \crc_next [18:16] \crc_next [14:10] \crc_next [7:6] \crc_next [4:0] } = { $auto$wreduce.cc:461:run$1017 [28] $auto$wreduce.cc:461:run$1017 [25] $auto$wreduce.cc:461:run$1017 [22] $auto$wreduce.cc:461:run$1017 [18:16] $auto$wreduce.cc:461:run$1017 [14:10] $auto$wreduce.cc:461:run$1017 [7:6] $auto$wreduce.cc:461:run$1017 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1012 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1072 [12:11] $auto$wreduce.cc:461:run$1012 [28] $auto$opt_expr.cc:205:group_cell_inputs$1072 [10:9] $auto$wreduce.cc:461:run$1012 [25] $auto$opt_expr.cc:205:group_cell_inputs$1072 [8:7] $auto$wreduce.cc:461:run$1012 [22] $auto$opt_expr.cc:205:group_cell_inputs$1072 [6:4] $auto$wreduce.cc:461:run$1012 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1072 [3] $auto$wreduce.cc:461:run$1012 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1072 [2:1] $auto$wreduce.cc:461:run$1012 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1072 [0] $auto$wreduce.cc:461:run$1012 [4:0] }, Y=\crc_next
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1012 [30:29] $auto$wreduce.cc:461:run$1012 [27:26] $auto$wreduce.cc:461:run$1012 [24:23] $auto$wreduce.cc:461:run$1012 [21:19] $auto$wreduce.cc:461:run$1012 [15] $auto$wreduce.cc:461:run$1012 [9:8] $auto$wreduce.cc:461:run$1012 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1072 }, Y={ \crc_next [31:29] \crc_next [27:26] \crc_next [24:23] \crc_next [21:19] \crc_next [15] \crc_next [9:8] \crc_next [5] }
+      New connections: { \crc_next [28] \crc_next [25] \crc_next [22] \crc_next [18:16] \crc_next [14:10] \crc_next [7:6] \crc_next [4:0] } = { $auto$wreduce.cc:461:run$1012 [28] $auto$wreduce.cc:461:run$1012 [25] $auto$wreduce.cc:461:run$1012 [22] $auto$wreduce.cc:461:run$1012 [18:16] $auto$wreduce.cc:461:run$1012 [14:10] $auto$wreduce.cc:461:run$1012 [7:6] $auto$wreduce.cc:461:run$1012 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75:
-      Old ports: A={ 1'0 \crc [31:8] $auto$opt_expr.cc:205:group_cell_inputs$1046 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1049 [12:11] \crc [29] $auto$opt_expr.cc:205:group_cell_inputs$1049 [10:9] \crc [26] $auto$opt_expr.cc:205:group_cell_inputs$1049 [8:7] \crc [23] $auto$opt_expr.cc:205:group_cell_inputs$1049 [6:4] \crc [19:17] $auto$opt_expr.cc:205:group_cell_inputs$1049 [3] \crc [15:11] $auto$opt_expr.cc:205:group_cell_inputs$1049 [2:1] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$1046 [7] $auto$opt_expr.cc:205:group_cell_inputs$1049 [0] $auto$opt_expr.cc:205:group_cell_inputs$1046 [5:1] }, Y={ $auto$wreduce.cc:461:run$1019 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] }
-      New ports: A={ 1'0 \crc [31:30] \crc [28:27] \crc [25:24] \crc [22:20] \crc [16] \crc [10:9] $auto$opt_expr.cc:205:group_cell_inputs$1046 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1049 }, Y={ $auto$wreduce.cc:461:run$1019 [30:28] $auto$wreduce.cc:461:run$1019 [26:25] $auto$wreduce.cc:461:run$1019 [23:22] $auto$wreduce.cc:461:run$1019 [20:18] $auto$wreduce.cc:461:run$1019 [14] $auto$wreduce.cc:461:run$1019 [8:7] $auto$wreduce.cc:461:run$1019 [4] }
-      New connections: { $auto$wreduce.cc:461:run$1019 [27] $auto$wreduce.cc:461:run$1019 [24] $auto$wreduce.cc:461:run$1019 [21] $auto$wreduce.cc:461:run$1019 [17:15] $auto$wreduce.cc:461:run$1019 [13:9] $auto$wreduce.cc:461:run$1019 [6:5] $auto$wreduce.cc:461:run$1019 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] } = { \crc [29] \crc [26] \crc [23] \crc [19:17] \crc [15:11] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$1046 [7] $auto$opt_expr.cc:205:group_cell_inputs$1046 [5:1] }
+      Old ports: A={ 1'0 \crc [31:8] $auto$opt_expr.cc:205:group_cell_inputs$1041 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1044 [12:11] \crc [29] $auto$opt_expr.cc:205:group_cell_inputs$1044 [10:9] \crc [26] $auto$opt_expr.cc:205:group_cell_inputs$1044 [8:7] \crc [23] $auto$opt_expr.cc:205:group_cell_inputs$1044 [6:4] \crc [19:17] $auto$opt_expr.cc:205:group_cell_inputs$1044 [3] \crc [15:11] $auto$opt_expr.cc:205:group_cell_inputs$1044 [2:1] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$1041 [7] $auto$opt_expr.cc:205:group_cell_inputs$1044 [0] $auto$opt_expr.cc:205:group_cell_inputs$1041 [5:1] }, Y={ $auto$wreduce.cc:461:run$1014 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] }
+      New ports: A={ 1'0 \crc [31:30] \crc [28:27] \crc [25:24] \crc [22:20] \crc [16] \crc [10:9] $auto$opt_expr.cc:205:group_cell_inputs$1041 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1044 }, Y={ $auto$wreduce.cc:461:run$1014 [30:28] $auto$wreduce.cc:461:run$1014 [26:25] $auto$wreduce.cc:461:run$1014 [23:22] $auto$wreduce.cc:461:run$1014 [20:18] $auto$wreduce.cc:461:run$1014 [14] $auto$wreduce.cc:461:run$1014 [8:7] $auto$wreduce.cc:461:run$1014 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1014 [27] $auto$wreduce.cc:461:run$1014 [24] $auto$wreduce.cc:461:run$1014 [21] $auto$wreduce.cc:461:run$1014 [17:15] $auto$wreduce.cc:461:run$1014 [13:9] $auto$wreduce.cc:461:run$1014 [6:5] $auto$wreduce.cc:461:run$1014 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] } = { \crc [29] \crc [26] \crc [23] \crc [19:17] \crc [15:11] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$1041 [7] $auto$opt_expr.cc:205:group_cell_inputs$1041 [5:1] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1019 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1053 [12:11] $auto$wreduce.cc:461:run$1019 [28] $auto$opt_expr.cc:205:group_cell_inputs$1053 [10:9] $auto$wreduce.cc:461:run$1019 [25] $auto$opt_expr.cc:205:group_cell_inputs$1053 [8:7] $auto$wreduce.cc:461:run$1019 [22] $auto$opt_expr.cc:205:group_cell_inputs$1053 [6:4] $auto$wreduce.cc:461:run$1019 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1053 [3] $auto$wreduce.cc:461:run$1019 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1053 [2:1] $auto$wreduce.cc:461:run$1019 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1053 [0] $auto$wreduce.cc:461:run$1019 [4:0] }, Y={ $auto$wreduce.cc:461:run$1020 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1019 [30:29] $auto$wreduce.cc:461:run$1019 [27:26] $auto$wreduce.cc:461:run$1019 [24:23] $auto$wreduce.cc:461:run$1019 [21:19] $auto$wreduce.cc:461:run$1019 [15] $auto$wreduce.cc:461:run$1019 [9:8] $auto$wreduce.cc:461:run$1019 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1053 }, Y={ $auto$wreduce.cc:461:run$1020 [30:28] $auto$wreduce.cc:461:run$1020 [26:25] $auto$wreduce.cc:461:run$1020 [23:22] $auto$wreduce.cc:461:run$1020 [20:18] $auto$wreduce.cc:461:run$1020 [14] $auto$wreduce.cc:461:run$1020 [8:7] $auto$wreduce.cc:461:run$1020 [4] }
-      New connections: { $auto$wreduce.cc:461:run$1020 [27] $auto$wreduce.cc:461:run$1020 [24] $auto$wreduce.cc:461:run$1020 [21] $auto$wreduce.cc:461:run$1020 [17:15] $auto$wreduce.cc:461:run$1020 [13:9] $auto$wreduce.cc:461:run$1020 [6:5] $auto$wreduce.cc:461:run$1020 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y [0] } = { $auto$wreduce.cc:461:run$1019 [28] $auto$wreduce.cc:461:run$1019 [25] $auto$wreduce.cc:461:run$1019 [22] $auto$wreduce.cc:461:run$1019 [18:16] $auto$wreduce.cc:461:run$1019 [14:10] $auto$wreduce.cc:461:run$1019 [7:6] $auto$wreduce.cc:461:run$1019 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1014 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1048 [12:11] $auto$wreduce.cc:461:run$1014 [28] $auto$opt_expr.cc:205:group_cell_inputs$1048 [10:9] $auto$wreduce.cc:461:run$1014 [25] $auto$opt_expr.cc:205:group_cell_inputs$1048 [8:7] $auto$wreduce.cc:461:run$1014 [22] $auto$opt_expr.cc:205:group_cell_inputs$1048 [6:4] $auto$wreduce.cc:461:run$1014 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1048 [3] $auto$wreduce.cc:461:run$1014 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1048 [2:1] $auto$wreduce.cc:461:run$1014 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1048 [0] $auto$wreduce.cc:461:run$1014 [4:0] }, Y={ $auto$wreduce.cc:461:run$1015 [30:0] $auto$wreduce.cc:461:run$1019 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1014 [30:29] $auto$wreduce.cc:461:run$1014 [27:26] $auto$wreduce.cc:461:run$1014 [24:23] $auto$wreduce.cc:461:run$1014 [21:19] $auto$wreduce.cc:461:run$1014 [15] $auto$wreduce.cc:461:run$1014 [9:8] $auto$wreduce.cc:461:run$1014 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1048 }, Y={ $auto$wreduce.cc:461:run$1015 [30:28] $auto$wreduce.cc:461:run$1015 [26:25] $auto$wreduce.cc:461:run$1015 [23:22] $auto$wreduce.cc:461:run$1015 [20:18] $auto$wreduce.cc:461:run$1015 [14] $auto$wreduce.cc:461:run$1015 [8:7] $auto$wreduce.cc:461:run$1015 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1015 [27] $auto$wreduce.cc:461:run$1015 [24] $auto$wreduce.cc:461:run$1015 [21] $auto$wreduce.cc:461:run$1015 [17:15] $auto$wreduce.cc:461:run$1015 [13:9] $auto$wreduce.cc:461:run$1015 [6:5] $auto$wreduce.cc:461:run$1015 [3:0] $auto$wreduce.cc:461:run$1019 [0] } = { $auto$wreduce.cc:461:run$1014 [28] $auto$wreduce.cc:461:run$1014 [25] $auto$wreduce.cc:461:run$1014 [22] $auto$wreduce.cc:461:run$1014 [18:16] $auto$wreduce.cc:461:run$1014 [14:10] $auto$wreduce.cc:461:run$1014 [7:6] $auto$wreduce.cc:461:run$1014 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1020 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1057 [12:11] $auto$wreduce.cc:461:run$1020 [28] $auto$opt_expr.cc:205:group_cell_inputs$1057 [10:9] $auto$wreduce.cc:461:run$1020 [25] $auto$opt_expr.cc:205:group_cell_inputs$1057 [8:7] $auto$wreduce.cc:461:run$1020 [22] $auto$opt_expr.cc:205:group_cell_inputs$1057 [6:4] $auto$wreduce.cc:461:run$1020 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1057 [3] $auto$wreduce.cc:461:run$1020 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1057 [2:1] $auto$wreduce.cc:461:run$1020 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1057 [0] $auto$wreduce.cc:461:run$1020 [4:0] }, Y={ $auto$wreduce.cc:461:run$1021 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1020 [30:29] $auto$wreduce.cc:461:run$1020 [27:26] $auto$wreduce.cc:461:run$1020 [24:23] $auto$wreduce.cc:461:run$1020 [21:19] $auto$wreduce.cc:461:run$1020 [15] $auto$wreduce.cc:461:run$1020 [9:8] $auto$wreduce.cc:461:run$1020 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1057 }, Y={ $auto$wreduce.cc:461:run$1021 [30:28] $auto$wreduce.cc:461:run$1021 [26:25] $auto$wreduce.cc:461:run$1021 [23:22] $auto$wreduce.cc:461:run$1021 [20:18] $auto$wreduce.cc:461:run$1021 [14] $auto$wreduce.cc:461:run$1021 [8:7] $auto$wreduce.cc:461:run$1021 [4] }
-      New connections: { $auto$wreduce.cc:461:run$1021 [27] $auto$wreduce.cc:461:run$1021 [24] $auto$wreduce.cc:461:run$1021 [21] $auto$wreduce.cc:461:run$1021 [17:15] $auto$wreduce.cc:461:run$1021 [13:9] $auto$wreduce.cc:461:run$1021 [6:5] $auto$wreduce.cc:461:run$1021 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83_Y [0] } = { $auto$wreduce.cc:461:run$1020 [28] $auto$wreduce.cc:461:run$1020 [25] $auto$wreduce.cc:461:run$1020 [22] $auto$wreduce.cc:461:run$1020 [18:16] $auto$wreduce.cc:461:run$1020 [14:10] $auto$wreduce.cc:461:run$1020 [7:6] $auto$wreduce.cc:461:run$1020 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1015 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1052 [12:11] $auto$wreduce.cc:461:run$1015 [28] $auto$opt_expr.cc:205:group_cell_inputs$1052 [10:9] $auto$wreduce.cc:461:run$1015 [25] $auto$opt_expr.cc:205:group_cell_inputs$1052 [8:7] $auto$wreduce.cc:461:run$1015 [22] $auto$opt_expr.cc:205:group_cell_inputs$1052 [6:4] $auto$wreduce.cc:461:run$1015 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1052 [3] $auto$wreduce.cc:461:run$1015 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1052 [2:1] $auto$wreduce.cc:461:run$1015 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1052 [0] $auto$wreduce.cc:461:run$1015 [4:0] }, Y={ $auto$wreduce.cc:461:run$1016 [30:0] $auto$wreduce.cc:461:run$1020 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1015 [30:29] $auto$wreduce.cc:461:run$1015 [27:26] $auto$wreduce.cc:461:run$1015 [24:23] $auto$wreduce.cc:461:run$1015 [21:19] $auto$wreduce.cc:461:run$1015 [15] $auto$wreduce.cc:461:run$1015 [9:8] $auto$wreduce.cc:461:run$1015 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1052 }, Y={ $auto$wreduce.cc:461:run$1016 [30:28] $auto$wreduce.cc:461:run$1016 [26:25] $auto$wreduce.cc:461:run$1016 [23:22] $auto$wreduce.cc:461:run$1016 [20:18] $auto$wreduce.cc:461:run$1016 [14] $auto$wreduce.cc:461:run$1016 [8:7] $auto$wreduce.cc:461:run$1016 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1016 [27] $auto$wreduce.cc:461:run$1016 [24] $auto$wreduce.cc:461:run$1016 [21] $auto$wreduce.cc:461:run$1016 [17:15] $auto$wreduce.cc:461:run$1016 [13:9] $auto$wreduce.cc:461:run$1016 [6:5] $auto$wreduce.cc:461:run$1016 [3:0] $auto$wreduce.cc:461:run$1020 [0] } = { $auto$wreduce.cc:461:run$1015 [28] $auto$wreduce.cc:461:run$1015 [25] $auto$wreduce.cc:461:run$1015 [22] $auto$wreduce.cc:461:run$1015 [18:16] $auto$wreduce.cc:461:run$1015 [14:10] $auto$wreduce.cc:461:run$1015 [7:6] $auto$wreduce.cc:461:run$1015 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1021 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1061 [12:11] $auto$wreduce.cc:461:run$1021 [28] $auto$opt_expr.cc:205:group_cell_inputs$1061 [10:9] $auto$wreduce.cc:461:run$1021 [25] $auto$opt_expr.cc:205:group_cell_inputs$1061 [8:7] $auto$wreduce.cc:461:run$1021 [22] $auto$opt_expr.cc:205:group_cell_inputs$1061 [6:4] $auto$wreduce.cc:461:run$1021 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1061 [3] $auto$wreduce.cc:461:run$1021 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1061 [2:1] $auto$wreduce.cc:461:run$1021 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1061 [0] $auto$wreduce.cc:461:run$1021 [4:0] }, Y={ $auto$wreduce.cc:461:run$1022 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1021 [30:29] $auto$wreduce.cc:461:run$1021 [27:26] $auto$wreduce.cc:461:run$1021 [24:23] $auto$wreduce.cc:461:run$1021 [21:19] $auto$wreduce.cc:461:run$1021 [15] $auto$wreduce.cc:461:run$1021 [9:8] $auto$wreduce.cc:461:run$1021 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1061 }, Y={ $auto$wreduce.cc:461:run$1022 [30:28] $auto$wreduce.cc:461:run$1022 [26:25] $auto$wreduce.cc:461:run$1022 [23:22] $auto$wreduce.cc:461:run$1022 [20:18] $auto$wreduce.cc:461:run$1022 [14] $auto$wreduce.cc:461:run$1022 [8:7] $auto$wreduce.cc:461:run$1022 [4] }
-      New connections: { $auto$wreduce.cc:461:run$1022 [27] $auto$wreduce.cc:461:run$1022 [24] $auto$wreduce.cc:461:run$1022 [21] $auto$wreduce.cc:461:run$1022 [17:15] $auto$wreduce.cc:461:run$1022 [13:9] $auto$wreduce.cc:461:run$1022 [6:5] $auto$wreduce.cc:461:run$1022 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] } = { $auto$wreduce.cc:461:run$1021 [28] $auto$wreduce.cc:461:run$1021 [25] $auto$wreduce.cc:461:run$1021 [22] $auto$wreduce.cc:461:run$1021 [18:16] $auto$wreduce.cc:461:run$1021 [14:10] $auto$wreduce.cc:461:run$1021 [7:6] $auto$wreduce.cc:461:run$1021 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1016 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1056 [12:11] $auto$wreduce.cc:461:run$1016 [28] $auto$opt_expr.cc:205:group_cell_inputs$1056 [10:9] $auto$wreduce.cc:461:run$1016 [25] $auto$opt_expr.cc:205:group_cell_inputs$1056 [8:7] $auto$wreduce.cc:461:run$1016 [22] $auto$opt_expr.cc:205:group_cell_inputs$1056 [6:4] $auto$wreduce.cc:461:run$1016 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1056 [3] $auto$wreduce.cc:461:run$1016 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1056 [2:1] $auto$wreduce.cc:461:run$1016 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1056 [0] $auto$wreduce.cc:461:run$1016 [4:0] }, Y={ $auto$wreduce.cc:461:run$1017 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1016 [30:29] $auto$wreduce.cc:461:run$1016 [27:26] $auto$wreduce.cc:461:run$1016 [24:23] $auto$wreduce.cc:461:run$1016 [21:19] $auto$wreduce.cc:461:run$1016 [15] $auto$wreduce.cc:461:run$1016 [9:8] $auto$wreduce.cc:461:run$1016 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1056 }, Y={ $auto$wreduce.cc:461:run$1017 [30:28] $auto$wreduce.cc:461:run$1017 [26:25] $auto$wreduce.cc:461:run$1017 [23:22] $auto$wreduce.cc:461:run$1017 [20:18] $auto$wreduce.cc:461:run$1017 [14] $auto$wreduce.cc:461:run$1017 [8:7] $auto$wreduce.cc:461:run$1017 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1017 [27] $auto$wreduce.cc:461:run$1017 [24] $auto$wreduce.cc:461:run$1017 [21] $auto$wreduce.cc:461:run$1017 [17:15] $auto$wreduce.cc:461:run$1017 [13:9] $auto$wreduce.cc:461:run$1017 [6:5] $auto$wreduce.cc:461:run$1017 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] } = { $auto$wreduce.cc:461:run$1016 [28] $auto$wreduce.cc:461:run$1016 [25] $auto$wreduce.cc:461:run$1016 [22] $auto$wreduce.cc:461:run$1016 [18:16] $auto$wreduce.cc:461:run$1016 [14:10] $auto$wreduce.cc:461:run$1016 [7:6] $auto$wreduce.cc:461:run$1016 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1022 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1065 [12:11] $auto$wreduce.cc:461:run$1022 [28] $auto$opt_expr.cc:205:group_cell_inputs$1065 [10:9] $auto$wreduce.cc:461:run$1022 [25] $auto$opt_expr.cc:205:group_cell_inputs$1065 [8:7] $auto$wreduce.cc:461:run$1022 [22] $auto$opt_expr.cc:205:group_cell_inputs$1065 [6:4] $auto$wreduce.cc:461:run$1022 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1065 [3] $auto$wreduce.cc:461:run$1022 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1065 [2:1] $auto$wreduce.cc:461:run$1022 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1065 [0] $auto$wreduce.cc:461:run$1022 [4:0] }, Y={ $auto$wreduce.cc:461:run$1023 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1022 [30:29] $auto$wreduce.cc:461:run$1022 [27:26] $auto$wreduce.cc:461:run$1022 [24:23] $auto$wreduce.cc:461:run$1022 [21:19] $auto$wreduce.cc:461:run$1022 [15] $auto$wreduce.cc:461:run$1022 [9:8] $auto$wreduce.cc:461:run$1022 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1065 }, Y={ $auto$wreduce.cc:461:run$1023 [30:28] $auto$wreduce.cc:461:run$1023 [26:25] $auto$wreduce.cc:461:run$1023 [23:22] $auto$wreduce.cc:461:run$1023 [20:18] $auto$wreduce.cc:461:run$1023 [14] $auto$wreduce.cc:461:run$1023 [8:7] $auto$wreduce.cc:461:run$1023 [4] }
-      New connections: { $auto$wreduce.cc:461:run$1023 [27] $auto$wreduce.cc:461:run$1023 [24] $auto$wreduce.cc:461:run$1023 [21] $auto$wreduce.cc:461:run$1023 [17:15] $auto$wreduce.cc:461:run$1023 [13:9] $auto$wreduce.cc:461:run$1023 [6:5] $auto$wreduce.cc:461:run$1023 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y [0] } = { $auto$wreduce.cc:461:run$1022 [28] $auto$wreduce.cc:461:run$1022 [25] $auto$wreduce.cc:461:run$1022 [22] $auto$wreduce.cc:461:run$1022 [18:16] $auto$wreduce.cc:461:run$1022 [14:10] $auto$wreduce.cc:461:run$1022 [7:6] $auto$wreduce.cc:461:run$1022 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1017 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1060 [12:11] $auto$wreduce.cc:461:run$1017 [28] $auto$opt_expr.cc:205:group_cell_inputs$1060 [10:9] $auto$wreduce.cc:461:run$1017 [25] $auto$opt_expr.cc:205:group_cell_inputs$1060 [8:7] $auto$wreduce.cc:461:run$1017 [22] $auto$opt_expr.cc:205:group_cell_inputs$1060 [6:4] $auto$wreduce.cc:461:run$1017 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1060 [3] $auto$wreduce.cc:461:run$1017 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1060 [2:1] $auto$wreduce.cc:461:run$1017 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1060 [0] $auto$wreduce.cc:461:run$1017 [4:0] }, Y={ $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1017 [30:29] $auto$wreduce.cc:461:run$1017 [27:26] $auto$wreduce.cc:461:run$1017 [24:23] $auto$wreduce.cc:461:run$1017 [21:19] $auto$wreduce.cc:461:run$1017 [15] $auto$wreduce.cc:461:run$1017 [9:8] $auto$wreduce.cc:461:run$1017 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1060 }, Y={ $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [30:28] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [26:25] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [23:22] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [20:18] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [14] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [8:7] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [4] }
+      New connections: { $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [27] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [24] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [21] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [17:15] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [13:9] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [6:5] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y [0] } = { $auto$wreduce.cc:461:run$1017 [28] $auto$wreduce.cc:461:run$1017 [25] $auto$wreduce.cc:461:run$1017 [22] $auto$wreduce.cc:461:run$1017 [18:16] $auto$wreduce.cc:461:run$1017 [14:10] $auto$wreduce.cc:461:run$1017 [7:6] $auto$wreduce.cc:461:run$1017 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1023 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1069 [12:11] $auto$wreduce.cc:461:run$1023 [28] $auto$opt_expr.cc:205:group_cell_inputs$1069 [10:9] $auto$wreduce.cc:461:run$1023 [25] $auto$opt_expr.cc:205:group_cell_inputs$1069 [8:7] $auto$wreduce.cc:461:run$1023 [22] $auto$opt_expr.cc:205:group_cell_inputs$1069 [6:4] $auto$wreduce.cc:461:run$1023 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1069 [3] $auto$wreduce.cc:461:run$1023 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1069 [2:1] $auto$wreduce.cc:461:run$1023 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1069 [0] $auto$wreduce.cc:461:run$1023 [4:0] }, Y={ $auto$wreduce.cc:461:run$1024 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1023 [30:29] $auto$wreduce.cc:461:run$1023 [27:26] $auto$wreduce.cc:461:run$1023 [24:23] $auto$wreduce.cc:461:run$1023 [21:19] $auto$wreduce.cc:461:run$1023 [15] $auto$wreduce.cc:461:run$1023 [9:8] $auto$wreduce.cc:461:run$1023 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1069 }, Y={ $auto$wreduce.cc:461:run$1024 [30:28] $auto$wreduce.cc:461:run$1024 [26:25] $auto$wreduce.cc:461:run$1024 [23:22] $auto$wreduce.cc:461:run$1024 [20:18] $auto$wreduce.cc:461:run$1024 [14] $auto$wreduce.cc:461:run$1024 [8:7] $auto$wreduce.cc:461:run$1024 [4] }
-      New connections: { $auto$wreduce.cc:461:run$1024 [27] $auto$wreduce.cc:461:run$1024 [24] $auto$wreduce.cc:461:run$1024 [21] $auto$wreduce.cc:461:run$1024 [17:15] $auto$wreduce.cc:461:run$1024 [13:9] $auto$wreduce.cc:461:run$1024 [6:5] $auto$wreduce.cc:461:run$1024 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] } = { $auto$wreduce.cc:461:run$1023 [28] $auto$wreduce.cc:461:run$1023 [25] $auto$wreduce.cc:461:run$1023 [22] $auto$wreduce.cc:461:run$1023 [18:16] $auto$wreduce.cc:461:run$1023 [14:10] $auto$wreduce.cc:461:run$1023 [7:6] $auto$wreduce.cc:461:run$1023 [4:0] }
+      Old ports: A={ 1'0 $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1064 [12:11] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$1064 [10:9] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$1064 [8:7] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$1064 [6:4] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1064 [3] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1064 [2:1] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1064 [0] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [4:0] }, Y={ $auto$wreduce.cc:461:run$1018 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] }
+      New ports: A={ 1'0 $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [30:29] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [27:26] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [24:23] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [21:19] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [15] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [9:8] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1064 }, Y={ $auto$wreduce.cc:461:run$1018 [30:28] $auto$wreduce.cc:461:run$1018 [26:25] $auto$wreduce.cc:461:run$1018 [23:22] $auto$wreduce.cc:461:run$1018 [20:18] $auto$wreduce.cc:461:run$1018 [14] $auto$wreduce.cc:461:run$1018 [8:7] $auto$wreduce.cc:461:run$1018 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1018 [27] $auto$wreduce.cc:461:run$1018 [24] $auto$wreduce.cc:461:run$1018 [21] $auto$wreduce.cc:461:run$1018 [17:15] $auto$wreduce.cc:461:run$1018 [13:9] $auto$wreduce.cc:461:run$1018 [6:5] $auto$wreduce.cc:461:run$1018 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] } = { $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [28] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [25] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [22] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [18:16] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [14:10] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [7:6] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1024 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1073 [12:11] $auto$wreduce.cc:461:run$1024 [28] $auto$opt_expr.cc:205:group_cell_inputs$1073 [10:9] $auto$wreduce.cc:461:run$1024 [25] $auto$opt_expr.cc:205:group_cell_inputs$1073 [8:7] $auto$wreduce.cc:461:run$1024 [22] $auto$opt_expr.cc:205:group_cell_inputs$1073 [6:4] $auto$wreduce.cc:461:run$1024 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1073 [3] $auto$wreduce.cc:461:run$1024 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1073 [2:1] $auto$wreduce.cc:461:run$1024 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1073 [0] $auto$wreduce.cc:461:run$1024 [4:0] }, Y={ $auto$wreduce.cc:461:run$1017 [30:0] $auto$wreduce.cc:461:run$1025 [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1024 [30:29] $auto$wreduce.cc:461:run$1024 [27:26] $auto$wreduce.cc:461:run$1024 [24:23] $auto$wreduce.cc:461:run$1024 [21:19] $auto$wreduce.cc:461:run$1024 [15] $auto$wreduce.cc:461:run$1024 [9:8] $auto$wreduce.cc:461:run$1024 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1073 }, Y={ $auto$wreduce.cc:461:run$1017 [30:28] $auto$wreduce.cc:461:run$1017 [26:25] $auto$wreduce.cc:461:run$1017 [23:22] $auto$wreduce.cc:461:run$1017 [20:18] $auto$wreduce.cc:461:run$1017 [14] $auto$wreduce.cc:461:run$1017 [8:7] $auto$wreduce.cc:461:run$1017 [4] }
-      New connections: { $auto$wreduce.cc:461:run$1017 [27] $auto$wreduce.cc:461:run$1017 [24] $auto$wreduce.cc:461:run$1017 [21] $auto$wreduce.cc:461:run$1017 [17:15] $auto$wreduce.cc:461:run$1017 [13:9] $auto$wreduce.cc:461:run$1017 [6:5] $auto$wreduce.cc:461:run$1017 [3:0] $auto$wreduce.cc:461:run$1025 [0] } = { $auto$wreduce.cc:461:run$1024 [28] $auto$wreduce.cc:461:run$1024 [25] $auto$wreduce.cc:461:run$1024 [22] $auto$wreduce.cc:461:run$1024 [18:16] $auto$wreduce.cc:461:run$1024 [14:10] $auto$wreduce.cc:461:run$1024 [7:6] $auto$wreduce.cc:461:run$1024 [4:0] }
-    New ctrl vector for $pmux cell $procmux$781: $auto$opt_reduce.cc:134:opt_pmux$1082
-    Consolidated identical input bits for $mux cell $ternary$rtl/eth_mac_tx.v:107$184:
-      Old ports: A=8'01010101, B=8'11010101, Y=$ternary$rtl/eth_mac_tx.v:107$184_Y
-      New ports: A=1'0, B=1'1, Y=$ternary$rtl/eth_mac_tx.v:107$184_Y [7]
-      New connections: $ternary$rtl/eth_mac_tx.v:107$184_Y [6:0] = 7'1010101
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$1018 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1068 [12:11] $auto$wreduce.cc:461:run$1018 [28] $auto$opt_expr.cc:205:group_cell_inputs$1068 [10:9] $auto$wreduce.cc:461:run$1018 [25] $auto$opt_expr.cc:205:group_cell_inputs$1068 [8:7] $auto$wreduce.cc:461:run$1018 [22] $auto$opt_expr.cc:205:group_cell_inputs$1068 [6:4] $auto$wreduce.cc:461:run$1018 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$1068 [3] $auto$wreduce.cc:461:run$1018 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$1068 [2:1] $auto$wreduce.cc:461:run$1018 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$1068 [0] $auto$wreduce.cc:461:run$1018 [4:0] }, Y={ $auto$wreduce.cc:461:run$1012 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$1018 [30:29] $auto$wreduce.cc:461:run$1018 [27:26] $auto$wreduce.cc:461:run$1018 [24:23] $auto$wreduce.cc:461:run$1018 [21:19] $auto$wreduce.cc:461:run$1018 [15] $auto$wreduce.cc:461:run$1018 [9:8] $auto$wreduce.cc:461:run$1018 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$1068 }, Y={ $auto$wreduce.cc:461:run$1012 [30:28] $auto$wreduce.cc:461:run$1012 [26:25] $auto$wreduce.cc:461:run$1012 [23:22] $auto$wreduce.cc:461:run$1012 [20:18] $auto$wreduce.cc:461:run$1012 [14] $auto$wreduce.cc:461:run$1012 [8:7] $auto$wreduce.cc:461:run$1012 [4] }
+      New connections: { $auto$wreduce.cc:461:run$1012 [27] $auto$wreduce.cc:461:run$1012 [24] $auto$wreduce.cc:461:run$1012 [21] $auto$wreduce.cc:461:run$1012 [17:15] $auto$wreduce.cc:461:run$1012 [13:9] $auto$wreduce.cc:461:run$1012 [6:5] $auto$wreduce.cc:461:run$1012 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99_Y [0] } = { $auto$wreduce.cc:461:run$1018 [28] $auto$wreduce.cc:461:run$1018 [25] $auto$wreduce.cc:461:run$1018 [22] $auto$wreduce.cc:461:run$1018 [18:16] $auto$wreduce.cc:461:run$1018 [14:10] $auto$wreduce.cc:461:run$1018 [7:6] $auto$wreduce.cc:461:run$1018 [4:0] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/eth_mac_tx.v:108$185:
+      Old ports: A=8'01010101, B=8'11010101, Y=$ternary$rtl/eth_mac_tx.v:108$185_Y
+      New ports: A=1'0, B=1'1, Y=$ternary$rtl/eth_mac_tx.v:108$185_Y [7]
+      New connections: $ternary$rtl/eth_mac_tx.v:108$185_Y [6:0] = 7'1010101
   Optimizing cells in module \eth_mac_tx.
-Performed a total of 10 changes.
+Performed a total of 9 changes.
 
 14.20.5. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\eth_mac_tx'.
@@ -1398,40 +1399,40 @@ Using extmapper simplemap for cells of type $not.
 Using extmapper simplemap for cells of type $reduce_bool.
 Using extmapper simplemap for cells of type $ne.
 Using template $paramod$constmap:37b3cc4e06391b7a7ef418215dc52e2abb59f048$paramod$282e2f6c0b1116d84b8f8102ddacd7ff760b6794\_90_shift_shiftx for cells of type $shiftx.
-Using extmapper simplemap for cells of type $reduce_and.
-Using extmapper simplemap for cells of type $xor.
 Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_and.
 Using extmapper simplemap for cells of type $adff.
-Using template $paramod$ee721315a7b0169d82611b9aea01747035b97792\_90_pmux for cells of type $pmux.
+Using template $paramod$645fe0cc96ae5edb83bff90cc2c78f4a20ca3e3c\_90_pmux for cells of type $pmux.
 Using extmapper simplemap for cells of type $adffe.
 Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
 Using template $paramod$4f9ddb8bcc47f1c63c5307c488aaf2e8cb141a6c\_90_pmux for cells of type $pmux.
-Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
 Using template $paramod$336b1fb79b1d6be5a93bb9daed6b253aadd9b6ea\_90_alu for cells of type $alu.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
 Using template $paramod$90ef9d3919151a0ff7c15c5c14550fb560f421a1\_90_pmux for cells of type $pmux.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
 Using extmapper simplemap for cells of type $pos.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
 No more expansions possible.
-<suppressed ~1000 debug messages>
+<suppressed ~997 debug messages>
 
 14.22. Executing OPT pass (performing simple optimizations).
 
 14.22.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module eth_mac_tx.
-<suppressed ~434 debug messages>
+<suppressed ~432 debug messages>
 
 14.22.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\eth_mac_tx'.
-<suppressed ~441 debug messages>
-Removed a total of 147 cells.
+<suppressed ~426 debug messages>
+Removed a total of 142 cells.
 
 14.22.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 14.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_tx..
-Removed 51 unused cells and 395 unused wires.
+Removed 51 unused cells and 389 unused wires.
 <suppressed ~52 debug messages>
 
 14.22.5. Finished fast OPT passes.
@@ -1439,7 +1440,7 @@ Removed 51 unused cells and 395 unused wires.
 14.23. Executing ABC pass (technology mapping using ABC).
 
 14.23.1. Extracting gate netlist of module `\eth_mac_tx' to `<abc-temp-dir>/input.blif'..
-Extracted 954 gates and 1118 wires to a netlist network with 162 inputs and 85 outputs.
+Extracted 938 gates and 1102 wires to a netlist network with 162 inputs and 85 outputs.
 
 14.23.1.1. Executing ABC.
 Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
@@ -1454,17 +1455,17 @@ ABC: + map
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 14.23.1.2. Re-integrating ABC results.
-ABC RESULTS:               NOR cells:       29
-ABC RESULTS:              XNOR cells:       11
-ABC RESULTS:               AND cells:       15
-ABC RESULTS:              NAND cells:       16
-ABC RESULTS:               XOR cells:      161
-ABC RESULTS:               NOT cells:       32
-ABC RESULTS:             ORNOT cells:       30
+ABC RESULTS:              XNOR cells:       13
+ABC RESULTS:               NOR cells:       28
+ABC RESULTS:               AND cells:       14
+ABC RESULTS:              NAND cells:       25
+ABC RESULTS:               XOR cells:      159
+ABC RESULTS:               NOT cells:       27
+ABC RESULTS:             ORNOT cells:       26
 ABC RESULTS:               MUX cells:       68
-ABC RESULTS:            ANDNOT cells:      227
-ABC RESULTS:                OR cells:      182
-ABC RESULTS:        internal signals:      871
+ABC RESULTS:            ANDNOT cells:      220
+ABC RESULTS:                OR cells:      173
+ABC RESULTS:        internal signals:      855
 ABC RESULTS:           input signals:      162
 ABC RESULTS:          output signals:       85
 Removing temp directory.
@@ -1484,7 +1485,7 @@ Removed a total of 11 cells.
 
 14.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_tx..
-Removed 1 unused cells and 506 unused wires.
+Removed 1 unused cells and 504 unused wires.
 <suppressed ~6 debug messages>
 
 14.24.5. Finished fast OPT passes.
@@ -1502,28 +1503,28 @@ Removed 0 unused modules.
 
 === eth_mac_tx ===
 
-   Number of wires:                728
-   Number of wire bits:           1113
+   Number of wires:                710
+   Number of wire bits:           1095
    Number of public wires:          34
    Number of public wire bits:     355
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:                874
-     $_ANDNOT_                     227
-     $_AND_                         14
+   Number of cells:                856
+     $_ANDNOT_                     220
+     $_AND_                         13
      $_DFFE_PN0P_                   59
      $_DFFE_PN1P_                   32
      $_DFF_PN0_                     23
      $_DFF_PN1_                      1
      $_MUX_                         68
-     $_NAND_                        16
-     $_NOR_                         19
-     $_NOT_                         31
-     $_ORNOT_                       30
-     $_OR_                         182
-     $_XNOR_                        11
-     $_XOR_                        161
+     $_NAND_                        25
+     $_NOR_                         18
+     $_NOT_                         26
+     $_ORNOT_                       26
+     $_OR_                         173
+     $_XNOR_                        13
+     $_XOR_                        159
 
 14.27. Executing CHECK pass (checking for obvious problems).
 Checking module eth_mac_tx...
@@ -1537,28 +1538,28 @@ Found and reported 0 problems.
 
 === eth_mac_tx ===
 
-   Number of wires:                728
-   Number of wire bits:           1113
+   Number of wires:                710
+   Number of wire bits:           1095
    Number of public wires:          34
    Number of public wire bits:     355
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:                874
-     $_ANDNOT_                     227
-     $_AND_                         14
+   Number of cells:                856
+     $_ANDNOT_                     220
+     $_AND_                         13
      $_DFFE_PN0P_                   59
      $_DFFE_PN1P_                   32
      $_DFF_PN0_                     23
      $_DFF_PN1_                      1
      $_MUX_                         68
-     $_NAND_                        16
-     $_NOR_                         19
-     $_NOT_                         31
-     $_ORNOT_                       30
-     $_OR_                         182
-     $_XNOR_                        11
-     $_XOR_                        161
+     $_NAND_                        25
+     $_NOR_                         18
+     $_NOT_                         26
+     $_ORNOT_                       26
+     $_OR_                         173
+     $_XNOR_                        13
+     $_XOR_                        159
 
 17. Executing SYNTH pass.
 
@@ -1638,49 +1639,49 @@ No latch inferred for signal `\crc32_d8.\crc_out' from process `\crc32_d8.$proc$
 
 17.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
 Creating register for signal `\eth_mac_rx.\m_tdata' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4391' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4335' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\m_tvalid' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4392' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4336' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\m_tlast' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4393' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4337' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\got_pause' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4394' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4338' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\got_quanta' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4395' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4339' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\stat_valid' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4396' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4340' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\m_tdrop' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4397' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4341' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\stat_flags' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4398' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4342' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\quanta' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4399' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4343' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\state' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4400' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4344' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\cnt' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4401' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4345' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\crc' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4402' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4346' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\pipe' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4403' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4347' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\err' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4404' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4348' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\da_me' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4405' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4349' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\da_bc' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4406' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4350' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\da_mc' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4407' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4351' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\da_pause' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4408' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4352' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\is_ctrl' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:62$127'.
-  created $adff cell `$procdff$4409' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4353' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\d' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:34$104'.
-  created $adff cell `$procdff$4410' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4354' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\dv' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:34$104'.
-  created $adff cell `$procdff$4411' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4355' with positive edge clock and negative level reset.
 Creating register for signal `\eth_mac_rx.\er' using process `\eth_mac_rx.$proc$rtl/eth_mac_rx.v:34$104'.
-  created $adff cell `$procdff$4412' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$4356' with positive edge clock and negative level reset.
 
 17.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
@@ -1764,7 +1765,7 @@ Removed 0 multiplexer ports.
 
 17.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \eth_mac_rx.
-    New ctrl vector for $pmux cell $procmux$4358: $procmux$4284_CMP
+    New ctrl vector for $pmux cell $procmux$4302: $procmux$4228_CMP
   Optimizing cells in module \eth_mac_rx.
 Performed a total of 1 changes.
 
@@ -1815,19 +1816,19 @@ Found FSM state register eth_mac_rx.state.
 
 17.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
 Extracting FSM `\state' from module `\eth_mac_rx'.
-  found $adff cell for state register: $procdff$4400
+  found $adff cell for state register: $procdff$4344
   root of input selection tree: $0\state[1:0]
   found reset state: 2'00 (from async reset)
-  found ctrl input: $procmux$4284_CMP
+  found ctrl input: $procmux$4228_CMP
   found ctrl input: \dv
   found state code: 2'01
   found ctrl input: $or$rtl/eth_mac_rx.v:81$132_Y
   found ctrl input: $eq$rtl/eth_mac_rx.v:82$133_Y
   found state code: 2'10
-  found ctrl output: $procmux$4284_CMP
-  found ctrl output: $procmux$4230_CMP
+  found ctrl output: $procmux$4228_CMP
+  found ctrl output: $procmux$4174_CMP
   ctrl inputs: { $eq$rtl/eth_mac_rx.v:82$133_Y $or$rtl/eth_mac_rx.v:81$132_Y \dv }
-  ctrl outputs: { $procmux$4230_CMP $procmux$4284_CMP $0\state[1:0] }
+  ctrl outputs: { $procmux$4174_CMP $procmux$4228_CMP $0\state[1:0] }
   transition:       2'00 3'--0 ->       2'01 4'0001
   transition:       2'00 3'--1 ->       2'00 4'0000
   transition:       2'10 3'--0 ->       2'01 4'1001
@@ -1838,7 +1839,7 @@ Extracting FSM `\state' from module `\eth_mac_rx'.
   transition:       2'01 3'-11 ->       2'00 4'0100
 
 17.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
-Optimizing FSM `$fsm$\state$4429' from module `\eth_mac_rx'.
+Optimizing FSM `$fsm$\state$4373' from module `\eth_mac_rx'.
 
 17.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_rx..
@@ -1846,12 +1847,12 @@ Removed 8 unused cells and 8 unused wires.
 <suppressed ~9 debug messages>
 
 17.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
-Optimizing FSM `$fsm$\state$4429' from module `\eth_mac_rx'.
+Optimizing FSM `$fsm$\state$4373' from module `\eth_mac_rx'.
   Removing unused output signal $0\state[1:0] [0].
   Removing unused output signal $0\state[1:0] [1].
 
 17.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
-Recoding FSM `$fsm$\state$4429' from module `\eth_mac_rx' using `auto' encoding:
+Recoding FSM `$fsm$\state$4373' from module `\eth_mac_rx' using `auto' encoding:
   mapping auto encoding to `one-hot` for this FSM.
   00 -> --1
   10 -> -1-
@@ -1859,10 +1860,10 @@ Recoding FSM `$fsm$\state$4429' from module `\eth_mac_rx' using `auto' encoding:
 
 17.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
 
-FSM `$fsm$\state$4429' from module `eth_mac_rx':
+FSM `$fsm$\state$4373' from module `eth_mac_rx':
 -------------------------------------
 
-  Information on FSM $fsm$\state$4429 (\state):
+  Information on FSM $fsm$\state$4373 (\state):
 
   Number of input signals:    3
   Number of output signals:   2
@@ -1874,8 +1875,8 @@ FSM `$fsm$\state$4429' from module `eth_mac_rx':
     2: $eq$rtl/eth_mac_rx.v:82$133_Y
 
   Output signals:
-    0: $procmux$4284_CMP
-    1: $procmux$4230_CMP
+    0: $procmux$4228_CMP
+    1: $procmux$4174_CMP
 
   State encoding:
     0:      3'--1  <RESET STATE>
@@ -1895,7 +1896,7 @@ FSM `$fsm$\state$4429' from module `eth_mac_rx':
 -------------------------------------
 
 17.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
-Mapping FSM `$fsm$\state$4429' from module `\eth_mac_rx'.
+Mapping FSM `$fsm$\state$4373' from module `\eth_mac_rx'.
 
 17.9. Executing OPT pass (performing simple optimizations).
 
@@ -1924,20 +1925,20 @@ Finding identical cells in module `\eth_mac_rx'.
 Removed a total of 0 cells.
 
 17.9.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding EN signal on $procdff$4409 ($adff) from module eth_mac_rx (D = $0\is_ctrl[0:0], Q = \is_ctrl).
-Adding EN signal on $procdff$4408 ($adff) from module eth_mac_rx (D = $0\da_pause[0:0], Q = \da_pause).
-Adding EN signal on $procdff$4407 ($adff) from module eth_mac_rx (D = $0\da_mc[0:0], Q = \da_mc).
-Adding EN signal on $procdff$4406 ($adff) from module eth_mac_rx (D = $0\da_bc[0:0], Q = \da_bc).
-Adding EN signal on $procdff$4405 ($adff) from module eth_mac_rx (D = $0\da_me[0:0], Q = \da_me).
-Adding EN signal on $procdff$4404 ($adff) from module eth_mac_rx (D = $0\err[0:0], Q = \err).
-Adding EN signal on $procdff$4403 ($adff) from module eth_mac_rx (D = { \pipe [31:0] \d }, Q = \pipe).
-Adding EN signal on $procdff$4402 ($adff) from module eth_mac_rx (D = $0\crc[31:0], Q = \crc).
-Adding EN signal on $procdff$4401 ($adff) from module eth_mac_rx (D = $0\cnt[13:0], Q = \cnt).
-Adding EN signal on $procdff$4399 ($adff) from module eth_mac_rx (D = \d, Q = \quanta [15:8]).
-Adding EN signal on $procdff$4399 ($adff) from module eth_mac_rx (D = \d, Q = \quanta [7:0]).
-Adding EN signal on $procdff$4398 ($adff) from module eth_mac_rx (D = { $and$rtl/eth_mac_rx.v:115$156_Y $and$rtl/eth_mac_rx.v:115$154_Y \too_long \runt \err \bad_fcs }, Q = \stat_flags).
-Adding EN signal on $procdff$4395 ($adff) from module eth_mac_rx (D = \quanta, Q = \got_quanta).
-Adding EN signal on $procdff$4391 ($adff) from module eth_mac_rx (D = \pipe [39:32], Q = \m_tdata).
+Adding EN signal on $procdff$4353 ($adff) from module eth_mac_rx (D = $0\is_ctrl[0:0], Q = \is_ctrl).
+Adding EN signal on $procdff$4352 ($adff) from module eth_mac_rx (D = $0\da_pause[0:0], Q = \da_pause).
+Adding EN signal on $procdff$4351 ($adff) from module eth_mac_rx (D = $0\da_mc[0:0], Q = \da_mc).
+Adding EN signal on $procdff$4350 ($adff) from module eth_mac_rx (D = $0\da_bc[0:0], Q = \da_bc).
+Adding EN signal on $procdff$4349 ($adff) from module eth_mac_rx (D = $0\da_me[0:0], Q = \da_me).
+Adding EN signal on $procdff$4348 ($adff) from module eth_mac_rx (D = $0\err[0:0], Q = \err).
+Adding EN signal on $procdff$4347 ($adff) from module eth_mac_rx (D = { \pipe [31:0] \d }, Q = \pipe).
+Adding EN signal on $procdff$4346 ($adff) from module eth_mac_rx (D = $0\crc[31:0], Q = \crc).
+Adding EN signal on $procdff$4345 ($adff) from module eth_mac_rx (D = $0\cnt[13:0], Q = \cnt).
+Adding EN signal on $procdff$4343 ($adff) from module eth_mac_rx (D = \d, Q = \quanta [15:8]).
+Adding EN signal on $procdff$4343 ($adff) from module eth_mac_rx (D = \d, Q = \quanta [7:0]).
+Adding EN signal on $procdff$4342 ($adff) from module eth_mac_rx (D = { $and$rtl/eth_mac_rx.v:115$156_Y $and$rtl/eth_mac_rx.v:115$154_Y \too_long \runt \err \bad_fcs }, Q = \stat_flags).
+Adding EN signal on $procdff$4339 ($adff) from module eth_mac_rx (D = \quanta, Q = \got_quanta).
+Adding EN signal on $procdff$4335 ($adff) from module eth_mac_rx (D = \pipe [39:32], Q = \m_tdata).
 
 17.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_rx..
@@ -2015,40 +2016,42 @@ Removed top 1 bits (of 8) from port B of cell eth_mac_rx.$ne$rtl/eth_mac_rx.v:81
 Removed top 4 bits (of 8) from port B of cell eth_mac_rx.$ne$rtl/eth_mac_rx.v:99$144 ($ne).
 Removed top 7 bits (of 8) from port B of cell eth_mac_rx.$ne$rtl/eth_mac_rx.v:101$146 ($ne).
 Removed top 11 bits (of 14) from port B of cell eth_mac_rx.$ge$rtl/eth_mac_rx.v:106$147 ($ge).
-Removed top 1 bits (of 3) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4492 ($ne).
-Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4279_CMP0 ($eq).
-Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4276_CMP0 ($eq).
-Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4273_CMP0 ($eq).
-Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4270_CMP0 ($eq).
-Removed top 2 bits (of 3) from port B of cell eth_mac_rx.$auto$fsm_map.cc:77:implement_pattern_cache$4458 ($eq).
-Removed top 9 bits (of 14) from port B of cell eth_mac_rx.$procmux$4234_CMP0 ($eq).
-Removed top 1 bits (of 3) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4538 ($ne).
-Removed top 4 bits (of 6) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4474 ($ne).
-Removed top 1 bits (of 3) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4483 ($ne).
-Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4419 ($not).
-Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4425 ($not).
+Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4223_CMP0 ($eq).
+Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4220_CMP0 ($eq).
+Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4217_CMP0 ($eq).
+Removed top 10 bits (of 14) from port B of cell eth_mac_rx.$procmux$4214_CMP0 ($eq).
+Removed top 9 bits (of 14) from port B of cell eth_mac_rx.$procmux$4178_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell eth_mac_rx.$auto$fsm_map.cc:77:implement_pattern_cache$4402 ($eq).
+Removed top 1 bits (of 3) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4482 ($ne).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4369 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4363 ($not).
+Removed top 4 bits (of 6) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4418 ($ne).
 Removed top 24 bits (of 32) from port B of cell eth_mac_rx.$flatten\u_crc.$xor$rtl/crc32_d8.v:15$71 ($xor).
-Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4413 ($not).
-Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4427 ($not).
-Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4415 ($not).
-Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4421 ($not).
-Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4417 ($not).
-Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4423 ($not).
-Removed top 9 bits (of 14) from port B of cell eth_mac_rx.$procmux$4226_CMP0 ($eq).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4357 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4371 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4359 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4365 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4361 ($not).
+Removed top 1 bits (of 14) from port A of cell eth_mac_rx.$flatten\u_crc.$auto$opt_expr.cc:706:replace_const_cells$4367 ($not).
+Removed top 1 bits (of 3) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4427 ($ne).
+Removed top 1 bits (of 3) from port B of cell eth_mac_rx.$auto$opt_dff.cc:195:make_patterns_logic$4436 ($ne).
+Removed top 9 bits (of 14) from port B of cell eth_mac_rx.$procmux$4170_CMP0 ($eq).
 Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$100_Y.
 Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$72_Y.
 Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$76_Y.
 Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$80_Y.
 Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$84_Y.
-Removed top 2 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y.
-Removed top 11 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$96_Y.
-Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83_Y.
+Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y.
+Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$92_Y.
+Removed top 1 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$shr$rtl/crc32_d8.v:17$96_Y.
+Removed top 31 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y.
+Removed top 31 bits (of 32) from wire eth_mac_rx.$flatten\u_crc.$xor$rtl/crc32_d8.v:15$71_Y.
 
 17.11. Executing PEEPOPT pass (run peephole optimizers).
 
 17.12. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_rx..
-Removed 0 unused cells and 8 unused wires.
+Removed 0 unused cells and 10 unused wires.
 <suppressed ~1 debug messages>
 
 17.13. Executing ALUMACC pass (create $alu and $macc cells).
@@ -2061,12 +2064,12 @@ Extracting $alu and $macc cells in module eth_mac_rx:
   creating $alu model for $gt$rtl/eth_mac_rx.v:57$114 ($gt): new $alu
   creating $alu model for $lt$rtl/eth_mac_rx.v:50$106 ($lt): new $alu
   creating $alu model for $lt$rtl/eth_mac_rx.v:56$113 ($lt): new $alu
-  creating $alu cell for $lt$rtl/eth_mac_rx.v:56$113: $auto$alumacc.cc:485:replace_alu$4572
-  creating $alu cell for $lt$rtl/eth_mac_rx.v:50$106: $auto$alumacc.cc:485:replace_alu$4583
-  creating $alu cell for $gt$rtl/eth_mac_rx.v:57$114: $auto$alumacc.cc:485:replace_alu$4594
-  creating $alu cell for $ge$rtl/eth_mac_rx.v:106$147: $auto$alumacc.cc:485:replace_alu$4599
-  creating $alu cell for $add$rtl/eth_mac_rx.v:90$135: $auto$alumacc.cc:485:replace_alu$4608
-  creating $alu cell for $sub$rtl/eth_mac_rx.v:51$107: $auto$alumacc.cc:485:replace_alu$4611
+  creating $alu cell for $lt$rtl/eth_mac_rx.v:56$113: $auto$alumacc.cc:485:replace_alu$4518
+  creating $alu cell for $lt$rtl/eth_mac_rx.v:50$106: $auto$alumacc.cc:485:replace_alu$4529
+  creating $alu cell for $gt$rtl/eth_mac_rx.v:57$114: $auto$alumacc.cc:485:replace_alu$4540
+  creating $alu cell for $ge$rtl/eth_mac_rx.v:106$147: $auto$alumacc.cc:485:replace_alu$4545
+  creating $alu cell for $add$rtl/eth_mac_rx.v:90$135: $auto$alumacc.cc:485:replace_alu$4554
+  creating $alu cell for $sub$rtl/eth_mac_rx.v:51$107: $auto$alumacc.cc:485:replace_alu$4557
   created 6 $alu and 0 $macc cells.
 
 17.14. Executing SHARE pass (SAT-based resource sharing).
@@ -2207,40 +2210,40 @@ Removed 0 multiplexer ports.
 17.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \eth_mac_rx.
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$103:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4560 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4649 [12:11] $auto$wreduce.cc:461:run$4560 [28] $auto$opt_expr.cc:205:group_cell_inputs$4649 [10:9] $auto$wreduce.cc:461:run$4560 [25] $auto$opt_expr.cc:205:group_cell_inputs$4649 [8:7] $auto$wreduce.cc:461:run$4560 [22] $auto$opt_expr.cc:205:group_cell_inputs$4649 [6:4] $auto$wreduce.cc:461:run$4560 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4649 [3] $auto$wreduce.cc:461:run$4560 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4649 [2:1] $auto$wreduce.cc:461:run$4560 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4649 [0] $auto$wreduce.cc:461:run$4560 [4:0] }, Y=\crc_next
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4560 [30:29] $auto$wreduce.cc:461:run$4560 [27:26] $auto$wreduce.cc:461:run$4560 [24:23] $auto$wreduce.cc:461:run$4560 [21:19] $auto$wreduce.cc:461:run$4560 [15] $auto$wreduce.cc:461:run$4560 [9:8] $auto$wreduce.cc:461:run$4560 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4649 }, Y={ \crc_next [31:29] \crc_next [27:26] \crc_next [24:23] \crc_next [21:19] \crc_next [15] \crc_next [9:8] \crc_next [5] }
-      New connections: { \crc_next [28] \crc_next [25] \crc_next [22] \crc_next [18:16] \crc_next [14:10] \crc_next [7:6] \crc_next [4:0] } = { $auto$wreduce.cc:461:run$4560 [28] $auto$wreduce.cc:461:run$4560 [25] $auto$wreduce.cc:461:run$4560 [22] $auto$wreduce.cc:461:run$4560 [18:16] $auto$wreduce.cc:461:run$4560 [14:10] $auto$wreduce.cc:461:run$4560 [7:6] $auto$wreduce.cc:461:run$4560 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4504 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4595 [12:11] $auto$wreduce.cc:461:run$4504 [28] $auto$opt_expr.cc:205:group_cell_inputs$4595 [10:9] $auto$wreduce.cc:461:run$4504 [25] $auto$opt_expr.cc:205:group_cell_inputs$4595 [8:7] $auto$wreduce.cc:461:run$4504 [22] $auto$opt_expr.cc:205:group_cell_inputs$4595 [6:4] $auto$wreduce.cc:461:run$4504 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4595 [3] $auto$wreduce.cc:461:run$4504 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4595 [2:1] $auto$wreduce.cc:461:run$4504 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4595 [0] $auto$wreduce.cc:461:run$4504 [4:0] }, Y=\crc_next
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4504 [30:29] $auto$wreduce.cc:461:run$4504 [27:26] $auto$wreduce.cc:461:run$4504 [24:23] $auto$wreduce.cc:461:run$4504 [21:19] $auto$wreduce.cc:461:run$4504 [15] $auto$wreduce.cc:461:run$4504 [9:8] $auto$wreduce.cc:461:run$4504 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4595 }, Y={ \crc_next [31:29] \crc_next [27:26] \crc_next [24:23] \crc_next [21:19] \crc_next [15] \crc_next [9:8] \crc_next [5] }
+      New connections: { \crc_next [28] \crc_next [25] \crc_next [22] \crc_next [18:16] \crc_next [14:10] \crc_next [7:6] \crc_next [4:0] } = { $auto$wreduce.cc:461:run$4504 [28] $auto$wreduce.cc:461:run$4504 [25] $auto$wreduce.cc:461:run$4504 [22] $auto$wreduce.cc:461:run$4504 [18:16] $auto$wreduce.cc:461:run$4504 [14:10] $auto$wreduce.cc:461:run$4504 [7:6] $auto$wreduce.cc:461:run$4504 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75:
-      Old ports: A={ 1'0 \crc [31:8] $auto$opt_expr.cc:205:group_cell_inputs$4618 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4621 [12:11] \crc [29] $auto$opt_expr.cc:205:group_cell_inputs$4621 [10:9] \crc [26] $auto$opt_expr.cc:205:group_cell_inputs$4621 [8:7] \crc [23] $auto$opt_expr.cc:205:group_cell_inputs$4621 [6:4] \crc [19:17] $auto$opt_expr.cc:205:group_cell_inputs$4621 [3] \crc [15:11] $auto$opt_expr.cc:205:group_cell_inputs$4621 [2:1] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$4618 [7] $auto$opt_expr.cc:205:group_cell_inputs$4621 [0] $auto$opt_expr.cc:205:group_cell_inputs$4618 [5:1] }, Y={ $auto$wreduce.cc:461:run$4562 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] }
-      New ports: A={ 1'0 \crc [31:30] \crc [28:27] \crc [25:24] \crc [22:20] \crc [16] \crc [10:9] $auto$opt_expr.cc:205:group_cell_inputs$4618 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4621 }, Y={ $auto$wreduce.cc:461:run$4562 [30:28] $auto$wreduce.cc:461:run$4562 [26:25] $auto$wreduce.cc:461:run$4562 [23:22] $auto$wreduce.cc:461:run$4562 [20:18] $auto$wreduce.cc:461:run$4562 [14] $auto$wreduce.cc:461:run$4562 [8:7] $auto$wreduce.cc:461:run$4562 [4] }
-      New connections: { $auto$wreduce.cc:461:run$4562 [27] $auto$wreduce.cc:461:run$4562 [24] $auto$wreduce.cc:461:run$4562 [21] $auto$wreduce.cc:461:run$4562 [17:15] $auto$wreduce.cc:461:run$4562 [13:9] $auto$wreduce.cc:461:run$4562 [6:5] $auto$wreduce.cc:461:run$4562 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] } = { \crc [29] \crc [26] \crc [23] \crc [19:17] \crc [15:11] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$4618 [7] $auto$opt_expr.cc:205:group_cell_inputs$4618 [5:1] }
+      Old ports: A={ 1'0 \crc [31:8] $auto$opt_expr.cc:205:group_cell_inputs$4564 [7:1] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4567 [12:11] \crc [29] $auto$opt_expr.cc:205:group_cell_inputs$4567 [10:9] \crc [26] $auto$opt_expr.cc:205:group_cell_inputs$4567 [8:7] \crc [23] $auto$opt_expr.cc:205:group_cell_inputs$4567 [6:4] \crc [19:17] $auto$opt_expr.cc:205:group_cell_inputs$4567 [3] \crc [15:11] $auto$opt_expr.cc:205:group_cell_inputs$4567 [2:1] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$4564 [7] $auto$opt_expr.cc:205:group_cell_inputs$4567 [0] $auto$opt_expr.cc:205:group_cell_inputs$4564 [5:1] }, Y={ $auto$wreduce.cc:461:run$4506 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] }
+      New ports: A={ 1'0 \crc [31:30] \crc [28:27] \crc [25:24] \crc [22:20] \crc [16] \crc [10:9] $auto$opt_expr.cc:205:group_cell_inputs$4564 [6] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4567 }, Y={ $auto$wreduce.cc:461:run$4506 [30:28] $auto$wreduce.cc:461:run$4506 [26:25] $auto$wreduce.cc:461:run$4506 [23:22] $auto$wreduce.cc:461:run$4506 [20:18] $auto$wreduce.cc:461:run$4506 [14] $auto$wreduce.cc:461:run$4506 [8:7] $auto$wreduce.cc:461:run$4506 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4506 [27] $auto$wreduce.cc:461:run$4506 [24] $auto$wreduce.cc:461:run$4506 [21] $auto$wreduce.cc:461:run$4506 [17:15] $auto$wreduce.cc:461:run$4506 [13:9] $auto$wreduce.cc:461:run$4506 [6:5] $auto$wreduce.cc:461:run$4506 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$75_Y [0] } = { \crc [29] \crc [26] \crc [23] \crc [19:17] \crc [15:11] \crc [8] $auto$opt_expr.cc:205:group_cell_inputs$4564 [7] $auto$opt_expr.cc:205:group_cell_inputs$4564 [5:1] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4562 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4625 [12:11] $auto$wreduce.cc:461:run$4562 [28] $auto$opt_expr.cc:205:group_cell_inputs$4625 [10:9] $auto$wreduce.cc:461:run$4562 [25] $auto$opt_expr.cc:205:group_cell_inputs$4625 [8:7] $auto$wreduce.cc:461:run$4562 [22] $auto$opt_expr.cc:205:group_cell_inputs$4625 [6:4] $auto$wreduce.cc:461:run$4562 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4625 [3] $auto$wreduce.cc:461:run$4562 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4625 [2:1] $auto$wreduce.cc:461:run$4562 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4625 [0] $auto$wreduce.cc:461:run$4562 [4:0] }, Y={ $auto$wreduce.cc:461:run$4563 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4562 [30:29] $auto$wreduce.cc:461:run$4562 [27:26] $auto$wreduce.cc:461:run$4562 [24:23] $auto$wreduce.cc:461:run$4562 [21:19] $auto$wreduce.cc:461:run$4562 [15] $auto$wreduce.cc:461:run$4562 [9:8] $auto$wreduce.cc:461:run$4562 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4625 }, Y={ $auto$wreduce.cc:461:run$4563 [30:28] $auto$wreduce.cc:461:run$4563 [26:25] $auto$wreduce.cc:461:run$4563 [23:22] $auto$wreduce.cc:461:run$4563 [20:18] $auto$wreduce.cc:461:run$4563 [14] $auto$wreduce.cc:461:run$4563 [8:7] $auto$wreduce.cc:461:run$4563 [4] }
-      New connections: { $auto$wreduce.cc:461:run$4563 [27] $auto$wreduce.cc:461:run$4563 [24] $auto$wreduce.cc:461:run$4563 [21] $auto$wreduce.cc:461:run$4563 [17:15] $auto$wreduce.cc:461:run$4563 [13:9] $auto$wreduce.cc:461:run$4563 [6:5] $auto$wreduce.cc:461:run$4563 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y [0] } = { $auto$wreduce.cc:461:run$4562 [28] $auto$wreduce.cc:461:run$4562 [25] $auto$wreduce.cc:461:run$4562 [22] $auto$wreduce.cc:461:run$4562 [18:16] $auto$wreduce.cc:461:run$4562 [14:10] $auto$wreduce.cc:461:run$4562 [7:6] $auto$wreduce.cc:461:run$4562 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4506 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4571 [12:11] $auto$wreduce.cc:461:run$4506 [28] $auto$opt_expr.cc:205:group_cell_inputs$4571 [10:9] $auto$wreduce.cc:461:run$4506 [25] $auto$opt_expr.cc:205:group_cell_inputs$4571 [8:7] $auto$wreduce.cc:461:run$4506 [22] $auto$opt_expr.cc:205:group_cell_inputs$4571 [6:4] $auto$wreduce.cc:461:run$4506 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4571 [3] $auto$wreduce.cc:461:run$4506 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4571 [2:1] $auto$wreduce.cc:461:run$4506 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4571 [0] $auto$wreduce.cc:461:run$4506 [4:0] }, Y={ $auto$wreduce.cc:461:run$4507 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4506 [30:29] $auto$wreduce.cc:461:run$4506 [27:26] $auto$wreduce.cc:461:run$4506 [24:23] $auto$wreduce.cc:461:run$4506 [21:19] $auto$wreduce.cc:461:run$4506 [15] $auto$wreduce.cc:461:run$4506 [9:8] $auto$wreduce.cc:461:run$4506 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4571 }, Y={ $auto$wreduce.cc:461:run$4507 [30:28] $auto$wreduce.cc:461:run$4507 [26:25] $auto$wreduce.cc:461:run$4507 [23:22] $auto$wreduce.cc:461:run$4507 [20:18] $auto$wreduce.cc:461:run$4507 [14] $auto$wreduce.cc:461:run$4507 [8:7] $auto$wreduce.cc:461:run$4507 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4507 [27] $auto$wreduce.cc:461:run$4507 [24] $auto$wreduce.cc:461:run$4507 [21] $auto$wreduce.cc:461:run$4507 [17:15] $auto$wreduce.cc:461:run$4507 [13:9] $auto$wreduce.cc:461:run$4507 [6:5] $auto$wreduce.cc:461:run$4507 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$79_Y [0] } = { $auto$wreduce.cc:461:run$4506 [28] $auto$wreduce.cc:461:run$4506 [25] $auto$wreduce.cc:461:run$4506 [22] $auto$wreduce.cc:461:run$4506 [18:16] $auto$wreduce.cc:461:run$4506 [14:10] $auto$wreduce.cc:461:run$4506 [7:6] $auto$wreduce.cc:461:run$4506 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4563 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4629 [12:11] $auto$wreduce.cc:461:run$4563 [28] $auto$opt_expr.cc:205:group_cell_inputs$4629 [10:9] $auto$wreduce.cc:461:run$4563 [25] $auto$opt_expr.cc:205:group_cell_inputs$4629 [8:7] $auto$wreduce.cc:461:run$4563 [22] $auto$opt_expr.cc:205:group_cell_inputs$4629 [6:4] $auto$wreduce.cc:461:run$4563 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4629 [3] $auto$wreduce.cc:461:run$4563 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4629 [2:1] $auto$wreduce.cc:461:run$4563 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4629 [0] $auto$wreduce.cc:461:run$4563 [4:0] }, Y={ $auto$wreduce.cc:461:run$4564 [30:0] $auto$wreduce.cc:461:run$4567 [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4563 [30:29] $auto$wreduce.cc:461:run$4563 [27:26] $auto$wreduce.cc:461:run$4563 [24:23] $auto$wreduce.cc:461:run$4563 [21:19] $auto$wreduce.cc:461:run$4563 [15] $auto$wreduce.cc:461:run$4563 [9:8] $auto$wreduce.cc:461:run$4563 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4629 }, Y={ $auto$wreduce.cc:461:run$4564 [30:28] $auto$wreduce.cc:461:run$4564 [26:25] $auto$wreduce.cc:461:run$4564 [23:22] $auto$wreduce.cc:461:run$4564 [20:18] $auto$wreduce.cc:461:run$4564 [14] $auto$wreduce.cc:461:run$4564 [8:7] $auto$wreduce.cc:461:run$4564 [4] }
-      New connections: { $auto$wreduce.cc:461:run$4564 [27] $auto$wreduce.cc:461:run$4564 [24] $auto$wreduce.cc:461:run$4564 [21] $auto$wreduce.cc:461:run$4564 [17:15] $auto$wreduce.cc:461:run$4564 [13:9] $auto$wreduce.cc:461:run$4564 [6:5] $auto$wreduce.cc:461:run$4564 [3:0] $auto$wreduce.cc:461:run$4567 [0] } = { $auto$wreduce.cc:461:run$4563 [28] $auto$wreduce.cc:461:run$4563 [25] $auto$wreduce.cc:461:run$4563 [22] $auto$wreduce.cc:461:run$4563 [18:16] $auto$wreduce.cc:461:run$4563 [14:10] $auto$wreduce.cc:461:run$4563 [7:6] $auto$wreduce.cc:461:run$4563 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4507 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4575 [12:11] $auto$wreduce.cc:461:run$4507 [28] $auto$opt_expr.cc:205:group_cell_inputs$4575 [10:9] $auto$wreduce.cc:461:run$4507 [25] $auto$opt_expr.cc:205:group_cell_inputs$4575 [8:7] $auto$wreduce.cc:461:run$4507 [22] $auto$opt_expr.cc:205:group_cell_inputs$4575 [6:4] $auto$wreduce.cc:461:run$4507 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4575 [3] $auto$wreduce.cc:461:run$4507 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4575 [2:1] $auto$wreduce.cc:461:run$4507 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4575 [0] $auto$wreduce.cc:461:run$4507 [4:0] }, Y={ $auto$wreduce.cc:461:run$4508 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4507 [30:29] $auto$wreduce.cc:461:run$4507 [27:26] $auto$wreduce.cc:461:run$4507 [24:23] $auto$wreduce.cc:461:run$4507 [21:19] $auto$wreduce.cc:461:run$4507 [15] $auto$wreduce.cc:461:run$4507 [9:8] $auto$wreduce.cc:461:run$4507 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4575 }, Y={ $auto$wreduce.cc:461:run$4508 [30:28] $auto$wreduce.cc:461:run$4508 [26:25] $auto$wreduce.cc:461:run$4508 [23:22] $auto$wreduce.cc:461:run$4508 [20:18] $auto$wreduce.cc:461:run$4508 [14] $auto$wreduce.cc:461:run$4508 [8:7] $auto$wreduce.cc:461:run$4508 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4508 [27] $auto$wreduce.cc:461:run$4508 [24] $auto$wreduce.cc:461:run$4508 [21] $auto$wreduce.cc:461:run$4508 [17:15] $auto$wreduce.cc:461:run$4508 [13:9] $auto$wreduce.cc:461:run$4508 [6:5] $auto$wreduce.cc:461:run$4508 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$83_Y [0] } = { $auto$wreduce.cc:461:run$4507 [28] $auto$wreduce.cc:461:run$4507 [25] $auto$wreduce.cc:461:run$4507 [22] $auto$wreduce.cc:461:run$4507 [18:16] $auto$wreduce.cc:461:run$4507 [14:10] $auto$wreduce.cc:461:run$4507 [7:6] $auto$wreduce.cc:461:run$4507 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4564 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4633 [12:11] $auto$wreduce.cc:461:run$4564 [28] $auto$opt_expr.cc:205:group_cell_inputs$4633 [10:9] $auto$wreduce.cc:461:run$4564 [25] $auto$opt_expr.cc:205:group_cell_inputs$4633 [8:7] $auto$wreduce.cc:461:run$4564 [22] $auto$opt_expr.cc:205:group_cell_inputs$4633 [6:4] $auto$wreduce.cc:461:run$4564 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4633 [3] $auto$wreduce.cc:461:run$4564 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4633 [2:1] $auto$wreduce.cc:461:run$4564 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4633 [0] $auto$wreduce.cc:461:run$4564 [4:0] }, Y={ $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4564 [30:29] $auto$wreduce.cc:461:run$4564 [27:26] $auto$wreduce.cc:461:run$4564 [24:23] $auto$wreduce.cc:461:run$4564 [21:19] $auto$wreduce.cc:461:run$4564 [15] $auto$wreduce.cc:461:run$4564 [9:8] $auto$wreduce.cc:461:run$4564 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4633 }, Y={ $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [30:28] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [26:25] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [23:22] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [20:18] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [14] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [8:7] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [4] }
-      New connections: { $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [27] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [24] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [21] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [17:15] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [13:9] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [6:5] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] } = { $auto$wreduce.cc:461:run$4564 [28] $auto$wreduce.cc:461:run$4564 [25] $auto$wreduce.cc:461:run$4564 [22] $auto$wreduce.cc:461:run$4564 [18:16] $auto$wreduce.cc:461:run$4564 [14:10] $auto$wreduce.cc:461:run$4564 [7:6] $auto$wreduce.cc:461:run$4564 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4508 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4579 [12:11] $auto$wreduce.cc:461:run$4508 [28] $auto$opt_expr.cc:205:group_cell_inputs$4579 [10:9] $auto$wreduce.cc:461:run$4508 [25] $auto$opt_expr.cc:205:group_cell_inputs$4579 [8:7] $auto$wreduce.cc:461:run$4508 [22] $auto$opt_expr.cc:205:group_cell_inputs$4579 [6:4] $auto$wreduce.cc:461:run$4508 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4579 [3] $auto$wreduce.cc:461:run$4508 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4579 [2:1] $auto$wreduce.cc:461:run$4508 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4579 [0] $auto$wreduce.cc:461:run$4508 [4:0] }, Y={ $auto$wreduce.cc:461:run$4509 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4508 [30:29] $auto$wreduce.cc:461:run$4508 [27:26] $auto$wreduce.cc:461:run$4508 [24:23] $auto$wreduce.cc:461:run$4508 [21:19] $auto$wreduce.cc:461:run$4508 [15] $auto$wreduce.cc:461:run$4508 [9:8] $auto$wreduce.cc:461:run$4508 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4579 }, Y={ $auto$wreduce.cc:461:run$4509 [30:28] $auto$wreduce.cc:461:run$4509 [26:25] $auto$wreduce.cc:461:run$4509 [23:22] $auto$wreduce.cc:461:run$4509 [20:18] $auto$wreduce.cc:461:run$4509 [14] $auto$wreduce.cc:461:run$4509 [8:7] $auto$wreduce.cc:461:run$4509 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4509 [27] $auto$wreduce.cc:461:run$4509 [24] $auto$wreduce.cc:461:run$4509 [21] $auto$wreduce.cc:461:run$4509 [17:15] $auto$wreduce.cc:461:run$4509 [13:9] $auto$wreduce.cc:461:run$4509 [6:5] $auto$wreduce.cc:461:run$4509 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$87_Y [0] } = { $auto$wreduce.cc:461:run$4508 [28] $auto$wreduce.cc:461:run$4508 [25] $auto$wreduce.cc:461:run$4508 [22] $auto$wreduce.cc:461:run$4508 [18:16] $auto$wreduce.cc:461:run$4508 [14:10] $auto$wreduce.cc:461:run$4508 [7:6] $auto$wreduce.cc:461:run$4508 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91:
-      Old ports: A={ 1'0 $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4637 [12:11] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [28] $auto$opt_expr.cc:205:group_cell_inputs$4637 [10:9] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [25] $auto$opt_expr.cc:205:group_cell_inputs$4637 [8:7] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [22] $auto$opt_expr.cc:205:group_cell_inputs$4637 [6:4] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4637 [3] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4637 [2:1] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4637 [0] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [4:0] }, Y={ $auto$wreduce.cc:461:run$4565 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y [0] }
-      New ports: A={ 1'0 $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [30:29] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [27:26] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [24:23] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [21:19] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [15] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [9:8] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4637 }, Y={ $auto$wreduce.cc:461:run$4565 [30:28] $auto$wreduce.cc:461:run$4565 [26:25] $auto$wreduce.cc:461:run$4565 [23:22] $auto$wreduce.cc:461:run$4565 [20:18] $auto$wreduce.cc:461:run$4565 [14] $auto$wreduce.cc:461:run$4565 [8:7] $auto$wreduce.cc:461:run$4565 [4] }
-      New connections: { $auto$wreduce.cc:461:run$4565 [27] $auto$wreduce.cc:461:run$4565 [24] $auto$wreduce.cc:461:run$4565 [21] $auto$wreduce.cc:461:run$4565 [17:15] $auto$wreduce.cc:461:run$4565 [13:9] $auto$wreduce.cc:461:run$4565 [6:5] $auto$wreduce.cc:461:run$4565 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$91_Y [0] } = { $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [28] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [25] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [22] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [18:16] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [14:10] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [7:6] $flatten\u_crc.$shr$rtl/crc32_d8.v:17$88_Y [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4509 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4583 [12:11] $auto$wreduce.cc:461:run$4509 [28] $auto$opt_expr.cc:205:group_cell_inputs$4583 [10:9] $auto$wreduce.cc:461:run$4509 [25] $auto$opt_expr.cc:205:group_cell_inputs$4583 [8:7] $auto$wreduce.cc:461:run$4509 [22] $auto$opt_expr.cc:205:group_cell_inputs$4583 [6:4] $auto$wreduce.cc:461:run$4509 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4583 [3] $auto$wreduce.cc:461:run$4509 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4583 [2:1] $auto$wreduce.cc:461:run$4509 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4583 [0] $auto$wreduce.cc:461:run$4509 [4:0] }, Y={ $auto$wreduce.cc:461:run$4510 [30:0] $auto$wreduce.cc:461:run$4512 [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4509 [30:29] $auto$wreduce.cc:461:run$4509 [27:26] $auto$wreduce.cc:461:run$4509 [24:23] $auto$wreduce.cc:461:run$4509 [21:19] $auto$wreduce.cc:461:run$4509 [15] $auto$wreduce.cc:461:run$4509 [9:8] $auto$wreduce.cc:461:run$4509 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4583 }, Y={ $auto$wreduce.cc:461:run$4510 [30:28] $auto$wreduce.cc:461:run$4510 [26:25] $auto$wreduce.cc:461:run$4510 [23:22] $auto$wreduce.cc:461:run$4510 [20:18] $auto$wreduce.cc:461:run$4510 [14] $auto$wreduce.cc:461:run$4510 [8:7] $auto$wreduce.cc:461:run$4510 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4510 [27] $auto$wreduce.cc:461:run$4510 [24] $auto$wreduce.cc:461:run$4510 [21] $auto$wreduce.cc:461:run$4510 [17:15] $auto$wreduce.cc:461:run$4510 [13:9] $auto$wreduce.cc:461:run$4510 [6:5] $auto$wreduce.cc:461:run$4510 [3:0] $auto$wreduce.cc:461:run$4512 [0] } = { $auto$wreduce.cc:461:run$4509 [28] $auto$wreduce.cc:461:run$4509 [25] $auto$wreduce.cc:461:run$4509 [22] $auto$wreduce.cc:461:run$4509 [18:16] $auto$wreduce.cc:461:run$4509 [14:10] $auto$wreduce.cc:461:run$4509 [7:6] $auto$wreduce.cc:461:run$4509 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4565 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4641 [12:11] $auto$wreduce.cc:461:run$4565 [28] $auto$opt_expr.cc:205:group_cell_inputs$4641 [10:9] $auto$wreduce.cc:461:run$4565 [25] $auto$opt_expr.cc:205:group_cell_inputs$4641 [8:7] $auto$wreduce.cc:461:run$4565 [22] $auto$opt_expr.cc:205:group_cell_inputs$4641 [6:4] $auto$wreduce.cc:461:run$4565 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4641 [3] $auto$wreduce.cc:461:run$4565 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4641 [2:1] $auto$wreduce.cc:461:run$4565 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4641 [0] $auto$wreduce.cc:461:run$4565 [4:0] }, Y={ $auto$wreduce.cc:461:run$4566 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4565 [30:29] $auto$wreduce.cc:461:run$4565 [27:26] $auto$wreduce.cc:461:run$4565 [24:23] $auto$wreduce.cc:461:run$4565 [21:19] $auto$wreduce.cc:461:run$4565 [15] $auto$wreduce.cc:461:run$4565 [9:8] $auto$wreduce.cc:461:run$4565 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4641 }, Y={ $auto$wreduce.cc:461:run$4566 [30:28] $auto$wreduce.cc:461:run$4566 [26:25] $auto$wreduce.cc:461:run$4566 [23:22] $auto$wreduce.cc:461:run$4566 [20:18] $auto$wreduce.cc:461:run$4566 [14] $auto$wreduce.cc:461:run$4566 [8:7] $auto$wreduce.cc:461:run$4566 [4] }
-      New connections: { $auto$wreduce.cc:461:run$4566 [27] $auto$wreduce.cc:461:run$4566 [24] $auto$wreduce.cc:461:run$4566 [21] $auto$wreduce.cc:461:run$4566 [17:15] $auto$wreduce.cc:461:run$4566 [13:9] $auto$wreduce.cc:461:run$4566 [6:5] $auto$wreduce.cc:461:run$4566 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] } = { $auto$wreduce.cc:461:run$4565 [28] $auto$wreduce.cc:461:run$4565 [25] $auto$wreduce.cc:461:run$4565 [22] $auto$wreduce.cc:461:run$4565 [18:16] $auto$wreduce.cc:461:run$4565 [14:10] $auto$wreduce.cc:461:run$4565 [7:6] $auto$wreduce.cc:461:run$4565 [4:0] }
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4510 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4587 [12:11] $auto$wreduce.cc:461:run$4510 [28] $auto$opt_expr.cc:205:group_cell_inputs$4587 [10:9] $auto$wreduce.cc:461:run$4510 [25] $auto$opt_expr.cc:205:group_cell_inputs$4587 [8:7] $auto$wreduce.cc:461:run$4510 [22] $auto$opt_expr.cc:205:group_cell_inputs$4587 [6:4] $auto$wreduce.cc:461:run$4510 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4587 [3] $auto$wreduce.cc:461:run$4510 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4587 [2:1] $auto$wreduce.cc:461:run$4510 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4587 [0] $auto$wreduce.cc:461:run$4510 [4:0] }, Y={ $auto$wreduce.cc:461:run$4511 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4510 [30:29] $auto$wreduce.cc:461:run$4510 [27:26] $auto$wreduce.cc:461:run$4510 [24:23] $auto$wreduce.cc:461:run$4510 [21:19] $auto$wreduce.cc:461:run$4510 [15] $auto$wreduce.cc:461:run$4510 [9:8] $auto$wreduce.cc:461:run$4510 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4587 }, Y={ $auto$wreduce.cc:461:run$4511 [30:28] $auto$wreduce.cc:461:run$4511 [26:25] $auto$wreduce.cc:461:run$4511 [23:22] $auto$wreduce.cc:461:run$4511 [20:18] $auto$wreduce.cc:461:run$4511 [14] $auto$wreduce.cc:461:run$4511 [8:7] $auto$wreduce.cc:461:run$4511 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4511 [27] $auto$wreduce.cc:461:run$4511 [24] $auto$wreduce.cc:461:run$4511 [21] $auto$wreduce.cc:461:run$4511 [17:15] $auto$wreduce.cc:461:run$4511 [13:9] $auto$wreduce.cc:461:run$4511 [6:5] $auto$wreduce.cc:461:run$4511 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$95_Y [0] } = { $auto$wreduce.cc:461:run$4510 [28] $auto$wreduce.cc:461:run$4510 [25] $auto$wreduce.cc:461:run$4510 [22] $auto$wreduce.cc:461:run$4510 [18:16] $auto$wreduce.cc:461:run$4510 [14:10] $auto$wreduce.cc:461:run$4510 [7:6] $auto$wreduce.cc:461:run$4510 [4:0] }
     Consolidated identical input bits for $mux cell $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99:
-      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4566 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4645 [12:11] $auto$wreduce.cc:461:run$4566 [28] $auto$opt_expr.cc:205:group_cell_inputs$4645 [10:9] $auto$wreduce.cc:461:run$4566 [25] $auto$opt_expr.cc:205:group_cell_inputs$4645 [8:7] $auto$wreduce.cc:461:run$4566 [22] $auto$opt_expr.cc:205:group_cell_inputs$4645 [6:4] $auto$wreduce.cc:461:run$4566 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4645 [3] $auto$wreduce.cc:461:run$4566 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4645 [2:1] $auto$wreduce.cc:461:run$4566 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4645 [0] $auto$wreduce.cc:461:run$4566 [4:0] }, Y={ $auto$wreduce.cc:461:run$4560 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99_Y [0] }
-      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4566 [30:29] $auto$wreduce.cc:461:run$4566 [27:26] $auto$wreduce.cc:461:run$4566 [24:23] $auto$wreduce.cc:461:run$4566 [21:19] $auto$wreduce.cc:461:run$4566 [15] $auto$wreduce.cc:461:run$4566 [9:8] $auto$wreduce.cc:461:run$4566 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4645 }, Y={ $auto$wreduce.cc:461:run$4560 [30:28] $auto$wreduce.cc:461:run$4560 [26:25] $auto$wreduce.cc:461:run$4560 [23:22] $auto$wreduce.cc:461:run$4560 [20:18] $auto$wreduce.cc:461:run$4560 [14] $auto$wreduce.cc:461:run$4560 [8:7] $auto$wreduce.cc:461:run$4560 [4] }
-      New connections: { $auto$wreduce.cc:461:run$4560 [27] $auto$wreduce.cc:461:run$4560 [24] $auto$wreduce.cc:461:run$4560 [21] $auto$wreduce.cc:461:run$4560 [17:15] $auto$wreduce.cc:461:run$4560 [13:9] $auto$wreduce.cc:461:run$4560 [6:5] $auto$wreduce.cc:461:run$4560 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99_Y [0] } = { $auto$wreduce.cc:461:run$4566 [28] $auto$wreduce.cc:461:run$4566 [25] $auto$wreduce.cc:461:run$4566 [22] $auto$wreduce.cc:461:run$4566 [18:16] $auto$wreduce.cc:461:run$4566 [14:10] $auto$wreduce.cc:461:run$4566 [7:6] $auto$wreduce.cc:461:run$4566 [4:0] }
-    Consolidated identical input bits for $pmux cell $procmux$4269:
-      Old ports: A=1'0, B=3'000, Y=$procmux$4269_Y
-      New connections: $procmux$4269_Y = 1'0
+      Old ports: A={ 1'0 $auto$wreduce.cc:461:run$4511 [30:0] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4591 [12:11] $auto$wreduce.cc:461:run$4511 [28] $auto$opt_expr.cc:205:group_cell_inputs$4591 [10:9] $auto$wreduce.cc:461:run$4511 [25] $auto$opt_expr.cc:205:group_cell_inputs$4591 [8:7] $auto$wreduce.cc:461:run$4511 [22] $auto$opt_expr.cc:205:group_cell_inputs$4591 [6:4] $auto$wreduce.cc:461:run$4511 [18:16] $auto$opt_expr.cc:205:group_cell_inputs$4591 [3] $auto$wreduce.cc:461:run$4511 [14:10] $auto$opt_expr.cc:205:group_cell_inputs$4591 [2:1] $auto$wreduce.cc:461:run$4511 [7:6] $auto$opt_expr.cc:205:group_cell_inputs$4591 [0] $auto$wreduce.cc:461:run$4511 [4:0] }, Y={ $auto$wreduce.cc:461:run$4504 [30:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99_Y [0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:461:run$4511 [30:29] $auto$wreduce.cc:461:run$4511 [27:26] $auto$wreduce.cc:461:run$4511 [24:23] $auto$wreduce.cc:461:run$4511 [21:19] $auto$wreduce.cc:461:run$4511 [15] $auto$wreduce.cc:461:run$4511 [9:8] $auto$wreduce.cc:461:run$4511 [5] }, B={ 1'1 $auto$opt_expr.cc:205:group_cell_inputs$4591 }, Y={ $auto$wreduce.cc:461:run$4504 [30:28] $auto$wreduce.cc:461:run$4504 [26:25] $auto$wreduce.cc:461:run$4504 [23:22] $auto$wreduce.cc:461:run$4504 [20:18] $auto$wreduce.cc:461:run$4504 [14] $auto$wreduce.cc:461:run$4504 [8:7] $auto$wreduce.cc:461:run$4504 [4] }
+      New connections: { $auto$wreduce.cc:461:run$4504 [27] $auto$wreduce.cc:461:run$4504 [24] $auto$wreduce.cc:461:run$4504 [21] $auto$wreduce.cc:461:run$4504 [17:15] $auto$wreduce.cc:461:run$4504 [13:9] $auto$wreduce.cc:461:run$4504 [6:5] $auto$wreduce.cc:461:run$4504 [3:0] $flatten\u_crc.$ternary$rtl/crc32_d8.v:17$99_Y [0] } = { $auto$wreduce.cc:461:run$4511 [28] $auto$wreduce.cc:461:run$4511 [25] $auto$wreduce.cc:461:run$4511 [22] $auto$wreduce.cc:461:run$4511 [18:16] $auto$wreduce.cc:461:run$4511 [14:10] $auto$wreduce.cc:461:run$4511 [7:6] $auto$wreduce.cc:461:run$4511 [4:0] }
+    Consolidated identical input bits for $pmux cell $procmux$4213:
+      Old ports: A=1'0, B=3'000, Y=$procmux$4213_Y
+      New connections: $procmux$4213_Y = 1'0
   Optimizing cells in module \eth_mac_rx.
 Performed a total of 9 changes.
 
@@ -2384,18 +2387,18 @@ Running muxtree optimizer on module $paramod$constmap:500cec3d0a3135430d22372303
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 1/2 on $mux $procmux$4771.
-    dead port 1/2 on $mux $procmux$4768.
-    dead port 2/2 on $mux $procmux$4768.
-    dead port 1/2 on $mux $procmux$4765.
-    dead port 1/2 on $mux $procmux$4762.
-    dead port 2/2 on $mux $procmux$4762.
-    dead port 1/2 on $mux $procmux$4759.
-    dead port 1/2 on $mux $procmux$4756.
-    dead port 2/2 on $mux $procmux$4756.
-    dead port 2/2 on $mux $procmux$4750.
-    dead port 2/2 on $mux $procmux$4744.
-    dead port 2/2 on $mux $procmux$4738.
+    dead port 1/2 on $mux $procmux$4717.
+    dead port 1/2 on $mux $procmux$4714.
+    dead port 2/2 on $mux $procmux$4714.
+    dead port 1/2 on $mux $procmux$4711.
+    dead port 1/2 on $mux $procmux$4708.
+    dead port 2/2 on $mux $procmux$4708.
+    dead port 1/2 on $mux $procmux$4705.
+    dead port 1/2 on $mux $procmux$4702.
+    dead port 2/2 on $mux $procmux$4702.
+    dead port 2/2 on $mux $procmux$4696.
+    dead port 2/2 on $mux $procmux$4690.
+    dead port 2/2 on $mux $procmux$4684.
 Removed 12 multiplexer ports.
 <suppressed ~269 debug messages>
 
@@ -2411,19 +2414,19 @@ Using extmapper simplemap for cells of type $eq.
 Using extmapper simplemap for cells of type $logic_not.
 Using extmapper simplemap for cells of type $reduce_bool.
 Using extmapper simplemap for cells of type $mux.
-Using extmapper simplemap for cells of type $reduce_and.
 Using extmapper simplemap for cells of type $not.
-Using extmapper simplemap for cells of type $reduce_or.
 Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_and.
 Using extmapper simplemap for cells of type $xor.
-Using extmapper simplemap for cells of type $adffe.
 Using template $paramod$179d4b9f746374e8d7b6edc89282d0baa97f54c2\_90_alu for cells of type $alu.
 Using template $paramod$713617589782cfade849bb573b5c36106c4b708f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adffe.
 Using template $paramod$dffbee7ee942d66441f7a53b64a65f15e3631443\_90_alu for cells of type $alu.
-Using template $paramod$47e31072d55e23c52c57b8058d179588b3cde228\_90_alu for cells of type $alu.
 Using template $paramod$4a98de66a52b10daa77e113612ce82b759a562e7\_90_alu for cells of type $alu.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod$47e31072d55e23c52c57b8058d179588b3cde228\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001110 for cells of type $lcu.
 Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
 No more expansions possible.
@@ -2437,14 +2440,14 @@ Optimizing module eth_mac_rx.
 
 17.22.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\eth_mac_rx'.
-<suppressed ~1032 debug messages>
-Removed a total of 344 cells.
+<suppressed ~1041 debug messages>
+Removed a total of 347 cells.
 
 17.22.3. Executing OPT_DFF pass (perform DFF optimizations).
 
 17.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_rx..
-Removed 221 unused cells and 541 unused wires.
+Removed 221 unused cells and 543 unused wires.
 <suppressed ~222 debug messages>
 
 17.22.5. Finished fast OPT passes.
@@ -2452,7 +2455,7 @@ Removed 221 unused cells and 541 unused wires.
 17.23. Executing ABC pass (technology mapping using ABC).
 
 17.23.1. Extracting gate netlist of module `\eth_mac_rx' to `<abc-temp-dir>/input.blif'..
-Extracted 681 gates and 799 wires to a netlist network with 115 inputs and 71 outputs.
+Extracted 678 gates and 796 wires to a netlist network with 115 inputs and 71 outputs.
 
 17.23.1.1. Executing ABC.
 Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
@@ -2467,17 +2470,17 @@ ABC: + map
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 17.23.1.2. Re-integrating ABC results.
-ABC RESULTS:              XNOR cells:       28
-ABC RESULTS:               NOT cells:       12
 ABC RESULTS:               MUX cells:       43
+ABC RESULTS:               NOT cells:       10
+ABC RESULTS:              XNOR cells:       28
 ABC RESULTS:               XOR cells:      109
+ABC RESULTS:             ORNOT cells:       25
 ABC RESULTS:               NOR cells:       16
-ABC RESULTS:             ORNOT cells:       27
-ABC RESULTS:                OR cells:      133
-ABC RESULTS:               AND cells:       13
 ABC RESULTS:              NAND cells:       32
-ABC RESULTS:            ANDNOT cells:       85
-ABC RESULTS:        internal signals:      613
+ABC RESULTS:                OR cells:      136
+ABC RESULTS:            ANDNOT cells:       82
+ABC RESULTS:               AND cells:       12
+ABC RESULTS:        internal signals:      610
 ABC RESULTS:           input signals:      115
 ABC RESULTS:          output signals:       71
 Removing temp directory.
@@ -2497,7 +2500,7 @@ Removed a total of 2 cells.
 
 17.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \eth_mac_rx..
-Removed 1 unused cells and 398 unused wires.
+Removed 1 unused cells and 396 unused wires.
 <suppressed ~7 debug messages>
 
 17.24.5. Finished fast OPT passes.
@@ -2515,16 +2518,16 @@ Removed 0 unused modules.
 
 === eth_mac_rx ===
 
-   Number of wires:                489
-   Number of wire bits:            864
+   Number of wires:                484
+   Number of wire bits:            859
    Number of public wires:          41
    Number of public wire bits:     372
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:                649
-     $_ANDNOT_                      85
-     $_AND_                         11
+   Number of cells:                644
+     $_ANDNOT_                      82
+     $_AND_                         10
      $_DFFE_PN0P_                  106
      $_DFFE_PN1P_                   32
      $_DFF_PN0_                     15
@@ -2532,9 +2535,9 @@ Removed 0 unused modules.
      $_MUX_                         43
      $_NAND_                        32
      $_NOR_                         16
-     $_NOT_                         11
-     $_ORNOT_                       27
-     $_OR_                         133
+     $_NOT_                          9
+     $_ORNOT_                       25
+     $_OR_                         136
      $_XNOR_                        28
      $_XOR_                        109
 
@@ -2550,16 +2553,16 @@ Found and reported 0 problems.
 
 === eth_mac_rx ===
 
-   Number of wires:                489
-   Number of wire bits:            864
+   Number of wires:                484
+   Number of wire bits:            859
    Number of public wires:          41
    Number of public wire bits:     372
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:                649
-     $_ANDNOT_                      85
-     $_AND_                         11
+   Number of cells:                644
+     $_ANDNOT_                      82
+     $_AND_                         10
      $_DFFE_PN0P_                  106
      $_DFFE_PN1P_                   32
      $_DFF_PN0_                     15
@@ -2567,12 +2570,12 @@ Found and reported 0 problems.
      $_MUX_                         43
      $_NAND_                        32
      $_NOR_                         16
-     $_NOT_                         11
-     $_ORNOT_                       27
-     $_OR_                         133
+     $_NOT_                          9
+     $_ORNOT_                       25
+     $_OR_                         136
      $_XNOR_                        28
      $_XOR_                        109
 
-End of script. Logfile hash: eac8c2be1c, CPU: user 1.42s system 0.00s, MEM: 24.25 MB peak
+End of script. Logfile hash: 3f0b9d9cbe, CPU: user 1.22s system 0.01s, MEM: 24.15 MB peak
 Yosys 0.33 (git sha1 2584903a060)
 Time spent: 26% 69x opt_expr (0 sec), 16% 3x abc (0 sec), ...

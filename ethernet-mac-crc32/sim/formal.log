@@ -129,6 +129,6 @@ SAT proof finished - no model found: SUCCESS!
                  \____ $$$|__/|________/|__/|_______/|__/
                        \__/                              
 
-End of script. Logfile hash: a29841ac48, CPU: user 0.10s system 0.00s, MEM: 14.17 MB peak
+End of script. Logfile hash: a29841ac48, CPU: user 0.08s system 0.00s, MEM: 14.27 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 66% 1x sat (0 sec), 9% 3x read_verilog (0 sec), ...
+Time spent: 72% 1x sat (0 sec), 7% 3x read_verilog (0 sec), ...
