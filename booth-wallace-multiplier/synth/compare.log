@@ -1,20 +1,24 @@
                                      small |          fast
 W     rows   tree      rows  gates  depth |  gates  depth
-8     AND    linear       9    415     36 |    468     32
-8     AND    Wallace      9    436     31 |    454     22
-8     AND    Dadda        9    429     30 |    512     21
-8     Booth  linear       5    445     35 |    501     26
-8     Booth  Wallace      5    445     35 |    501     26
-8     Booth  Dadda        5    412     34 |    490     25
-8     a * b  (Yosys)      -    508     30 |    573     24
-16    AND    linear      17   1600     76 |   1845     60
-16    AND    Wallace     17   1711     63 |   1746     34
-16    AND    Dadda       17   1629     62 |   1822     29
-16    Booth  linear       9   1633     67 |   1604     42
-16    Booth  Wallace      9   1564     66 |   1754     34
-16    Booth  Dadda        9   1496     66 |   1696     32
-16    a * b  (Yosys)      -   1974     64 |   2279     33
-32    AND    linear      33   6280    156 |   7177    112
-32    AND    Wallace     33   6602    125 |   6726     43
-32    AND    Dadda       33   6378    126 |   7128     38
-32    Booth  linear      17   6194    131 |   5981     70
+8     AND    linear       9    415     36 |    538     32
+8     AND    Wallace      9    436     31 |    555     22
+8     AND    Dadda        9    429     30 |    543     21
+8     Booth  linear       5    445     35 |    487     26
+8     Booth  Wallace      5    445     35 |    489     26
+8     Booth  Dadda        5    412     34 |    475     25
+8     a * b  (Yosys)      -    508     30 |    648     24
+16    AND    linear      17   1600     76 |   2119     60
+16    AND    Wallace     17   1711     63 |   2178     34
+16    AND    Dadda       17   1629     62 |   2142     29
+16    Booth  linear       9   1633     67 |   1715     42
+16    Booth  Wallace      9   1564     66 |   1705     34
+16    Booth  Dadda        9   1496     66 |   1670     32
+16    a * b  (Yosys)      -   1974     64 |   2484     33
+32    AND    linear      33   6280    156 |   8347    112
+32    AND    Wallace     33   6602    125 |   8559     43
+32    AND    Dadda       33   6378    126 |   8114     38
+32    Booth  linear      17   6194    131 |   6280     70
+32    Booth  Wallace     17   5912    130 |   6340     43
+32    Booth  Dadda       17   5706    130 |   6039     41
+32    a * b  (Yosys)      -   7639    129 |   9867     43
+64    AND    linear      65  24851    316 |  33080    212

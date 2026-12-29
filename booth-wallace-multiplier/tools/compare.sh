@@ -19,7 +19,7 @@ one() {     # ABC options, top, extra parameters
 }
 # small: the default ABC script, saves gates and makes the last adder slow.
 # fast:  keeps the fast carry tree that Yosys builds for the last adder
-run() { echo "$(one "" "$@") | $(one "-script +strash;dch;map" "$@")"; }
+run() { echo "$(one "" "$@") | $(one "-script +strash;map" "$@")"; }
 printf '%28s %13s | %13s\n' "" small fast
 printf '%-5s %-6s %-8s %5s %6s %6s | %6s %6s\n' W rows tree rows gates depth gates depth
 for w in ${WIDTHS:-8 16 32 64}; do

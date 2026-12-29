@@ -82,7 +82,6 @@ Successfully finished Verilog frontend.
 Top module:  \booth_wallace_mult
 Used module:     \tree_wallace
 Used module:         \csa_row
-Used module:             \full_adder
 Used module:     \pp_booth
 Used module:         \booth_enc
 Parameter \NR = 9
@@ -119,7 +118,6 @@ Found cached RTLIL representation for module `$paramod\csa_row\N=s32'00000000000
 Top module:  \booth_wallace_mult
 Used module:     $paramod$fb4b1a8b3d74b03787530f050ad121dd9fcfac3b\tree_wallace
 Used module:         \csa_row
-Used module:             \full_adder
 Used module:     $paramod\pp_booth\W=s32'00000000000000000000000000010000
 Used module:         \booth_enc
 Parameter \N = 32
@@ -141,7 +139,6 @@ Found cached RTLIL representation for module `$paramod\csa_row\N=s32'00000000000
 Top module:  \booth_wallace_mult
 Used module:     $paramod$fb4b1a8b3d74b03787530f050ad121dd9fcfac3b\tree_wallace
 Used module:         $paramod\csa_row\N=s32'00000000000000000000000000100000
-Used module:             \full_adder
 Used module:     $paramod\pp_booth\W=s32'00000000000000000000000000010000
 Used module:         \booth_enc
 
@@ -149,7 +146,6 @@ Used module:         \booth_enc
 Top module:  \booth_wallace_mult
 Used module:     $paramod$fb4b1a8b3d74b03787530f050ad121dd9fcfac3b\tree_wallace
 Used module:         $paramod\csa_row\N=s32'00000000000000000000000000100000
-Used module:             \full_adder
 Used module:     $paramod\pp_booth\W=s32'00000000000000000000000000010000
 Used module:         \booth_enc
 Removing unused module `\tree_wallace'.
@@ -158,8 +154,9 @@ Removing unused module `\tree_dadda'.
 Removing unused module `\pp_booth'.
 Removing unused module `\pp_and'.
 Removing unused module `\half_adder'.
+Removing unused module `\full_adder'.
 Removing unused module `\csa_row'.
-Removed 7 unused modules.
+Removed 8 unused modules.
 
 11.2. Executing PROC pass (convert processes to netlists).
 
@@ -206,19 +203,19 @@ Creating decoders for process `\booth_wallace_mult.$proc$rtl/booth_wallace_mult.
 
 11.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
 Creating register for signal `\booth_wallace_mult.\g_r3.v' using process `\booth_wallace_mult.$proc$rtl/booth_wallace_mult.v:120$21'.
-  created $adff cell `$procdff$407' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$419' with positive edge clock and negative level reset.
 Creating register for signal `\booth_wallace_mult.\g_r3.q' using process `\booth_wallace_mult.$proc$rtl/booth_wallace_mult.v:119$20'.
-  created $dff cell `$procdff$408' with positive edge clock.
+  created $dff cell `$procdff$420' with positive edge clock.
 Creating register for signal `\booth_wallace_mult.\g_r2.v' using process `\booth_wallace_mult.$proc$rtl/booth_wallace_mult.v:106$18'.
-  created $adff cell `$procdff$409' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$421' with positive edge clock and negative level reset.
 Creating register for signal `\booth_wallace_mult.\g_r2.qs' using process `\booth_wallace_mult.$proc$rtl/booth_wallace_mult.v:105$17'.
-  created $dff cell `$procdff$410' with positive edge clock.
+  created $dff cell `$procdff$422' with positive edge clock.
 Creating register for signal `\booth_wallace_mult.\g_r2.qc' using process `\booth_wallace_mult.$proc$rtl/booth_wallace_mult.v:105$17'.
-  created $dff cell `$procdff$411' with positive edge clock.
+  created $dff cell `$procdff$423' with positive edge clock.
 Creating register for signal `\booth_wallace_mult.\g_r1.v' using process `\booth_wallace_mult.$proc$rtl/booth_wallace_mult.v:94$15'.
-  created $adff cell `$procdff$412' with positive edge clock and negative level reset.
+  created $adff cell `$procdff$424' with positive edge clock and negative level reset.
 Creating register for signal `\booth_wallace_mult.\g_r1.q' using process `\booth_wallace_mult.$proc$rtl/booth_wallace_mult.v:93$14'.
-  created $dff cell `$procdff$413' with positive edge clock.
+  created $dff cell `$procdff$425' with positive edge clock.
 
 11.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
@@ -238,30 +235,28 @@ Removing empty process `booth_wallace_mult.$proc$rtl/booth_wallace_mult.v:93$14'
 Cleaned up 6 empty switches.
 
 11.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$fb4b1a8b3d74b03787530f050ad121dd9fcfac3b\tree_wallace.
+Optimizing module $paramod\csa_row\N=s32'00000000000000000000000000100000.
 Optimizing module $paramod\pp_booth\W=s32'00000000000000000000000000010000.
 <suppressed ~16 debug messages>
-Optimizing module $paramod$fb4b1a8b3d74b03787530f050ad121dd9fcfac3b\tree_wallace.
-Optimizing module full_adder.
-Optimizing module $paramod\csa_row\N=s32'00000000000000000000000000100000.
 Optimizing module booth_wallace_mult.
 Optimizing module booth_enc.
 
 11.3. Executing FLATTEN pass (flatten design).
-Deleting now unused module $paramod\pp_booth\W=s32'00000000000000000000000000010000.
 Deleting now unused module $paramod$fb4b1a8b3d74b03787530f050ad121dd9fcfac3b\tree_wallace.
-Deleting now unused module full_adder.
 Deleting now unused module $paramod\csa_row\N=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod\pp_booth\W=s32'00000000000000000000000000010000.
 Deleting now unused module booth_enc.
-<suppressed ~50 debug messages>
+<suppressed ~18 debug messages>
 
 11.4. Executing OPT_EXPR pass (perform const folding).
 Optimizing module booth_wallace_mult.
-<suppressed ~27 debug messages>
+<suppressed ~4 debug messages>
 
 11.5. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
-Removed 32 unused cells and 579 unused wires.
-<suppressed ~40 debug messages>
+Removed 3 unused cells and 97 unused wires.
+<suppressed ~4 debug messages>
 
 11.6. Executing CHECK pass (checking for obvious problems).
 Checking module booth_wallace_mult...
@@ -275,8 +270,8 @@ Optimizing module booth_wallace_mult.
 
 11.7.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\booth_wallace_mult'.
-<suppressed ~636 debug messages>
-Removed a total of 212 cells.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
 
 11.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
 Running muxtree optimizer on module \booth_wallace_mult..
@@ -298,7 +293,7 @@ Removed a total of 0 cells.
 
 11.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
-Removed 0 unused cells and 214 unused wires.
+Removed 0 unused cells and 9 unused wires.
 <suppressed ~1 debug messages>
 
 11.7.8. Executing OPT_EXPR pass (perform const folding).
@@ -377,27 +372,26 @@ Finding identical cells in module `\booth_wallace_mult'.
 Removed a total of 0 cells.
 
 11.9.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding EN signal on $procdff$413 ($dff) from module booth_wallace_mult (D = { \g_booth.u_pp.g_row[8].wide [31:0] \g_booth.u_pp.g_row[7].wide [31:0] \g_booth.u_pp.g_row[6].wide [31:0] \g_booth.u_pp.g_row[5].wide [31:0] \g_booth.u_pp.g_row[4].wide [31:0] \g_booth.u_pp.g_row[3].wide [31:0] \g_booth.u_pp.g_row[2].wide [31:0] \g_booth.u_pp.g_row[1].wide [31:0] 12'000000000000 \rows [19] \g_booth.u_pp.g_row[0].m [17] \g_booth.u_pp.g_row[0].m }, Q = \g_r1.q).
-Adding EN signal on $procdff$412 ($adff) from module booth_wallace_mult (D = \in_valid, Q = \g_r1.v).
-Adding EN signal on $procdff$411 ($dff) from module booth_wallace_mult (D = { \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[30].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[29].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[28].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[27].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[26].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[25].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[24].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[23].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[22].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[21].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[20].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[19].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[18].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[17].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[16].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[15].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[14].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[13].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[12].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[11].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[10].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[9].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[8].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[7].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[6].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[5].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[4].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[3].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[2].u_fa.c \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[1].u_fa.c 2'00 }, Q = \g_r2.qc).
-Adding EN signal on $procdff$410 ($dff) from module booth_wallace_mult (D = { \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[31].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[30].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[29].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[28].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[27].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[26].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[25].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[24].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[23].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[22].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[21].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[20].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[19].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[18].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[17].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[16].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[15].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[14].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[13].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[12].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[11].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[10].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[9].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[8].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[7].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[6].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[5].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[4].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[3].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[2].u_fa.s \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.g_bit[1].u_fa.s \genblk3.g_wallace.u_tree.g_lv[2].g_csa[0].u_csa.g_bit[0].u_fa.s }, Q = \g_r2.qs).
-Adding EN signal on $procdff$409 ($adff) from module booth_wallace_mult (D = \g_r1.v, Q = \g_r2.v).
-Adding EN signal on $procdff$408 ($dff) from module booth_wallace_mult (D = \sum, Q = \g_r3.q).
-Adding EN signal on $procdff$407 ($adff) from module booth_wallace_mult (D = \g_r2.v, Q = \g_r3.v).
-Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$416 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$416 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 20 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 21 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 22 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 23 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 24 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 25 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 26 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 27 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 28 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 29 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 30 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 31 on $auto$ff.cc:266:slice$414 ($dffe) from module booth_wallace_mult.
+Adding EN signal on $procdff$425 ($dff) from module booth_wallace_mult (D = { \g_booth.u_pp.g_row[8].wide [31:0] \g_booth.u_pp.g_row[7].wide [31:0] \g_booth.u_pp.g_row[6].wide [31:0] \g_booth.u_pp.g_row[5].wide [31:0] \g_booth.u_pp.g_row[4].wide [31:0] \g_booth.u_pp.g_row[3].wide [31:0] \g_booth.u_pp.g_row[2].wide [31:0] \g_booth.u_pp.g_row[1].wide [31:0] 12'000000000000 \rows [19] \g_booth.u_pp.g_row[0].m [17] \g_booth.u_pp.g_row[0].m }, Q = \g_r1.q).
+Adding EN signal on $procdff$424 ($adff) from module booth_wallace_mult (D = \in_valid, Q = \g_r1.v).
+Adding EN signal on $procdff$423 ($dff) from module booth_wallace_mult (D = { \genblk3.g_wallace.u_tree.g_lv[3].g_csa[0].u_csa.k [30:0] 1'0 }, Q = \g_r2.qc).
+Adding EN signal on $procdff$422 ($dff) from module booth_wallace_mult (D = \ts, Q = \g_r2.qs).
+Adding EN signal on $procdff$421 ($adff) from module booth_wallace_mult (D = \g_r1.v, Q = \g_r2.v).
+Adding EN signal on $procdff$420 ($dff) from module booth_wallace_mult (D = \sum, Q = \g_r3.q).
+Adding EN signal on $procdff$419 ($adff) from module booth_wallace_mult (D = \g_r2.v, Q = \g_r3.v).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$428 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 20 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 21 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 22 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 23 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 24 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 25 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 26 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 27 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 28 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 29 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 30 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 31 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
 
 11.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
@@ -406,7 +400,6 @@ Removed 7 unused cells and 7 unused wires.
 
 11.9.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module booth_wallace_mult.
-<suppressed ~34 debug messages>
 
 11.9.9. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -428,87 +421,152 @@ Removed a total of 0 cells.
 
 11.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
-Removed 0 unused cells and 34 unused wires.
-<suppressed ~1 debug messages>
 
 11.9.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module booth_wallace_mult.
 
-11.9.16. Rerunning OPT passes. (Maybe there is more to do..)
-
-11.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
-Running muxtree optimizer on module \booth_wallace_mult..
-  Creating internal representation of mux trees.
-  No muxes found in this module.
-Removed 0 multiplexer ports.
-
-11.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
-  Optimizing cells in module \booth_wallace_mult.
-Performed a total of 0 changes.
-
-11.9.19. Executing OPT_MERGE pass (detect identical cells).
-Finding identical cells in module `\booth_wallace_mult'.
-Removed a total of 0 cells.
-
-11.9.20. Executing OPT_DFF pass (perform DFF optimizations).
-
-11.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
-Finding unused cells or wires in module \booth_wallace_mult..
-
-11.9.22. Executing OPT_EXPR pass (perform const folding).
-Optimizing module booth_wallace_mult.
-
-11.9.23. Finished OPT passes. (There is nothing left to do.)
+11.9.16. Finished OPT passes. (There is nothing left to do.)
 
 11.10. Executing WREDUCE pass (reducing word size of cells).
-Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[7].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
-Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[6].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
-Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[8].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
-Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[5].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
-Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[4].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
-Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[3].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
-Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[2].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
+Removed top 12 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 12 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$xor$rtl/csa_row.v:10$400 ($xor).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[1].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[1].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[1].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[1].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[1].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[1].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[2].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[2].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[2].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[2].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[2].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[2].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[2].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[2].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[2].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[2].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[2].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[2].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$or$rtl/csa_row.v:10$402 ($or).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401 ($and).
+Removed top 17 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$398 ($or).
+Removed top 37 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$398 ($or).
+Removed top 20 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$398 ($or).
+Removed top 3 bits (of 35) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$398 ($or).
+Removed top 31 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$342 ($or).
+Removed top 51 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$342 ($or).
+Removed top 31 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$342 ($or).
+Removed cell booth_wallace_mult.$flatten\g_booth.u_pp.$not$rtl/pp_booth.v:32$395 ($not).
+Removed top 29 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$350 ($or).
+Removed top 49 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$350 ($or).
+Removed top 29 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$350 ($or).
+Removed top 2 bits (of 18) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$xor$rtl/pp_booth.v:26$394 ($xor).
+Removed top 2 bits (of 18) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$xor$rtl/pp_booth.v:26$394 ($xor).
+Removed top 2 bits (of 18) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$xor$rtl/pp_booth.v:26$394 ($xor).
+Removed top 2 bits (of 18) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:26$393 ($or).
+Removed top 2 bits (of 18) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:26$393 ($or).
+Removed top 2 bits (of 18) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:26$393 ($or).
+Removed top 27 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$358 ($or).
+Removed top 47 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$358 ($or).
+Removed top 27 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$358 ($or).
+Removed top 2 bits (of 18) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$and$rtl/pp_booth.v:26$392 ($and).
+Removed top 2 bits (of 18) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$and$rtl/pp_booth.v:26$392 ($and).
+Removed top 2 bits (of 18) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$and$rtl/pp_booth.v:26$392 ($and).
+Removed top 2 bits (of 18) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$and$rtl/pp_booth.v:26$391 ($and).
+Removed top 2 bits (of 18) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$and$rtl/pp_booth.v:26$391 ($and).
+Removed top 2 bits (of 18) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$and$rtl/pp_booth.v:26$391 ($and).
+Removed top 25 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$366 ($or).
+Removed top 45 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$366 ($or).
+Removed top 25 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$366 ($or).
+Removed top 19 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$390 ($or).
+Removed top 39 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$390 ($or).
+Removed top 20 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$390 ($or).
+Removed top 1 bits (of 33) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$390 ($or).
+Removed top 23 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$374 ($or).
+Removed top 43 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$374 ($or).
+Removed top 23 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$374 ($or).
+Removed top 21 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$382 ($or).
+Removed top 41 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$382 ($or).
+Removed top 21 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$382 ($or).
 Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[1].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
-Removed top 21 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$376 ($or).
-Removed top 41 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$376 ($or).
-Removed top 21 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$376 ($or).
-Removed top 23 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$368 ($or).
-Removed top 43 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$368 ($or).
-Removed top 23 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$368 ($or).
-Removed top 19 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$384 ($or).
-Removed top 39 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$384 ($or).
-Removed top 20 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$384 ($or).
-Removed top 1 bits (of 33) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$384 ($or).
-Removed top 25 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$360 ($or).
-Removed top 45 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$360 ($or).
-Removed top 25 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$360 ($or).
-Removed top 27 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$352 ($or).
-Removed top 47 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$352 ($or).
-Removed top 27 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$352 ($or).
-Removed top 29 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$344 ($or).
-Removed top 49 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$344 ($or).
-Removed top 29 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$344 ($or).
-Removed top 31 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$336 ($or).
-Removed top 51 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$336 ($or).
-Removed top 31 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$336 ($or).
-Removed top 17 bits (of 52) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$392 ($or).
-Removed top 37 bits (of 52) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$392 ($or).
-Removed top 20 bits (of 52) from port Y of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$392 ($or).
-Removed top 3 bits (of 35) from port A of cell booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:32$392 ($or).
-Removed cell booth_wallace_mult.$flatten\g_booth.u_pp.$not$rtl/pp_booth.v:32$389 ($not).
+Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[2].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
+Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[3].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
+Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[4].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
+Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[5].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
+Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[8].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
+Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[6].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
+Removed top 1 bits (of 3) from port B of cell booth_wallace_mult.$flatten\g_booth.u_pp.\g_row[7].u_enc.$eq$rtl/booth_enc.v:10$2 ($eq).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[1].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[1].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[1].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[2].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[2].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[2].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[2].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[2].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[2].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port Y of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port A of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 1 bits (of 32) from port B of cell booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399 ($and).
+Removed top 2 bits (of 18) from wire booth_wallace_mult.$flatten\g_booth.u_pp.$and$rtl/pp_booth.v:26$391_Y.
+Removed top 2 bits (of 18) from wire booth_wallace_mult.$flatten\g_booth.u_pp.$and$rtl/pp_booth.v:26$392_Y.
+Removed top 2 bits (of 18) from wire booth_wallace_mult.$flatten\g_booth.u_pp.$or$rtl/pp_booth.v:26$393_Y.
+Removed top 1 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399_Y.
+Removed top 1 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401_Y.
+Removed top 1 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[1].u_csa.$and$rtl/csa_row.v:10$399_Y.
+Removed top 1 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[0].g_csa[2].u_csa.$and$rtl/csa_row.v:10$399_Y.
+Removed top 1 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399_Y.
+Removed top 1 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$and$rtl/csa_row.v:10$399_Y.
+Removed top 1 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$and$rtl/csa_row.v:10$401_Y.
+Removed top 24 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[1].g_csa[1].u_csa.$xor$rtl/csa_row.v:10$400_Y.
+Removed top 1 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[2].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399_Y.
+Removed top 1 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$and$rtl/csa_row.v:10$399_Y.
+Removed top 1 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$and$rtl/csa_row.v:10$401_Y.
+Removed top 8 bits (of 32) from wire booth_wallace_mult.$flatten\genblk3.g_wallace.u_tree.\g_lv[3].g_csa[0].u_csa.$xor$rtl/csa_row.v:10$400_Y.
 
 11.11. Executing PEEPOPT pass (run peephole optimizers).
 
 11.12. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
-Removed 0 unused cells and 1 unused wires.
+Removed 0 unused cells and 16 unused wires.
 <suppressed ~1 debug messages>
 
 11.13. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module booth_wallace_mult:
   creating $macc model for $add$rtl/booth_wallace_mult.v:85$13 ($add).
   creating $alu model for $macc $add$rtl/booth_wallace_mult.v:85$13.
-  creating $alu cell for $add$rtl/booth_wallace_mult.v:85$13: $auto$alumacc.cc:485:replace_alu$423
+  creating $alu cell for $add$rtl/booth_wallace_mult.v:85$13: $auto$alumacc.cc:485:replace_alu$450
   created 1 $alu and 0 $macc cells.
 
 11.14. Executing SHARE pass (SAT-based resource sharing).
@@ -537,49 +595,48 @@ Finding identical cells in module `\booth_wallace_mult'.
 Removed a total of 0 cells.
 
 11.15.6. Executing OPT_DFF pass (perform DFF optimizations).
-Setting constant 0-bit at position 41 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 42 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 43 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 44 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 45 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 46 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 47 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 48 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 49 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 50 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 51 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 75 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 76 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 77 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 78 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 79 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 80 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 81 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 82 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 83 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 109 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 110 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 111 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 112 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 113 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 114 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 115 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 143 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 144 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 145 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 146 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 147 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 177 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 178 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 179 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 211 on $auto$ff.cc:266:slice$422 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 41 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 42 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 43 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 44 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 45 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 46 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 47 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 48 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 49 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 50 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 51 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 75 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 76 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 77 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 78 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 79 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 80 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 81 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 82 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 83 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 109 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 110 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 111 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 112 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 113 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 114 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 115 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 143 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 144 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 145 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 146 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 147 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 177 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 178 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 179 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 211 on $auto$ff.cc:266:slice$434 ($dffe) from module booth_wallace_mult.
 
 11.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
 
 11.15.8. Executing OPT_EXPR pass (perform const folding).
 Optimizing module booth_wallace_mult.
-<suppressed ~136 debug messages>
 
 11.15.9. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -601,37 +658,11 @@ Removed a total of 0 cells.
 
 11.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
-Removed 0 unused cells and 84 unused wires.
-<suppressed ~1 debug messages>
 
 11.15.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module booth_wallace_mult.
 
-11.15.16. Rerunning OPT passes. (Maybe there is more to do..)
-
-11.15.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
-Running muxtree optimizer on module \booth_wallace_mult..
-  Creating internal representation of mux trees.
-  No muxes found in this module.
-Removed 0 multiplexer ports.
-
-11.15.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
-  Optimizing cells in module \booth_wallace_mult.
-Performed a total of 0 changes.
-
-11.15.19. Executing OPT_MERGE pass (detect identical cells).
-Finding identical cells in module `\booth_wallace_mult'.
-Removed a total of 0 cells.
-
-11.15.20. Executing OPT_DFF pass (perform DFF optimizations).
-
-11.15.21. Executing OPT_CLEAN pass (remove unused cells and wires).
-Finding unused cells or wires in module \booth_wallace_mult..
-
-11.15.22. Executing OPT_EXPR pass (perform const folding).
-Optimizing module booth_wallace_mult.
-
-11.15.23. Finished OPT passes. (There is nothing left to do.)
+11.15.16. Finished OPT passes. (There is nothing left to do.)
 
 11.16. Executing MEMORY pass.
 
@@ -667,7 +698,7 @@ Finding unused cells or wires in module \booth_wallace_mult..
 
 11.18.1. Executing OPT_EXPR pass (perform const folding).
 Optimizing module booth_wallace_mult.
-<suppressed ~355 debug messages>
+<suppressed ~665 debug messages>
 
 11.18.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\booth_wallace_mult'.
@@ -677,7 +708,7 @@ Removed a total of 0 cells.
 
 11.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
-Removed 0 unused cells and 71 unused wires.
+Removed 0 unused cells and 190 unused wires.
 <suppressed ~1 debug messages>
 
 11.18.5. Finished fast OPT passes.
@@ -710,83 +741,84 @@ Removed a total of 0 cells.
 11.20.6. Executing OPT_SHARE pass.
 
 11.20.7. Executing OPT_DFF pass (perform DFF optimizations).
-Setting constant 0-bit at position 21 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 1-bit at position 40 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 41 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 42 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 44 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 1-bit at position 63 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 64 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 65 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 66 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 67 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 69 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 1-bit at position 88 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 89 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 90 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 91 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 92 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 93 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 94 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 96 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 1-bit at position 115 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 116 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 117 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 118 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 119 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 120 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 121 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 122 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 123 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 125 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 1-bit at position 144 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 145 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 146 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 147 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 148 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 149 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 150 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 151 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 152 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 153 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 154 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 156 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 1-bit at position 175 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 176 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 177 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 178 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 179 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 180 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 181 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 182 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 183 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 184 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 185 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 186 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 187 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 189 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 208 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 209 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 210 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 211 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 212 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 213 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 214 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 215 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 216 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 217 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 218 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 219 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 220 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 221 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 223 on $auto$ff.cc:266:slice$426 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$433 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 21 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 1-bit at position 40 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 41 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 42 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 44 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 1-bit at position 63 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 64 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 65 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 66 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 67 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 69 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 1-bit at position 88 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 89 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 90 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 91 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 92 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 93 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 94 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 96 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 1-bit at position 115 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 116 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 117 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 118 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 119 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 120 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 121 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 122 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 123 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 125 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 1-bit at position 144 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 145 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 146 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 147 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 148 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 149 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 150 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 151 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 152 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 153 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 154 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 156 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 1-bit at position 175 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 176 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 177 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 178 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 179 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 180 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 181 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 182 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 183 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 184 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 185 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 186 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 187 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 189 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 208 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 209 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 210 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 211 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 212 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 213 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 214 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 215 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 216 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 217 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 218 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 219 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 220 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 221 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 223 on $auto$ff.cc:266:slice$453 ($dffe) from module booth_wallace_mult.
 
 11.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
 
 11.20.9. Executing OPT_EXPR pass (perform const folding).
 Optimizing module booth_wallace_mult.
-<suppressed ~273 debug messages>
+<suppressed ~332 debug messages>
 
 11.20.10. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -810,7 +842,7 @@ Removed a total of 0 cells.
 
 11.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
-Removed 0 unused cells and 191 unused wires.
+Removed 0 unused cells and 115 unused wires.
 <suppressed ~1 debug messages>
 
 11.20.17. Executing OPT_EXPR pass (perform const folding).
@@ -835,9 +867,9 @@ Removed a total of 0 cells.
 11.20.22. Executing OPT_SHARE pass.
 
 11.20.23. Executing OPT_DFF pass (perform DFF optimizations).
-Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$421 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$421 ($dffe) from module booth_wallace_mult.
-Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$421 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$762 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$762 ($dffe) from module booth_wallace_mult.
+Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$762 ($dffe) from module booth_wallace_mult.
 
 11.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
@@ -905,22 +937,22 @@ Generating RTLIL representation for module `\_90_lut'.
 Successfully finished Verilog frontend.
 
 11.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
 Using extmapper simplemap for cells of type $and.
-Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $or.
 Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $adffe.
 Using template $paramod$d7c91f8d4ce389beb1bd34b271e05fae2549a2a8\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $eq.
-Using extmapper simplemap for cells of type $logic_or.
 Using extmapper simplemap for cells of type $logic_and.
 Using extmapper simplemap for cells of type $logic_not.
-Using extmapper simplemap for cells of type $or.
-Using extmapper simplemap for cells of type $xor.
-Using extmapper simplemap for cells of type $not.
-Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011100 for cells of type $lcu.
-Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $logic_or.
 Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011100 for cells of type $lcu.
 No more expansions possible.
-<suppressed ~1101 debug messages>
+<suppressed ~499 debug messages>
 
 11.22. Executing OPT pass (performing simple optimizations).
 
@@ -937,8 +969,8 @@ Removed a total of 8 cells.
 
 11.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
-Removed 38 unused cells and 70 unused wires.
-<suppressed ~39 debug messages>
+Removed 36 unused cells and 70 unused wires.
+<suppressed ~37 debug messages>
 
 11.22.5. Finished fast OPT passes.
 
@@ -961,15 +993,15 @@ ABC: + write_blif <abc-temp-dir>/output.blif
 
 11.23.1.2. Re-integrating ABC results.
 ABC RESULTS:               MUX cells:        7
-ABC RESULTS:             ORNOT cells:       15
-ABC RESULTS:               AND cells:       46
-ABC RESULTS:              XNOR cells:      125
-ABC RESULTS:              NAND cells:       68
-ABC RESULTS:               NOR cells:       93
-ABC RESULTS:               NOT cells:       42
-ABC RESULTS:                OR cells:      198
-ABC RESULTS:            ANDNOT cells:      536
-ABC RESULTS:               XOR cells:      359
+ABC RESULTS:               NOT cells:       45
+ABC RESULTS:             ORNOT cells:       19
+ABC RESULTS:               AND cells:       42
+ABC RESULTS:                OR cells:      208
+ABC RESULTS:              XNOR cells:      127
+ABC RESULTS:              NAND cells:       76
+ABC RESULTS:               NOR cells:       69
+ABC RESULTS:            ANDNOT cells:      542
+ABC RESULTS:               XOR cells:      357
 ABC RESULTS:        internal signals:     1268
 ABC RESULTS:           input signals:      258
 ABC RESULTS:          output signals:      255
@@ -989,8 +1021,8 @@ Removed a total of 0 cells.
 
 11.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \booth_wallace_mult..
-Removed 0 unused cells and 1338 unused wires.
-<suppressed ~302 debug messages>
+Removed 0 unused cells and 751 unused wires.
+<suppressed ~34 debug messages>
 
 11.24.5. Finished fast OPT passes.
 
@@ -1007,26 +1039,26 @@ Removed 0 unused modules.
 
 === booth_wallace_mult ===
 
-   Number of wires:               2205
-   Number of wire bits:           7240
-   Number of public wires:         971
-   Number of public wire bits:    6006
+   Number of wires:               1363
+   Number of wire bits:           6398
+   Number of public wires:         126
+   Number of public wire bits:    5161
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:               1752
-     $_ANDNOT_                     536
-     $_AND_                         46
+   Number of cells:               1755
+     $_ANDNOT_                     542
+     $_AND_                         42
      $_DFFE_PN0P_                    3
      $_DFFE_PP_                    260
      $_MUX_                          7
-     $_NAND_                        68
-     $_NOR_                         93
-     $_NOT_                         42
-     $_ORNOT_                       15
-     $_OR_                         198
-     $_XNOR_                       125
-     $_XOR_                        359
+     $_NAND_                        76
+     $_NOR_                         69
+     $_NOT_                         45
+     $_ORNOT_                       19
+     $_OR_                         208
+     $_XNOR_                       127
+     $_XOR_                        357
 
 11.27. Executing CHECK pass (checking for obvious problems).
 Checking module booth_wallace_mult...
@@ -1040,26 +1072,26 @@ Found and reported 0 problems.
 
 === booth_wallace_mult ===
 
-   Number of wires:               2205
-   Number of wire bits:           7240
-   Number of public wires:         971
-   Number of public wire bits:    6006
+   Number of wires:               1363
+   Number of wire bits:           6398
+   Number of public wires:         126
+   Number of public wire bits:    5161
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:               1752
-     $_ANDNOT_                     536
-     $_AND_                         46
+   Number of cells:               1755
+     $_ANDNOT_                     542
+     $_AND_                         42
      $_DFFE_PN0P_                    3
      $_DFFE_PP_                    260
      $_MUX_                          7
-     $_NAND_                        68
-     $_NOR_                         93
-     $_NOT_                         42
-     $_ORNOT_                       15
-     $_OR_                         198
-     $_XNOR_                       125
-     $_XOR_                        359
+     $_NAND_                        76
+     $_NOR_                         69
+     $_NOT_                         45
+     $_ORNOT_                       19
+     $_OR_                         208
+     $_XNOR_                       127
+     $_XOR_                        357
 
 14. Executing Verilog backend.
 
@@ -1068,6 +1100,6 @@ Found and reported 0 problems.
 14.2. Executing DEMUXMAP pass.
 Dumping module `\booth_wallace_mult'.
 
-End of script. Logfile hash: e5aa37705a, CPU: user 2.19s system 0.02s, MEM: 31.15 MB peak
+End of script. Logfile hash: 21e280fe9f, CPU: user 1.63s system 0.01s, MEM: 24.12 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 24% 23x opt_expr (0 sec), 22% 22x opt_clean (0 sec), ...
+Time spent: 25% 12x read_verilog (0 sec), 20% 20x opt_clean (0 sec), ...

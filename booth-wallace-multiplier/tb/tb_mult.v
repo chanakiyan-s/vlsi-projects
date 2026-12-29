@@ -84,7 +84,7 @@ module tb_mult;
         known(32'hAAAAAAAB, 32'h0002FE7D, 2'b00, 64'h0001FEFE_0000FF7F);
         known(32'hAAAAAAAB, 32'h0002FE7D, 2'b11, 64'hFFFF0081_0000FF7F);
         known(32'hDEADBEEF, 32'hCAFEBABE, 2'b00, 64'hB092AB7B_88CF5B62);
-        $display("Known answers: %0d checks, %0d errors", kchecks, kerr);
+        if (FIRST == 0) $display("Known answers: %0d checks, %0d errors", kchecks, kerr);
         kdone = 1;
     end
 
@@ -133,7 +133,7 @@ module tb_mult;
         wait (kdone);
         if (kerr != 0 && $test$plusargs("stop")) begin $display("TEST FAILED"); $finish; end
         wait (done[LAST+1]); #1;
-        errors = kerr; checks = kchecks;
+        errors = kerr; checks = (FIRST == 0) ? kchecks : 0;     // counted once, not in every part
         for (k = FIRST; k <= LAST; k = k + 1) begin errors = errors + err[k]; checks = checks + chk[k]; end
         $display("%0d configurations, %0d checks, %0d errors", LAST - FIRST + 1, checks, errors);
         if (errors == 0) $display("ALL TESTS PASSED"); else $display("TEST FAILED");
