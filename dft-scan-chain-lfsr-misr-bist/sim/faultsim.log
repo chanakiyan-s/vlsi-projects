@@ -1,0 +1,8 @@
+A  2534 faults and the good chip: 2535 of 2535 signatures equal the Python prediction
+   BIST fails for 2474 faults (97.63 %)
+B  the 43 stand-alone ATPG patterns detect 2500 faults
+C  the 4 top-up patterns detect 39 of the 39 testable faults that BIST misses
+D  the functional test detects 14 of the 14 faults that need test_mode = 0
+E  6 redundant faults: never detected by anything, as proved
+0 mismatches
+FAULT SIMULATION PASSED

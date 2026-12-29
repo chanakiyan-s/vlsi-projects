@@ -19,11 +19,11 @@ not detected by BIST:
 
 coverage of collapsed faults after N patterns, in %
                                                      1       4      16      64     256    1024   missed in core logic
-  test point + phase shifter (this design)       31.39   51.78   78.62   90.48   95.24   95.81   6
-  no test point                                  31.03   50.50   76.03   87.73   92.15   93.65   37
-  no phase shifter                               38.49   65.48   80.18   91.26   91.97   92.05   59
-  neither                                        37.73   61.77   76.18   89.59   91.01   91.80   63
-  neither, and only an 8-bit LFSR                43.15   61.98   66.26   88.30   91.73   91.73   64
+  test point + phase shifter (this design)       31.61   51.85   78.62   90.48   95.24   95.81   6
+  no test point                                  31.24   50.57   76.03   87.73   92.15   93.65   37
+  no phase shifter                               38.21   65.48   80.18   91.26   91.97   92.05   59
+  neither                                        37.45   61.77   76.18   89.59   91.01   91.80   63
+  neither, and only an 8-bit LFSR                43.08   61.98   66.26   88.30   91.73   91.73   64
 
 no test point, more patterns (collapsed core-logic faults missed)
     1024 patterns: 37
@@ -34,9 +34,9 @@ no test point, more patterns (collapsed core-logic faults missed)
 
 aliasing: faults that reach the scan outputs but leave a good signature
   MISR width   20 seeds x detected faults   aliased   expected (count / 2^width)
-           4                        26496      1644   1656.00
-           6                        26496       466   414.00
-           8                        26496        99   103.50
+           4                        26496      1649   1656.00
+           6                        26496       465   414.00
+           8                        26496       100   103.50
           10                        26496        26   25.88
           12                        26496         3   6.47
           16                        26496         1   0.40

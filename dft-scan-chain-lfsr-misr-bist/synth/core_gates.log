@@ -754,6 +754,6 @@ Found and reported 0 problems.
 
 10. Executing JSON backend.
 
-End of script. Logfile hash: ad40d2b87f, CPU: user 0.16s system 0.00s, MEM: 14.66 MB peak
+End of script. Logfile hash: ad40d2b87f, CPU: user 0.20s system 0.00s, MEM: 14.71 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 53% 2x abc (0 sec), 12% 22x opt_expr (0 sec), ...
+Time spent: 45% 2x abc (0 sec), 15% 22x opt_expr (0 sec), ...

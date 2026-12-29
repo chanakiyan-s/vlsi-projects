@@ -88,8 +88,6 @@ class Machine:
         exec("\n".join(src), ns)
         self.step, self.so = ns["step"], ns["so"]
 
-def good_bits(x): return x & 1
-
 def run_bist(d, faults, npat=NPAT, ps=None, lfsr_w=LFSR_W, seed=SEED, keep=False, misr_w=MISR_W, snaps=()):
     """Run a complete BIST session. Returns a dict with
        first  : fault -> first pattern whose response differs, or None
@@ -98,7 +96,7 @@ def run_bist(d, faults, npat=NPAT, ps=None, lfsr_w=LFSR_W, seed=SEED, keep=False
        snap   : npat -> good signature for shorter runs"""
     ps = ps or PS
     m = Machine(d, faults)
-    ALL, L, N = m.all, d.length, d.nchain
+    ALL, L = m.all, d.length
     S, pins = [0] * len(d.cells), [0] * len(d.cells)
     lf = Lfsr(lfsr_w, seed)
     first, seen, stream = {}, 0, []
@@ -122,7 +120,11 @@ def run_bist(d, faults, npat=NPAT, ps=None, lfsr_w=LFSR_W, seed=SEED, keep=False
             new ^= b
         seen |= diff
         if p in snaps: snap[p] = comp.sig(0)
-        if p < npat: S = m.step(S, [0] * N, 0, ALL, ALL, pins, ALL)
+        if p < npat:
+            # The LFSR waits, but it still drives scan_in during the capture clock.
+            # Only a first cell with its scan enable stuck at 1 looks at it.
+            si = [ALL if parity(lf.s & t) else 0 for t in ps]
+            S = m.step(S, si, 0, ALL, ALL, pins, ALL)
     return dict(first={f: first.get(f) for f in faults}, sig=comp.all(), stream=stream, snap=snap)
 
 class Compactor:

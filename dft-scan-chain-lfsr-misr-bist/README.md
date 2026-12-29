@@ -82,10 +82,10 @@ Collapsed coverage in percent after N patterns (`sim/coverage.log`):
 
 | Design | 1 | 4 | 16 | 64 | 256 | 1024 | Core faults missed |
 |---|---|---|---|---|---|---|---|
-| **Test point + phase shifter** | 31.39 | 51.78 | 78.62 | 90.48 | 95.24 | **95.81** | **6** |
-| No test point | 31.03 | 50.50 | 76.03 | 87.73 | 92.15 | 93.65 | 37 |
-| No phase shifter | 38.49 | 65.48 | 80.18 | 91.26 | 91.97 | 92.05 | 59 |
-| Neither | 37.73 | 61.77 | 76.18 | 89.59 | 91.01 | 91.80 | 63 |
+| **Test point + phase shifter** | 31.61 | 51.85 | 78.62 | 90.48 | 95.24 | **95.81** | **6** |
+| No test point | 31.24 | 50.57 | 76.03 | 87.73 | 92.15 | 93.65 | 37 |
+| No phase shifter | 38.21 | 65.48 | 80.18 | 91.26 | 91.97 | 92.05 | 59 |
+| Neither | 37.45 | 61.77 | 76.18 | 89.59 | 91.01 | 91.80 | 63 |
 
 **One test point beats 16 times the patterns.** The upper half of the timer counts only when seven lower bits, `run` and `tmr_en` are all 1. Random data does this once in 512 patterns, and carries further up are rarer still. Such logic is called **random-pattern resistant**. Without the test point, even 16,384 patterns miss 11 core faults. An OR gate that forces this carry in test mode brings it to 6 with 1,024 patterns, and those 6 cannot be found by anyone.
 
@@ -100,7 +100,7 @@ Collapsed coverage in percent after N patterns (`sim/coverage.log`):
 | Faults that keep a part of the chip in test mode | 14 | Functional test |
 | Redundant logic | 6 | No test exists, proved by SAT |
 
-Example of a **redundant** fault: the decoder that selects XOR may also switch on for the OR instruction. The output is then `(a | b) | (a ^ b)`, which is still `a | b`. The circuit is broken but can never give a wrong result.
+Example of a **redundant** fault: with input B of NAND gate `n182` stuck at 1, the internal signal "this is XOR" (`n183`) also switches on for the OR instruction. Follow it in `netlist/core_scan.v`: it goes to two places, and in both of them another gate that recognises OR (`n193` and `n187`) already decides the result. The gate is broken, but the core can never give a wrong answer.
 
 ### BIST or tester patterns?
 | | Logic BIST | Deterministic patterns |
@@ -118,9 +118,9 @@ Yes. A wrong response can leave the right signature by chance, called **aliasing
 
 | MISR width | Aliased | Expected |
 |---|---|---|
-| 4 | 1,644 | 1,656 |
-| 6 | 466 | 414 |
-| 8 | 99 | 103.5 |
+| 4 | 1,649 | 1,656 |
+| 6 | 465 | 414 |
+| 8 | 100 | 103.5 |
 | 10 | 26 | 25.9 |
 | 12 | 3 | 6.5 |
 | 16 | 1 | 0.4 |
@@ -154,10 +154,12 @@ This looks terrible because the core is tiny. The BIST part hardly grows with th
 
 The signatures are predicted by a separate Python model that simulates all faults in parallel: each wire is one large integer, and bit k belongs to the chip with fault k.
 
-## Two things that went wrong, and what they teach
+## Three things that went wrong, and what they teach
 **The test point did more than I expected.** Test T3 failed on timer bit 6. The RTL uses the net `half` only for the upper half of the timer. Synthesis noticed that bit 6 also becomes 0 when `half` is 1 and used the net there too, so forcing it changes bit 6 as well. This is harmless, because it happens only in test mode, but the reference model had to know it. **A test point acts on the netlist, not on your RTL.**
 
 **The fault simulation passed without checking anything.** It printed "0 mismatches", but also "0 of 21 signatures equal". An optimisation in Verilator 5.020 had dropped the updates of the counters. The flag `-fno-life` avoids it. `make faultsim` now first plants two wrong predictions and requires exactly two mismatches. **Always check that your checker can fail.**
+
+**Two independent models found a mistake that one would have hidden.** In the first complete run, 2,531 of 2,535 signatures agreed. The other 4 belonged to the first cell of each chain with its scan enable stuck at 1. Such a cell takes `scan_in` in the capture clock. My Python model assumed 0 there, but in the hardware the LFSR still drives that wire. The RTL was right and the model was wrong. **Explain every mismatch, even when 99.8 % agree.**
 
 ## What is not covered
 - Only stuck-at faults. Delay faults need two capture clocks at full speed (launch-on-capture or launch-on-shift).
