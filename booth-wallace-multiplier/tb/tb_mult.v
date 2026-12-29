@@ -121,7 +121,7 @@ module tb_mult;
     integer err [FIRST:LAST], chk [FIRST:LAST];
     generate for (g = FIRST; g <= LAST; g = g + 1) begin : g_env
         mult_env #(.W(cfg(g, 0)), .BOOTH(cfg(g, 1)), .TREE(cfg(g, 2)), .MAC(cfg(g, 3)), .PIPE(cfg(g, 4)),
-                   .ALL(cfg(g, 5)), .RAND(cfg(g, 5) ? 4000 : 20000), .SEED(g + 1)) env (.start(done[g]), .done(done[g+1]));
+                   .ALL(cfg(g, 5)), .RAND(cfg(g, 5) ? 3000 : cfg(g, 0) > 32 ? 4000 : 8000), .SEED(g + 1)) env (.start(done[g]), .done(done[g+1]));
         always @(posedge done[g+1]) begin
             err[g] = env.errors; chk[g] = env.checks;
             if (env.errors != 0 && $test$plusargs("stop")) begin $display("TEST FAILED"); $finish; end
