@@ -1,0 +1,1513 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv rtl/axi4_mem_slave.v rtl/axi_burst_check.v rtl/axi_burst_next.v rtl/axi_excl_monitor.v rtl/axi_rd_ch.v rtl/axi_wr_ch.v rtl/sdp_ram.v rtl/sync_fifo.v; hierarchy -top axi4_mem_slave; blackbox *sdp_ram;   synth -flatten -top axi4_mem_slave; check -assert; stat; write_verilog -noattr synth/axi4_mem_slave_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/axi4_mem_slave.v
+Parsing SystemVerilog input from `rtl/axi4_mem_slave.v' to AST representation.
+Generating RTLIL representation for module `\axi4_mem_slave'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/axi_burst_check.v
+Parsing SystemVerilog input from `rtl/axi_burst_check.v' to AST representation.
+Generating RTLIL representation for module `\axi_burst_check'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/axi_burst_next.v
+Parsing SystemVerilog input from `rtl/axi_burst_next.v' to AST representation.
+Generating RTLIL representation for module `\axi_burst_next'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/axi_excl_monitor.v
+Parsing SystemVerilog input from `rtl/axi_excl_monitor.v' to AST representation.
+Generating RTLIL representation for module `\axi_excl_monitor'.
+Warning: Replacing memory \size with list of registers. See rtl/axi_excl_monitor.v:64
+Warning: Replacing memory \mask with list of registers. See rtl/axi_excl_monitor.v:63
+Warning: Replacing memory \addr with list of registers. See rtl/axi_excl_monitor.v:62
+Warning: Replacing memory \id with list of registers. See rtl/axi_excl_monitor.v:61
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/axi_rd_ch.v
+Parsing SystemVerilog input from `rtl/axi_rd_ch.v' to AST representation.
+Generating RTLIL representation for module `\axi_rd_ch'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/axi_wr_ch.v
+Parsing SystemVerilog input from `rtl/axi_wr_ch.v' to AST representation.
+Generating RTLIL representation for module `\axi_wr_ch'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/sdp_ram.v
+Parsing SystemVerilog input from `rtl/sdp_ram.v' to AST representation.
+Generating RTLIL representation for module `\sdp_ram'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/sync_fifo.v
+Parsing SystemVerilog input from `rtl/sync_fifo.v' to AST representation.
+Generating RTLIL representation for module `\sync_fifo'.
+Successfully finished Verilog frontend.
+
+9. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1. Analyzing design hierarchy..
+Top module:  \axi4_mem_slave
+Used module:     \axi_excl_monitor
+Used module:     \sdp_ram
+Used module:     \axi_rd_ch
+Used module:         \sync_fifo
+Used module:         \axi_burst_next
+Used module:         \axi_burst_check
+Used module:     \axi_wr_ch
+Parameter \ID_W = 4
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+Parameter \EX_N = 2
+
+9.2. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_excl_monitor'.
+Parameter \ID_W = 4
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+Parameter \EX_N = 2
+Generating RTLIL representation for module `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor'.
+Warning: Replacing memory \size with list of registers. See rtl/axi_excl_monitor.v:64
+Warning: Replacing memory \mask with list of registers. See rtl/axi_excl_monitor.v:63
+Warning: Replacing memory \addr with list of registers. See rtl/axi_excl_monitor.v:62
+Warning: Replacing memory \id with list of registers. See rtl/axi_excl_monitor.v:61
+Parameter \DATA_W = 64
+Parameter \WORD_AW = 11
+Parameter \OUT_REG = 0
+
+9.3. Executing AST frontend in derive mode using pre-parsed AST for module `\sdp_ram'.
+Parameter \DATA_W = 64
+Parameter \WORD_AW = 11
+Parameter \OUT_REG = 0
+Generating RTLIL representation for module `$paramod$6277c0d995ab0cbeee10a443448de6f75351f37e\sdp_ram'.
+Parameter \DATA_W = 64
+Parameter \ADDR_W = 32
+Parameter \ID_W = 4
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+Parameter \Q_AW = 2
+Parameter \OUT_REG = 0
+Parameter \EXCL = 1'1
+
+9.4. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_rd_ch'.
+Parameter \DATA_W = 64
+Parameter \ADDR_W = 32
+Parameter \ID_W = 4
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+Parameter \Q_AW = 2
+Parameter \OUT_REG = 0
+Parameter \EXCL = 1'1
+Generating RTLIL representation for module `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch'.
+Parameter \DATA_W = 64
+Parameter \ADDR_W = 32
+Parameter \ID_W = 4
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+Parameter \Q_AW = 2
+Parameter \EXCL = 1'1
+
+9.5. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_wr_ch'.
+Parameter \DATA_W = 64
+Parameter \ADDR_W = 32
+Parameter \ID_W = 4
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+Parameter \Q_AW = 2
+Parameter \EXCL = 1'1
+Generating RTLIL representation for module `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch'.
+Parameter \W = 6
+Parameter \AW = 2
+
+9.6. Executing AST frontend in derive mode using pre-parsed AST for module `\sync_fifo'.
+Parameter \W = 6
+Parameter \AW = 2
+Generating RTLIL representation for module `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo'.
+Parameter \ADDR_W = 32
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+
+9.7. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_burst_check'.
+Parameter \ADDR_W = 32
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+Generating RTLIL representation for module `$paramod$e066e257b3cd53e53f430a52a6d9675d957590fb\axi_burst_check'.
+Parameter \W = 50
+Parameter \AW = 2
+
+9.8. Executing AST frontend in derive mode using pre-parsed AST for module `\sync_fifo'.
+Parameter \W = 50
+Parameter \AW = 2
+Generating RTLIL representation for module `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo'.
+Parameter \W = 71
+Parameter \AW = 2
+
+9.9. Executing AST frontend in derive mode using pre-parsed AST for module `\sync_fifo'.
+Parameter \W = 71
+Parameter \AW = 2
+Generating RTLIL representation for module `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo'.
+Parameter \ADDR_W = 32
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+Found cached RTLIL representation for module `$paramod$e066e257b3cd53e53f430a52a6d9675d957590fb\axi_burst_check'.
+Parameter \W = 50
+Parameter \AW = 2
+Found cached RTLIL representation for module `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo'.
+
+9.10. Analyzing design hierarchy..
+Top module:  \axi4_mem_slave
+Used module:     $paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor
+Used module:     $paramod$6277c0d995ab0cbeee10a443448de6f75351f37e\sdp_ram
+Used module:     $paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch
+Used module:         \sync_fifo
+Used module:         \axi_burst_next
+Used module:         \axi_burst_check
+Used module:     $paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch
+Parameter \W = 71
+Parameter \AW = 2
+Found cached RTLIL representation for module `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo'.
+Parameter \ADDR_W = 32
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+Found cached RTLIL representation for module `$paramod$e066e257b3cd53e53f430a52a6d9675d957590fb\axi_burst_check'.
+Parameter \W = 50
+Parameter \AW = 2
+Found cached RTLIL representation for module `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo'.
+Parameter \W = 6
+Parameter \AW = 2
+Found cached RTLIL representation for module `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo'.
+Parameter \ADDR_W = 32
+Parameter \MEM_AW = 14
+Parameter \SIZE_M = 3
+Found cached RTLIL representation for module `$paramod$e066e257b3cd53e53f430a52a6d9675d957590fb\axi_burst_check'.
+Parameter \W = 50
+Parameter \AW = 2
+Found cached RTLIL representation for module `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo'.
+
+9.11. Analyzing design hierarchy..
+Top module:  \axi4_mem_slave
+Used module:     $paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor
+Used module:     $paramod$6277c0d995ab0cbeee10a443448de6f75351f37e\sdp_ram
+Used module:     $paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch
+Used module:         $paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo
+Used module:         \axi_burst_next
+Used module:         $paramod$e066e257b3cd53e53f430a52a6d9675d957590fb\axi_burst_check
+Used module:         $paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo
+Used module:     $paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch
+Used module:         $paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo
+
+9.12. Analyzing design hierarchy..
+Top module:  \axi4_mem_slave
+Used module:     $paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor
+Used module:     $paramod$6277c0d995ab0cbeee10a443448de6f75351f37e\sdp_ram
+Used module:     $paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch
+Used module:         $paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo
+Used module:         \axi_burst_next
+Used module:         $paramod$e066e257b3cd53e53f430a52a6d9675d957590fb\axi_burst_check
+Used module:         $paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo
+Used module:     $paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch
+Used module:         $paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo
+Removing unused module `\sync_fifo'.
+Removing unused module `\sdp_ram'.
+Removing unused module `\axi_wr_ch'.
+Removing unused module `\axi_rd_ch'.
+Removing unused module `\axi_excl_monitor'.
+Removing unused module `\axi_burst_check'.
+Removed 6 unused modules.
+
+10. Executing SYNTH pass.
+
+10.1. Executing HIERARCHY pass (managing design hierarchy).
+
+10.1.1. Analyzing design hierarchy..
+Top module:  \axi4_mem_slave
+Used module:     $paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor
+Used module:     $paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch
+Used module:         $paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo
+Used module:         \axi_burst_next
+Used module:         $paramod$e066e257b3cd53e53f430a52a6d9675d957590fb\axi_burst_check
+Used module:         $paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo
+Used module:     $paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch
+Used module:         $paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo
+
+10.1.2. Analyzing design hierarchy..
+Top module:  \axi4_mem_slave
+Used module:     $paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor
+Used module:     $paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch
+Used module:         $paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo
+Used module:         \axi_burst_next
+Used module:         $paramod$e066e257b3cd53e53f430a52a6d9675d957590fb\axi_burst_check
+Used module:         $paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo
+Used module:     $paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch
+Used module:         $paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo
+Removed 0 unused modules.
+
+10.2. Executing PROC pass (convert processes to netlists).
+
+10.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/axi_excl_monitor.v:70$346 in module $paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.
+Marked 2 switch rules as full_case in process $proc$rtl/axi_excl_monitor.v:54$339 in module $paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.
+Marked 2 switch rules as full_case in process $proc$rtl/axi_excl_monitor.v:54$321 in module $paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.
+Marked 1 switch rules as full_case in process $proc$rtl/sync_fifo.v:35$588 in module $paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.
+Marked 1 switch rules as full_case in process $proc$rtl/sync_fifo.v:26$584 in module $paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.
+Marked 1 switch rules as full_case in process $proc$rtl/sync_fifo.v:35$571 in module $paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.
+Marked 1 switch rules as full_case in process $proc$rtl/sync_fifo.v:26$567 in module $paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.
+Marked 1 switch rules as full_case in process $proc$rtl/sync_fifo.v:35$502 in module $paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.
+Marked 1 switch rules as full_case in process $proc$rtl/sync_fifo.v:26$498 in module $paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.
+Marked 1 switch rules as full_case in process $proc$rtl/axi_wr_ch.v:111$469 in module $paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.
+Marked 1 switch rules as full_case in process $proc$rtl/axi_wr_ch.v:90$465 in module $paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.
+Marked 2 switch rules as full_case in process $proc$rtl/axi_wr_ch.v:85$462 in module $paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.
+Marked 1 switch rules as full_case in process $proc$rtl/axi_burst_next.v:17$61 in module axi_burst_next.
+Marked 1 switch rules as full_case in process $proc$rtl/axi_rd_ch.v:128$440 in module $paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.
+Marked 1 switch rules as full_case in process $proc$rtl/axi_rd_ch.v:84$432 in module $paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.
+Marked 2 switch rules as full_case in process $proc$rtl/axi_rd_ch.v:79$429 in module $paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.
+Removed a total of 0 dead cases.
+
+10.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 15 assignments to connections.
+
+10.2.4. Executing PROC_INIT pass (extract init attributes).
+
+10.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+10.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~36 debug messages>
+
+10.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:70$346'.
+     1/1: $0\turn[1:0]
+Creating decoders for process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$344'.
+     1/4: $0\size[1][2:0]
+     2/4: $0\mask[1][6:0]
+     3/4: $0\addr[1][13:0]
+     4/4: $0\id[1][3:0]
+Creating decoders for process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:54$339'.
+     1/1: $0\valid[1:1]
+Creating decoders for process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$326'.
+     1/4: $0\size[0][2:0]
+     2/4: $0\mask[0][6:0]
+     3/4: $0\addr[0][13:0]
+     4/4: $0\id[0][3:0]
+Creating decoders for process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:54$321'.
+     1/1: $0\valid[0:0]
+Creating decoders for process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:79$296'.
+Creating decoders for process `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:35$588'.
+     1/3: $1$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$594
+     2/3: $1$memwr$\mem$rtl/sync_fifo.v:36$578_DATA[70:0]$593
+     3/3: $1$memwr$\mem$rtl/sync_fifo.v:36$578_ADDR[1:0]$592
+Creating decoders for process `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:26$584'.
+     1/2: $0\rp[2:0]
+     2/2: $0\wp[2:0]
+Creating decoders for process `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:35$571'.
+     1/3: $1$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$577
+     2/3: $1$memwr$\mem$rtl/sync_fifo.v:36$561_DATA[49:0]$576
+     3/3: $1$memwr$\mem$rtl/sync_fifo.v:36$561_ADDR[1:0]$575
+Creating decoders for process `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:26$567'.
+     1/2: $0\rp[2:0]
+     2/2: $0\wp[2:0]
+Creating decoders for process `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:35$502'.
+     1/3: $1$memwr$\mem$rtl/sync_fifo.v:36$492_EN[5:0]$508
+     2/3: $1$memwr$\mem$rtl/sync_fifo.v:36$492_DATA[5:0]$507
+     3/3: $1$memwr$\mem$rtl/sync_fifo.v:36$492_ADDR[1:0]$506
+Creating decoders for process `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:26$498'.
+     1/2: $0\rp[2:0]
+     2/2: $0\wp[2:0]
+Creating decoders for process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:117$475'.
+     1/1: $0\pass_r[0:0]
+Creating decoders for process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:111$469'.
+     1/1: $0\places[2:0]
+Creating decoders for process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+     1/13: $0\addr[13:0] [13:12]
+     2/13: $0\addr[13:0] [11:0]
+     3/13: $0\last_err[0:0]
+     4/13: $0\first[0:0]
+     5/13: $0\lock[0:0]
+     6/13: $0\left[7:0]
+     7/13: $0\id[3:0]
+     8/13: $0\ex_ok[0:0]
+     9/13: $0\bad[0:0]
+    10/13: $0\burst[1:0]
+    11/13: $0\size[2:0]
+    12/13: $0\len[3:0]
+    13/13: $0\mask[6:0]
+Creating decoders for process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:85$462'.
+     1/1: $0\busy[0:0]
+Creating decoders for process `\axi_burst_next.$proc$rtl/axi_burst_next.v:17$61'.
+     1/1: $1\next[11:0]
+Creating decoders for process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:119$449'.
+Creating decoders for process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:118$447'.
+Creating decoders for process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:128$440'.
+     1/1: $0\credit[2:0]
+Creating decoders for process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+     1/9: $0\addr[13:0] [13:12]
+     2/9: $0\addr[13:0] [11:0]
+     3/9: $0\id[3:0]
+     4/9: $0\ex[0:0]
+     5/9: $0\bad[0:0]
+     6/9: $0\burst[1:0]
+     7/9: $0\size[2:0]
+     8/9: $0\len[3:0]
+     9/9: $0\left[7:0]
+Creating decoders for process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:79$429'.
+     1/1: $0\busy[0:0]
+
+10.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\match' from process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:79$296'.
+No latch inferred for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\i' from process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:79$296'.
+No latch inferred for signal `\axi_burst_next.\next' from process `\axi_burst_next.$proc$rtl/axi_burst_next.v:17$61'.
+
+10.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\turn' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:70$346'.
+  created $dff cell `$procdff$795' with positive edge clock.
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\id[1]' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$344'.
+  created $dff cell `$procdff$796' with positive edge clock.
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\addr[1]' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$344'.
+  created $dff cell `$procdff$797' with positive edge clock.
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\mask[1]' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$344'.
+  created $dff cell `$procdff$798' with positive edge clock.
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\size[1]' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$344'.
+  created $dff cell `$procdff$799' with positive edge clock.
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\valid [1]' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:54$339'.
+  created $dff cell `$procdff$800' with positive edge clock.
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\id[0]' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$326'.
+  created $dff cell `$procdff$801' with positive edge clock.
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\addr[0]' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$326'.
+  created $dff cell `$procdff$802' with positive edge clock.
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\mask[0]' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$326'.
+  created $dff cell `$procdff$803' with positive edge clock.
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\size[0]' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$326'.
+  created $dff cell `$procdff$804' with positive edge clock.
+Creating register for signal `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.\valid [0]' using process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:54$321'.
+  created $dff cell `$procdff$805' with positive edge clock.
+Creating register for signal `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:36$578_ADDR' using process `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:35$588'.
+  created $dff cell `$procdff$806' with positive edge clock.
+Creating register for signal `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:36$578_DATA' using process `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:35$588'.
+  created $dff cell `$procdff$807' with positive edge clock.
+Creating register for signal `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:36$578_EN' using process `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:35$588'.
+  created $dff cell `$procdff$808' with positive edge clock.
+Creating register for signal `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.\wp' using process `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:26$584'.
+  created $dff cell `$procdff$809' with positive edge clock.
+Creating register for signal `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.\rp' using process `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:26$584'.
+  created $dff cell `$procdff$810' with positive edge clock.
+Creating register for signal `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:36$561_ADDR' using process `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:35$571'.
+  created $dff cell `$procdff$811' with positive edge clock.
+Creating register for signal `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:36$561_DATA' using process `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:35$571'.
+  created $dff cell `$procdff$812' with positive edge clock.
+Creating register for signal `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:36$561_EN' using process `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:35$571'.
+  created $dff cell `$procdff$813' with positive edge clock.
+Creating register for signal `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.\wp' using process `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:26$567'.
+  created $dff cell `$procdff$814' with positive edge clock.
+Creating register for signal `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.\rp' using process `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:26$567'.
+  created $dff cell `$procdff$815' with positive edge clock.
+Creating register for signal `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:36$492_ADDR' using process `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:35$502'.
+  created $dff cell `$procdff$816' with positive edge clock.
+Creating register for signal `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:36$492_DATA' using process `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:35$502'.
+  created $dff cell `$procdff$817' with positive edge clock.
+Creating register for signal `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:36$492_EN' using process `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:35$502'.
+  created $dff cell `$procdff$818' with positive edge clock.
+Creating register for signal `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.\wp' using process `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:26$498'.
+  created $dff cell `$procdff$819' with positive edge clock.
+Creating register for signal `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.\rp' using process `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:26$498'.
+  created $dff cell `$procdff$820' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\pass_r' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:117$475'.
+  created $dff cell `$procdff$821' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\places' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:111$469'.
+  created $dff cell `$procdff$822' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\addr' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$823' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\len' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$824' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\size' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$825' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\burst' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$826' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\bad' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$827' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\ex_ok' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$828' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\id' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$829' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\left' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$830' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\lock' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$831' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\first' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$832' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\last_err' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$833' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\mask' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+  created $dff cell `$procdff$834' with positive edge clock.
+Creating register for signal `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.\busy' using process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:85$462'.
+  created $dff cell `$procdff$835' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\pm' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:119$449'.
+  created $dff cell `$procdff$836' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\pv' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:118$447'.
+  created $dff cell `$procdff$837' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\credit' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:128$440'.
+  created $dff cell `$procdff$838' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\addr' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+  created $dff cell `$procdff$839' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\len' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+  created $dff cell `$procdff$840' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\size' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+  created $dff cell `$procdff$841' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\burst' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+  created $dff cell `$procdff$842' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\bad' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+  created $dff cell `$procdff$843' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\ex' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+  created $dff cell `$procdff$844' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\id' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+  created $dff cell `$procdff$845' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\left' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+  created $dff cell `$procdff$846' with positive edge clock.
+Creating register for signal `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.\busy' using process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:79$429'.
+  created $dff cell `$procdff$847' with positive edge clock.
+
+10.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+10.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:70$346'.
+Removing empty process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:70$346'.
+Found and cleaned up 1 empty switch in `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$344'.
+Removing empty process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$344'.
+Found and cleaned up 3 empty switches in `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:54$339'.
+Removing empty process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:54$339'.
+Found and cleaned up 1 empty switch in `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$326'.
+Removing empty process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:59$326'.
+Found and cleaned up 3 empty switches in `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:54$321'.
+Removing empty process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:54$321'.
+Removing empty process `$paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.$proc$rtl/axi_excl_monitor.v:79$296'.
+Found and cleaned up 1 empty switch in `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:35$588'.
+Removing empty process `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:35$588'.
+Found and cleaned up 3 empty switches in `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:26$584'.
+Removing empty process `$paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.$proc$rtl/sync_fifo.v:26$584'.
+Found and cleaned up 1 empty switch in `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:35$571'.
+Removing empty process `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:35$571'.
+Found and cleaned up 3 empty switches in `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:26$567'.
+Removing empty process `$paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.$proc$rtl/sync_fifo.v:26$567'.
+Found and cleaned up 1 empty switch in `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:35$502'.
+Removing empty process `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:35$502'.
+Found and cleaned up 3 empty switches in `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:26$498'.
+Removing empty process `$paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.$proc$rtl/sync_fifo.v:26$498'.
+Found and cleaned up 1 empty switch in `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:117$475'.
+Removing empty process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:117$475'.
+Found and cleaned up 1 empty switch in `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:111$469'.
+Removing empty process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:111$469'.
+Found and cleaned up 2 empty switches in `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+Removing empty process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:90$465'.
+Found and cleaned up 3 empty switches in `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:85$462'.
+Removing empty process `$paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.$proc$rtl/axi_wr_ch.v:85$462'.
+Found and cleaned up 1 empty switch in `\axi_burst_next.$proc$rtl/axi_burst_next.v:17$61'.
+Removing empty process `axi_burst_next.$proc$rtl/axi_burst_next.v:17$61'.
+Removing empty process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:119$449'.
+Removing empty process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:118$447'.
+Found and cleaned up 1 empty switch in `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:128$440'.
+Removing empty process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:128$440'.
+Found and cleaned up 2 empty switches in `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+Removing empty process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:84$432'.
+Found and cleaned up 3 empty switches in `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:79$429'.
+Removing empty process `$paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.$proc$rtl/axi_rd_ch.v:79$429'.
+Cleaned up 36 empty switches.
+
+10.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.
+<suppressed ~7 debug messages>
+Optimizing module $paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$e066e257b3cd53e53f430a52a6d9675d957590fb\axi_burst_check.
+<suppressed ~10 debug messages>
+Optimizing module $paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.
+<suppressed ~5 debug messages>
+Optimizing module axi_burst_next.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.
+<suppressed ~5 debug messages>
+Optimizing module axi4_mem_slave.
+
+10.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$1cc0b95e746ed48c4aa7135b845f9bb1a022b032\axi_excl_monitor.
+Deleting now unused module $paramod$be544962526f52778b9256032bcdc636ec4a4cb9\sync_fifo.
+Deleting now unused module $paramod$99e54b083a25a842dabe870e7e92ed9f8c5a8165\sync_fifo.
+Deleting now unused module $paramod$e066e257b3cd53e53f430a52a6d9675d957590fb\axi_burst_check.
+Deleting now unused module $paramod$a34a28ebd2dffe016090cb47cf952f06b6a8dc4e\sync_fifo.
+Deleting now unused module $paramod$84149c8d6d5b22b7104f7c5e70b3524f0ea27372\axi_wr_ch.
+Deleting now unused module axi_burst_next.
+Deleting now unused module $paramod$c1fc11f31b33a0976e67c058ed1a5db7720e300f\axi_rd_ch.
+<suppressed ~11 debug messages>
+
+10.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 31 unused cells and 293 unused wires.
+<suppressed ~46 debug messages>
+
+10.6. Executing CHECK pass (checking for obvious problems).
+Checking module axi4_mem_slave...
+Found and reported 0 problems.
+
+10.7. Executing OPT pass (performing simple optimizations).
+
+10.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+10.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_mem_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~60 debug messages>
+
+10.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_mem_slave.
+    New input vector for $reduce_or cell $flatten\u_wr.\u_chk.$reduce_or$rtl/axi_burst_check.v:23$527: \u_wr.u_q.dout [45:28]
+    New input vector for $reduce_or cell $flatten\u_rd.\u_chk.$reduce_or$rtl/axi_burst_check.v:23$527: \u_rd.u_q.dout [45:28]
+    Consolidated identical input bits for $mux cell $flatten\u_rd.\u_q.$procmux$652:
+      Old ports: A=50'00000000000000000000000000000000000000000000000000, B=50'11111111111111111111111111111111111111111111111111, Y=$flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574
+      New ports: A=1'0, B=1'1, Y=$flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0]
+      New connections: $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [49:1] = { $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_rd.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_rd.\u_r.$procmux$633:
+      Old ports: A=71'00000000000000000000000000000000000000000000000000000000000000000000000, B=71'11111111111111111111111111111111111111111111111111111111111111111111111, Y=$flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591
+      New ports: A=1'0, B=1'1, Y=$flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0]
+      New connections: $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [70:1] = { $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] $flatten\u_rd.\u_r.$0$memwr$\mem$rtl/sync_fifo.v:36$578_EN[70:0]$591 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_wr.\u_b.$procmux$671:
+      Old ports: A=6'000000, B=6'111111, Y=$flatten\u_wr.\u_b.$0$memwr$\mem$rtl/sync_fifo.v:36$492_EN[5:0]$505
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wr.\u_b.$0$memwr$\mem$rtl/sync_fifo.v:36$492_EN[5:0]$505 [0]
+      New connections: $flatten\u_wr.\u_b.$0$memwr$\mem$rtl/sync_fifo.v:36$492_EN[5:0]$505 [5:1] = { $flatten\u_wr.\u_b.$0$memwr$\mem$rtl/sync_fifo.v:36$492_EN[5:0]$505 [0] $flatten\u_wr.\u_b.$0$memwr$\mem$rtl/sync_fifo.v:36$492_EN[5:0]$505 [0] $flatten\u_wr.\u_b.$0$memwr$\mem$rtl/sync_fifo.v:36$492_EN[5:0]$505 [0] $flatten\u_wr.\u_b.$0$memwr$\mem$rtl/sync_fifo.v:36$492_EN[5:0]$505 [0] $flatten\u_wr.\u_b.$0$memwr$\mem$rtl/sync_fifo.v:36$492_EN[5:0]$505 [0] }
+    Consolidated identical input bits for $mux cell $flatten\u_wr.\u_q.$procmux$652:
+      Old ports: A=50'00000000000000000000000000000000000000000000000000, B=50'11111111111111111111111111111111111111111111111111, Y=$flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574
+      New ports: A=1'0, B=1'1, Y=$flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0]
+      New connections: $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [49:1] = { $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] $flatten\u_wr.\u_q.$0$memwr$\mem$rtl/sync_fifo.v:36$561_EN[49:0]$574 [0] }
+  Optimizing cells in module \axi4_mem_slave.
+Performed a total of 6 changes.
+
+10.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+10.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_mem_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~60 debug messages>
+
+10.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_mem_slave.
+Performed a total of 0 changes.
+
+10.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+
+10.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.7.16. Finished OPT passes. (There is nothing left to do.)
+
+10.8. Executing FSM pass (extract and optimize FSM).
+
+10.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+10.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+10.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+
+10.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+10.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+10.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+10.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+10.9. Executing OPT pass (performing simple optimizations).
+
+10.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_mem_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~60 debug messages>
+
+10.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_mem_slave.
+Performed a total of 0 changes.
+
+10.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\u_wr.\u_q.$procdff$815 ($dff) from module axi4_mem_slave (D = $flatten\u_wr.\u_q.$procmux$660_Y, Q = \u_wr.u_q.rp, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$851 ($sdff) from module axi4_mem_slave (D = $flatten\u_wr.\u_q.$add$rtl/sync_fifo.v:32$570_Y, Q = \u_wr.u_q.rp).
+Adding SRST signal on $flatten\u_wr.\u_q.$procdff$814 ($dff) from module axi4_mem_slave (D = $flatten\u_wr.\u_q.$procmux$665_Y, Q = \u_wr.u_q.wp, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$853 ($sdff) from module axi4_mem_slave (D = $flatten\u_wr.\u_q.$add$rtl/sync_fifo.v:31$569_Y, Q = \u_wr.u_q.wp).
+Adding SRST signal on $flatten\u_wr.\u_b.$procdff$820 ($dff) from module axi4_mem_slave (D = $flatten\u_wr.\u_b.$procmux$679_Y, Q = \u_wr.u_b.rp, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$855 ($sdff) from module axi4_mem_slave (D = $flatten\u_wr.\u_b.$add$rtl/sync_fifo.v:32$501_Y, Q = \u_wr.u_b.rp).
+Adding SRST signal on $flatten\u_wr.\u_b.$procdff$819 ($dff) from module axi4_mem_slave (D = $flatten\u_wr.\u_b.$procmux$684_Y, Q = \u_wr.u_b.wp, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$857 ($sdff) from module axi4_mem_slave (D = $flatten\u_wr.\u_b.$add$rtl/sync_fifo.v:31$500_Y, Q = \u_wr.u_b.wp).
+Adding SRST signal on $flatten\u_wr.$procdff$835 ($dff) from module axi4_mem_slave (D = $flatten\u_wr.$procmux$744_Y, Q = \u_wr.busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$859 ($sdff) from module axi4_mem_slave (D = $flatten\u_wr.$procmux$744_Y, Q = \u_wr.busy).
+Adding EN signal on $flatten\u_wr.$procdff$834 ($dff) from module axi4_mem_slave (D = \u_wr.u_chk.tmask [6:0], Q = \u_wr.mask).
+Adding SRST signal on $flatten\u_wr.$procdff$833 ($dff) from module axi4_mem_slave (D = $flatten\u_wr.$procmux$702_Y, Q = \u_wr.last_err, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$864 ($sdff) from module axi4_mem_slave (D = $flatten\u_wr.$logic_or$rtl/axi_wr_ch.v:108$468_Y, Q = \u_wr.last_err).
+Adding SRST signal on $flatten\u_wr.$procdff$832 ($dff) from module axi4_mem_slave (D = $flatten\u_wr.$procmux$707_Y, Q = \u_wr.first, rval = 1'1).
+Adding EN signal on $auto$ff.cc:266:slice$866 ($sdff) from module axi4_mem_slave (D = 1'0, Q = \u_wr.first).
+Adding EN signal on $flatten\u_wr.$procdff$831 ($dff) from module axi4_mem_slave (D = \u_wr.u_q.dout [0], Q = \u_wr.lock).
+Adding EN signal on $flatten\u_wr.$procdff$830 ($dff) from module axi4_mem_slave (D = $flatten\u_wr.$0\left[7:0], Q = \u_wr.left).
+Adding EN signal on $flatten\u_wr.$procdff$829 ($dff) from module axi4_mem_slave (D = \u_wr.u_q.dout [49:46], Q = \u_wr.id).
+Adding EN signal on $flatten\u_wr.$procdff$828 ($dff) from module axi4_mem_slave (D = \u_wr.h_ex_ok, Q = \u_wr.ex_ok).
+Adding EN signal on $flatten\u_wr.$procdff$827 ($dff) from module axi4_mem_slave (D = \u_wr.h_bad, Q = \u_wr.bad).
+Adding EN signal on $flatten\u_wr.$procdff$826 ($dff) from module axi4_mem_slave (D = \u_wr.u_q.dout [2:1], Q = \u_wr.burst).
+Adding EN signal on $flatten\u_wr.$procdff$825 ($dff) from module axi4_mem_slave (D = \u_wr.u_q.dout [5:3], Q = \u_wr.size).
+Adding EN signal on $flatten\u_wr.$procdff$824 ($dff) from module axi4_mem_slave (D = \u_wr.u_q.dout [9:6], Q = \u_wr.len).
+Adding EN signal on $flatten\u_wr.$procdff$823 ($dff) from module axi4_mem_slave (D = \u_wr.u_q.dout [27:26], Q = \u_wr.addr [13:12]).
+Adding EN signal on $flatten\u_wr.$procdff$823 ($dff) from module axi4_mem_slave (D = $flatten\u_wr.$0\addr[13:0] [11:0], Q = \u_wr.addr [11:0]).
+Adding SRST signal on $flatten\u_wr.$procdff$822 ($dff) from module axi4_mem_slave (D = $flatten\u_wr.$add$rtl/axi_wr_ch.v:113$472_Y, Q = \u_wr.places, rval = 3'100).
+Adding EN signal on $flatten\u_wr.$procdff$821 ($dff) from module axi4_mem_slave (D = \u_wr.pass, Q = \u_wr.pass_r).
+Adding SRST signal on $flatten\u_rd.\u_r.$procdff$810 ($dff) from module axi4_mem_slave (D = $flatten\u_rd.\u_r.$procmux$641_Y, Q = \u_rd.u_r.rp, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$888 ($sdff) from module axi4_mem_slave (D = $flatten\u_rd.\u_r.$add$rtl/sync_fifo.v:32$587_Y, Q = \u_rd.u_r.rp).
+Adding SRST signal on $flatten\u_rd.\u_r.$procdff$809 ($dff) from module axi4_mem_slave (D = $flatten\u_rd.\u_r.$procmux$646_Y, Q = \u_rd.u_r.wp, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$890 ($sdff) from module axi4_mem_slave (D = $flatten\u_rd.\u_r.$add$rtl/sync_fifo.v:31$586_Y, Q = \u_rd.u_r.wp).
+Adding SRST signal on $flatten\u_rd.\u_q.$procdff$815 ($dff) from module axi4_mem_slave (D = $flatten\u_rd.\u_q.$procmux$660_Y, Q = \u_rd.u_q.rp, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$892 ($sdff) from module axi4_mem_slave (D = $flatten\u_rd.\u_q.$add$rtl/sync_fifo.v:32$570_Y, Q = \u_rd.u_q.rp).
+Adding SRST signal on $flatten\u_rd.\u_q.$procdff$814 ($dff) from module axi4_mem_slave (D = $flatten\u_rd.\u_q.$procmux$665_Y, Q = \u_rd.u_q.wp, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$894 ($sdff) from module axi4_mem_slave (D = $flatten\u_rd.\u_q.$add$rtl/sync_fifo.v:31$569_Y, Q = \u_rd.u_q.wp).
+Adding SRST signal on $flatten\u_rd.$procdff$847 ($dff) from module axi4_mem_slave (D = $flatten\u_rd.$procmux$790_Y, Q = \u_rd.busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$896 ($sdff) from module axi4_mem_slave (D = $flatten\u_rd.$procmux$790_Y, Q = \u_rd.busy).
+Adding EN signal on $flatten\u_rd.$procdff$846 ($dff) from module axi4_mem_slave (D = $flatten\u_rd.$0\left[7:0], Q = \u_rd.left).
+Adding EN signal on $flatten\u_rd.$procdff$845 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [49:46], Q = \u_rd.id).
+Adding EN signal on $flatten\u_rd.$procdff$844 ($dff) from module axi4_mem_slave (D = \g_mon.u_mon.arm, Q = \u_rd.ex).
+Adding EN signal on $flatten\u_rd.$procdff$843 ($dff) from module axi4_mem_slave (D = \u_rd.h_bad, Q = \u_rd.bad).
+Adding EN signal on $flatten\u_rd.$procdff$842 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [2:1], Q = \u_rd.burst).
+Adding EN signal on $flatten\u_rd.$procdff$841 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [5:3], Q = \u_rd.size).
+Adding EN signal on $flatten\u_rd.$procdff$840 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [9:6], Q = \u_rd.len).
+Adding EN signal on $flatten\u_rd.$procdff$839 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [27:26], Q = \u_rd.addr [13:12]).
+Adding EN signal on $flatten\u_rd.$procdff$839 ($dff) from module axi4_mem_slave (D = $flatten\u_rd.$0\addr[13:0] [11:0], Q = \u_rd.addr [11:0]).
+Adding SRST signal on $flatten\u_rd.$procdff$838 ($dff) from module axi4_mem_slave (D = $flatten\u_rd.$add$rtl/axi_rd_ch.v:130$443_Y, Q = \u_rd.credit, rval = 3'100).
+Adding SRST signal on $flatten\g_mon.u_mon.$procdff$805 ($dff) from module axi4_mem_slave (D = $flatten\g_mon.u_mon.$procmux$627_Y, Q = \g_mon.u_mon.valid [0], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$918 ($sdff) from module axi4_mem_slave (D = $flatten\g_mon.u_mon.$procmux$627_Y, Q = \g_mon.u_mon.valid [0]).
+Adding EN signal on $flatten\g_mon.u_mon.$procdff$804 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [5:3], Q = \g_mon.u_mon.size[0]).
+Adding EN signal on $flatten\g_mon.u_mon.$procdff$803 ($dff) from module axi4_mem_slave (D = \u_rd.u_chk.tmask [6:0], Q = \g_mon.u_mon.mask[0]).
+Adding EN signal on $flatten\g_mon.u_mon.$procdff$802 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [27:14], Q = \g_mon.u_mon.addr[0]).
+Adding EN signal on $flatten\g_mon.u_mon.$procdff$801 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [49:46], Q = \g_mon.u_mon.id[0]).
+Adding SRST signal on $flatten\g_mon.u_mon.$procdff$800 ($dff) from module axi4_mem_slave (D = $flatten\g_mon.u_mon.$procmux$611_Y, Q = \g_mon.u_mon.valid [1], rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$926 ($sdff) from module axi4_mem_slave (D = $flatten\g_mon.u_mon.$procmux$611_Y, Q = \g_mon.u_mon.valid [1]).
+Adding EN signal on $flatten\g_mon.u_mon.$procdff$799 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [5:3], Q = \g_mon.u_mon.size[1]).
+Adding EN signal on $flatten\g_mon.u_mon.$procdff$798 ($dff) from module axi4_mem_slave (D = \u_rd.u_chk.tmask [6:0], Q = \g_mon.u_mon.mask[1]).
+Adding EN signal on $flatten\g_mon.u_mon.$procdff$797 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [27:14], Q = \g_mon.u_mon.addr[1]).
+Adding EN signal on $flatten\g_mon.u_mon.$procdff$796 ($dff) from module axi4_mem_slave (D = \u_rd.u_q.dout [49:46], Q = \g_mon.u_mon.id[1]).
+Adding SRST signal on $flatten\g_mon.u_mon.$procdff$795 ($dff) from module axi4_mem_slave (D = $flatten\g_mon.u_mon.$procmux$595_Y, Q = \g_mon.u_mon.turn, rval = 2'01).
+Adding EN signal on $auto$ff.cc:266:slice$934 ($sdff) from module axi4_mem_slave (D = { \g_mon.u_mon.turn [0] \g_mon.u_mon.turn [1] }, Q = \g_mon.u_mon.turn).
+
+10.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 53 unused cells and 51 unused wires.
+<suppressed ~54 debug messages>
+
+10.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+<suppressed ~8 debug messages>
+
+10.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_mem_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+10.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_mem_slave.
+Performed a total of 0 changes.
+
+10.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+10.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+10.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_mem_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+10.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_mem_slave.
+Performed a total of 0 changes.
+
+10.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+
+10.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.9.23. Finished OPT passes. (There is nothing left to do.)
+
+10.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell axi4_mem_slave.$auto$opt_dff.cc:195:make_patterns_logic$881 ($ne).
+Removed top 1 bits (of 3) from port B of cell axi4_mem_slave.$auto$opt_dff.cc:195:make_patterns_logic$912 ($ne).
+Removed top 8 bits (of 12) from port A of cell axi4_mem_slave.$flatten\u_wr.\u_next.$shl$rtl/axi_burst_next.v:14$55 ($shl).
+Removed top 11 bits (of 12) from port B of cell axi4_mem_slave.$flatten\u_wr.\u_next.$add$rtl/axi_burst_next.v:15$60 ($add).
+Removed top 7 bits (of 15) from port A of cell axi4_mem_slave.$flatten\u_wr.\u_chk.$shl$rtl/axi_burst_check.v:17$511 ($shl).
+Removed top 3 bits (of 4) from port B of cell axi4_mem_slave.$flatten\u_wr.\u_chk.$eq$rtl/axi_burst_check.v:18$514 ($eq).
+Removed top 2 bits (of 4) from port B of cell axi4_mem_slave.$flatten\u_wr.\u_chk.$eq$rtl/axi_burst_check.v:18$516 ($eq).
+Removed top 1 bits (of 4) from port B of cell axi4_mem_slave.$flatten\u_wr.\u_chk.$eq$rtl/axi_burst_check.v:19$518 ($eq).
+Removed top 4 bits (of 16) from port A of cell axi4_mem_slave.$flatten\u_wr.\u_chk.$add$rtl/axi_burst_check.v:21$525 ($add).
+Removed top 1 bits (of 16) from port B of cell axi4_mem_slave.$flatten\u_wr.\u_chk.$add$rtl/axi_burst_check.v:21$525 ($add).
+Removed top 1 bits (of 3) from port B of cell axi4_mem_slave.$flatten\u_wr.\u_chk.$gt$rtl/axi_burst_check.v:25$528 ($gt).
+Removed top 1 bits (of 2) from port B of cell axi4_mem_slave.$flatten\u_wr.\u_chk.$eq$rtl/axi_burst_check.v:31$543 ($eq).
+Removed top 2 bits (of 3) from port B of cell axi4_mem_slave.$flatten\u_wr.$add$rtl/axi_wr_ch.v:113$472 ($add).
+Removed top 2 bits (of 3) from port B of cell axi4_mem_slave.$flatten\u_wr.$sub$rtl/axi_wr_ch.v:113$471 ($sub).
+Removed top 7 bits (of 8) from port B of cell axi4_mem_slave.$flatten\u_wr.$sub$rtl/axi_wr_ch.v:106$467 ($sub).
+Removed top 8 bits (of 12) from port A of cell axi4_mem_slave.$flatten\u_rd.\u_next.$shl$rtl/axi_burst_next.v:14$55 ($shl).
+Removed top 11 bits (of 12) from port B of cell axi4_mem_slave.$flatten\u_rd.\u_next.$add$rtl/axi_burst_next.v:15$60 ($add).
+Removed top 7 bits (of 15) from port A of cell axi4_mem_slave.$flatten\u_rd.\u_chk.$shl$rtl/axi_burst_check.v:17$511 ($shl).
+Removed top 3 bits (of 4) from port B of cell axi4_mem_slave.$flatten\u_rd.\u_chk.$eq$rtl/axi_burst_check.v:18$514 ($eq).
+Removed top 2 bits (of 4) from port B of cell axi4_mem_slave.$flatten\u_rd.\u_chk.$eq$rtl/axi_burst_check.v:18$516 ($eq).
+Removed top 1 bits (of 4) from port B of cell axi4_mem_slave.$flatten\u_rd.\u_chk.$eq$rtl/axi_burst_check.v:19$518 ($eq).
+Removed top 4 bits (of 16) from port A of cell axi4_mem_slave.$flatten\u_rd.\u_chk.$add$rtl/axi_burst_check.v:21$525 ($add).
+Removed top 1 bits (of 16) from port B of cell axi4_mem_slave.$flatten\u_rd.\u_chk.$add$rtl/axi_burst_check.v:21$525 ($add).
+Removed top 1 bits (of 3) from port B of cell axi4_mem_slave.$flatten\u_rd.\u_chk.$gt$rtl/axi_burst_check.v:25$528 ($gt).
+Removed top 1 bits (of 2) from port B of cell axi4_mem_slave.$flatten\u_rd.\u_chk.$eq$rtl/axi_burst_check.v:31$543 ($eq).
+Removed top 2 bits (of 3) from port B of cell axi4_mem_slave.$flatten\u_rd.$add$rtl/axi_rd_ch.v:130$443 ($add).
+Removed top 2 bits (of 3) from port B of cell axi4_mem_slave.$flatten\u_rd.$sub$rtl/axi_rd_ch.v:130$442 ($sub).
+Removed top 7 bits (of 8) from port B of cell axi4_mem_slave.$flatten\u_rd.$sub$rtl/axi_rd_ch.v:96$433 ($sub).
+Removed top 25 bits (of 32) from port A of cell axi4_mem_slave.$flatten\g_mon.u_mon.$not$rtl/axi_excl_monitor.v:52$335 ($not).
+Removed top 18 bits (of 32) from port Y of cell axi4_mem_slave.$flatten\g_mon.u_mon.$xor$rtl/axi_excl_monitor.v:52$333 ($xor).
+Removed top 25 bits (of 32) from port A of cell axi4_mem_slave.$flatten\g_mon.u_mon.$not$rtl/axi_excl_monitor.v:52$317 ($not).
+Removed top 18 bits (of 32) from port Y of cell axi4_mem_slave.$flatten\g_mon.u_mon.$xor$rtl/axi_excl_monitor.v:52$315 ($xor).
+Removed top 18 bits (of 32) from wire axi4_mem_slave.$flatten\g_mon.u_mon.$xor$rtl/axi_excl_monitor.v:52$315_Y.
+Removed top 18 bits (of 32) from wire axi4_mem_slave.$flatten\g_mon.u_mon.$xor$rtl/axi_excl_monitor.v:52$333_Y.
+Removed top 2 bits (of 14) from wire axi4_mem_slave.$flatten\u_rd.$0\addr[13:0].
+Removed top 1 bits (of 8) from wire axi4_mem_slave.$flatten\u_rd.$0\left[7:0].
+Removed top 1 bits (of 8) from wire axi4_mem_slave.$flatten\u_rd.$sub$rtl/axi_rd_ch.v:96$433_Y.
+Removed top 2 bits (of 14) from wire axi4_mem_slave.$flatten\u_wr.$0\addr[13:0].
+
+10.11. Executing PEEPOPT pass (run peephole optimizers).
+
+10.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+10.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module axi4_mem_slave:
+  creating $macc model for $flatten\g_mon.u_mon.$add$rtl/axi_excl_monitor.v:42$290 ($add).
+  creating $macc model for $flatten\u_rd.$add$rtl/axi_rd_ch.v:130$443 ($add).
+  creating $macc model for $flatten\u_rd.$sub$rtl/axi_rd_ch.v:130$442 ($sub).
+  creating $macc model for $flatten\u_rd.$sub$rtl/axi_rd_ch.v:96$433 ($sub).
+  creating $macc model for $flatten\u_rd.\u_chk.$add$rtl/axi_burst_check.v:21$525 ($add).
+  creating $macc model for $flatten\u_rd.\u_next.$add$rtl/axi_burst_next.v:15$59 ($add).
+  creating $macc model for $flatten\u_rd.\u_next.$add$rtl/axi_burst_next.v:15$60 ($add).
+  creating $macc model for $flatten\u_rd.\u_q.$add$rtl/sync_fifo.v:31$569 ($add).
+  creating $macc model for $flatten\u_rd.\u_q.$add$rtl/sync_fifo.v:32$570 ($add).
+  creating $macc model for $flatten\u_rd.\u_r.$add$rtl/sync_fifo.v:31$586 ($add).
+  creating $macc model for $flatten\u_rd.\u_r.$add$rtl/sync_fifo.v:32$587 ($add).
+  creating $macc model for $flatten\u_wr.$add$rtl/axi_wr_ch.v:113$472 ($add).
+  creating $macc model for $flatten\u_wr.$sub$rtl/axi_wr_ch.v:106$467 ($sub).
+  creating $macc model for $flatten\u_wr.$sub$rtl/axi_wr_ch.v:113$471 ($sub).
+  creating $macc model for $flatten\u_wr.\u_b.$add$rtl/sync_fifo.v:31$500 ($add).
+  creating $macc model for $flatten\u_wr.\u_b.$add$rtl/sync_fifo.v:32$501 ($add).
+  creating $macc model for $flatten\u_wr.\u_chk.$add$rtl/axi_burst_check.v:21$525 ($add).
+  creating $macc model for $flatten\u_wr.\u_next.$add$rtl/axi_burst_next.v:15$59 ($add).
+  creating $macc model for $flatten\u_wr.\u_next.$add$rtl/axi_burst_next.v:15$60 ($add).
+  creating $macc model for $flatten\u_wr.\u_q.$add$rtl/sync_fifo.v:31$569 ($add).
+  creating $macc model for $flatten\u_wr.\u_q.$add$rtl/sync_fifo.v:32$570 ($add).
+  merging $macc model for $flatten\u_wr.\u_next.$add$rtl/axi_burst_next.v:15$59 into $flatten\u_wr.\u_next.$add$rtl/axi_burst_next.v:15$60.
+  merging $macc model for $flatten\u_wr.$sub$rtl/axi_wr_ch.v:113$471 into $flatten\u_wr.$add$rtl/axi_wr_ch.v:113$472.
+  merging $macc model for $flatten\u_rd.\u_next.$add$rtl/axi_burst_next.v:15$59 into $flatten\u_rd.\u_next.$add$rtl/axi_burst_next.v:15$60.
+  merging $macc model for $flatten\u_rd.$sub$rtl/axi_rd_ch.v:130$442 into $flatten\u_rd.$add$rtl/axi_rd_ch.v:130$443.
+  creating $alu model for $macc $flatten\u_wr.\u_chk.$add$rtl/axi_burst_check.v:21$525.
+  creating $alu model for $macc $flatten\u_wr.\u_b.$add$rtl/sync_fifo.v:32$501.
+  creating $alu model for $macc $flatten\u_wr.\u_b.$add$rtl/sync_fifo.v:31$500.
+  creating $alu model for $macc $flatten\u_wr.\u_next.$add$rtl/axi_burst_next.v:15$60.
+  creating $alu model for $macc $flatten\u_wr.$sub$rtl/axi_wr_ch.v:106$467.
+  creating $alu model for $macc $flatten\u_rd.\u_r.$add$rtl/sync_fifo.v:32$587.
+  creating $alu model for $macc $flatten\u_rd.\u_r.$add$rtl/sync_fifo.v:31$586.
+  creating $alu model for $macc $flatten\u_rd.\u_q.$add$rtl/sync_fifo.v:32$570.
+  creating $alu model for $macc $flatten\u_rd.\u_q.$add$rtl/sync_fifo.v:31$569.
+  creating $alu model for $macc $flatten\u_rd.\u_next.$add$rtl/axi_burst_next.v:15$60.
+  creating $alu model for $macc $flatten\u_wr.\u_q.$add$rtl/sync_fifo.v:31$569.
+  creating $alu model for $macc $flatten\u_rd.\u_chk.$add$rtl/axi_burst_check.v:21$525.
+  creating $alu model for $macc $flatten\u_rd.$sub$rtl/axi_rd_ch.v:96$433.
+  creating $alu model for $macc $flatten\u_wr.\u_q.$add$rtl/sync_fifo.v:32$570.
+  creating $alu model for $macc $flatten\g_mon.u_mon.$add$rtl/axi_excl_monitor.v:42$290.
+  creating $macc cell for $flatten\u_rd.$add$rtl/axi_rd_ch.v:130$443: $auto$alumacc.cc:365:replace_macc$942
+  creating $macc cell for $flatten\u_wr.$add$rtl/axi_wr_ch.v:113$472: $auto$alumacc.cc:365:replace_macc$943
+  creating $alu model for $flatten\u_rd.\u_chk.$gt$rtl/axi_burst_check.v:25$528 ($gt): new $alu
+  creating $alu model for $flatten\u_wr.\u_chk.$gt$rtl/axi_burst_check.v:25$528 ($gt): new $alu
+  creating $alu cell for $flatten\u_wr.\u_chk.$gt$rtl/axi_burst_check.v:25$528: $auto$alumacc.cc:485:replace_alu$946
+  creating $alu cell for $flatten\u_rd.\u_chk.$gt$rtl/axi_burst_check.v:25$528: $auto$alumacc.cc:485:replace_alu$951
+  creating $alu cell for $flatten\g_mon.u_mon.$add$rtl/axi_excl_monitor.v:42$290: $auto$alumacc.cc:485:replace_alu$956
+  creating $alu cell for $flatten\u_wr.\u_q.$add$rtl/sync_fifo.v:32$570: $auto$alumacc.cc:485:replace_alu$959
+  creating $alu cell for $flatten\u_rd.$sub$rtl/axi_rd_ch.v:96$433: $auto$alumacc.cc:485:replace_alu$962
+  creating $alu cell for $flatten\u_rd.\u_chk.$add$rtl/axi_burst_check.v:21$525: $auto$alumacc.cc:485:replace_alu$965
+  creating $alu cell for $flatten\u_wr.\u_q.$add$rtl/sync_fifo.v:31$569: $auto$alumacc.cc:485:replace_alu$968
+  creating $alu cell for $flatten\u_rd.\u_next.$add$rtl/axi_burst_next.v:15$60: $auto$alumacc.cc:485:replace_alu$971
+  creating $alu cell for $flatten\u_rd.\u_q.$add$rtl/sync_fifo.v:31$569: $auto$alumacc.cc:485:replace_alu$974
+  creating $alu cell for $flatten\u_rd.\u_q.$add$rtl/sync_fifo.v:32$570: $auto$alumacc.cc:485:replace_alu$977
+  creating $alu cell for $flatten\u_rd.\u_r.$add$rtl/sync_fifo.v:31$586: $auto$alumacc.cc:485:replace_alu$980
+  creating $alu cell for $flatten\u_rd.\u_r.$add$rtl/sync_fifo.v:32$587: $auto$alumacc.cc:485:replace_alu$983
+  creating $alu cell for $flatten\u_wr.$sub$rtl/axi_wr_ch.v:106$467: $auto$alumacc.cc:485:replace_alu$986
+  creating $alu cell for $flatten\u_wr.\u_next.$add$rtl/axi_burst_next.v:15$60: $auto$alumacc.cc:485:replace_alu$989
+  creating $alu cell for $flatten\u_wr.\u_b.$add$rtl/sync_fifo.v:31$500: $auto$alumacc.cc:485:replace_alu$992
+  creating $alu cell for $flatten\u_wr.\u_b.$add$rtl/sync_fifo.v:32$501: $auto$alumacc.cc:485:replace_alu$995
+  creating $alu cell for $flatten\u_wr.\u_chk.$add$rtl/axi_burst_check.v:21$525: $auto$alumacc.cc:485:replace_alu$998
+  created 17 $alu and 2 $macc cells.
+
+10.14. Executing SHARE pass (SAT-based resource sharing).
+Found 4 cells in module axi4_mem_slave that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\u_wr.\u_next.$shl$rtl/axi_burst_next.v:14$55 ($shl):
+    Found 1 activation_patterns using ctrl signal { \u_wr.load \u_wr.beat $flatten\u_wr.\u_next.$procmux$751_CMP }.
+    Found 1 candidates: $flatten\u_rd.\u_next.$shl$rtl/axi_burst_next.v:14$55
+    Analyzing resource sharing with $flatten\u_rd.\u_next.$shl$rtl/axi_burst_next.v:14$55 ($shl):
+      Found 1 activation_patterns using ctrl signal { \u_rd.load \u_rd.issue $flatten\u_rd.\u_next.$procmux$751_CMP }.
+      Activation pattern for cell $flatten\u_wr.\u_next.$shl$rtl/axi_burst_next.v:14$55: { \u_wr.load \u_wr.beat $flatten\u_wr.\u_next.$procmux$751_CMP } = 3'011
+      Activation pattern for cell $flatten\u_rd.\u_next.$shl$rtl/axi_burst_next.v:14$55: { \u_rd.load \u_rd.issue $flatten\u_rd.\u_next.$procmux$751_CMP } = 3'011
+      Size of SAT problem: 0 cells, 188 variables, 416 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \u_rd.load \u_rd.issue $flatten\u_rd.\u_next.$procmux$751_CMP \u_wr.load \u_wr.beat $flatten\u_wr.\u_next.$procmux$751_CMP } = 6'011011
+  Analyzing resource sharing options for $flatten\u_wr.\u_next.$shl$rtl/axi_burst_next.v:13$53 ($shl):
+    Found cell that is never activated: $flatten\u_wr.\u_next.$add$rtl/axi_burst_next.v:15$59
+    Found 2 activation_patterns using ctrl signal { \u_wr.load \u_wr.beat $flatten\u_wr.\u_next.$procmux$752_CMP $flatten\u_wr.\u_next.$procmux$751_CMP }.
+    Found 1 candidates: $flatten\u_rd.\u_next.$shl$rtl/axi_burst_next.v:13$53
+    Analyzing resource sharing with $flatten\u_rd.\u_next.$shl$rtl/axi_burst_next.v:13$53 ($shl):
+      Found cell that is never activated: $flatten\u_rd.\u_next.$add$rtl/axi_burst_next.v:15$59
+      Found 2 activation_patterns using ctrl signal { \u_rd.load \u_rd.issue $flatten\u_rd.\u_next.$procmux$752_CMP $flatten\u_rd.\u_next.$procmux$751_CMP }.
+      Activation pattern for cell $flatten\u_wr.\u_next.$shl$rtl/axi_burst_next.v:13$53: { \u_wr.load \u_wr.beat $flatten\u_wr.\u_next.$procmux$752_CMP $flatten\u_wr.\u_next.$procmux$751_CMP } = 4'0100
+      Activation pattern for cell $flatten\u_wr.\u_next.$shl$rtl/axi_burst_next.v:13$53: { \u_wr.load \u_wr.beat $flatten\u_wr.\u_next.$procmux$751_CMP } = 3'011
+      Activation pattern for cell $flatten\u_rd.\u_next.$shl$rtl/axi_burst_next.v:13$53: { \u_rd.load \u_rd.issue $flatten\u_rd.\u_next.$procmux$752_CMP $flatten\u_rd.\u_next.$procmux$751_CMP } = 4'0100
+      Activation pattern for cell $flatten\u_rd.\u_next.$shl$rtl/axi_burst_next.v:13$53: { \u_rd.load \u_rd.issue $flatten\u_rd.\u_next.$procmux$751_CMP } = 3'011
+      Size of SAT problem: 0 cells, 214 variables, 496 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \u_rd.load \u_rd.issue $flatten\u_rd.\u_next.$procmux$752_CMP $flatten\u_rd.\u_next.$procmux$751_CMP \u_wr.load \u_wr.beat $flatten\u_wr.\u_next.$procmux$752_CMP $flatten\u_wr.\u_next.$procmux$751_CMP } = 8'01000100
+  Analyzing resource sharing options for $flatten\u_rd.\u_next.$shl$rtl/axi_burst_next.v:14$55 ($shl):
+    Found 1 activation_patterns using ctrl signal { \u_rd.load \u_rd.issue $flatten\u_rd.\u_next.$procmux$751_CMP }.
+    No candidates found.
+  Analyzing resource sharing options for $flatten\u_rd.\u_next.$shl$rtl/axi_burst_next.v:13$53 ($shl):
+    Found 2 activation_patterns using ctrl signal { \u_rd.load \u_rd.issue $flatten\u_rd.\u_next.$procmux$752_CMP $flatten\u_rd.\u_next.$procmux$751_CMP }.
+    No candidates found.
+Removing 2 cells in module axi4_mem_slave:
+  Removing cell $flatten\u_rd.\u_next.$add$rtl/axi_burst_next.v:15$59 ($add).
+  Removing cell $flatten\u_wr.\u_next.$add$rtl/axi_burst_next.v:15$59 ($add).
+
+10.15. Executing OPT pass (performing simple optimizations).
+
+10.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_mem_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+10.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_mem_slave.
+Performed a total of 0 changes.
+
+10.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 2 unused cells and 6 unused wires.
+<suppressed ~3 debug messages>
+
+10.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_mem_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+10.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_mem_slave.
+Performed a total of 0 changes.
+
+10.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+
+10.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.15.16. Finished OPT passes. (There is nothing left to do.)
+
+10.16. Executing MEMORY pass.
+
+10.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+10.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+10.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing axi4_mem_slave.u_rd.u_q.mem write port 0.
+  Analyzing axi4_mem_slave.u_rd.u_r.mem write port 0.
+  Analyzing axi4_mem_slave.u_wr.u_b.mem write port 0.
+  Analyzing axi4_mem_slave.u_wr.u_q.mem write port 0.
+
+10.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+10.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\u_rd.u_q.mem'[0] in module `\axi4_mem_slave': no output FF found.
+Checking read port `\u_rd.u_r.mem'[0] in module `\axi4_mem_slave': no output FF found.
+Checking read port `\u_wr.u_b.mem'[0] in module `\axi4_mem_slave': no output FF found.
+Checking read port `\u_wr.u_q.mem'[0] in module `\axi4_mem_slave': no output FF found.
+Checking read port address `\u_rd.u_q.mem'[0] in module `\axi4_mem_slave': merged address FF to cell.
+Checking read port address `\u_rd.u_r.mem'[0] in module `\axi4_mem_slave': merged address FF to cell.
+Checking read port address `\u_wr.u_b.mem'[0] in module `\axi4_mem_slave': merged address FF to cell.
+Checking read port address `\u_wr.u_q.mem'[0] in module `\axi4_mem_slave': merged address FF to cell.
+
+10.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+
+10.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+10.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+10.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+
+10.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+10.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+
+10.18. Executing OPT pass (performing simple optimizations).
+
+10.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+<suppressed ~82 debug messages>
+
+10.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 4 unused cells and 42 unused wires.
+<suppressed ~5 debug messages>
+
+10.18.5. Finished fast OPT passes.
+
+10.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \u_rd.u_q.mem in module \axi4_mem_slave:
+  created 4 $dff cells and 0 static cells of width 50.
+Extracted addr FF from read port 0 of axi4_mem_slave.u_rd.u_q.mem: $\u_rd.u_q.mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+Mapping memory \u_rd.u_r.mem in module \axi4_mem_slave:
+  created 4 $dff cells and 0 static cells of width 71.
+Extracted addr FF from read port 0 of axi4_mem_slave.u_rd.u_r.mem: $\u_rd.u_r.mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+Mapping memory \u_wr.u_b.mem in module \axi4_mem_slave:
+  created 4 $dff cells and 0 static cells of width 6.
+Extracted addr FF from read port 0 of axi4_mem_slave.u_wr.u_b.mem: $\u_wr.u_b.mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+Mapping memory \u_wr.u_q.mem in module \axi4_mem_slave:
+  created 4 $dff cells and 0 static cells of width 50.
+Extracted addr FF from read port 0 of axi4_mem_slave.u_wr.u_q.mem: $\u_wr.u_q.mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+
+10.20. Executing OPT pass (performing simple optimizations).
+
+10.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+<suppressed ~16 debug messages>
+
+10.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_mem_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+10.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_mem_slave.
+Performed a total of 0 changes.
+
+10.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.20.6. Executing OPT_SHARE pass.
+
+10.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $\u_rd.u_q.mem$rdreg[0] ($dff) from module axi4_mem_slave (D = $auto$rtlil.cc:2498:Mux$1007, Q = $\u_rd.u_q.mem$rdreg[0]$q, rval = 2'00).
+Adding SRST signal on $\u_rd.u_r.mem$rdreg[0] ($dff) from module axi4_mem_slave (D = $auto$rtlil.cc:2498:Mux$1012, Q = $\u_rd.u_r.mem$rdreg[0]$q, rval = 2'00).
+Adding SRST signal on $\u_wr.u_b.mem$rdreg[0] ($dff) from module axi4_mem_slave (D = $auto$rtlil.cc:2498:Mux$1017, Q = $\u_wr.u_b.mem$rdreg[0]$q, rval = 2'00).
+Adding SRST signal on $\u_wr.u_q.mem$rdreg[0] ($dff) from module axi4_mem_slave (D = $auto$rtlil.cc:2498:Mux$1022, Q = $\u_wr.u_q.mem$rdreg[0]$q, rval = 2'00).
+
+10.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 4 unused cells and 44 unused wires.
+<suppressed ~5 debug messages>
+
+10.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_mem_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+10.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_mem_slave.
+Performed a total of 0 changes.
+
+10.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.20.14. Executing OPT_SHARE pass.
+
+10.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\u_wr.u_q.mem[3]$1212 ($dff) from module axi4_mem_slave (D = { \s_axi_awid \s_axi_awaddr \s_axi_awlen \s_axi_awsize \s_axi_awburst \s_axi_awlock }, Q = \u_wr.u_q.mem[3]).
+Adding EN signal on $memory\u_wr.u_q.mem[2]$1210 ($dff) from module axi4_mem_slave (D = { \s_axi_awid \s_axi_awaddr \s_axi_awlen \s_axi_awsize \s_axi_awburst \s_axi_awlock }, Q = \u_wr.u_q.mem[2]).
+Adding EN signal on $memory\u_wr.u_q.mem[1]$1208 ($dff) from module axi4_mem_slave (D = { \s_axi_awid \s_axi_awaddr \s_axi_awlen \s_axi_awsize \s_axi_awburst \s_axi_awlock }, Q = \u_wr.u_q.mem[1]).
+Adding EN signal on $memory\u_wr.u_q.mem[0]$1206 ($dff) from module axi4_mem_slave (D = { \s_axi_awid \s_axi_awaddr \s_axi_awlen \s_axi_awsize \s_axi_awburst \s_axi_awlock }, Q = \u_wr.u_q.mem[0]).
+Adding EN signal on $memory\u_wr.u_b.mem[3]$1163 ($dff) from module axi4_mem_slave (D = { \u_wr.id \u_wr.resp }, Q = \u_wr.u_b.mem[3]).
+Adding EN signal on $memory\u_wr.u_b.mem[2]$1161 ($dff) from module axi4_mem_slave (D = { \u_wr.id \u_wr.resp }, Q = \u_wr.u_b.mem[2]).
+Adding EN signal on $memory\u_wr.u_b.mem[1]$1159 ($dff) from module axi4_mem_slave (D = { \u_wr.id \u_wr.resp }, Q = \u_wr.u_b.mem[1]).
+Adding EN signal on $memory\u_wr.u_b.mem[0]$1157 ($dff) from module axi4_mem_slave (D = { \u_wr.id \u_wr.resp }, Q = \u_wr.u_b.mem[0]).
+Adding EN signal on $memory\u_rd.u_r.mem[3]$1114 ($dff) from module axi4_mem_slave (D = { \u_rd.pm [6:3] \u_rd.u_r.din [66:1] \u_rd.pm [0] }, Q = \u_rd.u_r.mem[3]).
+Adding EN signal on $memory\u_rd.u_r.mem[2]$1112 ($dff) from module axi4_mem_slave (D = { \u_rd.pm [6:3] \u_rd.u_r.din [66:1] \u_rd.pm [0] }, Q = \u_rd.u_r.mem[2]).
+Adding EN signal on $memory\u_rd.u_r.mem[1]$1110 ($dff) from module axi4_mem_slave (D = { \u_rd.pm [6:3] \u_rd.u_r.din [66:1] \u_rd.pm [0] }, Q = \u_rd.u_r.mem[1]).
+Adding EN signal on $memory\u_rd.u_r.mem[0]$1108 ($dff) from module axi4_mem_slave (D = { \u_rd.pm [6:3] \u_rd.u_r.din [66:1] \u_rd.pm [0] }, Q = \u_rd.u_r.mem[0]).
+Adding EN signal on $memory\u_rd.u_q.mem[3]$1065 ($dff) from module axi4_mem_slave (D = { \s_axi_arid \s_axi_araddr \s_axi_arlen \s_axi_arsize \s_axi_arburst \s_axi_arlock }, Q = \u_rd.u_q.mem[3]).
+Adding EN signal on $memory\u_rd.u_q.mem[2]$1063 ($dff) from module axi4_mem_slave (D = { \s_axi_arid \s_axi_araddr \s_axi_arlen \s_axi_arsize \s_axi_arburst \s_axi_arlock }, Q = \u_rd.u_q.mem[2]).
+Adding EN signal on $memory\u_rd.u_q.mem[1]$1061 ($dff) from module axi4_mem_slave (D = { \s_axi_arid \s_axi_araddr \s_axi_arlen \s_axi_arsize \s_axi_arburst \s_axi_arlock }, Q = \u_rd.u_q.mem[1]).
+Adding EN signal on $memory\u_rd.u_q.mem[0]$1059 ($dff) from module axi4_mem_slave (D = { \s_axi_arid \s_axi_araddr \s_axi_arlen \s_axi_arsize \s_axi_arburst \s_axi_arlock }, Q = \u_rd.u_q.mem[0]).
+
+10.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 16 unused cells and 16 unused wires.
+<suppressed ~17 debug messages>
+
+10.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi4_mem_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~17 debug messages>
+
+10.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi4_mem_slave.
+Performed a total of 0 changes.
+
+10.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.20.22. Executing OPT_SHARE pass.
+
+10.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+
+10.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+
+10.20.26. Finished OPT passes. (There is nothing left to do.)
+
+10.21. Executing TECHMAP pass (map to technology primitives).
+
+10.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+10.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper maccmap for cells of type $macc.
+  add \u_rd.credit (3 bits, unsigned)
+  sub \u_rd.issue (1 bits, unsigned)
+  add bits \u_rd.pop (1 bits)
+  packed 1 (1) bits / 1 words into adder tree
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$c41e1e8abb5c6fe971146fb0022154fd19443777\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$constmap:66071bb8b1b439cd1a45426e4546acd593884618$paramod$7d43f905ba5152bf2bbcde358596a6994f9d9c33\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$constmap:d3ae5f5786c0322d619a779884ba9623b767b161$paramod$23dbdce3a9f1394f11b8e5a83f9a157cb7e73110\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$adbaf76fa5a3091a329503792521395f8ff4d1a4\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$ee3d784672cdb1cb32d9a801a3af776716f16b74\_90_alu for cells of type $alu.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_90_alu for cells of type $alu.
+Using template $paramod$constmap:9ad727a96f6ed1d6d3427ca6c7b133f7d15ff32a$paramod$8e5c3995bd945d37df145d42cdf37c791a39a766\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$constmap:d2c626564aa6864a27c9606a295bc141f031f8e8$paramod$42e12d30c151a50db64c712063a0015181bc129c\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $dff.
+  add \u_wr.places (3 bits, unsigned)
+  sub \u_wr.load (1 bits, unsigned)
+  add bits \u_wr.pop (1 bits)
+  packed 1 (1) bits / 1 words into adder tree
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2540 debug messages>
+
+10.22. Executing OPT pass (performing simple optimizations).
+
+10.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+<suppressed ~648 debug messages>
+
+10.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+<suppressed ~318 debug messages>
+Removed a total of 106 cells.
+
+10.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$2766 ($_DFFE_PP_) from module axi4_mem_slave (D = $auto$wreduce.cc:461:run$938 [11], Q = \u_rd.addr [11]).
+Adding EN signal on $auto$ff.cc:266:slice$1601 ($_DFFE_PP_) from module axi4_mem_slave (D = $auto$wreduce.cc:461:run$941 [11], Q = \u_wr.addr [11]).
+
+10.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 167 unused cells and 839 unused wires.
+<suppressed ~180 debug messages>
+
+10.22.5. Rerunning OPT passes. (Removed registers in this run.)
+
+10.22.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+<suppressed ~5 debug messages>
+
+10.22.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+Removed a total of 0 cells.
+
+10.22.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.22.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+10.22.10. Finished fast OPT passes.
+
+10.23. Executing ABC pass (technology mapping using ABC).
+
+10.23.1. Extracting gate netlist of module `\axi4_mem_slave' to `<abc-temp-dir>/input.blif'..
+Extracted 1931 gates and 2902 wires to a netlist network with 968 inputs and 337 outputs.
+
+10.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:      685
+ABC RESULTS:             ORNOT cells:       33
+ABC RESULTS:              NAND cells:       64
+ABC RESULTS:               NOR cells:       86
+ABC RESULTS:               NOT cells:       76
+ABC RESULTS:              XNOR cells:       29
+ABC RESULTS:                OR cells:      230
+ABC RESULTS:               AND cells:       52
+ABC RESULTS:            ANDNOT cells:      364
+ABC RESULTS:               XOR cells:      139
+ABC RESULTS:        internal signals:     1597
+ABC RESULTS:           input signals:      968
+ABC RESULTS:          output signals:      337
+Removing temp directory.
+
+10.24. Executing OPT pass (performing simple optimizations).
+
+10.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi4_mem_slave.
+<suppressed ~195 debug messages>
+
+10.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi4_mem_slave'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+10.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi4_mem_slave..
+Removed 5 unused cells and 1799 unused wires.
+<suppressed ~45 debug messages>
+
+10.24.5. Finished fast OPT passes.
+
+10.25. Executing HIERARCHY pass (managing design hierarchy).
+
+10.25.1. Analyzing design hierarchy..
+Top module:  \axi4_mem_slave
+
+10.25.2. Analyzing design hierarchy..
+Top module:  \axi4_mem_slave
+Removed 0 unused modules.
+
+10.26. Printing statistics.
+
+=== axi4_mem_slave ===
+
+   Number of wires:               1775
+   Number of wire bits:           4307
+   Number of public wires:         265
+   Number of public wire bits:    2753
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2646
+     $_ANDNOT_                     362
+     $_AND_                         52
+     $_DFFE_PP_                    847
+     $_DFF_P_                        8
+     $_MUX_                        685
+     $_NAND_                        64
+     $_NOR_                         81
+     $_NOT_                         71
+     $_ORNOT_                       33
+     $_OR_                         230
+     $_SDFFE_PN0P_                  29
+     $_SDFFE_PN1P_                   1
+     $_SDFFE_PP0P_                   1
+     $_SDFFE_PP1P_                   1
+     $_SDFF_PN0_                    12
+     $_SDFF_PN1_                     2
+     $_XNOR_                        27
+     $_XOR_                        139
+     $paramod$6277c0d995ab0cbeee10a443448de6f75351f37e\sdp_ram      1
+
+10.27. Executing CHECK pass (checking for obvious problems).
+Checking module axi4_mem_slave...
+Found and reported 0 problems.
+
+11. Executing CHECK pass (checking for obvious problems).
+Checking module axi4_mem_slave...
+Found and reported 0 problems.
+
+12. Printing statistics.
+
+=== axi4_mem_slave ===
+
+   Number of wires:               1775
+   Number of wire bits:           4307
+   Number of public wires:         265
+   Number of public wire bits:    2753
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2646
+     $_ANDNOT_                     362
+     $_AND_                         52
+     $_DFFE_PP_                    847
+     $_DFF_P_                        8
+     $_MUX_                        685
+     $_NAND_                        64
+     $_NOR_                         81
+     $_NOT_                         71
+     $_ORNOT_                       33
+     $_OR_                         230
+     $_SDFFE_PN0P_                  29
+     $_SDFFE_PN1P_                   1
+     $_SDFFE_PP0P_                   1
+     $_SDFFE_PP1P_                   1
+     $_SDFF_PN0_                    12
+     $_SDFF_PN1_                     2
+     $_XNOR_                        27
+     $_XOR_                        139
+     $paramod$6277c0d995ab0cbeee10a443448de6f75351f37e\sdp_ram      1
+
+13. Executing Verilog backend.
+
+13.1. Executing BMUXMAP pass.
+
+13.2. Executing DEMUXMAP pass.
+Dumping module `\axi4_mem_slave'.
+
+Warnings: 4 unique messages, 8 total
+End of script. Logfile hash: ff864ae3a1, CPU: user 1.40s system 0.01s, MEM: 31.96 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 26% 40x opt_expr (0 sec), 19% 26x opt_clean (0 sec), ...

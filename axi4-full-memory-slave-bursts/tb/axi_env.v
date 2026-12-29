@@ -118,21 +118,22 @@ module axi_env #(
     integer r_n = 0, ar_p = 0, ar_h = 0, rt_p = 0, rt_n = 0;
 
     // Strobe style: 0 random, 1 all legal lanes, 2 none
+    // badlast: 1 WLAST missing, 2 WLAST missing and an extra one early, 3 only an extra one early
     task post_w(input integer id, input [ADDR_W-1:0] a, input integer len, input integer size, input [1:0] bt,
-                input lock, input integer sty, input badlast);
+                input lock, input integer sty, input integer badlast);
         integer n, i, nb, k; reg [ADDR_W-1:0] x;
         begin
             k = w_n; nb = 1 << size;
             if (k >= NT - 1) begin $display("  ERROR testbench: too many bursts"); errors = errors + 1; $finish(0); end
             w_id[k] = id; w_addr[k] = a; w_len[k] = len; w_size[k] = size; w_bt[k] = bt; w_lock[k] = lock;
-            w_badlast[k] = badlast; w_first[k] = bt_n; w_done[k] = -1; w_none[k] = 0;
+            w_badlast[k] = (badlast != 0); w_first[k] = bt_n; w_done[k] = -1; w_none[k] = 0;
             for (n = 0; n <= len; n = n + 1) begin
                 x = beat_addr(a, len, size, bt, n);
                 bd[bt_n % NB] = rnd_data(0); bs[bt_n % NB] = 0;
                 // Lanes from the byte address up to the end of its aligned container
                 for (i = x % B; i <= (x / nb * nb + nb - 1) % B || (nb > B && i < B); i = i + 1)
                     bs[bt_n % NB][i] = (sty == 1) || (sty == 0 && pct(70));
-                bl[bt_n % NB] = (n == len) ^ (badlast && (n == len || (n == 0 && len > 1)));
+                bl[bt_n % NB] = (n == len) ? (badlast == 0 || badlast == 3) : (n == len / 2 && badlast >= 2);
                 bt_n = bt_n + 1;
             end
             w_n = w_n + 1;
@@ -486,7 +487,9 @@ module axi_env #(
                 post_r(1, 256, 0, SM, INCR, 0);
             end
             // WLAST in the wrong place: reported, burst ends after AWLEN + 1 beats
-            for (k = 0; k < 5; k = k + 1) begin post_w(2, 512, k, SM, INCR, 0, 1, 1); post_w(3, 512, k, SM, INCR, 0, 1, 0); end
+            for (k = 0; k < 6; k = k + 1) for (d = 1; d <= 3; d = d + 1) begin
+                post_w(2, 512, k + (d == 3), SM, INCR, 0, 1, d); post_w(3, 512, k, SM, INCR, 0, 1, 0);
+            end
             // No strobes at all: OKAY and nothing changes
             post_w(3, 512, 7, SM, INCR, 0, 2, 0);
             idle;
@@ -550,12 +553,14 @@ module axi_env #(
             end
             // a new exclusive read of the same ID replaces the old one
             ex_read(0, 1024, 0, SM); ex_read(0, 2048, 0, SM); ex_write(0, 2048, 0, SM, EXOKAY, "second reservation of an ID");
-            // more readers than places: the oldest is given up
-            if (EX_N > 0 && EX_N + 1 <= IDS) begin
-                for (k = 0; k <= EX_N; k = k + 1) ex_read(k, 1024 + 128 * k, 0, SM);
-                for (k = EX_N; k >= 0; k = k - 1) begin
+            ex_read(0, 1024, 0, SM); ex_read(0, 2048, 0, SM); ex_write(0, 1024, 0, SM, OKAY, "first reservation was replaced");
+            // more readers than places: the first ones are given up, in turn
+            m = (EX_N + 2 <= IDS) ? EX_N + 2 : IDS;
+            if (EX_N > 0) begin
+                for (k = 0; k < m; k = k + 1) ex_read(k, 1024 + 128 * k, 0, SM);
+                for (k = m - 1; k >= 0; k = k - 1) begin
                     post_w(k, 1024 + 128 * k, 0, SM, INCR, 1, 1, 0); idle;
-                    chk(w_resp[w_n-1] === (k >= 1 ? EXOKAY : OKAY), "which reservation was given up");
+                    chk(w_resp[w_n-1] === (k >= m - EX_N ? EXOKAY : OKAY), "which reservation was given up");
                 end
             end
             // not allowed as exclusive: normal read answer, the write fails
@@ -755,8 +760,9 @@ module axi_env #(
                     post_w(z, 1024 + 64 * z, rnd(16), SM, INCR, 0, 1, 0); post_r(z, 1024 + 64 * z, rnd(16), SM, INCR, z == 5);
                 end
                 repeat (3 + rnd(60)) tick;
-                reset; fill;
-                post_w(0, 1024, 3, SM, INCR, 1, 1, 0); idle;    // no reservation survives a reset
+                reset; fill;                    // the last writes were cut off, so start with new data
+                ex_read(0, 1024, 0, SM); reset;
+                ex_write(0, 1024, 0, SM, OKAY, "no reservation survives a reset");
                 random_run(40, 1, 6, 6);
             end
             check_mem;

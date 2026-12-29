@@ -1,0 +1,48 @@
+MISSED  ADDR: later beats keep the unaligned offset
+CAUGHT  ADDR: WRAP does not wrap                                     | config 0: read data
+CAUGHT  ADDR: WRAP window ignores the size                           | config 0: read data
+CAUGHT  ADDR: FIXED counts up                                        | config 0: read data
+CAUGHT  CHECK: only one upper address bit is looked at               | config 0: RRESP
+CAUGHT  CHECK: a burst may cross 4 KB                                | config 0: BRESP of a refused write
+CAUGHT  CHECK: unaligned start counted twice in the 4 KB rule        | config 0: BRESP
+CAUGHT  CHECK: FIXED longer than 16 beats                            | config 0: RRESP
+CAUGHT  CHECK: WRAP with an unaligned start                          | config 0: RRESP
+CAUGHT  CHECK: beats wider than the bus                              | config 0: RRESP
+CAUGHT  CHECK: reserved burst type                                   | config 0: RRESP
+CAUGHT  CHECK: exclusive burst not aligned to its size               | config 0: RRESP
+CAUGHT  CHECK: exclusive FIXED burst                                 | config 0: RRESP
+CAUGHT  MONITOR: only a write to the first address counts            | config 0: exclusive write must fail but did not
+CAUGHT  MONITOR: other bytes of the same word are missed             | config 0: write into the same word
+CAUGHT  MONITOR: address is not compared                             | config 0: exclusive write must fail but did not
+CAUGHT  MONITOR: length is not compared                              | config 0: exclusive write must fail but did not
+CAUGHT  MONITOR: size is not compared                                | config 0: exclusive write must fail but did not
+CAUGHT  MONITOR: ID is not compared                                  | config 0: exclusive write must fail but did not
+CAUGHT  MONITOR: a reservation can be used twice                     | config 0: exclusive write must fail but did not
+MISSED  MONITOR: old reservation of the same ID stays
+MISSED  MONITOR: reservations survive a reset
+MISSED  MONITOR: always the same place is given up
+CAUGHT  MONITOR: reservation starts 4 clocks too late                | config 0: exclusive write must fail but did not
+CAUGHT  READ: does not reserve a place in the output queue           | config 0: R changed while waiting for RREADY
+CAUGHT  READ: a gap between bursts                                   | config 0: reads must have no gap, also between bursts
+CAUGHT  READ: refused read shows memory data                         | config 0: data of a refused read
+CAUGHT  READ: refused read says OKAY                                 | config 0: RRESP
+CAUGHT  READ: EXOKAY for every locked read                           | config 0: RRESP
+CAUGHT  READ: locked read of a bad shape is reserved                 | config 0: RRESP
+CAUGHT  READ: RREADY goes straight into the request path             | config 0: an output follows an input without a clock
+CAUGHT  WRITE: refused burst is stored                               | config 0: memory content differs from the model
+CAUGHT  WRITE: failed exclusive write is stored                      | config 0: read data
+CAUGHT  WRITE: exclusive check only for the first beat               | config 0: exclusive write must fail but did not
+CAUGHT  WRITE: exclusive check again for each beat                   | config 0: exclusive write must succeed but did not
+CAUGHT  WRITE: strobes are ignored                                   | config 0: read data
+CAUGHT  WRITE: beats without strobes break reservations              | config 0: exclusive write must succeed but did not
+CAUGHT  WRITE: failed exclusive write breaks other reservations      | config 0: exclusive write must succeed but did not
+CAUGHT  WRITE: missing WLAST is not reported                         | config 0: BRESP of a refused write
+MISSED  WRITE: early WLAST is not reported
+CAUGHT  WRITE: response already with the first beat                  | config 0: B before the address and all data were taken
+CAUGHT  WRITE: response queue can overflow                           | config 0: B changed while waiting for BREADY
+CAUGHT  WRITE: a gap between bursts                                  | config 0: writes must have no gap, also between bursts
+CAUGHT  WRITE: response has the ID of the next burst                 | config 0: BID
+CAUGHT  WRITE: WREADY waits for WVALID through logic                 | config 0: an output follows an input without a clock
+CAUGHT  RAM: read returns the neighbour lane                         | config 0: read data
+CAUGHT  QUEUE: accepts data when it is full                          | config 0: memory content differs from the model
+42 of 47 bugs caught

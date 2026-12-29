@@ -45,6 +45,7 @@ module axi_wr_ch #(
 
     // ---- waiting bursts ----
     wire              q_empty, q_full, load;
+    wire [Q_AW:0]     q_count;
     wire [ID_W-1:0]   h_id;
     wire [ADDR_W-1:0] h_addr;
     wire [7:0]        h_len;
@@ -55,7 +56,7 @@ module axi_wr_ch #(
     assign awready = !q_full;
     sync_fifo #(.W(ID_W+ADDR_W+14), .AW(Q_AW)) u_q (.clk(clk), .rst_n(rst_n),
         .wr(awvalid && awready), .din({awid, awaddr, awlen, awsize, awburst, awlock}),
-        .rd(load), .dout({h_id, h_addr, h_len, h_size, h_burst, h_lock}), .empty(q_empty), .full(q_full));
+        .rd(load), .dout({h_id, h_addr, h_len, h_size, h_burst, h_lock}), .empty(q_empty), .full(q_full), .count(q_count));
 
     axi_burst_check #(.ADDR_W(ADDR_W), .MEM_AW(MEM_AW), .SIZE_M(SIZE_M)) u_chk (
         .addr(h_addr), .len(h_len), .size(h_size), .burst(h_burst), .bad(h_bad), .ex_ok(h_ex_ok), .ex_mask(h_mask));
@@ -131,20 +132,20 @@ module axi_wr_ch #(
     wire       err  = bad || last_err || !wlast;     // only used with the last beat
     wire [1:0] resp = err ? 2'b10 : {1'b0, lock && pass};
     wire       b_empty, b_full;
+    wire [B_AW:0] filled;
     sync_fifo #(.W(ID_W+2), .AW(B_AW)) u_b (.clk(clk), .rst_n(rst_n),
-        .wr(beat && last), .din({id, resp}), .rd(pop), .dout({bid, bresp}), .empty(b_empty), .full(b_full));
+        .wr(beat && last), .din({id, resp}), .rd(pop), .dout({bid, bresp}), .empty(b_empty), .full(b_full), .count(filled));
     assign bvalid = !b_empty;
 
 `ifdef FORMAL
     // Every place is free, promised to the burst in work, or filled
-    wire [B_AW:0] filled = u_b.wp - u_b.rp;
     reg past = 0;
     always @(posedge clk) past <= 1;
     always @* if (!past) assume (!rst_n);
     always @(posedge clk) if (past && rst_n) begin
         a_places: assert (places + filled + busy == (1 << B_AW));
         a_range:  assert (places <= (1 << B_AW) && filled <= (1 << B_AW));
-        a_queue:  assert ((u_q.wp - u_q.rp) <= (1 << Q_AW));
+        a_queue:  assert (q_count <= (1 << Q_AW));
         a_room:   assert (!(beat && last && b_full));
         if ($past(rst_n) && $past(bvalid && !bready))
             a_hold: assert (bvalid && {bid, bresp} == $past({bid, bresp}));

@@ -1,0 +1,10 @@
+  config 0:   64 bit, 16 KB, 4 ID bits, 2 reservations, latency 4 | 7419 writes, 5933 reads, 98489 beats | 10836 racing reads | exclusive 466 ok 915 failed | counter 202 of 558 | 232343 checks, 0 errors
+  config 1:   32 bit,  4 KB, 4 ID bits, 2 reservations, latency 5 | 5967 writes, 5172 reads, 74621 beats | 6889 racing reads | exclusive 442 ok 836 failed | counter 190 of 545 | 197286 checks, 0 errors
+  config 2:    8 bit,  4 KB, 2 ID bits, 1 reservations, latency 4 | 5128 writes, 4259 reads, 81115 beats | 1984 racing reads | exclusive 234 ok 763 failed | counter 116 of 548 | 155635 checks, 0 errors
+  config 3:   16 bit,  8 KB, 3 ID bits, 3 reservations, latency 4 | 5811 writes, 4799 reads, 90374 beats | 4394 racing reads | exclusive 647 ok 731 failed | counter 215 of 559 | 184642 checks, 0 errors
+  config 4:  128 bit, 16 KB, 6 ID bits, 4 reservations, latency 5 | 11294 writes, 7825 reads, 129762 beats | 20685 racing reads | exclusive 771 ok 1356 failed | counter 207 of 546 | 313395 checks, 0 errors
+  config 5:  256 bit,  8 KB, 4 ID bits, 0 reservations, latency 4 | 15984 writes, 9437 reads, 180453 beats | 37083 racing reads | exclusive 0 ok 0 failed | counter 0 of 0 | 407238 checks, 0 errors
+  config 6:  512 bit, 16 KB, 4 ID bits, 1 reservations, latency 5 | 19248 writes, 12059 reads, 213243 beats | 44757 racing reads | exclusive 213 ok 1095 failed | counter 103 of 551 | 487705 checks, 0 errors
+  config 7: 1024 bit, 16 KB, 3 ID bits, 2 reservations, latency 4 | 23337 writes, 14160 reads, 253920 beats | 50054 racing reads | exclusive 386 ok 1232 failed | counter 206 of 568 | 568196 checks, 0 errors
+2546440 checks, 0 errors
+ALL TESTS PASSED

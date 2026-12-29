@@ -42,6 +42,7 @@ module axi_rd_ch #(
 
     // ---- waiting bursts ----
     wire              q_empty, q_full, load;
+    wire [Q_AW:0]     q_count;
     wire [ID_W-1:0]   h_id;
     wire [ADDR_W-1:0] h_addr;
     wire [7:0]        h_len;
@@ -52,7 +53,7 @@ module axi_rd_ch #(
     assign arready = !q_full;
     sync_fifo #(.W(ID_W+ADDR_W+14), .AW(Q_AW)) u_q (.clk(clk), .rst_n(rst_n),
         .wr(arvalid && arready), .din({arid, araddr, arlen, arsize, arburst, arlock}),
-        .rd(load), .dout({h_id, h_addr, h_len, h_size, h_burst, h_lock}), .empty(q_empty), .full(q_full));
+        .rd(load), .dout({h_id, h_addr, h_len, h_size, h_burst, h_lock}), .empty(q_empty), .full(q_full), .count(q_count));
 
     axi_burst_check #(.ADDR_W(ADDR_W), .MEM_AW(MEM_AW), .SIZE_M(SIZE_M)) u_chk (
         .addr(h_addr), .len(h_len), .size(h_size), .burst(h_burst), .bad(h_bad), .ex_ok(h_ex_ok), .ex_mask(h_mask));
@@ -128,15 +129,15 @@ module axi_rd_ch #(
         if (!rst_n) credit <= {1'b1, {R_AW{1'b0}}};
         else        credit <= credit - {{R_AW{1'b0}}, issue} + {{R_AW{1'b0}}, pop};
 
-    wire r_empty, r_full;
+    wire          r_empty, r_full;
+    wire [R_AW:0] filled;
     sync_fifo #(.W(ID_W+DATA_W+3), .AW(R_AW)) u_r (.clk(clk), .rst_n(rst_n),
         .wr(push), .din({m_id, m_bad ? {DATA_W{1'b0}} : ram_q, m_bad ? 2'b10 : {1'b0, m_ex}, m_last}),
-        .rd(pop), .dout({rid, rdata, rresp, rlast}), .empty(r_empty), .full(r_full));
+        .rd(pop), .dout({rid, rdata, rresp, rlast}), .empty(r_empty), .full(r_full), .count(filled));
     assign rvalid = !r_empty;
 
 `ifdef FORMAL
     // Every place is free, on its way, or filled
-    wire [R_AW:0] filled = u_r.wp - u_r.rp;
     integer k;
     reg [R_AW:0] on_way;
     always @* begin
@@ -149,7 +150,7 @@ module axi_rd_ch #(
     always @(posedge clk) if (past && rst_n) begin
         a_places: assert (credit + on_way + filled == (1 << R_AW));
         a_range:  assert (credit <= (1 << R_AW) && filled <= (1 << R_AW));
-        a_queue:  assert ((u_q.wp - u_q.rp) <= (1 << Q_AW));
+        a_queue:  assert (q_count <= (1 << Q_AW));
         a_room:   assert (!(push && r_full));
         if ($past(rst_n) && $past(rvalid && !rready))
             a_hold: assert (rvalid && {rid, rdata, rresp, rlast} == $past({rid, rdata, rresp, rlast}));

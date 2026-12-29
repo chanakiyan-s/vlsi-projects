@@ -1,0 +1,30 @@
+
+10. Printing statistics.
+
+=== axi4_mem_slave ===
+
+   Number of wires:                601
+   Number of wire bits:           4160
+   Number of public wires:         265
+   Number of public wire bits:    2373
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1034
+     BUFG                            1
+     CARRY4                         28
+     FDRE                          189
+     FDSE                            4
+     IBUF                          180
+     INV                            62
+     LUT2                          191
+     LUT3                           47
+     LUT4                           37
+     LUT5                           58
+     LUT6                           88
+     MUXF7                          22
+     MUXF8                          10
+     OBUF                           82
+     RAM32M                         31
+     RAMB36E1                        4
+

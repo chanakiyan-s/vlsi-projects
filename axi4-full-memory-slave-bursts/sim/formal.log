@@ -1,0 +1,10 @@
+burst addresses and rules, 64 bit, 16 KB       first clocks PASSED, induction -, cover PASSED
+burst addresses and rules, 8 bit, 4 KB         first clocks PASSED, induction -, cover PASSED
+burst addresses and rules, 1024 bit, 1 MB      first clocks PASSED, induction -, cover PASSED
+exclusive monitor, 1 reservation               first clocks PASSED, induction PASSED, cover PASSED
+exclusive monitor, 2 reservations              first clocks PASSED, induction PASSED, cover PASSED
+exclusive monitor, 4 reservations              first clocks PASSED, induction PASSED, cover PASSED
+read channel, latency 1                        first clocks PASSED, induction PASSED, cover PASSED
+read channel, latency 2                        first clocks PASSED, induction PASSED, cover PASSED
+write channel                                  first clocks PASSED, induction PASSED, cover PASSED
+ALL PROOFS PASSED

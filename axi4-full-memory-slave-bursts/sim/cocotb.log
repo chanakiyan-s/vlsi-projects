@@ -1,0 +1,5 @@
+cocotbext-axi, 8 bit: 3000 transfers and the whole memory correct
+cocotbext-axi, 32 bit: 3000 transfers and the whole memory correct
+cocotbext-axi, 64 bit: 3000 transfers and the whole memory correct
+cocotbext-axi, 512 bit: 3000 transfers and the whole memory correct
+COCOTB PASSED

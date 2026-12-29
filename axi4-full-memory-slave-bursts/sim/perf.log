@@ -1,0 +1,16 @@
+64-bit bus, 1 to 4 bursts open, percent of one word per clock (read / write)
+burst   1, 1 open:  16 /  20
+burst   1, 2 open:  33 /  40
+burst   1, 4 open:  66 /  80
+burst   4, 1 open:  44 /  50
+burst   4, 2 open:  88 / 100
+burst   4, 4 open:  99 / 100
+burst  16, 1 open:  76 /  80
+burst  16, 2 open:  99 / 100
+burst  16, 4 open:  99 / 100
+burst  64, 1 open:  92 /  94
+burst  64, 2 open:  99 / 100
+burst  64, 4 open:  99 / 100
+burst 256, 1 open:  98 /  98
+burst 256, 2 open:  99 / 100
+burst 256, 4 open:  99 / 100
