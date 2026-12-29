@@ -1,6 +1,0 @@
-  U2 P0 C0: 1,000,000 bytes in 515675 clocks
-UNROLL PRECOMP CSA   messages    checks  errors
-     2       0   0       6620   3614859       0
-TOTAL: 6620 messages, 3614859 checks, 0 errors
-ALL TESTS PASSED
-- tb/tb_sha256.v:57: Verilog $finish

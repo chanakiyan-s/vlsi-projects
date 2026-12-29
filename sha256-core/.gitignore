@@ -2,3 +2,5 @@
 sim/obj_dir*/
 sim/build.txt
 sim/vec_*.txt
+sim/long.tmp
+sim/one.log
