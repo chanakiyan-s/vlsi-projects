@@ -37,6 +37,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 31 | [AHB-Lite to APB4 bridge](ahb-lite-to-apb-bridge) | SoC bus, protocol conversion, formal | 23,211,131 checks over 10 configurations, every output predicted on every clock, bus rules and data path formally proved, matched with cocotbext-ahb and cocotbext-apb, 38 injected bugs caught |
 | 32 | [Soft-decision Viterbi decoder](viterbi-decoder) | Error correction, wireless (802.11) | 1,240,902 checks over 11 runs, IEEE example bits, 600 frames matched with scikit-commpy, measured bit error rate on the theory curve, 35 injected bugs caught |
 | 33 | [AXI4 memory slave with bursts and exclusive access](axi4-full-memory-slave-bursts) | SoC bus, atomic access, formal | 2,546,440 checks over 8 configurations, 8 to 1024 bits, 12,000 transfers matched with cocotbext-axi, burst addresses formally proved for all legal bursts, 47 injected bugs caught |
+| 34 | [Weight-stationary TPU with INT8 requantisation](weight-stationary-tpu-int8-requantise) | AI hardware, INT8 inference, formal | 8,106,787 checks over 6 configurations, exact clock counts, 295,519 outputs matched with ONNX Runtime, rounding formally proved, digit network on the RTL, 43 injected bugs caught |
 
 ## Run a project
 
