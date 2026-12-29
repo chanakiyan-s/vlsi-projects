@@ -16,7 +16,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] cordic-sin-cos
 - [x] pipelined-fir-filter
 - [x] ieee754-fp-adder
-- [ ] branch-predictor-bht-btb
+- [~] branch-predictor-bht-btb (started 2026-12-29 23:21 IST)
 - [ ] booth-wallace-multiplier
 - [ ] sobel-edge-detector
 - [ ] sdram-controller
