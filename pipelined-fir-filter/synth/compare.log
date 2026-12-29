@@ -1,1 +1,13 @@
-core        multipliers   gates    FFs  depth  latency clocks per sample
+taps core        multipliers   gates    FFs  depth clocks per sample
+  16 direct               16   14316    275     77 1
+  16 transposed            8    8588    785     28 1
+  16 symmetric             8    8063    872     28 1
+  16 serial                1    3089    367     34 16
+  32 direct               32   23585    531     78 1
+  32 transposed           16   14383   1540     29 1
+  32 symmetric            16   13832   1740     29 1
+  32 serial                1    3556    628     33 32
+  64 direct               64   34475   1011     77 1
+  64 transposed           29   23846   2845     29 1
+  64 symmetric            32   22038   3234     29 1
+  64 serial                1    4058   1145     34 64

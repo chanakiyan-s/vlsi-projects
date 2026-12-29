@@ -64,6 +64,13 @@ module fir_serial #(
 
     // ---- data path ----
     // A memory cannot be reset. Words not written since reset are read as 0 instead.
+    wire signed [CW-1:0] rom [0:N-1];       // coefficient table
+    genvar g;
+    generate
+        for (g = 0; g < N; g = g + 1) begin : g_rom
+            assign rom[g] = COEFS[g*CW +: CW];
+        end
+    endgenerate
     reg signed [DW-1:0] mem [0:N-1];
     reg signed [DW-1:0] xr;
     reg signed [CW-1:0] cr;
@@ -73,7 +80,7 @@ module fir_serial #(
     end
     always @(posedge clk)
         if (en && run) begin
-            cr      <= COEFS[k*CW +: CW];
+            cr      <= rom[k];
             a_first <= (k == {KW{1'b0}});
             a_last  <= (k == LAST);
             a_blank <= ({1'b0, k} >= fill);

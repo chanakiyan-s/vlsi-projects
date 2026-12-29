@@ -3,7 +3,7 @@
 // FIR filter: out[n] = h[0]*in[n] + h[1]*in[n-1] + ... + h[N-1]*in[n-N+1]
 // -----------------------------------------------------------------------------
 // Four architectures with the same ports and bit-identical results:
-//   ARCH 0  direct      N multipliers,   1 sample/clock, long adder chain
+//   ARCH 0  direct      N multipliers,   1 sample/clock, everything in one clock
 //   ARCH 1  transposed  N multipliers,   1 sample/clock, 1 adder per stage
 //   ARCH 2  symmetric   N/2 multipliers, 1 sample/clock, 1 adder per stage
 //   ARCH 3  serial      1 multiplier,    1 sample every N clocks

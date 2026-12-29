@@ -4,7 +4,7 @@
 #         make bugs       -> inject deliberate bugs, the testbench must catch each
 #         make lint       -> Verilator lint, eight configurations
 #         make synth      -> Yosys generic synthesis of the default design
-#         make compare    -> gates, flip-flops and logic depth of all architectures
+#         make compare    -> gates, flip-flops and logic depth, 16, 32 and 64 taps
 #         make png        -> redraw docs/waveform.png
 #         make wave       -> open waveform in GTKWave
 #         make clean

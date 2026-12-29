@@ -3,7 +3,7 @@
 // Direct form: the textbook drawing, and the baseline for the comparison
 // -----------------------------------------------------------------------------
 // Delay line -> N multipliers -> a chain of N-1 adders -> rounding, all in ONE
-// clock. Correct, but the longest path grows with N. Latency 2 clocks.
+// clock. Correct, but by far the longest path of the four. Latency 2 clocks.
 // =============================================================================
 module fir_direct #(
     parameter N  = 32,
