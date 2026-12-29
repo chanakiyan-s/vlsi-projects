@@ -179,7 +179,6 @@ def main():
             sens = [100 * (t + ck * (k / CK - 1)) / (t0 + rows[base, ln][1] * (k / CK - 1)) for k in (1, 4)]
             print(f"  {vn:16s}" + "".join(f"{e[p]:8.0f}" for p in PARTS) + f"{t:9.0f}{100*t/t0:11.1f}%   {sens[0]:5.1f}% / {sens[1]:5.1f}%{cyc:14d}")
     print("\nEvery result of every gate-level run matched the Python model.")
-    json.dump([[v, l, rows[v, l][0]] for v, l in rows], open("synth/power.json", "w"), indent=0)
     plot(rows)
 
 

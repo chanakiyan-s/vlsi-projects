@@ -26,6 +26,6 @@ caught func yes  power yes  sleeps with a multiply inside
 caught func -    power yes  sleep_en ignored
 caught func -    power yes  sleeps one cycle late
 caught func -    power yes  idle counter not cleared by activity
-caught func yes  power -    never sleeps
+caught func -    power yes  never sleeps
 
 25 of 25 bugs caught

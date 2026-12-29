@@ -10,7 +10,7 @@ A 32-bit pipelined ALU in which each power-saving technique can be switched on s
 | Verification | 11 configurations, **1,490,027 operations, 31,833,740 checks, 0 errors** |
 | Exhaustive | W=8 and W=4: every operation with every operand pair |
 | Formal | Gated ALU = plain ALU for every input in the first 10 clock cycles after reset (W=4, SAT solver) |
-| Bug injection | @BUGS@ |
+| Bug injection | 25 deliberate bugs, all caught; 10 of them only by the power checks |
 | Measured saving | Switching activity down to **11%** of the plain ALU for a typical instruction mix |
 | Lint | Verilator `-Wall`: clean, 7 variants x 4 widths |
 | Synthesis (Yosys) | 8,959 generic cells, 286 flip-flops, 5 latches (one per clock gate) |
@@ -110,7 +110,7 @@ These checks run all the time:
 The run went through 75,512 sleeps and 75,655 wake-ups. In 57,306 clock cycles a multiply was already waiting while the old supply was not yet reported gone.
 
 ### Why the power checks matter
-`make bugs` runs @TOTAL@ deliberate bugs (`sim/bugs.log`). @PONLY@ of them give **correct results in every test** and are caught only by the power checks. Examples: all banks load on every operation, or the multiplier never sleeps. A normal functional testbench would pass a "low-power" design that saves nothing.
+`make bugs` runs 25 deliberate bugs (`sim/bugs.log`). 10 of them give **correct results in every test** and are caught only by the power checks. Examples: all banks load on every operation, or the multiplier never sleeps. A normal functional testbench would pass a "low-power" design that saves nothing.
 
 ### Equivalence proof
 `make equiv` asks a SAT solver for any input sequence that makes the gated and the plain ALU differ. It finds none within 10 clock cycles after reset. This is a bounded proof for W=4 without power gating.
