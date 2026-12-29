@@ -1,0 +1,54 @@
+--- config 0: NSLV=4 SLV_AW=12 LOW_LATENCY=0 POSTED=1 TIMEOUT=0
+  PCLK = HCLK/1   wait states: read 3, write 3, bufferable write 1   clocks per transfer in a stream: 4.00, 4.00, 2.00
+  PCLK = HCLK/2   wait states: read 5, write 5, bufferable write 1   clocks per transfer in a stream: 6.00, 6.00, 4.00
+  PCLK = HCLK/4   wait states: read 11, write 11, bufferable write 3   clocks per transfer in a stream: 12.00, 12.00, 8.00
+  30894 AHB transfers, 29461 APB transfers, 2595351 checks, 0 errors, 0 broken bus rules
+--- config 1: NSLV=4 SLV_AW=12 LOW_LATENCY=1 POSTED=1 TIMEOUT=8
+  PCLK = HCLK/1   wait states: read 1, write 2, bufferable write 0   clocks per transfer in a stream: 2.00, 3.00, 2.00
+  PCLK = HCLK/2   wait states: read 4, write 4, bufferable write 0   clocks per transfer in a stream: 4.00, 6.00, 4.00
+  PCLK = HCLK/4   wait states: read 10, write 10, bufferable write 2   clocks per transfer in a stream: 8.00, 12.00, 8.00
+  30871 AHB transfers, 28822 APB transfers, 2400431 checks, 0 errors, 0 broken bus rules
+--- config 2: NSLV=4 SLV_AW=12 LOW_LATENCY=0 POSTED=0 TIMEOUT=5
+  PCLK = HCLK/1   wait states: read 3, write 3, bufferable write 3   clocks per transfer in a stream: 4.00, 4.00, 4.00
+  PCLK = HCLK/2   wait states: read 5, write 5, bufferable write 5   clocks per transfer in a stream: 6.00, 6.00, 6.00
+  PCLK = HCLK/4   wait states: read 11, write 11, bufferable write 11   clocks per transfer in a stream: 12.00, 12.00, 12.00
+  28587 AHB transfers, 25377 APB transfers, 2505466 checks, 0 errors, 0 broken bus rules
+--- config 3: NSLV=4 SLV_AW=12 LOW_LATENCY=1 POSTED=0 TIMEOUT=0
+  PCLK = HCLK/1   wait states: read 1, write 2, bufferable write 2   clocks per transfer in a stream: 2.00, 3.00, 3.00
+  PCLK = HCLK/2   wait states: read 4, write 4, bufferable write 4   clocks per transfer in a stream: 4.00, 6.00, 6.00
+  PCLK = HCLK/4   wait states: read 10, write 10, bufferable write 10   clocks per transfer in a stream: 8.00, 12.00, 12.00
+  29607 AHB transfers, 28272 APB transfers, 2359182 checks, 0 errors, 0 broken bus rules
+--- config 4: NSLV=16 SLV_AW=12 LOW_LATENCY=0 POSTED=1 TIMEOUT=1
+  PCLK = HCLK/1   wait states: read 3, write 3, bufferable write 1   clocks per transfer in a stream: 4.00, 4.00, 2.00
+  PCLK = HCLK/2   wait states: read 5, write 5, bufferable write 1   clocks per transfer in a stream: 6.00, 6.00, 4.00
+  PCLK = HCLK/4   wait states: read 11, write 11, bufferable write 3   clocks per transfer in a stream: 12.00, 12.00, 8.00
+  27743 AHB transfers, 16545 APB transfers, 1714901 checks, 0 errors, 0 broken bus rules
+--- config 5: NSLV=16 SLV_AW=10 LOW_LATENCY=1 POSTED=1 TIMEOUT=0
+  PCLK = HCLK/1   wait states: read 1, write 2, bufferable write 0   clocks per transfer in a stream: 2.00, 3.00, 2.00
+  PCLK = HCLK/2   wait states: read 4, write 4, bufferable write 0   clocks per transfer in a stream: 4.00, 6.00, 4.00
+  PCLK = HCLK/4   wait states: read 10, write 10, bufferable write 2   clocks per transfer in a stream: 8.00, 12.00, 8.00
+  31818 AHB transfers, 30952 APB transfers, 2490184 checks, 0 errors, 0 broken bus rules
+--- config 6: NSLV=2 SLV_AW=8 LOW_LATENCY=0 POSTED=1 TIMEOUT=16
+  PCLK = HCLK/1   wait states: read 3, write 3, bufferable write 1   clocks per transfer in a stream: 4.00, 4.00, 2.00
+  PCLK = HCLK/2   wait states: read 5, write 5, bufferable write 1   clocks per transfer in a stream: 6.00, 6.00, 4.00
+  PCLK = HCLK/4   wait states: read 11, write 11, bufferable write 3   clocks per transfer in a stream: 12.00, 12.00, 8.00
+  30738 AHB transfers, 28704 APB transfers, 2744148 checks, 0 errors, 0 broken bus rules
+--- config 7: NSLV=3 SLV_AW=16 LOW_LATENCY=1 POSTED=1 TIMEOUT=3
+  PCLK = HCLK/1   wait states: read 1, write 2, bufferable write 0   clocks per transfer in a stream: 2.00, 3.00, 2.00
+  PCLK = HCLK/2   wait states: read 4, write 4, bufferable write 0   clocks per transfer in a stream: 4.00, 6.00, 4.00
+  PCLK = HCLK/4   wait states: read 10, write 10, bufferable write 2   clocks per transfer in a stream: 8.00, 12.00, 8.00
+  29106 AHB transfers, 21937 APB transfers, 1996104 checks, 0 errors, 0 broken bus rules
+--- config 8: NSLV=1 SLV_AW=12 LOW_LATENCY=0 POSTED=1 TIMEOUT=7
+  PCLK = HCLK/1   wait states: read 3, write 3, bufferable write 1   clocks per transfer in a stream: 4.00, 4.00, 2.00
+  PCLK = HCLK/2   wait states: read 5, write 5, bufferable write 1   clocks per transfer in a stream: 6.00, 6.00, 4.00
+  PCLK = HCLK/4   wait states: read 11, write 11, bufferable write 3   clocks per transfer in a stream: 12.00, 12.00, 8.00
+  30666 AHB transfers, 28592 APB transfers, 2616268 checks, 0 errors, 0 broken bus rules
+--- config 9: NSLV=11 SLV_AW=12 LOW_LATENCY=1 POSTED=1 TIMEOUT=2
+  PCLK = HCLK/1   wait states: read 1, write 2, bufferable write 0   clocks per transfer in a stream: 2.00, 3.00, 2.00
+  PCLK = HCLK/2   wait states: read 4, write 4, bufferable write 0   clocks per transfer in a stream: 4.00, 6.00, 4.00
+  PCLK = HCLK/4   wait states: read 10, write 10, bufferable write 2   clocks per transfer in a stream: 8.00, 12.00, 8.00
+  28398 AHB transfers, 19063 APB transfers, 1789096 checks, 0 errors, 0 broken bus rules
+
+*** ALL TESTS PASSED : 10 configurations, 298428 AHB transfers, 257725 APB transfers, 23211131 checks, 0 errors ***
+
+tb/tb_ahb_apb_bridge.v:130: $finish called at 28220560000 (1ps)

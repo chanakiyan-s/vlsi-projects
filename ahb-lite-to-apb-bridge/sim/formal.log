@@ -1,0 +1,14 @@
+LOW_LATENCY=0 POSTED=1 TIMEOUT=0  bus rules, data and order: PROVED (base 10 clocks, induction 3 clocks)
+LOW_LATENCY=0 POSTED=0 TIMEOUT=0  bus rules, data and order: PROVED (base 10 clocks, induction 3 clocks)
+LOW_LATENCY=0 POSTED=1 TIMEOUT=3  bus rules, data and order: PROVED (base 10 clocks, induction 3 clocks)
+LOW_LATENCY=1 POSTED=1 TIMEOUT=0  bus rules, data and order: PROVED (base 10 clocks, induction 3 clocks)
+LOW_LATENCY=1 POSTED=0 TIMEOUT=0  bus rules, data and order: PROVED (base 10 clocks, induction 3 clocks)
+LOW_LATENCY=1 POSTED=1 TIMEOUT=3  bus rules, data and order: PROVED (base 10 clocks, induction 3 clocks)
+LOW_LATENCY=0 every transfer ends (at most 19 wait clocks for 2 APB waits and PCLK >= HCLK/2): holds for 30 clocks
+LOW_LATENCY=0 cover points: all 5 reached
+LOW_LATENCY=1 every transfer ends (at most 19 wait clocks for 2 APB waits and PCLK >= HCLK/2): holds for 30 clocks
+LOW_LATENCY=1 cover points: all 5 reached
+broken RTL, read overtakes a waiting write: found by i_iss
+broken RTL, PADDR loaded in every free cycle: found by p1_hold
+broken RTL, one-cycle ERROR: found by p2_err1
+FORMAL PASSED

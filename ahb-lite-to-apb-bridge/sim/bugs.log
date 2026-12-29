@@ -1,0 +1,39 @@
+CAUGHT  AHB: address taken without looking at HREADY             | AHB slave must answer OKAY without wait when idle
+CAUGHT  AHB: BUSY starts a transfer                              | AHB slave must answer OKAY without wait when idle
+CAUGHT  AHB: HSEL ignored                                        | AHB slave must answer OKAY without wait when idle
+CAUGHT  AHB: missing slave not detected                          | HRESP: got 0, expected 1
+CAUGHT  AHB: 64-bit transfer accepted                            | HRESP: got 0, expected 1
+CAUGHT  AHB: misaligned halfword accepted                        | HRESP: got 0, expected 1
+CAUGHT  AHB: byte strobe ignores the address                     | PWRITE/PSTRB/PPROT: got 89, expected 91
+CAUGHT  AHB: halfword strobes swapped                            | PWRITE/PSTRB/PPROT: got e1, expected 99
+CAUGHT  AHB: PSTRB set for reads                                 | APB PSTRB must be 0 for a read
+CAUGHT  AHB: unaligned PADDR from the slot                       | APB PADDR is not word aligned
+CAUGHT  AHB: instruction bit of PPROT not inverted               | PWRITE/PSTRB/PPROT: got 8d, expected 89
+CAUGHT  AHB: every write is posted                               | HREADYOUT: got 1, expected 0
+CAUGHT  AHB: posting cannot be switched off                      | HREADYOUT: got 1, expected 0
+CAUGHT  AHB: transfer sent twice                                 | PSEL: got 1, expected 0
+CAUGHT  AHB: fast read overtakes a waiting write                 | PSEL: got 0, expected 1
+CAUGHT  AHB: fast read is sent twice                             | PSEL: got 1, expected 0
+CAUGHT  AHB: fast read is lost if APB is busy                    | PSEL: got 0, expected 1
+CAUGHT  AHB: ERROR lasts one cycle only                          | HRESP: got 0, expected 1
+CAUGHT  AHB: PSLVERR ignored                                     | HRESP: got 0, expected 1
+CAUGHT  AHB: answer of a posted write goes to the next transfer  | HREADYOUT: got 1, expected 0
+CAUGHT  AHB: late error answered on the wrong transfer           | AHB ERROR without its first cycle
+CAUGHT  AHB: read data shown together with an ERROR              | HRDATA: got 42e52e85, expected 0
+CAUGHT  APB: PCLK enable ignored at the end of a transfer        | HREADYOUT: got 1, expected 0
+CAUGHT  APB: PCLK enable ignored at the start                    | APB output changed away from a PCLK edge
+CAUGHT  APB: setup phase shortened by a fast HCLK                | APB output changed away from a PCLK edge
+CAUGHT  APB: idle cycle between transfers                        | APB PENABLE must fall after a transfer
+CAUGHT  APB: PENABLE stays high between transfers                | APB PENABLE without PSEL
+CAUGHT  APB: PREADY of any slave accepted                        | APB transfer dropped before PREADY
+CAUGHT  APB: PSLVERR of any slave accepted                       | HREADYOUT: got 0, expected 1
+CAUGHT  APB: read data not selected                              | HRDATA: got ffbdfbff, expected 86b97b3a
+CAUGHT  APB: address bus moves when idle                         | idle APB bus moved: got 69653000000000, expected 0
+CAUGHT  APB: watchdog one cycle late                             | APB PENABLE must fall after a transfer
+CAUGHT  APB: watchdog does not restart                           | APB transfer dropped before PREADY
+CAUGHT  APB: timeout counts as success                           | HREADYOUT: got 1, expected 0
+CAUGHT  APB: watchdog beats a slave that is just in time         | HREADYOUT: got 0, expected 1
+CAUGHT  APB: bwerr also set for normal transfers                 | bwerr: got 1, expected 0
+CAUGHT  APB: bwerr keeps the last address                        | bwerr_addr: got 40000024, expected 40000020
+CAUGHT  APB: clear wins over a new error                         | bwerr: got 0, expected 1
+38 of 38 bugs caught

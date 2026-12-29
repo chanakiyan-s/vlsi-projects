@@ -87,10 +87,15 @@ module fv_bridge #(parameter NSLV = 3, LL = 0, POSTED = 1, TIMEOUT = 0) (
             if ($past(pclken && psel != 0 && !penable)) p1_setup: assert (penable);
             if ($past(psel != 0 && !fin)) p1_stable: assert ($stable({psel, paddr, pwrite, pwdata, pstrb, pprot}));
             if ($past(penable && !fin)) p1_wait: assert (penable);
+            if (psel == 0) p1_hold: assert ($stable({paddr, pwrite, pwdata, pstrb, pprot}));   // quiet when idle
             if ($past(fin || psel == 0)) p1_newsetup: assert (!penable);
         end
         if (psel != 0 && !pwrite) p1_rdstrb: assert (pstrb == 0);
         if (TIMEOUT != 0) p1_limit: assert (acc < TIMEOUT);
+
+        // without posting and with registered answers, APB always gets an idle cycle.
+        // The testbench relies on this: it does not ask for back-to-back coverage there.
+        if (LL == 0 && POSTED == 0 && was && $past(fin)) p1_gap: assert (psel == 0);
 
         // ---- P2 AHB answer
         if (!own) p2_idle: assert (hreadyout && !hresp);
@@ -115,6 +120,7 @@ module fv_bridge #(parameter NSLV = 3, LL = 0, POSTED = 1, TIMEOUT = 0) (
         end
 
         // ---- invariants for the induction (also proved)
+        if (POSTED == 0) i_nopost: assert (!s_posted && !o_posted);
         i_ahead: assert (!trk || ahead < open);
         i_max:   assert ((!trk || ahead <= 1) && open <= 2);
         if (s_valid && !s_bad && !s_write) i_strb: assert (\dut.u_ahb.a_strb == 0);

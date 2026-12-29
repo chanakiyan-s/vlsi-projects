@@ -15,7 +15,7 @@ P
     if ! (cd "$p" && iverilog -g2012 -o t.vvp rtl/*.v tb/*.v 2>/dev/null); then echo "DOES NOT COMPILE: $2" > "$p/res"; return; fi
     echo "MISSED  $2" > "$p/res"
     for i in 0 1 2; do
-        (cd "$p" && timeout 600 vvp t.vvp +only=$i 2>&1 | grep -m1 "ERROR" > out)
+        (cd "$p" && timeout 600 vvp t.vvp +stop +only=$i 2>&1 | grep -m1 "ERROR" > out)
         if [ -s "$p/out" ]; then
             printf 'CAUGHT  %-56s | %s\n' "$2" "$(sed 's/^ *ERROR *//; s/^bus rule: //; s/ ([ct][^(]*= .*//' "$p/out" | tr -s ' ')" > "$p/res"
             break

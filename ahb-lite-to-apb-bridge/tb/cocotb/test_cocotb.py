@@ -1,6 +1,6 @@
 """Second opinion: the same RTL between bus models that other people wrote.
 AHB-Lite master and monitor: cocotbext-ahb. APB slaves and monitors: cocotbext-apb.
-A wrong idea about either protocol in my own testbench would show here.
+A wrong idea about either protocol in the main testbench would show here.
 """
 import logging
 import os

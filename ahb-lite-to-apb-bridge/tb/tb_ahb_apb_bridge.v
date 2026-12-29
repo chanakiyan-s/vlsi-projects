@@ -9,7 +9,7 @@
 //  T6  reset in the middle of transfers
 //  T7  random traffic for PCLK = HCLK/1, /2, /3, /4 and an irregular pclken
 //  T8  wait states and throughput, measured
-// Options: +only=<config>  +stop (end at the first failing test)
+// Options: +only=<config>  +stop (end at the first wrong output)
 // =============================================================================
 module cfg_run #(parameter ID = 0, NSLV = 4, SLV_AW = 12, LL = 0, POSTED = 1, TIMEOUT = 0, N = 2500) ();
     bridge_env #(.ID(ID), .NSLV(NSLV), .SLV_AW(SLV_AW), .LL(LL), .POSTED(POSTED), .TIMEOUT(TIMEOUT)) e ();
@@ -94,7 +94,8 @@ module cfg_run #(parameter ID = 0, NSLV = 4, SLV_AW = 12, LL = 0, POSTED = 1, TI
         // coverage
         miss = 0;
         for (k = 0; k < e.NCOV; k = k + 1) if (e.cov[k] == 0) begin
-            if (!((k == 20 && TIMEOUT == 0) || (k == 8 && NSLV == 16) || (POSTED == 0 && (k == 7 || k == 13 || k == 14 || k == 15 || k == 21 || k == 25)))) begin
+            // goals that this configuration cannot reach (22: proved in formal/, p1_gap)
+            if (!((k == 20 && TIMEOUT == 0) || (k == 22 && LL == 0 && POSTED == 0) || (k == 8 && NSLV == 16) || (POSTED == 0 && (k == 7 || k == 13 || k == 14 || k == 15 || k == 21 || k == 25)))) begin
                 miss = miss + 1; $display("  ERROR never tested: %0s", e.cname[k]);
             end
         end

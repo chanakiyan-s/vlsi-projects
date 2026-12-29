@@ -127,6 +127,7 @@ module bridge_env #(
         if (got !== exp) begin
             errors = errors + 1;
             if (errors < 6) $display("  ERROR %0s: got %0h, expected %0h (config %0d, t = %0t)", what, got, exp, ID, $time);
+            if ($test$plusargs("stop")) $finish;
         end
     end endtask
 

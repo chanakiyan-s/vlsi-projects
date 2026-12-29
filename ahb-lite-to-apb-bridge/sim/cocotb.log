@@ -1,0 +1,3 @@
+COCOTB LOW_LATENCY=0: 1257 reads, 1803 writes, 1100 ERROR answers, 2940 APB transfers, no protocol error from any monitor
+COCOTB LOW_LATENCY=1: 1257 reads, 1803 writes, 1100 ERROR answers, 2940 APB transfers, no protocol error from any monitor
+COCOTB PASSED
