@@ -33,7 +33,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [~] viterbi-decoder (started 2026-12-30 03:05 IST)
 - [x] hamming-secded-ecc-memory
 - [~] radix2-fft-processor (started 2026-12-30 03:33 IST)
-- [ ] ahb-lite-to-apb-bridge
+- [~] ahb-lite-to-apb-bridge (started 2026-12-30 03:52 IST)
 - [ ] axi4-full-memory-slave-bursts
 - [ ] weight-stationary-tpu-int8-requantise
 - [ ] riscv-m-extension-multiplier-divider
