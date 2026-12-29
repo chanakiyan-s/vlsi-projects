@@ -32,33 +32,47 @@ module maxpool2x2 #(
     reg [PA-1:0]   base, addr;          // base: first channel of this 2x2 column
     reg            all_in;
 
-    assign drained = all_in && !bv && !m_valid;
+    assign drained = all_in && !bv && !cv && !m_valid;
+
+    // Constants of this image, ready long before go
+    reg [DIMW-1:0] w_m1, h_m1, x_end, y_end;
+    reg [OW-1:0]   cout_m1;
+    always @(posedge clk) begin
+        w_m1    <= w - 1'b1;
+        h_m1    <= h - 1'b1;
+        cout_m1 <= cout - 1'b1;
+        x_end   <= (pool ? {w[DIMW-1:1], 1'b0} : w) - 1'b1;     // pixel that gives the last output
+        y_end   <= (pool ? {h[DIMW-1:1], 1'b0} : h) - 1'b1;
+    end
 
     wire en = !m_valid || m_ready;
     assign in_ready = en;
     wire acc    = in_valid && en;
-    wire last_c = (c == cout - 1'b1);
-    wire last_x = (x == w - 1'b1);
-    wire last_y = (y == h - 1'b1);
-    wire end_x  = pool ? (x[0] && x[DIMW-1:1] == w[DIMW-1:1] - 1'b1) : last_x;
-    wire end_y  = pool ? (y[0] && y[DIMW-1:1] == h[DIMW-1:1] - 1'b1) : last_y;
+    wire last_c = (c == cout_m1);
+    wire last_x = (x == w_m1);
+    wire last_y = (y == h_m1);
+    wire last_v = last_c && x == x_end && y == y_end;
 
-    // Stage B: compare with the running maximum and write it back
-    reg                bv, b_first, b_out, b_last, b_fwd;
-    reg signed [7:0]   b_val, b_fwd_d;
+    // Three stages: A reads the running maximum, B picks the newest copy of it,
+    // C compares and writes back. With one or two channels the same word returns
+    // before it is written, so B and C hand it over directly (forwarding).
+    reg                bv, b_first, b_out, b_last, b_hit;
+    reg signed [7:0]   b_val, b_new;
     reg [PA-1:0]       b_addr;
+    reg                cv, c_first, c_out, c_last;
+    reg signed [7:0]   c_val, c_old;
+    reg [PA-1:0]       c_addr;
     wire signed [7:0]  old;
-    wire signed [7:0]  cur = b_fwd ? b_fwd_d : old;
-    wire signed [7:0]  mx  = (!b_first && cur > b_val) ? cur : b_val;
+    wire signed [7:0]  mx = (!c_first && c_old > c_val) ? c_old : c_val;
 
     ram_1r1w #(.W(8), .D(PLD)) u_max (
-        .clk(clk), .we(bv && en && pool), .waddr(b_addr), .wdata(mx),
+        .clk(clk), .we(cv && en && pool), .waddr(c_addr), .wdata(mx),
         .re(acc), .raddr(addr), .rdata(old));
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             x <= 0; y <= 0; c <= 0; base <= 0; addr <= 0;
-            all_in <= 1'b0; bv <= 1'b0; m_valid <= 1'b0;
+            all_in <= 1'b0; bv <= 1'b0; cv <= 1'b0; m_valid <= 1'b0;
         end else begin
             if (go) begin
                 x <= 0; y <= 0; c <= 0; base <= 0; addr <= 0; all_in <= 1'b0;
@@ -77,7 +91,8 @@ module maxpool2x2 #(
             end
             if (en) begin
                 bv      <= acc;
-                m_valid <= bv && b_out;
+                cv      <= bv;
+                m_valid <= cv && c_out;
             end
         end
     end
@@ -88,14 +103,21 @@ module maxpool2x2 #(
             b_addr  <= addr;
             b_first <= !pool || (!x[0] && !y[0]);
             b_out   <= !pool || (x[0] && y[0]);
-            b_last  <= last_c && end_x && end_y;
-            // With one channel the same word is needed in the very next clock.
-            b_fwd   <= bv && (b_addr == addr);
-            b_fwd_d <= mx;
+            b_last  <= last_v;
+            b_hit   <= cv && (c_addr == addr);      // C writes it in this very clock
+            b_new   <= mx;
         end
-        if (en && bv && b_out) begin
+        if (en) begin
+            c_val   <= b_val;
+            c_addr  <= b_addr;
+            c_first <= b_first;
+            c_out   <= b_out;
+            c_last  <= b_last;
+            c_old   <= (cv && c_addr == b_addr) ? mx : b_hit ? b_new : old;
+        end
+        if (en && cv && c_out) begin
             m_data <= mx;
-            m_last <= b_last;
+            m_last <= c_last;
         end
     end
 endmodule

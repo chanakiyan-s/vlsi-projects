@@ -1,0 +1,7 @@
+caught  kernel mirrored left-right                    first sign: wrong value
+caught  top and bottom rows swapped                   first sign: wrong value
+caught  zero point not subtracted                     first sign: wrong value
+caught  zero point subtracted as unsigned             first sign: wrong value
+caught  left padding not blanked                      first sign: wrong value
+caught  bottom padding not blanked                    first sign: wrong value
+caught  top padding blanked one row late              first sign: wrong value

@@ -37,13 +37,13 @@ module requant #(
     reg        [5:0]    sh2, sh3, sh4;
     reg signed [47:0]   prod3, prod4;
     reg signed [48:0]   t5;
-    reg signed [9:0]    r6;
+    reg signed [10:0]   r6;
 
-    // Keep one extra bit below the point and add it back in: this rounds half up.
-    // This needs no variable rounding constant, and shift = 0 works too.
+    // One extra bit stays below the point (t5, r6). Adding it back in rounds half
+    // up. Saturating first keeps the rounding adder short: 11 bits, not 49.
     wire signed [48:0] half = {prod4, 1'b0};
-    wire signed [48:0] rnd  = (t5 >>> 1) + $signed({48'd0, t5[0]});
-    wire signed [10:0] z    = 11'(r6) + 11'(zp_out);
+    wire signed [10:0] rnd  = (r6 >>> 1) + $signed({10'd0, r6[0]});
+    wire signed [10:0] z    = rnd + 11'(zp_out);
 
     always @(posedge clk) begin
         acc1  <= in_acc;
@@ -55,8 +55,8 @@ module requant #(
         prod4 <= prod3;                         // room for multiplier retiming
         sh4   <= sh3;
         t5    <= half >>> sh4;
-        r6    <= (rnd >  49'sd511) ?  10'sd511 :
-                 (rnd < -49'sd512) ? -10'sd512 : rnd[9:0];
+        r6    <= (t5 >  49'sd1023) ? 11'sd1023 :
+                 (t5 < -49'sd1024) ? 11'h400 : t5[10:0];      // -1024
         out_data <= (z < 11'(act_min)) ? act_min :
                     (z > 11'(act_max)) ? act_max : z[7:0];
     end

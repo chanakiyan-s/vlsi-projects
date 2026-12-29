@@ -55,9 +55,18 @@ module cnn_env #(
         .m_valid(m_valid), .m_ready(m_ready), .m_data(m_data), .m_last(m_last));
 
     // ---------------------------------------------------------------- helpers
-    integer seed = SEED;
+    // Own generator (xorshift), so that every simulator runs the same tests
+    reg [31:0] seed = 32'h9E3779B9 * SEED;
+    function [31:0] r32(input integer dummy);
+        begin
+            seed = seed ^ (seed << 13);
+            seed = seed ^ (seed >> 17);
+            seed = seed ^ (seed << 5);
+            r32  = seed;
+        end
+    endfunction
     function integer rnd(input integer lo, input integer hi);   // lo..hi
-        rnd = lo + $unsigned($random(seed)) % (hi - lo + 1);
+        rnd = lo + $signed((r32(0) >> 4) % (hi - lo + 1));
     endfunction
     function integer byte_rnd(input integer mode);              // mode 1: mostly extremes
         byte_rnd = (mode == 1 && rnd(0, 3) != 0) ? (rnd(0, 1) ? 127 : -128) : rnd(-128, 127);
@@ -155,8 +164,8 @@ module cnn_env #(
                 end
             end
             // Fixed pipeline delays. A last value that pooling drops leaves one clock earlier.
-            lastiss = lastiss + 17 - ((PL && (OWD % 2 || OHT % 2)) ? 1 : 0);
-            predict = 7 + (lastiss > tk + 1 ? lastiss : tk + 1);
+            lastiss = lastiss + 18 - ((PL && (OWD % 2 || OHT % 2)) ? 1 : 0);
+            predict = 8 + (lastiss > tk + 1 ? lastiss : tk + 1);
         end
     endfunction
 
@@ -197,7 +206,7 @@ module cnn_env #(
             for (i = 0; i < CI*(DW ? 1 : CO)*9; i = i + 1) wgt[i] = byte_rnd(extreme);
             l2 = $clog2((DW ? 1 : CI)*9 + 1) / 2 + 12;      // typical size of the sum
             for (i = 0; i < CO; i = i + 1) begin
-                bias[i] = $signed($random(seed)) >>> (32 - l2);
+                bias[i] = $signed(r32(0)) >>> (32 - l2);
                 mult[i] = rnd(32768, 65535);
                 shft[i] = 16 + l2 - 7 + rnd(-1, 2);
                 if (wild) begin
@@ -213,9 +222,9 @@ module cnn_env #(
     // ----------------------------------------------------------------- driving
     task junk_cfg;
         begin
-            {cfg_w, cfg_h} = $random(seed); {cfg_cin, cfg_cout} = $random(seed);
-            {cfg_pad, cfg_stride2, cfg_dw, cfg_pool} = $random(seed);
-            {cfg_zp_in, cfg_zp_out, cfg_act_min, cfg_act_max} = $random(seed);
+            {cfg_w, cfg_h} = r32(0); {cfg_cin, cfg_cout} = r32(0);
+            {cfg_pad, cfg_stride2, cfg_dw, cfg_pool} = r32(0);
+            {cfg_zp_in, cfg_zp_out, cfg_act_min, cfg_act_max} = r32(0);
         end
     endtask
     task set_cfg;
@@ -247,12 +256,12 @@ module cnn_env #(
     task feed(input integer n);
         begin
             ip = 0;
-            while (ip < n) begin
+            while (ip < n && !cut) begin
                 @(negedge clk);
                 if (!(s_valid && !took)) begin
                     s_valid = (rnd(1,100) <= pct_in);
-                    s_data  = s_valid ? img[ip] : $random(seed);
-                    s_last  = s_valid ? (ip == NIN-1) ^ (ip == badlast) : $random(seed);
+                    s_data  = s_valid ? img[ip] : r32(0);
+                    s_last  = s_valid ? (ip == NIN-1) ^ (ip == badlast) : r32(0);
                 end
                 @(posedge clk);
                 took = s_valid && s_ready;
@@ -264,7 +273,7 @@ module cnn_env #(
             @(negedge clk); s_valid = 0; took = 0;
         end
     endtask
-    reg took = 0;
+    reg took = 0, cut = 0;
 
     // Output side and permanent monitors
     reg       p_wait = 0;
@@ -290,8 +299,8 @@ module cnn_env #(
     end else p_wait = 0;
     // Stray writes during a run must be ignored
     always @(negedge clk) if (stray && running && busy) begin
-        wt_we = rnd(0,1); wt_lane = $random(seed); wt_addr = rnd(0, 7); wt_data = {3{$random(seed)}};
-        q_we  = rnd(0,1); q_addr = rnd(0, CO-1); q_data = {2{$random(seed)}};
+        wt_we = rnd(0,1); wt_lane = r32(0); wt_addr = rnd(0, 7); wt_data = {3{r32(0)}};
+        q_we  = rnd(0,1); q_addr = rnd(0, CO-1); q_data = {2{r32(0)}};
         start = rnd(0,1);
     end
 
@@ -360,6 +369,9 @@ module cnn_env #(
         repeat (3) @(negedge clk);
         rst_n = 1;
 
+        // One small layer for the waveform in the README
+        simple(4, 3, MAXCIN < 3 ? MAXCIN : 3, MAXCOUT < 6 ? MAXCOUT : 6, 1, 0, 0, 0);
+        run_case(1);
         // T1: one weight = 1 at every kernel position, plain scale 1: the output is a shifted image
         for (i = 0; i < 9; i = i + 1) begin
             simple(5, 4, MAXCIN > 1 ? 2 : 1, MAXCOUT > 1 ? 2 : 1, 1, 0, 0, 0);
@@ -451,11 +463,11 @@ module cnn_env #(
             random_case(6, 8);
             reference; load_weights; launch;
             n = rnd(0, 300);
-            fork : cut
+            fork
                 feed(NIN);
-                begin repeat (n) @(negedge clk); disable cut; end
+                begin repeat (n) @(negedge clk); cut = 1; end
             join
-            #1 rst_n = 0; running = 0; s_valid = 0; took = 0;
+            #1 cut = 0; rst_n = 0; running = 0; s_valid = 0; took = 0;
             #1 check(!busy && !m_valid && !s_ready && !done, "outputs in reset");
             repeat (2) @(negedge clk);
             rst_n = 1;

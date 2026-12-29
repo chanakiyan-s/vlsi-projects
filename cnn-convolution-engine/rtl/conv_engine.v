@@ -85,17 +85,17 @@ module conv_engine #(
     endfunction
     reg [DIMW-1:0] ow, oh;
 
-    // Four check clocks share one small multiplier
-    reg  [2:0]     chk;                 // 1..4 while checking
+    // Five check clocks share one small multiplier
+    reg  [2:0]     chk;                 // 1..5 while checking
     reg            bad, cfg_err, go;
     reg  [PRW-1:0] prod;
     wire [OW-1:0]  groups = OW'((32'(cout) + PO - 1) / PO);
     reg  [DIMW-1:0]    ma;
     reg  [PRW-DIMW-1:0] mb;
-    always @* case (chk)
-        3'd1:    begin ma = w;                mb = (PRW-DIMW)'(cin);  end
-        3'd2:    begin ma = DIMW'(groups);    mb = (PRW-DIMW)'(cin);  end
-        default: begin ma = ow >> 1;          mb = (PRW-DIMW)'(cout); end
+    always @(posedge clk) case (chk)
+        3'd1:    begin ma <= w;             mb <= (PRW-DIMW)'(cin);  end    // prod in clock 3
+        3'd2:    begin ma <= DIMW'(groups); mb <= (PRW-DIMW)'(cin);  end    // prod in clock 4
+        default: begin ma <= ow >> 1;       mb <= (PRW-DIMW)'(cout); end    // prod in clock 5
     endcase
     always @(posedge clk) begin
         prod <= ma * mb;
@@ -116,17 +116,21 @@ module conv_engine #(
             case (chk)
                 3'd1: begin
                     chk <= 3'd2;
+                    // If MAXCIN is 1, 3, 7... its test is always false. That is fine.
+                    // verilator lint_off CMPCONST
                     bad <= w == 0 || h == 0 || cin == 0 || cout == 0
                         || 32'(cin) > MAXCIN || 32'(cout) > MAXCOUT
                         || (!pad && (w < 3 || h < 3))
                         || (dw && 32'(cin) != 32'(cout));
+                    // verilator lint_on CMPCONST
                 end
-                3'd2: begin chk <= 3'd3; if (32'(prod) > LBD) bad <= 1'b1; end
-                3'd3: begin
-                    chk <= 3'd4;
+                3'd2: chk <= 3'd3;
+                3'd3: begin chk <= 3'd4; if (32'(prod) > LBD) bad <= 1'b1; end
+                3'd4: begin
+                    chk <= 3'd5;
                     if ((dw ? 32'(cin) : 32'(prod)) > WDEPTH) bad <= 1'b1;
                 end
-                3'd4: begin
+                3'd5: begin
                     chk <= 3'd0;
                     if (bad || (pool && (ow < 2 || oh < 2 || 32'(prod) > PLD))) begin
                         cfg_err <= 1'b1; busy <= 1'b0; done <= 1'b1;
@@ -233,7 +237,8 @@ module conv_engine #(
     // -------------------------------- one result per clock to the requantiser
     reg [PO*AW-1:0] ser;
     reg [NW-1:0]    ser_n;
-    reg [OA-1:0]    ser_ch;
+    reg [OA-1:0]    ser_ch, ch_last;
+    always @(posedge clk) ch_last <= OA'(cout - 1'b1);
     wire            land = pv[5] && pl[5];
     wire            ser_v = (ser_n != 0);
     always @(posedge clk or negedge rst_n)
@@ -243,7 +248,7 @@ module conv_engine #(
             if (land)       ser_n <= pn[6];
             else if (ser_v) ser_n <= ser_n - 1'b1;
             if (go)         ser_ch <= 0;
-            else if (ser_v) ser_ch <= (32'(ser_ch) == 32'(cout) - 1) ? {OA{1'b0}} : ser_ch + 1'b1;
+            else if (ser_v) ser_ch <= (ser_ch == ch_last) ? {OA{1'b0}} : ser_ch + 1'b1;
         end
     always @(posedge clk)
         if (land)       ser <= acc;

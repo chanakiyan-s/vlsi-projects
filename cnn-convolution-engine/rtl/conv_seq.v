@@ -47,49 +47,65 @@ module conv_seq #(
     reg [CW-1:0] dw_ci;
     reg [WA-1:0] wa;
     reg [FW-1:0] credit;
+    reg          room;                  // credit >= PO
 
-    wire more_than_po = (32'(left) > PO);
-    wire [NW-1:0] lanes = dw ? {{(NW-1){1'b0}}, 1'b1} :
-                          more_than_po ? NW'(PO) : NW'(left);
+    // Size of the next group, prepared one step early so that the long chain
+    // "how many are left -> how many lanes -> is this the end" is cut in two.
+    reg  [NW-1:0] lanes;
+    reg           last_grp;
+    reg  [SW-1:0] slot_end;
+    // A new window can only follow an idle clock or a last group. Both are known
+    // early, so the choice does not have to wait for win_take.
+    wire [OW-1:0] left_n  = (!act || last_grp) ? cout : left - OW'(lanes);
+    wire          small_n = (32'(left_n) <= PO);
 
-    wire can     = (slot != 0) || (32'(credit) >= PO);
-    wire adv     = act && can;
+    // Settings do not change during an image, so "minus 1" can sit in a register.
+    reg  [SW-1:0] cin_m1;
+    always @(posedge clk) cin_m1 <= SW'(cin) - 1'b1;
+
     // Results leave one per clock, so a group must last at least `lanes` clocks.
-    wire ci_done = dw || (slot >= SW'(cin) - 1'b1);
-    wire grp_end = adv && ci_done && (slot >= SW'(lanes) - 1'b1);
-    wire win_end = grp_end && (left == OW'(lanes));
+    wire [SW-1:0] lanes_n1 = small_n ? SW'(left_n) - 1'b1 : SW'(PO - 1);
+    wire [SW-1:0] slot_n   = dw ? {SW{1'b0}} : (lanes_n1 > cin_m1) ? lanes_n1 : cin_m1;
+
+    wire can     = (slot != 0) || room;
+    wire adv     = act && can;
+    wire [FW-1:0] credit_n = credit - ((adv && slot == 0) ? FW'(lanes) : {FW{1'b0}}) + FW'(fifo_pop);
+    wire grp_end = adv && (slot == slot_end);
+    wire win_end = grp_end && last_grp;
 
     assign win_take  = win_valid && (!act || win_end);
 
-    assign iss_valid = adv && (dw || slot < SW'(cin));
+    assign iss_valid = adv && (dw || slot <= cin_m1);
     assign iss_first = (slot == 0);
-    assign iss_last  = dw || (slot == SW'(cin) - 1'b1);
+    assign iss_last  = dw || (slot == cin_m1);
     assign iss_lanes = lanes;
     assign iss_ci    = dw ? dw_ci[BA-1:0] : slot[BA-1:0];
     assign iss_wa    = wa;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            act <= 1'b0; slot <= 0; left <= 0; dw_ci <= 0; wa <= 0;
-            credit <= FW'(FD);
+            act <= 1'b0; slot <= 0; left <= 0; dw_ci <= 0; wa <= 0; lanes <= 0; last_grp <= 1'b0; slot_end <= 0;
+            credit <= FW'(FD); room <= 1'b1;
         end else begin
             if (win_take) begin
                 act   <= !win_skip;
                 slot  <= 0;
-                left  <= cout;
                 dw_ci <= 0;
                 wa    <= 0;
             end else if (adv) begin
                 slot <= grp_end ? {SW{1'b0}} : slot + 1'b1;
                 if (iss_valid) wa <= wa + 1'b1;
-                if (grp_end) begin
-                    left  <= left - OW'(lanes);
-                    dw_ci <= dw_ci + 1'b1;
-                end
+                if (grp_end)   dw_ci <= dw_ci + 1'b1;
                 if (win_end) act <= 1'b0;
             end
-            credit <= credit - ((adv && slot == 0) ? FW'(lanes) : {FW{1'b0}})
-                             + FW'(fifo_pop);
+            if (win_take || grp_end) begin
+                left     <= left_n;
+                slot_end <= slot_n;
+                lanes    <= (dw || PO == 1) ? NW'(1) : small_n ? NW'(left_n) : NW'(PO);
+                last_grp <= dw ? (left_n == 1) : small_n;
+            end
+            credit <= credit_n;
+            room   <= (32'(credit_n) >= PO);
         end
     end
 

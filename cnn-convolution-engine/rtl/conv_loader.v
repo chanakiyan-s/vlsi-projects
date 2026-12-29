@@ -47,6 +47,12 @@ module conv_loader #(
     reg [1:0]      bank;
     reg [LA-1:0]   addr;
 
+    reg [DIMW-1:0] w_m1, h_m1;          // ready long before go
+    reg [CW-1:0]   cin_m1;
+    always @(posedge clk) begin
+        w_m1 <= w - 1'b1; h_m1 <= h - 1'b1; cin_m1 <= cin - 1'b1;
+    end
+
     assign busy = run || win_valid;
 
     // One extra padding column (row) is visited only if a window needs it.
@@ -54,9 +60,9 @@ module conv_loader #(
     wire vy     = pad && (!stride2 || h[0]);
     wire vcol   = (x == w);
     wire vrow   = (y == h);
-    wire last_x = vx ? vcol : (x == w - 1'b1);
-    wire last_y = vy ? vrow : (y == h - 1'b1);
-    wire last_c = (c == cin - 1'b1);
+    wire last_x = vx ? vcol : (x == w_m1);
+    wire last_y = vy ? vrow : (y == h_m1);
+    wire last_c = (c == cin_m1);
 
     // A new column may overwrite the oldest bank only after the token before it
     // was taken: from then on no running window reads that bank.
@@ -90,7 +96,7 @@ module conv_loader #(
                         if (last_y) run <= 1'b0;
                     end
                 end
-                if (need_in && s_last != (last_c && x == w - 1'b1 && y == h - 1'b1))
+                if (need_in && s_last != (last_c && x == w_m1 && y == h_m1))
                     last_err <= 1'b1;
             end
             if (col_end)       win_valid <= 1'b1;
@@ -98,10 +104,11 @@ module conv_loader #(
         end
     end
 
+    // Without padding, x = 1 and y = 1 never complete a window, so the mask is harmless.
     always @(posedge clk) if (col_end) begin
         win_skip <= !(hit_x && hit_y);
         win_bank <= bank;
-        win_mask <= {x == 1 && pad, vcol, y == 1 && pad, vrow};
+        win_mask <= {x == 1, vcol, y == 1, vrow};
     end
 
     // Line memory: each word holds the pixels of the two rows above.
