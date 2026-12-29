@@ -11,7 +11,7 @@ An arbiter decides who may use a shared resource when several requesters ask at 
 | Simulation | 21 configurations, **2,697,255 checks, 0 errors** ([sim.log](sim/sim.log)) |
 | SVA | Same testbench with bound concurrent assertions, 9 configurations, 0 failures ([sva.log](sim/sva.log)) |
 | Formal | 11 proofs for all inputs and unlimited time; 2 more that must fail, and do ([formal.log](formal/formal.log)) |
-| Bug injection | @@BUGS@@ ([bugs.log](sim/bugs.log)) |
+| Bug injection | 16 deliberate bugs, all caught: 16 by simulation, 13 by SVA, 14 by formal ([bugs.log](sim/bugs.log)) |
 | Lint | Verilator `-Wall` clean for N = 1, 2, 4, 5, 8, 16 |
 
 ## Why not simply use fixed priority?
@@ -142,9 +142,31 @@ Two extra proofs use a waiting bound that is one too low. The tool finds a count
 ### Which method finds which bug?
 Each bug was planted in a temporary copy, and all three methods were run on it:
 
-@@TABLE@@
+| Bug | Simulation | SVA | Formal |
+|---|---|---|---|
+| Index: bit 1 stuck at 0 | caught | caught | caught |
+| RR: winner keeps the best priority | caught | caught | caught |
+| RR: no wrap-around | caught | caught | caught |
+| RR: priority moves without a transfer | caught | caught | caught |
+| RR: stalled grant is not held | caught | caught | caught |
+| RR: hold not released after the transfer | caught | caught | caught |
+| RR: grant held after request withdrawn | caught | caught | caught |
+| RR: gnt_valid looks at the masked requests | caught | caught | caught |
+| RR: reset is not asynchronous | caught | **missed** | **missed** |
+| Rotate: requests below the pointer not seen | caught | caught | caught |
+| Rotate: wrapped half is lost | caught | caught | caught |
+| WRR: one transfer too many per turn | caught | caught | caught |
+| WRR: weight 0 underflows | caught | caught | caught |
+| WRR: credit is never used up | caught | caught | caught |
+| WRR: weights ignored (plain RR) | caught | **missed** | **missed** |
+| WRR: lost turn continues later | caught | **missed** | caught |
 
-@@NOTE@@
+Simulation caught 16, SVA 13 and formal 14. The misses show why one method is not enough:
+- **Reset is not asynchronous.** The assertions look only at clock edges, and the formal model treats the reset as synchronous. Only the testbench pulses reset between two edges.
+- **Weights ignored.** The arbiter is still legal and nobody waits too long, so no rule is broken. *No assertion says that a weight must be used.* Only the model knows the exact winner. An assertion finds only what you thought of writing down.
+- **Lost turn continues later.** The SVA bound uses the largest possible weight and is too loose. The formal harness uses the exact bound and finds it.
+
+The table compares these particular checkers, not the methods in general. Formal needs no stimulus at all and covers every input, but only for the rules that were written.
 
 ## Lessons from building it
 1. **A bug that nobody could find.** The rotate pointer first had logic to wrap from N-1 to 0. Removing it as a planted "bug" for N = 3 and 5 was not caught by any method. The equivalence proof gave the answer: a pointer value of N shifts by one whole copy of `req`, the same as 0. The wrap logic was not needed, so it was deleted.

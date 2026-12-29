@@ -47,7 +47,7 @@ for d in "$W"/[0-9]*; do
     s=missed; a=missed; f=missed
     grep -q "TEST FAILED" "$d/sim.out"          && s=CAUGHT
     grep -q "Assertion failed" "$d/sva.out"     && a=CAUGHT
-    grep -q "<-- expected PROVED" "$d/formal.out" && f=CAUGHT
+    grep -q "^FAILS.*<-- expected PROVED" "$d/formal.out" && f=CAUGHT
     grep -q "^ERROR" "$d/formal.out"            && f=ERROR
     grep -qE "ALL TESTS PASSED|TEST FAILED|Assertion failed" "$d/sva.out" || a=ERROR
     [ "$s$a$f" != missedmissedmissed ] && caught=$((caught + 1))

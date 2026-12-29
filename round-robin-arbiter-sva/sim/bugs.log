@@ -1,0 +1,18 @@
+Bug                                            simulation  SVA         formal
+Index: bit 1 stuck at 0                        CAUGHT      CAUGHT      CAUGHT
+RR: winner keeps the best priority             CAUGHT      CAUGHT      CAUGHT
+RR: no wrap-around                             CAUGHT      CAUGHT      CAUGHT
+RR: priority moves without a transfer          CAUGHT      CAUGHT      CAUGHT
+RR: stalled grant is not held                  CAUGHT      CAUGHT      CAUGHT
+RR: hold not released after the transfer       CAUGHT      CAUGHT      CAUGHT
+RR: grant held after request withdrawn         CAUGHT      CAUGHT      CAUGHT
+RR: gnt_valid looks at the masked requests     CAUGHT      CAUGHT      CAUGHT
+RR: reset is not asynchronous                  CAUGHT      missed      missed
+Rotate: requests below the pointer not seen    CAUGHT      CAUGHT      CAUGHT
+Rotate: wrapped half is lost                   CAUGHT      CAUGHT      CAUGHT
+WRR: one transfer too many per turn            CAUGHT      CAUGHT      CAUGHT
+WRR: weight 0 underflows                       CAUGHT      CAUGHT      CAUGHT
+WRR: credit is never used up                   CAUGHT      CAUGHT      CAUGHT
+WRR: weights ignored (plain RR)                CAUGHT      missed      missed
+WRR: lost turn continues later                 CAUGHT      missed      CAUGHT
+16 of 16 bugs caught by at least one method
