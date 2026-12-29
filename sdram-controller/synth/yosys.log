@@ -1,0 +1,1733 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv rtl/sdram_bank.v rtl/sdram_ctrl.v rtl/sdram_data.v rtl/sdram_init.v rtl/sdram_queue.v rtl/sdram_refresh.v; synth -flatten -top sdram_ctrl; check -assert; stat; write_verilog -noattr synth/sdram_ctrl_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/sdram_bank.v
+Parsing SystemVerilog input from `rtl/sdram_bank.v' to AST representation.
+Generating RTLIL representation for module `\sdram_bank'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/sdram_ctrl.v
+Parsing SystemVerilog input from `rtl/sdram_ctrl.v' to AST representation.
+Generating RTLIL representation for module `\sdram_ctrl'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/sdram_data.v
+Parsing SystemVerilog input from `rtl/sdram_data.v' to AST representation.
+Generating RTLIL representation for module `\sdram_data'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/sdram_init.v
+Parsing SystemVerilog input from `rtl/sdram_init.v' to AST representation.
+Generating RTLIL representation for module `\sdram_init'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/sdram_queue.v
+Parsing SystemVerilog input from `rtl/sdram_queue.v' to AST representation.
+Generating RTLIL representation for module `\sdram_queue'.
+Warning: Replacing memory \mem with list of registers. See rtl/sdram_queue.v:37
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/sdram_refresh.v
+Parsing SystemVerilog input from `rtl/sdram_refresh.v' to AST representation.
+Generating RTLIL representation for module `\sdram_refresh'.
+Successfully finished Verilog frontend.
+
+7. Executing SYNTH pass.
+
+7.1. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1.1. Analyzing design hierarchy..
+Top module:  \sdram_ctrl
+Used module:     \sdram_bank
+Used module:     \sdram_data
+Used module:     \sdram_refresh
+Used module:     \sdram_init
+Used module:     \sdram_queue
+Parameter \ROW_W = 13
+Parameter \BL = 4
+Parameter \AUTO_PRE = 1'0
+Parameter \T_RCD = 2
+Parameter \T_RP = 2
+Parameter \T_RAS = 5
+Parameter \T_RC = 7
+Parameter \T_RFC = 7
+Parameter \T_WR = 2
+
+7.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\sdram_bank'.
+Parameter \ROW_W = 13
+Parameter \BL = 4
+Parameter \AUTO_PRE = 1'0
+Parameter \T_RCD = 2
+Parameter \T_RP = 2
+Parameter \T_RAS = 5
+Parameter \T_RC = 7
+Parameter \T_RFC = 7
+Parameter \T_WR = 2
+Generating RTLIL representation for module `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank'.
+Parameter \ROW_W = 13
+Parameter \BL = 4
+Parameter \AUTO_PRE = 1'0
+Parameter \T_RCD = 2
+Parameter \T_RP = 2
+Parameter \T_RAS = 5
+Parameter \T_RC = 7
+Parameter \T_RFC = 7
+Parameter \T_WR = 2
+Found cached RTLIL representation for module `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank'.
+Parameter \ROW_W = 13
+Parameter \BL = 4
+Parameter \AUTO_PRE = 1'0
+Parameter \T_RCD = 2
+Parameter \T_RP = 2
+Parameter \T_RAS = 5
+Parameter \T_RC = 7
+Parameter \T_RFC = 7
+Parameter \T_WR = 2
+Found cached RTLIL representation for module `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank'.
+Parameter \ROW_W = 13
+Parameter \BL = 4
+Parameter \AUTO_PRE = 1'0
+Parameter \T_RCD = 2
+Parameter \T_RP = 2
+Parameter \T_RAS = 5
+Parameter \T_RC = 7
+Parameter \T_RFC = 7
+Parameter \T_WR = 2
+Found cached RTLIL representation for module `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank'.
+Parameter \DW = 16
+Parameter \BL = 4
+Parameter \CL = 2
+
+7.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\sdram_data'.
+Parameter \DW = 16
+Parameter \BL = 4
+Parameter \CL = 2
+Generating RTLIL representation for module `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data'.
+Parameter \T_REFI = 781
+Parameter \REF_MAX = 4
+
+7.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\sdram_refresh'.
+Parameter \T_REFI = 781
+Parameter \REF_MAX = 4
+Generating RTLIL representation for module `$paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh'.
+Parameter \T_INIT = 10000
+Parameter \T_RP = 2
+Parameter \T_RFC = 7
+Parameter \T_MRD = 2
+Parameter \INIT_REF = 8
+
+7.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\sdram_init'.
+Parameter \T_INIT = 10000
+Parameter \T_RP = 2
+Parameter \T_RFC = 7
+Parameter \T_MRD = 2
+Parameter \INIT_REF = 8
+Generating RTLIL representation for module `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init'.
+Parameter \W = 97
+Parameter \DEPTH = 4
+
+7.1.6. Executing AST frontend in derive mode using pre-parsed AST for module `\sdram_queue'.
+Parameter \W = 97
+Parameter \DEPTH = 4
+Generating RTLIL representation for module `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue'.
+Warning: Replacing memory \mem with list of registers. See rtl/sdram_queue.v:37
+Reprocessing module sdram_ctrl because instantiated module $paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank has become available.
+Generating RTLIL representation for module `\sdram_ctrl'.
+
+7.1.7. Analyzing design hierarchy..
+Top module:  \sdram_ctrl
+Used module:     \sdram_bank
+Used module:     \sdram_data
+Used module:     \sdram_refresh
+Used module:     \sdram_init
+Used module:     \sdram_queue
+Parameter \ROW_W = 13
+Parameter \BL = 4
+Parameter \AUTO_PRE = 1'0
+Parameter \T_RCD = 2
+Parameter \T_RP = 2
+Parameter \T_RAS = 5
+Parameter \T_RC = 7
+Parameter \T_RFC = 7
+Parameter \T_WR = 2
+Found cached RTLIL representation for module `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank'.
+Parameter \ROW_W = 13
+Parameter \BL = 4
+Parameter \AUTO_PRE = 1'0
+Parameter \T_RCD = 2
+Parameter \T_RP = 2
+Parameter \T_RAS = 5
+Parameter \T_RC = 7
+Parameter \T_RFC = 7
+Parameter \T_WR = 2
+Found cached RTLIL representation for module `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank'.
+Parameter \ROW_W = 13
+Parameter \BL = 4
+Parameter \AUTO_PRE = 1'0
+Parameter \T_RCD = 2
+Parameter \T_RP = 2
+Parameter \T_RAS = 5
+Parameter \T_RC = 7
+Parameter \T_RFC = 7
+Parameter \T_WR = 2
+Found cached RTLIL representation for module `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank'.
+Parameter \ROW_W = 13
+Parameter \BL = 4
+Parameter \AUTO_PRE = 1'0
+Parameter \T_RCD = 2
+Parameter \T_RP = 2
+Parameter \T_RAS = 5
+Parameter \T_RC = 7
+Parameter \T_RFC = 7
+Parameter \T_WR = 2
+Found cached RTLIL representation for module `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank'.
+Parameter \DW = 16
+Parameter \BL = 4
+Parameter \CL = 2
+Found cached RTLIL representation for module `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data'.
+Parameter \T_REFI = 781
+Parameter \REF_MAX = 4
+Found cached RTLIL representation for module `$paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh'.
+Parameter \T_INIT = 10000
+Parameter \T_RP = 2
+Parameter \T_RFC = 7
+Parameter \T_MRD = 2
+Parameter \INIT_REF = 8
+Found cached RTLIL representation for module `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init'.
+Parameter \W = 97
+Parameter \DEPTH = 4
+Found cached RTLIL representation for module `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue'.
+
+7.1.8. Analyzing design hierarchy..
+Top module:  \sdram_ctrl
+Used module:     $paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank
+Used module:     $paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data
+Used module:     $paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh
+Used module:     $paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init
+Used module:     $paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue
+
+7.1.9. Analyzing design hierarchy..
+Top module:  \sdram_ctrl
+Used module:     $paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank
+Used module:     $paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data
+Used module:     $paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh
+Used module:     $paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init
+Used module:     $paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue
+Removing unused module `\sdram_refresh'.
+Removing unused module `\sdram_queue'.
+Removing unused module `\sdram_init'.
+Removing unused module `\sdram_data'.
+Removing unused module `\sdram_bank'.
+Removed 5 unused modules.
+
+7.2. Executing PROC pass (convert processes to netlists).
+
+7.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+Cleaned up 2 empty switches.
+
+7.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/sdram_ctrl.v:0$907 in module sdram_ctrl.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_ctrl.v:0$907 in module sdram_ctrl.
+Removed 1 dead cases from process $proc$rtl/sdram_ctrl.v:0$904 in module sdram_ctrl.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_ctrl.v:0$904 in module sdram_ctrl.
+Removed 1 dead cases from process $proc$rtl/sdram_ctrl.v:0$901 in module sdram_ctrl.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_ctrl.v:0$901 in module sdram_ctrl.
+Removed 1 dead cases from process $proc$rtl/sdram_ctrl.v:0$898 in module sdram_ctrl.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_ctrl.v:0$898 in module sdram_ctrl.
+Removed 1 dead cases from process $proc$rtl/sdram_ctrl.v:0$894 in module sdram_ctrl.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_ctrl.v:0$894 in module sdram_ctrl.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_ctrl.v:198$744 in module sdram_ctrl.
+Marked 8 switch rules as full_case in process $proc$rtl/sdram_ctrl.v:174$720 in module sdram_ctrl.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_ctrl.v:144$686 in module sdram_ctrl.
+Marked 2 switch rules as full_case in process $proc$rtl/sdram_ctrl.v:120$679 in module sdram_ctrl.
+Marked 4 switch rules as full_case in process $proc$rtl/sdram_init.v:36$597 in module $paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_refresh.v:24$575 in module $paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_data.v:60$564 in module $paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_data.v:44$557 in module $paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.
+Marked 3 switch rules as full_case in process $proc$rtl/sdram_data.v:34$551 in module $paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_queue.v:36$620 in module $paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_queue.v:36$618 in module $paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_queue.v:36$616 in module $paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.
+Marked 1 switch rules as full_case in process $proc$rtl/sdram_queue.v:28$612 in module $paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.
+Marked 5 switch rules as full_case in process $proc$rtl/sdram_bank.v:58$459 in module $paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.
+Removed a total of 5 dead cases.
+
+7.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 19 redundant assignments.
+Promoted 48 assignments to connections.
+
+7.2.4. Executing PROC_INIT pass (extract init attributes).
+
+7.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:198$744'.
+Found async reset \rst_n in `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:144$686'.
+Found async reset \rst_n in `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:120$679'.
+Found async reset \rst_n in `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:36$597'.
+Found async reset \rst_n in `$paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.$proc$rtl/sdram_refresh.v:24$575'.
+Found async reset \rst_n in `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:60$564'.
+Found async reset \rst_n in `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:34$551'.
+Found async reset \rst_n in `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:28$612'.
+Found async reset \rst_n in `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+
+7.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~38 debug messages>
+
+7.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$907'.
+     1/1: $1$mem2reg_rd$\b_row$rtl/sdram_ctrl.v:168$677_DATA[12:0]$909
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$904'.
+     1/1: $1$mem2reg_rd$\b_row$rtl/sdram_ctrl.v:168$676_DATA[12:0]$906
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$901'.
+     1/1: $1$mem2reg_rd$\b_row$rtl/sdram_ctrl.v:168$675_DATA[12:0]$903
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$898'.
+     1/1: $1$mem2reg_rd$\b_row$rtl/sdram_ctrl.v:168$674_DATA[12:0]$900
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$894'.
+     1/1: $1$mem2reg_rd$\b_row$rtl/sdram_ctrl.v:156$673_DATA[12:0]$896
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:208$755'.
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:198$744'.
+     1/3: { $0\sd_ras_n[0:0] $0\sd_cas_n[0:0] $0\sd_we_n[0:0] }
+     2/3: $0\sd_cs_n[0:0]
+     3/3: $0\sd_cke[0:0]
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:174$720'.
+     1/12: $4\s_pre_ba[1:0]
+     2/12: $4\s_act_row[12:0]
+     3/12: $4\s_act_ba[1:0]
+     4/12: $3\s_pre_ba[1:0]
+     5/12: $3\s_act_row[12:0]
+     6/12: $3\s_act_ba[1:0]
+     7/12: $2\s_pre_ba[1:0]
+     8/12: $2\s_act_row[12:0]
+     9/12: $2\s_act_ba[1:0]
+    10/12: $1\s_pre_ba[1:0]
+    11/12: $1\s_act_row[12:0]
+    12/12: $1\s_act_ba[1:0]
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:144$686'.
+     1/3: $0\c_rrd[3:0]
+     2/3: $0\c_wr[3:0]
+     3/3: $0\c_rd[3:0]
+Creating decoders for process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:120$679'.
+     1/1: $0\ref_mode[0:0]
+Creating decoders for process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:36$597'.
+     1/4: $0\refs[3:0]
+     2/4: $0\timer[17:0]
+     3/4: $0\state[1:0]
+     4/4: $0\done[0:0]
+Creating decoders for process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:30$584'.
+Creating decoders for process `$paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.$proc$rtl/sdram_refresh.v:24$575'.
+     1/2: $0\debt[3:0]
+     2/2: $0\timer[12:0]
+Creating decoders for process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:68$571'.
+     1/1: $0\rbuf[63:0]
+Creating decoders for process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:60$564'.
+     1/3: $0\rsp_valid[0:0]
+     2/3: $0\pipe[2:0]
+     3/3: $0\rcnt[2:0]
+Creating decoders for process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:44$557'.
+     1/3: $0\msh[7:0]
+     2/3: $0\wsh[63:0]
+     3/3: $0\dq_o[15:0]
+Creating decoders for process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:34$551'.
+     1/3: $0\dqm[1:0]
+     2/3: $0\wcnt[2:0]
+     3/3: $0\dq_oe[0:0]
+Creating decoders for process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:40$622'.
+     1/1: $0\mem[3][96:0]
+Creating decoders for process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$620'.
+     1/1: $0\mem[2][96:0]
+Creating decoders for process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$618'.
+     1/1: $0\mem[1][96:0]
+Creating decoders for process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$616'.
+     1/1: $0\mem[0][96:0]
+Creating decoders for process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:28$612'.
+     1/1: $0\valid[3:0]
+Creating decoders for process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:86$550'.
+     1/1: $0\row[12:0]
+Creating decoders for process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+     1/42: $2\max$func$rtl/sdram_bank.v:81$446.$result[5:0]$543
+     2/42: $2\max$func$rtl/sdram_bank.v:81$446.a[5:0]$544
+     3/42: $2\dec$func$rtl/sdram_bank.v:81$445.$result[5:0]$541
+     4/42: $2\dec$func$rtl/sdram_bank.v:81$445.c[5:0]$542
+     5/42: $2\max$func$rtl/sdram_bank.v:76$444.$result[5:0]$534
+     6/42: $2\max$func$rtl/sdram_bank.v:76$444.a[5:0]$535
+     7/42: $2\dec$func$rtl/sdram_bank.v:76$443.$result[5:0]$532
+     8/42: $2\dec$func$rtl/sdram_bank.v:76$443.c[5:0]$533
+     9/42: $2\max$func$rtl/sdram_bank.v:72$442.$result[5:0]$525
+    10/42: $2\max$func$rtl/sdram_bank.v:72$442.a[5:0]$526
+    11/42: $2\dec$func$rtl/sdram_bank.v:72$441.$result[5:0]$523
+    12/42: $2\dec$func$rtl/sdram_bank.v:72$441.c[5:0]$524
+    13/42: $2\max$func$rtl/sdram_bank.v:67$440.$result[5:0]$516
+    14/42: $2\max$func$rtl/sdram_bank.v:67$440.a[5:0]$517
+    15/42: $2\dec$func$rtl/sdram_bank.v:67$439.$result[5:0]$514
+    16/42: $2\dec$func$rtl/sdram_bank.v:67$439.c[5:0]$515
+    17/42: $1\max$func$rtl/sdram_bank.v:81$446.a[5:0]$504
+    18/42: $1\max$func$rtl/sdram_bank.v:81$446.$result[5:0]$503
+    19/42: $1\dec$func$rtl/sdram_bank.v:81$445.c[5:0]$502
+    20/42: $1\dec$func$rtl/sdram_bank.v:81$445.$result[5:0]$501
+    21/42: $1\max$func$rtl/sdram_bank.v:76$444.a[5:0]$500
+    22/42: $1\max$func$rtl/sdram_bank.v:76$444.$result[5:0]$499
+    23/42: $1\dec$func$rtl/sdram_bank.v:76$443.c[5:0]$498
+    24/42: $1\dec$func$rtl/sdram_bank.v:76$443.$result[5:0]$497
+    25/42: $1\max$func$rtl/sdram_bank.v:72$442.a[5:0]$496
+    26/42: $1\max$func$rtl/sdram_bank.v:72$442.$result[5:0]$495
+    27/42: $1\dec$func$rtl/sdram_bank.v:72$441.c[5:0]$494
+    28/42: $1\dec$func$rtl/sdram_bank.v:72$441.$result[5:0]$493
+    29/42: $1\max$func$rtl/sdram_bank.v:67$440.a[5:0]$492
+    30/42: $1\max$func$rtl/sdram_bank.v:67$440.$result[5:0]$491
+    31/42: $1\dec$func$rtl/sdram_bank.v:67$439.c[5:0]$490
+    32/42: $1\dec$func$rtl/sdram_bank.v:67$439.$result[5:0]$489
+    33/42: $0\c_pre[5:0]
+    34/42: $1\dec$func$rtl/sdram_bank.v:64$438.$result[5:0]$487
+    35/42: $1\dec$func$rtl/sdram_bank.v:64$438.c[5:0]$488
+    36/42: $0\c_rw[5:0]
+    37/42: $1\dec$func$rtl/sdram_bank.v:63$437.$result[5:0]$485
+    38/42: $1\dec$func$rtl/sdram_bank.v:63$437.c[5:0]$486
+    39/42: $0\c_act[5:0]
+    40/42: $1\dec$func$rtl/sdram_bank.v:62$436.$result[5:0]$483
+    41/42: $1\dec$func$rtl/sdram_bank.v:62$436.c[5:0]$484
+    42/42: $0\open[0:0]
+
+7.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\sdram_ctrl.$mem2reg_rd$\b_row$rtl/sdram_ctrl.v:168$677_DATA' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$907'.
+No latch inferred for signal `\sdram_ctrl.$mem2reg_rd$\b_row$rtl/sdram_ctrl.v:168$676_DATA' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$904'.
+No latch inferred for signal `\sdram_ctrl.$mem2reg_rd$\b_row$rtl/sdram_ctrl.v:168$675_DATA' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$901'.
+No latch inferred for signal `\sdram_ctrl.$mem2reg_rd$\b_row$rtl/sdram_ctrl.v:168$674_DATA' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$898'.
+No latch inferred for signal `\sdram_ctrl.\e_ba[0]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\e_ba[1]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\e_ba[2]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\e_ba[3]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\e_row[0]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\e_row[1]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\e_row[2]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\e_row[3]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\b_row[0]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\b_row[1]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\b_row[2]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.\b_row[3]' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+No latch inferred for signal `\sdram_ctrl.$mem2reg_rd$\b_row$rtl/sdram_ctrl.v:156$673_DATA' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$894'.
+No latch inferred for signal `\sdram_ctrl.\k' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:174$720'.
+No latch inferred for signal `\sdram_ctrl.\s_act_ba' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:174$720'.
+No latch inferred for signal `\sdram_ctrl.\s_pre_ba' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:174$720'.
+No latch inferred for signal `\sdram_ctrl.\s_act_row' from process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:174$720'.
+No latch inferred for signal `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.\refresh' from process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:30$584'.
+No latch inferred for signal `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.\pre_all' from process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:30$584'.
+No latch inferred for signal `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.\load_mode' from process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:30$584'.
+
+7.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\sdram_ctrl.\sd_ba' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:208$755'.
+  created $dff cell `$procdff$1140' with positive edge clock.
+Creating register for signal `\sdram_ctrl.\sd_a' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:208$755'.
+  created $dff cell `$procdff$1141' with positive edge clock.
+Creating register for signal `\sdram_ctrl.\sd_cke' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:198$744'.
+  created $adff cell `$procdff$1142' with positive edge clock and negative level reset.
+Creating register for signal `\sdram_ctrl.\sd_cs_n' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:198$744'.
+  created $adff cell `$procdff$1143' with positive edge clock and negative level reset.
+Creating register for signal `\sdram_ctrl.\sd_ras_n' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:198$744'.
+  created $adff cell `$procdff$1144' with positive edge clock and negative level reset.
+Creating register for signal `\sdram_ctrl.\sd_cas_n' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:198$744'.
+  created $adff cell `$procdff$1145' with positive edge clock and negative level reset.
+Creating register for signal `\sdram_ctrl.\sd_we_n' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:198$744'.
+  created $adff cell `$procdff$1146' with positive edge clock and negative level reset.
+Creating register for signal `\sdram_ctrl.\c_rd' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:144$686'.
+  created $adff cell `$procdff$1147' with positive edge clock and negative level reset.
+Creating register for signal `\sdram_ctrl.\c_wr' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:144$686'.
+  created $adff cell `$procdff$1148' with positive edge clock and negative level reset.
+Creating register for signal `\sdram_ctrl.\c_rrd' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:144$686'.
+  created $adff cell `$procdff$1149' with positive edge clock and negative level reset.
+Creating register for signal `\sdram_ctrl.\ref_mode' using process `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:120$679'.
+  created $adff cell `$procdff$1150' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.\done' using process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:36$597'.
+  created $adff cell `$procdff$1151' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.\state' using process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:36$597'.
+  created $adff cell `$procdff$1152' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.\timer' using process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:36$597'.
+  created $adff cell `$procdff$1153' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.\refs' using process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:36$597'.
+  created $adff cell `$procdff$1154' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.\debt' using process `$paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.$proc$rtl/sdram_refresh.v:24$575'.
+  created $adff cell `$procdff$1155' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.\timer' using process `$paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.$proc$rtl/sdram_refresh.v:24$575'.
+  created $adff cell `$procdff$1156' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.\rbuf' using process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:68$571'.
+  created $dff cell `$procdff$1157' with positive edge clock.
+Creating register for signal `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.\rsp_valid' using process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:60$564'.
+  created $adff cell `$procdff$1158' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.\pipe' using process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:60$564'.
+  created $adff cell `$procdff$1159' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.\rcnt' using process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:60$564'.
+  created $adff cell `$procdff$1160' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.\dq_o' using process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:44$557'.
+  created $dff cell `$procdff$1161' with positive edge clock.
+Creating register for signal `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.\wsh' using process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:44$557'.
+  created $dff cell `$procdff$1162' with positive edge clock.
+Creating register for signal `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.\msh' using process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:44$557'.
+  created $dff cell `$procdff$1163' with positive edge clock.
+Creating register for signal `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.\dq_oe' using process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:34$551'.
+  created $adff cell `$procdff$1164' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.\dqm' using process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:34$551'.
+  created $adff cell `$procdff$1165' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.\wcnt' using process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:34$551'.
+  created $adff cell `$procdff$1166' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.\mem[3]' using process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:40$622'.
+  created $dff cell `$procdff$1167' with positive edge clock.
+Creating register for signal `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.\mem[2]' using process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$620'.
+  created $dff cell `$procdff$1168' with positive edge clock.
+Creating register for signal `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.\mem[1]' using process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$618'.
+  created $dff cell `$procdff$1169' with positive edge clock.
+Creating register for signal `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.\mem[0]' using process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$616'.
+  created $dff cell `$procdff$1170' with positive edge clock.
+Creating register for signal `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.\valid' using process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:28$612'.
+  created $adff cell `$procdff$1171' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\row' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:86$550'.
+  created $dff cell `$procdff$1172' with positive edge clock.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\open' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1173' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\c_act' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1174' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\c_rw' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1175' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\c_pre' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1176' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:62$436.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1177' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:62$436.c' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1178' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:63$437.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1179' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:63$437.c' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1180' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:64$438.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1181' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:64$438.c' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1182' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:67$439.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1183' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:67$439.c' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1184' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\max$func$rtl/sdram_bank.v:67$440.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1185' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\max$func$rtl/sdram_bank.v:67$440.a' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1186' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:72$441.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1187' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:72$441.c' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1188' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\max$func$rtl/sdram_bank.v:72$442.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1189' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\max$func$rtl/sdram_bank.v:72$442.a' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1190' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:76$443.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1191' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:76$443.c' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1192' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\max$func$rtl/sdram_bank.v:76$444.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1193' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\max$func$rtl/sdram_bank.v:76$444.a' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1194' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:81$445.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1195' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\dec$func$rtl/sdram_bank.v:81$445.c' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1196' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\max$func$rtl/sdram_bank.v:81$446.$result' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1197' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.\max$func$rtl/sdram_bank.v:81$446.a' using process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+  created $adff cell `$procdff$1198' with positive edge clock and negative level reset.
+
+7.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$907'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$907'.
+Found and cleaned up 1 empty switch in `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$904'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$904'.
+Found and cleaned up 1 empty switch in `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$901'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$901'.
+Found and cleaned up 1 empty switch in `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$898'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$898'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$897'.
+Found and cleaned up 1 empty switch in `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$894'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:0$894'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:208$755'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:198$744'.
+Found and cleaned up 8 empty switches in `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:174$720'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:174$720'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:144$686'.
+Found and cleaned up 2 empty switches in `\sdram_ctrl.$proc$rtl/sdram_ctrl.v:120$679'.
+Removing empty process `sdram_ctrl.$proc$rtl/sdram_ctrl.v:120$679'.
+Found and cleaned up 4 empty switches in `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:36$597'.
+Removing empty process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:36$597'.
+Removing empty process `$paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.$proc$rtl/sdram_init.v:30$584'.
+Found and cleaned up 1 empty switch in `$paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.$proc$rtl/sdram_refresh.v:24$575'.
+Removing empty process `$paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.$proc$rtl/sdram_refresh.v:24$575'.
+Found and cleaned up 1 empty switch in `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:68$571'.
+Removing empty process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:68$571'.
+Found and cleaned up 1 empty switch in `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:60$564'.
+Removing empty process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:60$564'.
+Found and cleaned up 1 empty switch in `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:44$557'.
+Removing empty process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:44$557'.
+Found and cleaned up 2 empty switches in `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:34$551'.
+Removing empty process `$paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.$proc$rtl/sdram_data.v:34$551'.
+Found and cleaned up 1 empty switch in `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:40$622'.
+Removing empty process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:40$622'.
+Found and cleaned up 2 empty switches in `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$620'.
+Removing empty process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$620'.
+Found and cleaned up 2 empty switches in `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$618'.
+Removing empty process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$618'.
+Found and cleaned up 2 empty switches in `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$616'.
+Removing empty process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:36$616'.
+Removing empty process `$paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.$proc$rtl/sdram_queue.v:28$612'.
+Found and cleaned up 1 empty switch in `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:86$550'.
+Removing empty process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:86$550'.
+Found and cleaned up 5 empty switches in `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+Removing empty process `$paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.$proc$rtl/sdram_bank.v:58$459'.
+Cleaned up 38 empty switches.
+
+7.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+<suppressed ~51 debug messages>
+Optimizing module $paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.
+<suppressed ~12 debug messages>
+Optimizing module $paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.
+<suppressed ~3 debug messages>
+Optimizing module $paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.
+<suppressed ~15 debug messages>
+
+7.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$f4e4432a4bd31abe1e7949a1bbac91a718588b19\sdram_init.
+Deleting now unused module $paramod$f958c843ba48a563895bfb8b9eb777f75113863f\sdram_refresh.
+Deleting now unused module $paramod$6a250e015e104108a387cc86e7a10abedf4bad4d\sdram_data.
+Deleting now unused module $paramod$9e5db971e443a13c93a205a44b524833f6b712d7\sdram_queue.
+Deleting now unused module $paramod$62ad92804f19326f42afb7e6391388136e44c670\sdram_bank.
+<suppressed ~8 debug messages>
+
+7.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 180 unused cells and 825 unused wires.
+<suppressed ~225 debug messages>
+
+7.6. Executing CHECK pass (checking for obvious problems).
+Checking module sdram_ctrl...
+Found and reported 0 problems.
+
+7.7. Executing OPT pass (performing simple optimizations).
+
+7.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+<suppressed ~273 debug messages>
+Removed a total of 91 cells.
+
+7.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~70 debug messages>
+
+7.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+<suppressed ~51 debug messages>
+Removed a total of 17 cells.
+
+7.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 1-bit at position 0 on $procdff$1142 ($adff) from module sdram_ctrl.
+
+7.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 0 unused cells and 104 unused wires.
+<suppressed ~1 debug messages>
+
+7.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~61 debug messages>
+
+7.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.7.16. Finished OPT passes. (There is nothing left to do.)
+
+7.8. Executing FSM pass (extract and optimize FSM).
+
+7.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register sdram_ctrl.u_init.state.
+
+7.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\u_init.state' from module `\sdram_ctrl'.
+  found $adff cell for state register: $flatten\u_init.$procdff$1152
+  root of input selection tree: $flatten\u_init.$0\state[1:0]
+  found reset state: 2'00 (from async reset)
+  found ctrl input: \u_init.step
+  found ctrl input: $flatten\u_init.$eq$rtl/sdram_init.v:32$588_Y
+  found ctrl input: $flatten\u_init.$eq$rtl/sdram_init.v:32$587_Y
+  found ctrl input: $flatten\u_init.$eq$rtl/sdram_init.v:31$585_Y
+  found ctrl input: $flatten\u_init.$ne$rtl/sdram_init.v:32$589_Y
+  found state code: 2'11
+  found state code: 2'10
+  found state code: 2'01
+  found ctrl output: $flatten\u_init.$eq$rtl/sdram_init.v:31$585_Y
+  found ctrl output: $flatten\u_init.$eq$rtl/sdram_init.v:32$587_Y
+  found ctrl output: $flatten\u_init.$eq$rtl/sdram_init.v:32$588_Y
+  found ctrl output: $flatten\u_init.$procmux$1010_CMP
+  ctrl inputs: { $flatten\u_init.$ne$rtl/sdram_init.v:32$589_Y \u_init.step }
+  ctrl outputs: { $flatten\u_init.$procmux$1010_CMP $flatten\u_init.$0\state[1:0] $flatten\u_init.$eq$rtl/sdram_init.v:32$588_Y $flatten\u_init.$eq$rtl/sdram_init.v:32$587_Y $flatten\u_init.$eq$rtl/sdram_init.v:31$585_Y }
+  transition:       2'00 2'-0 ->       2'00 6'000001
+  transition:       2'00 2'-1 ->       2'01 6'001001
+  transition:       2'10 2'-0 ->       2'10 6'010100
+  transition:       2'10 2'01 ->       2'11 6'011100
+  transition:       2'10 2'11 ->       2'10 6'010100
+  transition:       2'01 2'-0 ->       2'01 6'001010
+  transition:       2'01 2'-1 ->       2'10 6'010010
+  transition:       2'11 2'-0 ->       2'11 6'111000
+  transition:       2'11 2'-1 ->       2'11 6'111000
+
+7.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_init.state$1199' from module `\sdram_ctrl'.
+  Merging pattern 2'-0 and 2'-1 from group (3 3 6'111000).
+  Merging pattern 2'-1 and 2'-0 from group (3 3 6'111000).
+
+7.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 8 unused cells and 8 unused wires.
+<suppressed ~9 debug messages>
+
+7.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_init.state$1199' from module `\sdram_ctrl'.
+  Removing unused output signal $flatten\u_init.$0\state[1:0] [0].
+  Removing unused output signal $flatten\u_init.$0\state[1:0] [1].
+
+7.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\u_init.state$1199' from module `\sdram_ctrl' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+7.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\u_init.state$1199' from module `sdram_ctrl':
+-------------------------------------
+
+  Information on FSM $fsm$\u_init.state$1199 (\u_init.state):
+
+  Number of input signals:    2
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \u_init.step
+    1: $flatten\u_init.$ne$rtl/sdram_init.v:32$589_Y
+
+  Output signals:
+    0: $flatten\u_init.$eq$rtl/sdram_init.v:31$585_Y
+    1: $flatten\u_init.$eq$rtl/sdram_init.v:32$587_Y
+    2: $flatten\u_init.$eq$rtl/sdram_init.v:32$588_Y
+    3: $flatten\u_init.$procmux$1010_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 2'-0   ->     0 4'0001
+      1:     0 2'-1   ->     2 4'0001
+      2:     1 2'-0   ->     1 4'0100
+      3:     1 2'11   ->     1 4'0100
+      4:     1 2'01   ->     3 4'0100
+      5:     2 2'-1   ->     1 4'0010
+      6:     2 2'-0   ->     2 4'0010
+      7:     3 2'--   ->     3 4'1000
+
+-------------------------------------
+
+7.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\u_init.state$1199' from module `\sdram_ctrl'.
+
+7.9. Executing OPT pass (performing simple optimizations).
+
+7.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+<suppressed ~5 debug messages>
+
+7.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+7.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~60 debug messages>
+
+7.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1150 ($adff) from module sdram_ctrl (D = $0\ref_mode[0:0], Q = \ref_mode).
+Adding SRST signal on $procdff$1141 ($dff) from module sdram_ctrl (D = $ternary$rtl/sdram_ctrl.v:210$763_Y, Q = \sd_a, rval = 13'0000000100010).
+Adding SRST signal on $procdff$1140 ($dff) from module sdram_ctrl (D = $ternary$rtl/sdram_ctrl.v:209$757_Y, Q = \sd_ba, rval = 2'00).
+Adding EN signal on $flatten\u_refresh.$procdff$1156 ($adff) from module sdram_ctrl (D = $flatten\u_refresh.$ternary$rtl/sdram_refresh.v:29$578_Y, Q = \u_refresh.timer).
+Adding SRST signal on $flatten\u_queue.$procdff$1170 ($dff) from module sdram_ctrl (D = $flatten\u_queue.$procmux$1059_Y [73:72], Q = \u_queue.mem[0] [73:72], rval = 2'00).
+Adding EN signal on $flatten\u_queue.$procdff$1170 ($dff) from module sdram_ctrl (D = { $flatten\u_queue.$0\mem[0][96:0] [96:74] $flatten\u_queue.$0\mem[0][96:0] [71:0] }, Q = { \u_queue.mem[0] [96:74] \u_queue.mem[0] [71:0] }).
+Adding EN signal on $auto$ff.cc:266:slice$1246 ($sdff) from module sdram_ctrl (D = \u_queue.mem[1] [73:72], Q = \u_queue.mem[0] [73:72]).
+Adding SRST signal on $flatten\u_queue.$procdff$1169 ($dff) from module sdram_ctrl (D = $flatten\u_queue.$procmux$1054_Y [73:72], Q = \u_queue.mem[1] [73:72], rval = 2'00).
+Adding EN signal on $flatten\u_queue.$procdff$1169 ($dff) from module sdram_ctrl (D = { $flatten\u_queue.$0\mem[1][96:0] [96:74] $flatten\u_queue.$0\mem[1][96:0] [71:0] }, Q = { \u_queue.mem[1] [96:74] \u_queue.mem[1] [71:0] }).
+Adding EN signal on $auto$ff.cc:266:slice$1252 ($sdff) from module sdram_ctrl (D = \u_queue.mem[2] [73:72], Q = \u_queue.mem[1] [73:72]).
+Adding SRST signal on $flatten\u_queue.$procdff$1168 ($dff) from module sdram_ctrl (D = $flatten\u_queue.$procmux$1049_Y [73:72], Q = \u_queue.mem[2] [73:72], rval = 2'00).
+Adding EN signal on $flatten\u_queue.$procdff$1168 ($dff) from module sdram_ctrl (D = { $flatten\u_queue.$0\mem[2][96:0] [96:74] $flatten\u_queue.$0\mem[2][96:0] [71:0] }, Q = { \u_queue.mem[2] [96:74] \u_queue.mem[2] [71:0] }).
+Adding EN signal on $auto$ff.cc:266:slice$1258 ($sdff) from module sdram_ctrl (D = \u_queue.mem[3] [73:72], Q = \u_queue.mem[2] [73:72]).
+Adding EN signal on $flatten\u_queue.$procdff$1167 ($dff) from module sdram_ctrl (D = { \req_we \req_addr [8:7] \req_addr [21:9] \req_addr [6:0] 2'00 \req_wdata \req_wstrb }, Q = \u_queue.mem[3]).
+Adding EN signal on $flatten\u_init.$procdff$1154 ($adff) from module sdram_ctrl (D = $flatten\u_init.$sub$rtl/sdram_init.v:44$603_Y, Q = \u_init.refs).
+Adding EN signal on $flatten\u_init.$procdff$1153 ($adff) from module sdram_ctrl (D = $flatten\u_init.$0\timer[17:0], Q = \u_init.timer).
+Adding EN signal on $flatten\u_init.$procdff$1151 ($adff) from module sdram_ctrl (D = 1'1, Q = \u_init.done).
+Adding EN signal on $flatten\u_data.$procdff$1166 ($adff) from module sdram_ctrl (D = $flatten\u_data.$0\wcnt[2:0], Q = \u_data.wcnt).
+Adding EN signal on $flatten\u_data.$procdff$1164 ($adff) from module sdram_ctrl (D = $flatten\u_data.$0\dq_oe[0:0], Q = \u_data.dq_oe).
+Adding EN signal on $flatten\u_data.$procdff$1160 ($adff) from module sdram_ctrl (D = $flatten\u_data.$ternary$rtl/sdram_data.v:66$570_Y, Q = \u_data.rcnt).
+Adding EN signal on $flatten\u_data.$procdff$1157 ($dff) from module sdram_ctrl (D = { \sd_dq_i \u_data.rbuf [63:16] }, Q = \u_data.rbuf).
+Adding EN signal on $flatten\g_bank[3].u_bank.$procdff$1175 ($adff) from module sdram_ctrl (D = $flatten\g_bank[3].u_bank.$0\c_rw[5:0], Q = \g_bank[3].u_bank.c_rw).
+Adding EN signal on $flatten\g_bank[3].u_bank.$procdff$1173 ($adff) from module sdram_ctrl (D = $flatten\g_bank[3].u_bank.$0\open[0:0], Q = \g_bank[3].u_bank.open).
+Adding EN signal on $flatten\g_bank[3].u_bank.$procdff$1172 ($dff) from module sdram_ctrl (D = \g_bank[0].u_bank.row_in, Q = \g_bank[3].u_bank.row).
+Adding EN signal on $flatten\g_bank[2].u_bank.$procdff$1175 ($adff) from module sdram_ctrl (D = $flatten\g_bank[2].u_bank.$0\c_rw[5:0], Q = \g_bank[2].u_bank.c_rw).
+Adding EN signal on $flatten\g_bank[2].u_bank.$procdff$1173 ($adff) from module sdram_ctrl (D = $flatten\g_bank[2].u_bank.$0\open[0:0], Q = \g_bank[2].u_bank.open).
+Adding EN signal on $flatten\g_bank[2].u_bank.$procdff$1172 ($dff) from module sdram_ctrl (D = \g_bank[0].u_bank.row_in, Q = \g_bank[2].u_bank.row).
+Adding EN signal on $flatten\g_bank[1].u_bank.$procdff$1175 ($adff) from module sdram_ctrl (D = $flatten\g_bank[1].u_bank.$0\c_rw[5:0], Q = \g_bank[1].u_bank.c_rw).
+Adding EN signal on $flatten\g_bank[1].u_bank.$procdff$1173 ($adff) from module sdram_ctrl (D = $flatten\g_bank[1].u_bank.$0\open[0:0], Q = \g_bank[1].u_bank.open).
+Adding EN signal on $flatten\g_bank[1].u_bank.$procdff$1172 ($dff) from module sdram_ctrl (D = \g_bank[0].u_bank.row_in, Q = \g_bank[1].u_bank.row).
+Adding EN signal on $flatten\g_bank[0].u_bank.$procdff$1175 ($adff) from module sdram_ctrl (D = $flatten\g_bank[0].u_bank.$0\c_rw[5:0], Q = \g_bank[0].u_bank.c_rw).
+Adding EN signal on $flatten\g_bank[0].u_bank.$procdff$1173 ($adff) from module sdram_ctrl (D = $flatten\g_bank[0].u_bank.$0\open[0:0], Q = \g_bank[0].u_bank.open).
+Adding EN signal on $flatten\g_bank[0].u_bank.$procdff$1172 ($dff) from module sdram_ctrl (D = \g_bank[0].u_bank.row_in, Q = \g_bank[0].u_bank.row).
+Setting constant 0-bit at position 72 on $auto$ff.cc:266:slice$1264 ($dffe) from module sdram_ctrl.
+Setting constant 0-bit at position 73 on $auto$ff.cc:266:slice$1264 ($dffe) from module sdram_ctrl.
+
+7.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 15 unused cells and 26 unused wires.
+<suppressed ~16 debug messages>
+
+7.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+<suppressed ~9 debug messages>
+
+7.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+7.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1263 ($sdffe) from module sdram_ctrl.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$1263 ($sdffe) from module sdram_ctrl.
+
+7.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+7.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1257 ($sdffe) from module sdram_ctrl.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$1257 ($sdffe) from module sdram_ctrl.
+
+7.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.9.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.9.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+7.9.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.9.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.9.27. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1251 ($sdffe) from module sdram_ctrl.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$1251 ($sdffe) from module sdram_ctrl.
+
+7.9.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.9.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.9.30. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.9.31. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+7.9.32. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.9.33. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.9.34. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.9.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.9.36. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.9.37. Finished OPT passes. (There is nothing left to do.)
+
+7.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$procmux$923_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$procmux$918_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$procmux$913_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell sdram_ctrl.$flatten\u_refresh.$ge$rtl/sdram_refresh.v:22$574 ($ge).
+Removed top 3 bits (of 4) from port B of cell sdram_ctrl.$flatten\u_refresh.$add$rtl/sdram_refresh.v:30$579 ($add).
+Removed top 3 bits (of 4) from port B of cell sdram_ctrl.$flatten\u_refresh.$sub$rtl/sdram_refresh.v:30$580 ($sub).
+Removed top 15 bits (of 18) from mux cell sdram_ctrl.$flatten\u_init.$procmux$987 ($mux).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$auto$fsm_map.cc:77:implement_pattern_cache$1236 ($eq).
+Removed top 1 bits (of 3) from port B of cell sdram_ctrl.$flatten\u_data.$eq$rtl/sdram_data.v:65$566 ($eq).
+Removed top 2 bits (of 8) from mux cell sdram_ctrl.$flatten\u_data.$procmux$1021 ($mux).
+Removed top 16 bits (of 64) from mux cell sdram_ctrl.$flatten\u_data.$procmux$1024 ($mux).
+Removed top 16 bits (of 64) from FF cell sdram_ctrl.$flatten\u_data.$procdff$1162 ($dff).
+Removed top 3 bits (of 4) from port B of cell sdram_ctrl.$gt$rtl/sdram_ctrl.v:122$681 ($gt).
+Removed top 3 bits (of 4) from port B of cell sdram_ctrl.$sub$rtl/sdram_ctrl.v:148$689 ($sub).
+Removed top 3 bits (of 4) from port B of cell sdram_ctrl.$sub$rtl/sdram_ctrl.v:149$693 ($sub).
+Removed top 3 bits (of 4) from port B of cell sdram_ctrl.$sub$rtl/sdram_ctrl.v:150$697 ($sub).
+Removed top 2 bits (of 13) from mux cell sdram_ctrl.$ternary$rtl/sdram_ctrl.v:211$761 ($mux).
+Removed top 2 bits (of 13) from mux cell sdram_ctrl.$ternary$rtl/sdram_ctrl.v:210$762 ($mux).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$eq$rtl/sdram_ctrl.v:136$775 ($eq).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$eq$rtl/sdram_ctrl.v:136$777 ($eq).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$eq$rtl/sdram_ctrl.v:137$781 ($eq).
+Removed top 5 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$548 ($gt).
+Removed top 3 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$539 ($gt).
+Removed top 4 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$530 ($gt).
+Removed top 3 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$521 ($gt).
+Removed top 3 bits (of 4) from port B of cell sdram_ctrl.$auto$opt_dff.cc:195:make_patterns_logic$1272 ($ne).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$auto$opt_dff.cc:195:make_patterns_logic$1270 ($ne).
+Removed top 5 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$548 ($gt).
+Removed top 3 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$539 ($gt).
+Removed top 4 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$530 ($gt).
+Removed top 3 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$521 ($gt).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$auto$opt_dff.cc:195:make_patterns_logic$1295 ($ne).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$auto$opt_dff.cc:195:make_patterns_logic$1288 ($ne).
+Removed top 5 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$548 ($gt).
+Removed top 3 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$539 ($gt).
+Removed top 4 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$530 ($gt).
+Removed top 3 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$521 ($gt).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$auto$opt_dff.cc:195:make_patterns_logic$1309 ($ne).
+Removed top 1 bits (of 2) from port B of cell sdram_ctrl.$auto$opt_dff.cc:195:make_patterns_logic$1302 ($ne).
+Removed top 5 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$548 ($gt).
+Removed top 3 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$539 ($gt).
+Removed top 4 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$530 ($gt).
+Removed top 3 bits (of 6) from port B of cell sdram_ctrl.$flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$521 ($gt).
+Removed top 2 bits (of 8) from wire sdram_ctrl.$flatten\u_data.$0\msh[7:0].
+Removed top 16 bits (of 64) from wire sdram_ctrl.$flatten\u_data.$0\wsh[63:0].
+Removed top 15 bits (of 18) from wire sdram_ctrl.$flatten\u_init.$procmux$987_Y.
+Removed top 2 bits (of 13) from wire sdram_ctrl.$ternary$rtl/sdram_ctrl.v:210$762_Y.
+Removed top 3 bits (of 13) from wire sdram_ctrl.$ternary$rtl/sdram_ctrl.v:211$761_Y.
+Removed top 3 bits (of 4) from wire sdram_ctrl.g_look[1].clash.
+Removed top 2 bits (of 4) from wire sdram_ctrl.g_look[2].clash.
+Removed top 1 bits (of 4) from wire sdram_ctrl.g_look[3].clash.
+
+7.11. Executing PEEPOPT pass (run peephole optimizers).
+
+7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+7.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module sdram_ctrl:
+  creating $macc model for $flatten\g_bank[0].u_bank.$sub$rtl/sdram_bank.v:45$506 ($sub).
+  creating $macc model for $flatten\g_bank[0].u_bank.$sub$rtl/sdram_bank.v:45$509 ($sub).
+  creating $macc model for $flatten\g_bank[0].u_bank.$sub$rtl/sdram_bank.v:45$512 ($sub).
+  creating $macc model for $flatten\g_bank[1].u_bank.$sub$rtl/sdram_bank.v:45$506 ($sub).
+  creating $macc model for $flatten\g_bank[1].u_bank.$sub$rtl/sdram_bank.v:45$509 ($sub).
+  creating $macc model for $flatten\g_bank[1].u_bank.$sub$rtl/sdram_bank.v:45$512 ($sub).
+  creating $macc model for $flatten\g_bank[2].u_bank.$sub$rtl/sdram_bank.v:45$506 ($sub).
+  creating $macc model for $flatten\g_bank[2].u_bank.$sub$rtl/sdram_bank.v:45$509 ($sub).
+  creating $macc model for $flatten\g_bank[2].u_bank.$sub$rtl/sdram_bank.v:45$512 ($sub).
+  creating $macc model for $flatten\g_bank[3].u_bank.$sub$rtl/sdram_bank.v:45$506 ($sub).
+  creating $macc model for $flatten\g_bank[3].u_bank.$sub$rtl/sdram_bank.v:45$509 ($sub).
+  creating $macc model for $flatten\g_bank[3].u_bank.$sub$rtl/sdram_bank.v:45$512 ($sub).
+  creating $macc model for $flatten\u_data.$add$rtl/sdram_data.v:66$569 ($add).
+  creating $macc model for $flatten\u_data.$sub$rtl/sdram_data.v:40$556 ($sub).
+  creating $macc model for $flatten\u_init.$sub$rtl/sdram_init.v:40$601 ($sub).
+  creating $macc model for $flatten\u_init.$sub$rtl/sdram_init.v:44$603 ($sub).
+  creating $macc model for $flatten\u_refresh.$add$rtl/sdram_refresh.v:30$579 ($add).
+  creating $macc model for $flatten\u_refresh.$sub$rtl/sdram_refresh.v:29$577 ($sub).
+  creating $macc model for $flatten\u_refresh.$sub$rtl/sdram_refresh.v:30$580 ($sub).
+  creating $macc model for $sub$rtl/sdram_ctrl.v:148$689 ($sub).
+  creating $macc model for $sub$rtl/sdram_ctrl.v:149$693 ($sub).
+  creating $macc model for $sub$rtl/sdram_ctrl.v:150$697 ($sub).
+  merging $macc model for $flatten\u_refresh.$add$rtl/sdram_refresh.v:30$579 into $flatten\u_refresh.$sub$rtl/sdram_refresh.v:30$580.
+  creating $alu model for $macc $sub$rtl/sdram_ctrl.v:149$693.
+  creating $alu model for $macc $sub$rtl/sdram_ctrl.v:148$689.
+  creating $alu model for $macc $flatten\u_refresh.$sub$rtl/sdram_refresh.v:29$577.
+  creating $alu model for $macc $sub$rtl/sdram_ctrl.v:150$697.
+  creating $alu model for $macc $flatten\u_init.$sub$rtl/sdram_init.v:44$603.
+  creating $alu model for $macc $flatten\u_init.$sub$rtl/sdram_init.v:40$601.
+  creating $alu model for $macc $flatten\u_data.$sub$rtl/sdram_data.v:40$556.
+  creating $alu model for $macc $flatten\u_data.$add$rtl/sdram_data.v:66$569.
+  creating $alu model for $macc $flatten\g_bank[3].u_bank.$sub$rtl/sdram_bank.v:45$512.
+  creating $alu model for $macc $flatten\g_bank[3].u_bank.$sub$rtl/sdram_bank.v:45$509.
+  creating $alu model for $macc $flatten\g_bank[3].u_bank.$sub$rtl/sdram_bank.v:45$506.
+  creating $alu model for $macc $flatten\g_bank[2].u_bank.$sub$rtl/sdram_bank.v:45$512.
+  creating $alu model for $macc $flatten\g_bank[2].u_bank.$sub$rtl/sdram_bank.v:45$509.
+  creating $alu model for $macc $flatten\g_bank[2].u_bank.$sub$rtl/sdram_bank.v:45$506.
+  creating $alu model for $macc $flatten\g_bank[1].u_bank.$sub$rtl/sdram_bank.v:45$512.
+  creating $alu model for $macc $flatten\g_bank[1].u_bank.$sub$rtl/sdram_bank.v:45$509.
+  creating $alu model for $macc $flatten\g_bank[1].u_bank.$sub$rtl/sdram_bank.v:45$506.
+  creating $alu model for $macc $flatten\g_bank[0].u_bank.$sub$rtl/sdram_bank.v:45$512.
+  creating $alu model for $macc $flatten\g_bank[0].u_bank.$sub$rtl/sdram_bank.v:45$509.
+  creating $alu model for $macc $flatten\g_bank[0].u_bank.$sub$rtl/sdram_bank.v:45$506.
+  creating $macc cell for $flatten\u_refresh.$sub$rtl/sdram_refresh.v:30$580: $auto$alumacc.cc:365:replace_macc$1323
+  creating $alu model for $flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$521 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$530 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$539 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$548 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$521 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$530 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$539 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$548 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$521 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$530 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$539 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$548 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$521 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$530 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$539 ($gt): new $alu
+  creating $alu model for $flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$548 ($gt): new $alu
+  creating $alu model for $flatten\u_refresh.$ge$rtl/sdram_refresh.v:22$574 ($ge): new $alu
+  creating $alu model for $gt$rtl/sdram_ctrl.v:122$681 ($gt): new $alu
+  creating $alu cell for $gt$rtl/sdram_ctrl.v:122$681: $auto$alumacc.cc:485:replace_alu$1342
+  creating $alu cell for $flatten\u_refresh.$ge$rtl/sdram_refresh.v:22$574: $auto$alumacc.cc:485:replace_alu$1347
+  creating $alu cell for $flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$548: $auto$alumacc.cc:485:replace_alu$1356
+  creating $alu cell for $flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$539: $auto$alumacc.cc:485:replace_alu$1361
+  creating $alu cell for $flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$530: $auto$alumacc.cc:485:replace_alu$1366
+  creating $alu cell for $flatten\g_bank[3].u_bank.$gt$rtl/sdram_bank.v:48$521: $auto$alumacc.cc:485:replace_alu$1371
+  creating $alu cell for $flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$548: $auto$alumacc.cc:485:replace_alu$1376
+  creating $alu cell for $flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$539: $auto$alumacc.cc:485:replace_alu$1381
+  creating $alu cell for $flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$530: $auto$alumacc.cc:485:replace_alu$1386
+  creating $alu cell for $flatten\g_bank[2].u_bank.$gt$rtl/sdram_bank.v:48$521: $auto$alumacc.cc:485:replace_alu$1391
+  creating $alu cell for $flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$548: $auto$alumacc.cc:485:replace_alu$1396
+  creating $alu cell for $flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$539: $auto$alumacc.cc:485:replace_alu$1401
+  creating $alu cell for $flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$530: $auto$alumacc.cc:485:replace_alu$1406
+  creating $alu cell for $flatten\g_bank[1].u_bank.$gt$rtl/sdram_bank.v:48$521: $auto$alumacc.cc:485:replace_alu$1411
+  creating $alu cell for $flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$548: $auto$alumacc.cc:485:replace_alu$1416
+  creating $alu cell for $flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$539: $auto$alumacc.cc:485:replace_alu$1421
+  creating $alu cell for $flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$530: $auto$alumacc.cc:485:replace_alu$1426
+  creating $alu cell for $flatten\g_bank[0].u_bank.$gt$rtl/sdram_bank.v:48$521: $auto$alumacc.cc:485:replace_alu$1431
+  creating $alu cell for $flatten\g_bank[0].u_bank.$sub$rtl/sdram_bank.v:45$506: $auto$alumacc.cc:485:replace_alu$1436
+  creating $alu cell for $flatten\g_bank[0].u_bank.$sub$rtl/sdram_bank.v:45$509: $auto$alumacc.cc:485:replace_alu$1439
+  creating $alu cell for $flatten\g_bank[0].u_bank.$sub$rtl/sdram_bank.v:45$512: $auto$alumacc.cc:485:replace_alu$1442
+  creating $alu cell for $flatten\g_bank[1].u_bank.$sub$rtl/sdram_bank.v:45$506: $auto$alumacc.cc:485:replace_alu$1445
+  creating $alu cell for $flatten\g_bank[1].u_bank.$sub$rtl/sdram_bank.v:45$509: $auto$alumacc.cc:485:replace_alu$1448
+  creating $alu cell for $flatten\g_bank[1].u_bank.$sub$rtl/sdram_bank.v:45$512: $auto$alumacc.cc:485:replace_alu$1451
+  creating $alu cell for $flatten\g_bank[2].u_bank.$sub$rtl/sdram_bank.v:45$506: $auto$alumacc.cc:485:replace_alu$1454
+  creating $alu cell for $flatten\g_bank[2].u_bank.$sub$rtl/sdram_bank.v:45$509: $auto$alumacc.cc:485:replace_alu$1457
+  creating $alu cell for $flatten\g_bank[2].u_bank.$sub$rtl/sdram_bank.v:45$512: $auto$alumacc.cc:485:replace_alu$1460
+  creating $alu cell for $flatten\g_bank[3].u_bank.$sub$rtl/sdram_bank.v:45$506: $auto$alumacc.cc:485:replace_alu$1463
+  creating $alu cell for $flatten\g_bank[3].u_bank.$sub$rtl/sdram_bank.v:45$509: $auto$alumacc.cc:485:replace_alu$1466
+  creating $alu cell for $flatten\g_bank[3].u_bank.$sub$rtl/sdram_bank.v:45$512: $auto$alumacc.cc:485:replace_alu$1469
+  creating $alu cell for $flatten\u_data.$add$rtl/sdram_data.v:66$569: $auto$alumacc.cc:485:replace_alu$1472
+  creating $alu cell for $flatten\u_data.$sub$rtl/sdram_data.v:40$556: $auto$alumacc.cc:485:replace_alu$1475
+  creating $alu cell for $flatten\u_init.$sub$rtl/sdram_init.v:40$601: $auto$alumacc.cc:485:replace_alu$1478
+  creating $alu cell for $flatten\u_init.$sub$rtl/sdram_init.v:44$603: $auto$alumacc.cc:485:replace_alu$1481
+  creating $alu cell for $sub$rtl/sdram_ctrl.v:150$697: $auto$alumacc.cc:485:replace_alu$1484
+  creating $alu cell for $flatten\u_refresh.$sub$rtl/sdram_refresh.v:29$577: $auto$alumacc.cc:485:replace_alu$1487
+  creating $alu cell for $sub$rtl/sdram_ctrl.v:148$689: $auto$alumacc.cc:485:replace_alu$1490
+  creating $alu cell for $sub$rtl/sdram_ctrl.v:149$693: $auto$alumacc.cc:485:replace_alu$1493
+  created 38 $alu and 1 $macc cells.
+
+7.14. Executing SHARE pass (SAT-based resource sharing).
+
+7.15. Executing OPT pass (performing simple optimizations).
+
+7.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+<suppressed ~16 debug messages>
+
+7.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+7.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\u_data.$procdff$1162 ($dff) from module sdram_ctrl (D = \u_queue.mem[0] [71:56], Q = \u_data.wsh [47:32], rval = 16'0000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1243 ($sdff) from module sdram_ctrl (D = \g_bank[0].u_bank.row_in [12:11], Q = \sd_a [12:11], rval = 2'00).
+Setting constant 0-bit at position 6 on $flatten\u_data.$procdff$1163 ($dff) from module sdram_ctrl.
+Setting constant 0-bit at position 7 on $flatten\u_data.$procdff$1163 ($dff) from module sdram_ctrl.
+
+7.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 17 unused cells and 35 unused wires.
+<suppressed ~18 debug messages>
+
+7.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+7.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$1504 ($dff) from module sdram_ctrl (D = \u_queue.mem[0] [7:6], Q = \u_data.msh [5:4], rval = 2'00).
+
+7.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.15.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.15.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+7.15.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.15.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.15.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.15.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.15.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.15.23. Finished OPT passes. (There is nothing left to do.)
+
+7.16. Executing MEMORY pass.
+
+7.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+7.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+7.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.18. Executing OPT pass (performing simple optimizations).
+
+7.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+<suppressed ~36 debug messages>
+
+7.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 16 unused cells and 31 unused wires.
+<suppressed ~17 debug messages>
+
+7.18.5. Finished fast OPT passes.
+
+7.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7.20. Executing OPT pass (performing simple optimizations).
+
+7.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+<suppressed ~4 debug messages>
+
+7.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~47 debug messages>
+
+7.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+    Consolidated identical input bits for $mux cell $flatten\u_init.$procmux$987:
+      Old ports: A=3'001, B=3'110, Y=$auto$wreduce.cc:461:run$1317 [2:0]
+      New ports: A=2'01, B=2'10, Y=$auto$wreduce.cc:461:run$1317 [1:0]
+      New connections: $auto$wreduce.cc:461:run$1317 [2] = $auto$wreduce.cc:461:run$1317 [1]
+    Consolidated identical input bits for $pmux cell $flatten\u_init.$procmux$989:
+      Old ports: A=18'000000000000000001, B={ 33'000000000000000110000000000000000 $auto$wreduce.cc:461:run$1317 [2:0] }, Y=$flatten\u_init.$procmux$989_Y
+      New ports: A=3'001, B={ 3'110 $auto$wreduce.cc:461:run$1317 [2:0] }, Y=$flatten\u_init.$procmux$989_Y [2:0]
+      New connections: $flatten\u_init.$procmux$989_Y [17:3] = 15'000000000000000
+    Consolidated identical input bits for $mux cell $flatten\u_queue.$procmux$1049:
+      Old ports: A=97'xxxxxxxxxxxxxxxxxxxxxxx00xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, B={ \u_queue.mem[3] [96:74] 2'00 \u_queue.mem[3] [71:0] }, Y=$flatten\u_queue.$procmux$1049_Y
+      New ports: A=95'x, B={ \u_queue.mem[3] [96:74] \u_queue.mem[3] [71:0] }, Y={ $flatten\u_queue.$procmux$1049_Y [96:74] $flatten\u_queue.$procmux$1049_Y [71:0] }
+      New connections: $flatten\u_queue.$procmux$1049_Y [73:72] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_queue.$procmux$1054:
+      Old ports: A=97'xxxxxxxxxxxxxxxxxxxxxxx00xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, B={ \u_queue.mem[2] [96:74] 2'00 \u_queue.mem[2] [71:0] }, Y=$flatten\u_queue.$procmux$1054_Y
+      New ports: A=95'x, B={ \u_queue.mem[2] [96:74] \u_queue.mem[2] [71:0] }, Y={ $flatten\u_queue.$procmux$1054_Y [96:74] $flatten\u_queue.$procmux$1054_Y [71:0] }
+      New connections: $flatten\u_queue.$procmux$1054_Y [73:72] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_queue.$procmux$1059:
+      Old ports: A=97'xxxxxxxxxxxxxxxxxxxxxxx00xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, B={ \u_queue.mem[1] [96:74] 2'00 \u_queue.mem[1] [71:0] }, Y=$flatten\u_queue.$procmux$1059_Y
+      New ports: A=95'x, B={ \u_queue.mem[1] [96:74] \u_queue.mem[1] [71:0] }, Y={ $flatten\u_queue.$procmux$1059_Y [96:74] $flatten\u_queue.$procmux$1059_Y [71:0] }
+      New connections: $flatten\u_queue.$procmux$1059_Y [73:72] = 2'00
+    Consolidated identical input bits for $mux cell $ternary$rtl/sdram_ctrl.v:206$749:
+      Old ports: A=3'111, B=3'000, Y=$ternary$rtl/sdram_ctrl.v:206$749_Y
+      New ports: A=1'1, B=1'0, Y=$ternary$rtl/sdram_ctrl.v:206$749_Y [0]
+      New connections: $ternary$rtl/sdram_ctrl.v:206$749_Y [2:1] = { $ternary$rtl/sdram_ctrl.v:206$749_Y [0] $ternary$rtl/sdram_ctrl.v:206$749_Y [0] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/sdram_ctrl.v:211$761:
+      Old ports: A=11'00000000000, B=11'10000000000, Y=$auto$wreduce.cc:461:run$1319 [10:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:461:run$1319 [10]
+      New connections: $auto$wreduce.cc:461:run$1319 [9:0] = 10'0000000000
+  Optimizing cells in module \sdram_ctrl.
+    Consolidated identical input bits for $pmux cell $flatten\u_init.$procmux$989:
+      Old ports: A=3'001, B={ 3'110 $auto$wreduce.cc:461:run$1317 [2:0] }, Y=$flatten\u_init.$procmux$989_Y [2:0]
+      New ports: A=2'01, B={ 2'10 $auto$wreduce.cc:461:run$1317 [1:0] }, Y=$flatten\u_init.$procmux$989_Y [1:0]
+      New connections: $flatten\u_init.$procmux$989_Y [2] = $flatten\u_init.$procmux$989_Y [1]
+    Consolidated identical input bits for $mux cell $flatten\u_queue.$procmux$1052:
+      Old ports: A=$flatten\u_queue.$procmux$1049_Y, B={ \req_we \req_addr [8:7] \req_addr [21:9] \req_addr [6:0] 2'00 \req_wdata \req_wstrb }, Y=$flatten\u_queue.$0\mem[2][96:0]
+      New ports: A={ $flatten\u_queue.$procmux$1049_Y [96:74] $flatten\u_queue.$procmux$1049_Y [71:0] }, B={ \req_we \req_addr [8:7] \req_addr [21:9] \req_addr [6:0] \req_wdata \req_wstrb }, Y={ $flatten\u_queue.$0\mem[2][96:0] [96:74] $flatten\u_queue.$0\mem[2][96:0] [71:0] }
+      New connections: $flatten\u_queue.$0\mem[2][96:0] [73:72] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_queue.$procmux$1057:
+      Old ports: A=$flatten\u_queue.$procmux$1054_Y, B={ \req_we \req_addr [8:7] \req_addr [21:9] \req_addr [6:0] 2'00 \req_wdata \req_wstrb }, Y=$flatten\u_queue.$0\mem[1][96:0]
+      New ports: A={ $flatten\u_queue.$procmux$1054_Y [96:74] $flatten\u_queue.$procmux$1054_Y [71:0] }, B={ \req_we \req_addr [8:7] \req_addr [21:9] \req_addr [6:0] \req_wdata \req_wstrb }, Y={ $flatten\u_queue.$0\mem[1][96:0] [96:74] $flatten\u_queue.$0\mem[1][96:0] [71:0] }
+      New connections: $flatten\u_queue.$0\mem[1][96:0] [73:72] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_queue.$procmux$1062:
+      Old ports: A=$flatten\u_queue.$procmux$1059_Y, B={ \req_we \req_addr [8:7] \req_addr [21:9] \req_addr [6:0] 2'00 \req_wdata \req_wstrb }, Y=$flatten\u_queue.$0\mem[0][96:0]
+      New ports: A={ $flatten\u_queue.$procmux$1059_Y [96:74] $flatten\u_queue.$procmux$1059_Y [71:0] }, B={ \req_we \req_addr [8:7] \req_addr [21:9] \req_addr [6:0] \req_wdata \req_wstrb }, Y={ $flatten\u_queue.$0\mem[0][96:0] [96:74] $flatten\u_queue.$0\mem[0][96:0] [71:0] }
+      New connections: $flatten\u_queue.$0\mem[0][96:0] [73:72] = 2'00
+    Consolidated identical input bits for $mux cell $ternary$rtl/sdram_ctrl.v:206$750:
+      Old ports: A=$ternary$rtl/sdram_ctrl.v:206$749_Y, B=3'001, Y=$ternary$rtl/sdram_ctrl.v:206$750_Y
+      New ports: A={ $ternary$rtl/sdram_ctrl.v:206$749_Y [0] $ternary$rtl/sdram_ctrl.v:206$749_Y [0] }, B=2'01, Y=$ternary$rtl/sdram_ctrl.v:206$750_Y [1:0]
+      New connections: $ternary$rtl/sdram_ctrl.v:206$750_Y [2] = $ternary$rtl/sdram_ctrl.v:206$750_Y [1]
+    Consolidated identical input bits for $mux cell $ternary$rtl/sdram_ctrl.v:210$762:
+      Old ports: A=$auto$wreduce.cc:461:run$1319 [10:0], B={ 2'00 \u_queue.mem[0] [80:74] 2'00 }, Y=$auto$wreduce.cc:461:run$1318 [10:0]
+      New ports: A={ $auto$wreduce.cc:461:run$1319 [10] 7'0000000 }, B={ 1'0 \u_queue.mem[0] [80:74] }, Y={ $auto$wreduce.cc:461:run$1318 [10] $auto$wreduce.cc:461:run$1318 [8:2] }
+      New connections: { $auto$wreduce.cc:461:run$1318 [9] $auto$wreduce.cc:461:run$1318 [1:0] } = 3'000
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 13 changes.
+
+7.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.20.6. Executing OPT_SHARE pass.
+
+7.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+<suppressed ~5 debug messages>
+
+7.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~47 debug messages>
+
+7.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.20.14. Executing OPT_SHARE pass.
+
+7.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$1503 ($sdff) from module sdram_ctrl (D = { \g_bank[0].u_bank.row_in [9] \g_bank[0].u_bank.row_in [0] }, Q = { \sd_a [9] \sd_a [0] }, rval = 2'00).
+
+7.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+7.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~47 debug messages>
+
+7.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+7.20.22. Executing OPT_SHARE pass.
+
+7.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+7.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.20.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.20.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sdram_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~47 debug messages>
+
+7.20.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sdram_ctrl.
+Performed a total of 0 changes.
+
+7.20.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+Removed a total of 0 cells.
+
+7.20.30. Executing OPT_SHARE pass.
+
+7.20.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.20.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+
+7.20.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+
+7.20.34. Finished OPT passes. (There is nothing left to do.)
+
+7.21. Executing TECHMAP pass (map to technology primitives).
+
+7.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+7.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$22d60a7641dca782b2290912c8e26f3c8b9c52b2\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$3e96e356bb68fcbd4f9c12f6d97ec8513d1af8c6\_90_alu for cells of type $alu.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$521ce43182eecb9f60c72393a788160d2c356bf5\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper maccmap for cells of type $macc.
+  add \u_refresh.debt (4 bits, unsigned)
+  sub \u_refresh.done_one (1 bits, unsigned)
+  add bits \u_refresh.tick (1 bits)
+  packed 1 (1) bits / 1 words into adder tree
+Using template $paramod$7af24cf7f572852703f08ef7a936c59efa2c57af\_90_alu for cells of type $alu.
+Using template $paramod$bc4de955eaa5a15b4733e1ebbba1279919eb6e1a\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dff.
+Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$1a3a0c35c4a4896fbfd612699525c057298e72d2\_90_alu for cells of type $alu.
+Using template $paramod$c15aee48e26a714a5f3d013cd387ce60c26c192c\_90_alu for cells of type $alu.
+Using template $paramod$constmap:1ef046be63c9541309f2f19c4ef998a798f64488$paramod$7fe1424d9d826b3a6286885bc851fafa5143be2b\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$4f7462fd7944a40ab328577064922bdf555975a5\_90_alu for cells of type $alu.
+Using template $paramod$6b90a16b6f3b57b9c9d958838204f952a01dc262\_90_alu for cells of type $alu.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2652 debug messages>
+
+7.22. Executing OPT pass (performing simple optimizations).
+
+7.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+<suppressed ~1182 debug messages>
+
+7.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+<suppressed ~384 debug messages>
+Removed a total of 128 cells.
+
+7.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 293 unused cells and 1823 unused wires.
+<suppressed ~295 debug messages>
+
+7.22.5. Finished fast OPT passes.
+
+7.23. Executing ABC pass (technology mapping using ABC).
+
+7.23.1. Extracting gate netlist of module `\sdram_ctrl' to `<abc-temp-dir>/input.blif'..
+Extracted 2334 gates and 3044 wires to a netlist network with 708 inputs and 537 outputs.
+
+7.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.23.1.2. Re-integrating ABC results.
+ABC RESULTS:              NAND cells:       76
+ABC RESULTS:               NOT cells:      153
+ABC RESULTS:               MUX cells:      660
+ABC RESULTS:              XNOR cells:       14
+ABC RESULTS:                OR cells:      213
+ABC RESULTS:               AND cells:       30
+ABC RESULTS:             ORNOT cells:      117
+ABC RESULTS:               NOR cells:      111
+ABC RESULTS:            ANDNOT cells:      527
+ABC RESULTS:               XOR cells:      173
+ABC RESULTS:        internal signals:     1799
+ABC RESULTS:           input signals:      708
+ABC RESULTS:          output signals:      537
+Removing temp directory.
+
+7.24. Executing OPT pass (performing simple optimizations).
+
+7.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sdram_ctrl.
+<suppressed ~108 debug messages>
+
+7.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sdram_ctrl'.
+<suppressed ~132 debug messages>
+Removed a total of 44 cells.
+
+7.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sdram_ctrl..
+Removed 4 unused cells and 1611 unused wires.
+<suppressed ~46 debug messages>
+
+7.24.5. Finished fast OPT passes.
+
+7.25. Executing HIERARCHY pass (managing design hierarchy).
+
+7.25.1. Analyzing design hierarchy..
+Top module:  \sdram_ctrl
+
+7.25.2. Analyzing design hierarchy..
+Top module:  \sdram_ctrl
+Removed 0 unused modules.
+
+7.26. Printing statistics.
+
+=== sdram_ctrl ===
+
+   Number of wires:               2158
+   Number of wire bits:           4484
+   Number of public wires:         164
+   Number of public wire bits:    2472
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2761
+     $_ANDNOT_                     527
+     $_AND_                         30
+     $_DFFE_PN0P_                   57
+     $_DFFE_PN1P_                   15
+     $_DFFE_PN_                     52
+     $_DFFE_PP_                    444
+     $_DFF_PN0_                     75
+     $_DFF_PN1_                      7
+     $_DFF_P_                       52
+     $_MUX_                        656
+     $_NAND_                        76
+     $_NOR_                         72
+     $_NOT_                        149
+     $_ORNOT_                      117
+     $_OR_                         212
+     $_SDFF_PP0_                    31
+     $_SDFF_PP1_                     2
+     $_XNOR_                        14
+     $_XOR_                        173
+
+7.27. Executing CHECK pass (checking for obvious problems).
+Checking module sdram_ctrl...
+Found and reported 0 problems.
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module sdram_ctrl...
+Found and reported 0 problems.
+
+9. Printing statistics.
+
+=== sdram_ctrl ===
+
+   Number of wires:               2158
+   Number of wire bits:           4484
+   Number of public wires:         164
+   Number of public wire bits:    2472
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2761
+     $_ANDNOT_                     527
+     $_AND_                         30
+     $_DFFE_PN0P_                   57
+     $_DFFE_PN1P_                   15
+     $_DFFE_PN_                     52
+     $_DFFE_PP_                    444
+     $_DFF_PN0_                     75
+     $_DFF_PN1_                      7
+     $_DFF_P_                       52
+     $_MUX_                        656
+     $_NAND_                        76
+     $_NOR_                         72
+     $_NOT_                        149
+     $_ORNOT_                      117
+     $_OR_                         212
+     $_SDFF_PP0_                    31
+     $_SDFF_PP1_                     2
+     $_XNOR_                        14
+     $_XOR_                        173
+
+10. Executing Verilog backend.
+
+10.1. Executing BMUXMAP pass.
+
+10.2. Executing DEMUXMAP pass.
+Dumping module `\sdram_ctrl'.
+
+Warnings: 1 unique messages, 2 total
+End of script. Logfile hash: 2bfd51a69d, CPU: user 1.63s system 0.04s, MEM: 40.16 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 25% 37x opt_expr (0 sec), 17% 29x opt_clean (0 sec), ...
