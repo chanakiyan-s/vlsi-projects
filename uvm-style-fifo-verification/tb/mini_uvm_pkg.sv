@@ -423,8 +423,21 @@ package mini_uvm_pkg;
     // After item_done() the finished sequence needs a moment to ask again. Without
     // this wait, a high-priority sequence loses its turn to any low-priority one
     // that is already waiting. UVM does the same in wait_for_sequences().
+    // It takes no simulation time: a second process must answer three times, and
+    // meanwhile the sequences get their turn. (#0 would be the usual way, but it
+    // crashes Verilator 5.020 inside a class.)
+    bit yield_req;
+    virtual task run_phase();
+      forever begin
+        wait (yield_req);
+        yield_req = 0;
+      end
+    endtask
     task wait_for_sequences();
-      repeat (3) #0;
+      for (int i = 0; i < 3; i++) begin
+        yield_req = 1;
+        wait (!yield_req);
+      end
     endtask
     task get_next_item(output REQ it);
       int n, seen;

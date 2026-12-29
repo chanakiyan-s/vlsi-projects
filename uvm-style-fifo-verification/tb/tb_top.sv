@@ -52,7 +52,8 @@ module tb_top;
             $dumpvars(0, tb_top);
         end
         mu_config_db #(fifo_cfg)::set(null, "test", "cfg", cfg);
-        mu_root::run_test(test, 64'd100_000_000);
+        if (!$value$plusargs("TIMEOUT_US=%d", v)) v = 50_000;   // watchdog
+        mu_root::run_test(test, 64'(v) * 1000);
         $finish;
     end
 endmodule

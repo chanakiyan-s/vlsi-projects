@@ -1,0 +1,778 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv rtl/sync_fifo.v; synth -flatten -top sync_fifo; check -assert; stat; write_verilog -noattr synth/sync_fifo_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/sync_fifo.v
+Parsing SystemVerilog input from `rtl/sync_fifo.v' to AST representation.
+Generating RTLIL representation for module `\sync_fifo'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \sync_fifo
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \sync_fifo
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/sync_fifo.v:89$37 in module sync_fifo.
+Marked 3 switch rules as full_case in process $proc$rtl/sync_fifo.v:57$21 in module sync_fifo.
+Marked 1 switch rules as full_case in process $proc$rtl/sync_fifo.v:54$14 in module sync_fifo.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 4 redundant assignments.
+Promoted 3 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\sync_fifo.$proc$rtl/sync_fifo.v:89$37'.
+Found async reset \rst_n in `\sync_fifo.$proc$rtl/sync_fifo.v:57$21'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~6 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\sync_fifo.$proc$rtl/sync_fifo.v:89$37'.
+     1/2: $0\g_std.rvalid_q[0:0]
+     2/2: $0\g_std.rdata_q[7:0]
+Creating decoders for process `\sync_fifo.$proc$rtl/sync_fifo.v:57$21'.
+     1/5: $0\count[4:0]
+     2/5: $0\underflow[0:0]
+     3/5: $0\overflow[0:0]
+     4/5: $0\rptr[3:0]
+     5/5: $0\wptr[3:0]
+Creating decoders for process `\sync_fifo.$proc$rtl/sync_fifo.v:54$14'.
+     1/3: $1$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$20
+     2/3: $1$memwr$\mem$rtl/sync_fifo.v:55$1_DATA[7:0]$19
+     3/3: $1$memwr$\mem$rtl/sync_fifo.v:55$1_ADDR[3:0]$18
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\sync_fifo.\g_std.rdata_q' using process `\sync_fifo.$proc$rtl/sync_fifo.v:89$37'.
+  created $adff cell `$procdff$68' with positive edge clock and negative level reset.
+Creating register for signal `\sync_fifo.\g_std.rvalid_q' using process `\sync_fifo.$proc$rtl/sync_fifo.v:89$37'.
+  created $adff cell `$procdff$69' with positive edge clock and negative level reset.
+Creating register for signal `\sync_fifo.\overflow' using process `\sync_fifo.$proc$rtl/sync_fifo.v:57$21'.
+  created $adff cell `$procdff$70' with positive edge clock and negative level reset.
+Creating register for signal `\sync_fifo.\underflow' using process `\sync_fifo.$proc$rtl/sync_fifo.v:57$21'.
+  created $adff cell `$procdff$71' with positive edge clock and negative level reset.
+Creating register for signal `\sync_fifo.\count' using process `\sync_fifo.$proc$rtl/sync_fifo.v:57$21'.
+  created $adff cell `$procdff$72' with positive edge clock and negative level reset.
+Creating register for signal `\sync_fifo.\wptr' using process `\sync_fifo.$proc$rtl/sync_fifo.v:57$21'.
+  created $adff cell `$procdff$73' with positive edge clock and negative level reset.
+Creating register for signal `\sync_fifo.\rptr' using process `\sync_fifo.$proc$rtl/sync_fifo.v:57$21'.
+  created $adff cell `$procdff$74' with positive edge clock and negative level reset.
+Creating register for signal `\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:55$1_ADDR' using process `\sync_fifo.$proc$rtl/sync_fifo.v:54$14'.
+  created $dff cell `$procdff$75' with positive edge clock.
+Creating register for signal `\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:55$1_DATA' using process `\sync_fifo.$proc$rtl/sync_fifo.v:54$14'.
+  created $dff cell `$procdff$76' with positive edge clock.
+Creating register for signal `\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:55$1_EN' using process `\sync_fifo.$proc$rtl/sync_fifo.v:54$14'.
+  created $dff cell `$procdff$77' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\sync_fifo.$proc$rtl/sync_fifo.v:89$37'.
+Removing empty process `sync_fifo.$proc$rtl/sync_fifo.v:89$37'.
+Found and cleaned up 4 empty switches in `\sync_fifo.$proc$rtl/sync_fifo.v:57$21'.
+Removing empty process `sync_fifo.$proc$rtl/sync_fifo.v:57$21'.
+Found and cleaned up 1 empty switch in `\sync_fifo.$proc$rtl/sync_fifo.v:54$14'.
+Removing empty process `sync_fifo.$proc$rtl/sync_fifo.v:54$14'.
+Cleaned up 6 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+<suppressed ~1 debug messages>
+
+2.3. Executing FLATTEN pass (flatten design).
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+Removed 5 unused cells and 33 unused wires.
+<suppressed ~6 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module sync_fifo...
+Found and reported 0 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sync_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sync_fifo.
+    Consolidated identical input bits for $mux cell $procmux$60:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$17
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$17 [0]
+      New connections: $0$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$17 [7:1] = { $0$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$17 [0] $0$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$17 [0] $0$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$17 [0] $0$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$17 [0] $0$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$17 [0] $0$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$17 [0] $0$memwr$\mem$rtl/sync_fifo.v:55$1_EN[7:0]$17 [0] }
+  Optimizing cells in module \sync_fifo.
+Performed a total of 1 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+
+2.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sync_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+2.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sync_fifo.
+Performed a total of 0 changes.
+
+2.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+
+2.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+
+2.7.16. Finished OPT passes. (There is nothing left to do.)
+
+2.8. Executing FSM pass (extract and optimize FSM).
+
+2.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+
+2.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sync_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sync_fifo.
+Performed a total of 0 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$74 ($adff) from module sync_fifo (D = $0\rptr[3:0], Q = \rptr).
+Adding EN signal on $procdff$73 ($adff) from module sync_fifo (D = $0\wptr[3:0], Q = \wptr).
+Adding EN signal on $procdff$72 ($adff) from module sync_fifo (D = $0\count[4:0], Q = \count).
+Adding EN signal on $procdff$68 ($adff) from module sync_fifo (D = $memrd$\mem$rtl/sync_fifo.v:95$39_DATA, Q = \g_std.rdata_q).
+
+2.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+2.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+<suppressed ~3 debug messages>
+
+2.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sync_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sync_fifo.
+Performed a total of 0 changes.
+
+2.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+
+2.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+
+2.9.16. Finished OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 5) from port B of cell sync_fifo.$ge$rtl/sync_fifo.v:48$4 ($ge).
+Removed top 3 bits (of 5) from port B of cell sync_fifo.$le$rtl/sync_fifo.v:49$5 ($le).
+Removed top 1 bits (of 2) from port B of cell sync_fifo.$procmux$44_CMP0 ($eq).
+
+2.11. Executing PEEPOPT pass (run peephole optimizers).
+
+2.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+
+2.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module sync_fifo:
+  creating $macc model for $add$rtl/sync_fifo.v:72$30 ($add).
+  creating $macc model for $add$rtl/sync_fifo.v:73$33 ($add).
+  creating $macc model for $add$rtl/sync_fifo.v:75$35 ($add).
+  creating $macc model for $sub$rtl/sync_fifo.v:76$36 ($sub).
+  creating $alu model for $macc $sub$rtl/sync_fifo.v:76$36.
+  creating $alu model for $macc $add$rtl/sync_fifo.v:75$35.
+  creating $alu model for $macc $add$rtl/sync_fifo.v:73$33.
+  creating $alu model for $macc $add$rtl/sync_fifo.v:72$30.
+  creating $alu model for $ge$rtl/sync_fifo.v:48$4 ($ge): new $alu
+  creating $alu model for $le$rtl/sync_fifo.v:49$5 ($le): new $alu
+  creating $alu cell for $le$rtl/sync_fifo.v:49$5: $auto$alumacc.cc:485:replace_alu$91
+  creating $alu cell for $ge$rtl/sync_fifo.v:48$4: $auto$alumacc.cc:485:replace_alu$104
+  creating $alu cell for $add$rtl/sync_fifo.v:72$30: $auto$alumacc.cc:485:replace_alu$113
+  creating $alu cell for $add$rtl/sync_fifo.v:73$33: $auto$alumacc.cc:485:replace_alu$116
+  creating $alu cell for $add$rtl/sync_fifo.v:75$35: $auto$alumacc.cc:485:replace_alu$119
+  creating $alu cell for $sub$rtl/sync_fifo.v:76$36: $auto$alumacc.cc:485:replace_alu$122
+  created 6 $alu and 0 $macc cells.
+
+2.14. Executing SHARE pass (SAT-based resource sharing).
+
+2.15. Executing OPT pass (performing simple optimizations).
+
+2.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+
+2.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sync_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sync_fifo.
+Performed a total of 0 changes.
+
+2.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+
+2.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sync_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+2.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sync_fifo.
+Performed a total of 0 changes.
+
+2.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+
+2.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+
+2.15.16. Finished OPT passes. (There is nothing left to do.)
+
+2.16. Executing MEMORY pass.
+
+2.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing sync_fifo.mem write port 0.
+
+2.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem'[0] in module `\sync_fifo': merging output FF to cell.
+    Write port 0: non-transparent.
+
+2.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+Removed 1 unused cells and 9 unused wires.
+<suppressed ~2 debug messages>
+
+2.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+
+2.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+
+2.18. Executing OPT pass (performing simple optimizations).
+
+2.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+<suppressed ~6 debug messages>
+
+2.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+2.18.5. Finished fast OPT passes.
+
+2.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \mem in module \sync_fifo:
+  created 16 $dff cells and 0 static cells of width 8.
+Extracted data FF from read port 0 of sync_fifo.mem: $\mem$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+
+2.20. Executing OPT pass (performing simple optimizations).
+
+2.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+<suppressed ~9 debug messages>
+
+2.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sync_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+2.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sync_fifo.
+Performed a total of 0 changes.
+
+2.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $procmux$43 in front of them:
+        $auto$alumacc.cc:485:replace_alu$122
+        $auto$alumacc.cc:485:replace_alu$119
+
+2.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+Removed 1 unused cells and 43 unused wires.
+<suppressed ~2 debug messages>
+
+2.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+<suppressed ~2 debug messages>
+
+2.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sync_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+2.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sync_fifo.
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$344:
+      Old ports: A=5'11111, B=5'00001, Y=$auto$rtlil.cc:2498:Mux$345
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$345 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$345 [4:2] $auto$rtlil.cc:2498:Mux$345 [0] } = { $auto$rtlil.cc:2498:Mux$345 [1] $auto$rtlil.cc:2498:Mux$345 [1] $auto$rtlil.cc:2498:Mux$345 [1] 1'1 }
+  Optimizing cells in module \sync_fifo.
+Performed a total of 1 changes.
+
+2.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.20.14. Executing OPT_SHARE pass.
+
+2.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\mem[9]$154 ($dff) from module sync_fifo (D = \wdata, Q = \mem[9]).
+Adding EN signal on $memory\mem[8]$152 ($dff) from module sync_fifo (D = \wdata, Q = \mem[8]).
+Adding EN signal on $memory\mem[7]$150 ($dff) from module sync_fifo (D = \wdata, Q = \mem[7]).
+Adding EN signal on $memory\mem[6]$148 ($dff) from module sync_fifo (D = \wdata, Q = \mem[6]).
+Adding EN signal on $memory\mem[5]$146 ($dff) from module sync_fifo (D = \wdata, Q = \mem[5]).
+Adding EN signal on $memory\mem[4]$144 ($dff) from module sync_fifo (D = \wdata, Q = \mem[4]).
+Adding EN signal on $memory\mem[3]$142 ($dff) from module sync_fifo (D = \wdata, Q = \mem[3]).
+Adding EN signal on $memory\mem[2]$140 ($dff) from module sync_fifo (D = \wdata, Q = \mem[2]).
+Adding EN signal on $memory\mem[1]$138 ($dff) from module sync_fifo (D = \wdata, Q = \mem[1]).
+Adding EN signal on $memory\mem[15]$166 ($dff) from module sync_fifo (D = \wdata, Q = \mem[15]).
+Adding EN signal on $memory\mem[14]$164 ($dff) from module sync_fifo (D = \wdata, Q = \mem[14]).
+Adding EN signal on $memory\mem[13]$162 ($dff) from module sync_fifo (D = \wdata, Q = \mem[13]).
+Adding EN signal on $memory\mem[12]$160 ($dff) from module sync_fifo (D = \wdata, Q = \mem[12]).
+Adding EN signal on $memory\mem[11]$158 ($dff) from module sync_fifo (D = \wdata, Q = \mem[11]).
+Adding EN signal on $memory\mem[10]$156 ($dff) from module sync_fifo (D = \wdata, Q = \mem[10]).
+Adding EN signal on $memory\mem[0]$136 ($dff) from module sync_fifo (D = \wdata, Q = \mem[0]).
+
+2.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+Removed 16 unused cells and 18 unused wires.
+<suppressed ~17 debug messages>
+
+2.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+<suppressed ~1 debug messages>
+
+2.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sync_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+2.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sync_fifo.
+Performed a total of 0 changes.
+
+2.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+Removed a total of 0 cells.
+
+2.20.22. Executing OPT_SHARE pass.
+
+2.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+
+2.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+
+2.20.26. Finished OPT passes. (There is nothing left to do.)
+
+2.21. Executing TECHMAP pass (map to technology primitives).
+
+2.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$83dd457849c736323edf2edb15923eb27f99c683\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$3ac6e4268d0279df14823f25676acf685165517e\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~590 debug messages>
+
+2.22. Executing OPT pass (performing simple optimizations).
+
+2.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+<suppressed ~132 debug messages>
+
+2.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+<suppressed ~114 debug messages>
+Removed a total of 38 cells.
+
+2.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+Removed 17 unused cells and 198 unused wires.
+<suppressed ~18 debug messages>
+
+2.22.5. Finished fast OPT passes.
+
+2.23. Executing ABC pass (technology mapping using ABC).
+
+2.23.1. Extracting gate netlist of module `\sync_fifo' to `<abc-temp-dir>/input.blif'..
+Extracted 276 gates and 421 wires to a netlist network with 144 inputs and 47 outputs.
+
+2.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:              NAND cells:        7
+ABC RESULTS:               XOR cells:       11
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:               MUX cells:      120
+ABC RESULTS:                OR cells:       26
+ABC RESULTS:             ORNOT cells:       15
+ABC RESULTS:            ANDNOT cells:       47
+ABC RESULTS:               AND cells:       11
+ABC RESULTS:        internal signals:      230
+ABC RESULTS:           input signals:      144
+ABC RESULTS:          output signals:       47
+Removing temp directory.
+
+2.24. Executing OPT pass (performing simple optimizations).
+
+2.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sync_fifo.
+<suppressed ~56 debug messages>
+
+2.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sync_fifo'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sync_fifo..
+Removed 1 unused cells and 290 unused wires.
+<suppressed ~3 debug messages>
+
+2.24.5. Finished fast OPT passes.
+
+2.25. Executing HIERARCHY pass (managing design hierarchy).
+
+2.25.1. Analyzing design hierarchy..
+Top module:  \sync_fifo
+
+2.25.2. Analyzing design hierarchy..
+Top module:  \sync_fifo
+Removed 0 unused modules.
+
+2.26. Printing statistics.
+
+=== sync_fifo ===
+
+   Number of wires:                261
+   Number of wire bits:            421
+   Number of public wires:          36
+   Number of public wire bits:     179
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                399
+     $_ANDNOT_                      47
+     $_AND_                         10
+     $_DFFE_PN0P_                   21
+     $_DFFE_PP_                    128
+     $_DFF_PN0_                      3
+     $_MUX_                        120
+     $_NAND_                         7
+     $_NOR_                          3
+     $_NOT_                          5
+     $_ORNOT_                       15
+     $_OR_                          26
+     $_XNOR_                         3
+     $_XOR_                         11
+
+2.27. Executing CHECK pass (checking for obvious problems).
+Checking module sync_fifo...
+Found and reported 0 problems.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module sync_fifo...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== sync_fifo ===
+
+   Number of wires:                261
+   Number of wire bits:            421
+   Number of public wires:          36
+   Number of public wire bits:     179
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                399
+     $_ANDNOT_                      47
+     $_AND_                         10
+     $_DFFE_PN0P_                   21
+     $_DFFE_PP_                    128
+     $_DFF_PN0_                      3
+     $_MUX_                        120
+     $_NAND_                         7
+     $_NOR_                          3
+     $_NOT_                          5
+     $_ORNOT_                       15
+     $_OR_                          26
+     $_XNOR_                         3
+     $_XOR_                         11
+
+5. Executing Verilog backend.
+
+5.1. Executing BMUXMAP pass.
+
+5.2. Executing DEMUXMAP pass.
+Dumping module `\sync_fifo'.
+
+End of script. Logfile hash: 39a83dbe0d, CPU: user 0.24s system 0.00s, MEM: 14.60 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 25% 1x abc (0 sec), 21% 22x opt_expr (0 sec), ...

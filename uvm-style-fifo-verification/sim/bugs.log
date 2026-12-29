@@ -1,0 +1,35 @@
+bug                                                    config    score  model  SVA    tests that failed
+none (original design)                                 d16_std   -      -      -      0/9: 
+none (original design)                                 d16_fwft  -      -      -      0/9: 
+none (original design)                                 d5_std    -      -      -      0/9: 
+full is raised one word too early                      d16_std   -      yes    yes    9/9: smoke fill_drain streaming boundary flush reset random override uniform [watchdog]
+full is never raised                                   d16_std   yes    yes    yes    9/9: smoke fill_drain streaming boundary flush reset random override uniform
+empty is raised with one word left                     d16_std   yes    yes    yes    9/9: smoke fill_drain streaming boundary flush reset random override uniform [watchdog] [TEST]
+almost_full uses > instead of >=                       d16_std   -      yes    yes    9/9: smoke fill_drain streaming boundary flush reset random override uniform
+almost_empty uses < instead of <=                      d16_std   -      yes    yes    9/9: smoke fill_drain streaming boundary flush reset random override uniform
+write to a full FIFO accepted if a read comes too      d16_std   yes    yes    yes    5/9: streaming boundary random override uniform
+read from an empty FIFO accepted if a write comes too  d16_std   yes    yes    yes    7/9: streaming boundary flush reset random override uniform
+flush does not clear the read pointer                  d16_std   yes    yes    -      4/9: flush random override uniform
+flush does not clear the write pointer                 d16_std   yes    yes    -      4/9: flush random override uniform
+flush is ignored during a write                        d16_std   yes    yes    yes    4/9: flush random override uniform
+overflow is raised during a flush                      d16_std   -      yes    yes    4/9: flush random override uniform
+overflow is not raised if a read comes too             d16_std   -      yes    yes    5/9: streaming boundary random override uniform
+overflow never goes away                               d16_std   -      yes    yes    6/9: fill_drain streaming boundary random override uniform
+underflow is not raised if a write comes too           d16_std   -      yes    yes    7/9: streaming boundary flush reset random override uniform
+read and write together count as one write             d16_std   yes    yes    yes    8/9: smoke streaming boundary flush reset random override uniform [watchdog]
+read pointer wraps at 8, not at 5                      d5_std    yes    yes    -      7/9: smoke fill_drain streaming boundary random override uniform
+both pointers wrap one word early                      d16_std   yes    yes    -      7/9: smoke fill_drain streaming boundary random override uniform
+one data bit is stuck at 0                             d16_std   yes    yes    -      9/9: smoke fill_drain streaming boundary flush reset random override uniform
+the last memory word is never written                  d16_std   yes    yes    -      7/9: smoke fill_drain streaming boundary random override uniform
+read data is the word being written, if both happen    d16_std   yes    yes    -      8/9: smoke streaming boundary flush reset random override uniform
+rdata does not hold its value between reads            d16_std   -      yes    -      9/9: smoke fill_drain streaming boundary flush reset random override uniform
+rvalid also comes for a rejected read                  d16_std   yes    yes    yes    8/9: fill_drain streaming boundary flush reset random override uniform
+reset is synchronous, not asynchronous                 d16_std   -      yes    -      4/9: reset random override uniform
+reset does not clear the read pointer                  d16_std   yes    yes    -      4/9: reset random override uniform
+FWFT: rvalid comes one word late                       d16_fwft  -      yes    yes    9/9: smoke fill_drain streaming boundary flush reset random override uniform
+FWFT: shows the next word during a read                d16_fwft  yes    yes    -      9/9: smoke fill_drain streaming boundary flush reset random override uniform
+
+Original design passes in 3 of 3 configurations
+Caught: 26 of 26 bugs
+By checker: SCOREBOARD 16, MODEL 26, SVA 15
+By test: smoke 14, fill_drain 14, streaming 20, boundary 20, flush 18, reset 16, random 26, override 26, uniform 26

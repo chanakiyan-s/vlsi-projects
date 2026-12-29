@@ -138,7 +138,8 @@ class fifo_coverage extends mu_subscriber #(fifo_cycle);
   mu_coverpoint wr_run, rd_run, err_run, threshold, wrap;
   mu_coverpoint all_cp[$];
   int           first_total[$], first_cycle[$];   // bins covered so far, and when
-  int           n_cov, last_new;
+  string        first_bin[$];
+  int           n_cov;
   // history
   int  prev_level, next_level, run_w, run_r, run_o, run_u, wr_idx, rd_idx, cycles;
   bit  prev_af, prev_ae, prev_rst_n, have_prev;
@@ -209,9 +210,9 @@ class fifo_coverage extends mu_subscriber #(fifo_cycle);
   function void hit(mu_coverpoint c, int b);
     if (c.sample(b)) begin
       n_cov++;
-      last_new = cycles;
       first_total.push_back(n_cov);
       first_cycle.push_back(cycles);
+      first_bin.push_back({c.name, ":", c.bin_name[b]});
     end
   endfunction
 
@@ -280,7 +281,7 @@ class fifo_coverage extends mu_subscriber #(fifo_cycle);
         if (!all_cp[i].ignored[b])
           $fdisplay(f, "bin %s %s %0d", all_cp[i].name, all_cp[i].bin_name[b], all_cp[i].hits[b]);
     for (int i = 0; i < first_total.size(); i++)
-      $fdisplay(f, "new %0d %0d", first_cycle[i], first_total[i]);
+      $fdisplay(f, "new %0d %0d %s", first_cycle[i], first_total[i], first_bin[i]);
     $fdisplay(f, "end %0d %0d", cycles, total());
     $fclose(f);
   endfunction
