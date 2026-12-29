@@ -19,7 +19,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [~] branch-predictor-bht-btb (started 2026-12-29 23:21 IST)
 - [~] booth-wallace-multiplier (started 2026-12-30 00:01 IST)
 - [~] sobel-edge-detector (started 2026-12-30 00:01 IST)
-- [ ] sdram-controller
+- [~] sdram-controller (started 2026-12-30 00:01 IST)
 - [ ] network-on-chip-router
 - [ ] cnn-convolution-engine
 - [ ] low-power-clock-gated-alu
