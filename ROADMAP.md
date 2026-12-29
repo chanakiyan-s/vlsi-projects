@@ -41,7 +41,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [~] clock-divider-glitch-free-mux (started 2026-12-30 04:41 IST)
 - [~] cdc-handshake-synchroniser-library (started 2026-12-30 04:59 IST)
 - [~] parallel-prefix-adder-comparison (started 2026-12-30 05:21 IST)
-- [ ] out-of-order-tomasulo-core
+- [~] out-of-order-tomasulo-core (started 2026-12-30 05:26 IST)
 - [ ] mesi-cache-coherence
 - [ ] hardware-trojan-detection-demo
 - [ ] constrained-random-coverage-driven-alu
