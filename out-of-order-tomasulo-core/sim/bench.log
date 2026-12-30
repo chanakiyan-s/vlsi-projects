@@ -1,0 +1,36 @@
+Instructions per clock (IPC), ROB 16. In order: an instruction waits in dispatch for its operands.
+program     instr | in-order    o-o-o  faster | in-order    o-o-o  faster
+                  |          memory latency 1 |         memory latency 10
+matmul      15200 |     0.68     0.97   1.43x |     0.39     0.92   2.37x
+triad       17634 |     0.88     1.00   1.14x |     0.51     0.82   1.60x
+list        25943 |     0.85     1.00   1.17x |     0.48     0.73   1.52x
+sieve       33178 |     0.83     0.95   1.15x |     0.57     0.88   1.54x
+sort        34029 |     0.85     0.86   1.01x |     0.52     0.67   1.29x
+fib         10206 |     0.89     0.92   1.03x |     0.71     0.78   1.11x
+crc         15628 |     0.97     0.97   1.00x |     0.97     0.97   1.00x
+divide       9168 |     0.65     0.66   1.01x |     0.65     0.66   1.01x
+
+IPC and size of the reorder buffer, latency 10 (stations 8+4, load/store queue 16, 8 loads, 8 checkpoints)
+program        R4       R8      R16      R32      R64
+matmul       0.40     0.61     0.89     0.97     0.97
+triad        0.49     0.62     1.00     1.00     1.00
+list         0.44     0.50     0.78     0.78     0.78
+sieve        0.59     0.78     0.88     0.88     0.88
+sort         0.43     0.58     0.69     0.69     0.69
+fib          0.64     0.77     0.87     0.87     0.87
+crc          0.97     0.97     0.97     0.97     0.97
+divide       0.56     0.59     0.66     0.85     0.92
+
+IPC and number of branch checkpoints, latency 10, ROB 16, stations 8+2 (C0: recover when the branch commits)
+program        C0       C1       C2       C4       C8
+matmul       0.81     0.89     0.89     0.89     0.89
+triad        0.99     1.00     1.00     1.00     1.00
+list         0.77     0.78     0.78     0.78     0.78
+sieve        0.87     0.63     0.83     0.88     0.88
+sort         0.58     0.57     0.67     0.68     0.68
+fib          0.70     0.76     0.78     0.78     0.78
+crc          0.95     0.97     0.97     0.97     0.97
+divide       0.55     0.66     0.66     0.66     0.66
+
+114 runs, 0 wrong
+TEST PASSED

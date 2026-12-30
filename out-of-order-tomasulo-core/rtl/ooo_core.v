@@ -52,10 +52,10 @@ module ooo_core #(
     wire          kill;            // mispredicted branch: everything younger goes
     wire [TW-1:0] kill_tag, head_tag;
     wire          jalr_go;         // JALR executed, fetch continues
-    wire          sys_go;          // MRET or FENCE.I dispatched
+    wire          sys_go;          // MRET dispatched
     wire [31:0]   com_value, com_pc, mtvec, mepc;
     wire          com_trap, com_late, com_branch, com_taken, com_mem;
-    wire [31:0]   br_next, jalr_target, sys_pc;
+    wire [31:0]   br_next, jalr_target;
 
     // ------------------------------------------------------------------ fetch
     wire        ib_valid, ib_taken, ib_take;
@@ -66,7 +66,7 @@ module ooo_core #(
         .ib_valid(ib_valid), .ib_pc(ib_pc), .ib_instr(ib_instr), .ib_taken(ib_taken), .ib_take(ib_take),
         .redirect(flush | kill | jalr_go | sys_go),
         .redirect_pc(com_trap ? mtvec : com_late ? com_value :     // the oldest event wins
-                     kill ? br_next : jalr_go ? jalr_target : sys_pc),
+                     kill ? br_next : jalr_go ? jalr_target : mepc),
         .tr_valid(com_branch), .tr_pc(com_pc), .tr_taken(com_taken));
 
     // ------------------------------------------------------------------ dispatch
@@ -115,8 +115,9 @@ module ooo_core #(
     wire        csr_legal;
     wire [31:0] csr_rdata;
     wire        csr_bad = is_csr & ~csr_legal;
-    assign sys_go = disp & (d_mret | d_fencei);
-    assign sys_pc = d_mret ? mepc : ib_pc + 32'd4;
+    // FENCE.I needs no redirect: while it waits here, nothing behind it has been fetched, and
+    // all older stores have reached memory. A longer fetch queue would have to be emptied.
+    assign sys_go = disp & d_mret;
 
     // ------------------------------------------------------------------ rename
     wire          res_valid, res_miss;

@@ -76,7 +76,7 @@ bug "misaligned jump target is not reported"                $C "wire jalr_bad   
 bug "branch with misaligned target traps when not taken"    $C "br_bad = i_taken & i_btgt[1]" "br_bad = i_btgt[1]"
 bug "trap does not empty the core"                          $ROB "wire flush = com_trap | com_late;" "wire flush = com_late;"
 bug "CSR instruction does not wait for older ones"          $C "~(is_sys & ~rob_empty)" "1'b1"
-bug "FENCE.I does not fetch again"                          $C "disp & (d_mret | d_fencei)" "disp & d_mret"
+bug "FENCE.I does not wait for older stores"                decoder "if (f3 == 3'd1) begin unit = \`U_SYS; is_fencei" "if (f3 == 3'd1) begin is_fencei"
 bug "fetch does not wait for JALR"                          fetch_unit "wait_jalr <= is_jalr;" "wait_jalr <= 1'b0;"
 bug "branch history is never trained"                       fetch_unit "tr_valid & tr_taken  &" "1'b0 &"
 bug "late recovery is not requested"                        $C "res_miss & (CKPTS == 0)" "1'b0" "-GCKPTS=0"

@@ -15,6 +15,7 @@
 TOP     = ooo_core
 RTL     = $(wildcard rtl/*.v)
 TBSRC   = $(wildcard tb/*.v)
+PNG     = 130 580 clk dut.ib_pc dut.disp dut.new_tag dut.cdb_valid dut.cdb_tag dut.cdb_data u_mul.v3 u_div.busy dmem_valid dmem_rvalid dut.kill dut.u_rat.busy commit_valid commit_rd commit_data
 SHELL   = /bin/bash -o pipefail
 IVL     = iverilog -g2012 -Irtl -Itb -s tb_ooo_core
 export PYTHONDONTWRITEBYTECODE = 1
@@ -54,7 +55,7 @@ lint:
 synth:
 	@mkdir -p synth
 	yosys -q -l synth/full.log -p "read_verilog -Irtl $(RTL); synth -flatten -top $(TOP); check -assert; stat; write_verilog -noattr synth/$(TOP)_netlist.v"
-	@grep -vE "Activation pattern|^Warning: Replacing memory" synth/full.log > synth/yosys.log; rm synth/full.log
+	@grep -vE "Activation pattern|^Warning: Replacing memory|.{250}" synth/full.log > synth/yosys.log; rm synth/full.log
 	@grep -E "Number of cells|_DFF|LATCH" synth/yosys.log | tail -12
 
 compare:

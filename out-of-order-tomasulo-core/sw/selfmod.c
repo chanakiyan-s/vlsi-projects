@@ -1,4 +1,4 @@
-/* writes a new instruction over an old one: works only because FENCE.I fetches again */
+/* writes a new instruction over an old one: works only because FENCE.I waits for the store */
 #include <stdint.h>
 int main_(void) {
 #ifdef __riscv

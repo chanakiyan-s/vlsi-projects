@@ -251,7 +251,7 @@ module tb_ooo_core;
             if (seeds >= 100) coverage_report;
         end
         errors = errors + inv_errors;
-        $display("%0d instructions compared, %0d invariant checks, %0d errors", checks, inv_checks, errors);
+        $display("%0d checks against the reference model, %0d invariant checks, %0d errors", checks, inv_checks, errors);
         if (errors == 0) $display("TEST PASSED"); else $display("TEST FAILED");
         $finish;
     end

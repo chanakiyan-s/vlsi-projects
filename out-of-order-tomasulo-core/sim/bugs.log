@@ -1,0 +1,45 @@
+CAUGHT  commit clears a register that was renamed again          | invariant: rename table busy bits at 1070000
+CAUGHT  commit does not reach the checkpoints                    | invariant: rename table busy bits at 2130000
+CAUGHT  commit in the clock of a recovery is forgotten           | invariant: rename table busy bits at 9150000
+CAUGHT  checkpoint misses the commit of its own clock            | invariant: rename table busy bits at 1360000
+CAUGHT  checkpoints of squashed branches are never freed         | invariant: checkpoints in use at 43080000
+CAUGHT  full checkpoint table ignored                            | invariant: checkpoints in use at 770000
+CAUGHT  recovery keeps one wrong instruction                     | invariant: rename table busy bits at 9150000
+CAUGHT  station: squash compares raw tags, not ages              | invariant: stale integer station at 26940000
+CAUGHT  station: youngest first instead of oldest first          | 4 wait for one DIV: issued out of age order 4 WRONG
+CAUGHT  station: second operand misses the bus                   | dependent MUL: issue after the result it needs -353 WRONG
+CAUGHT  dispatch misses a result that is on the bus right now    | 30 dependent ADDI: gaps in the issue stream 5 WRONG
+CAUGHT  dispatch misses a result waiting in the ROB              | invariant: integer station waits for nobody at 940000
+CAUGHT  dispatch reads the old register, not the ROB             | pc: got 00000070, expected 00000078 (pc 00000078, instr 00000013, 10025000)
+CAUGHT  dispatch continues in the clock of a recovery            | mispredicted branch: issue to dispatch of the right path 0 WRONG
+CAUGHT  x0 is renamed like any register                          | invariant: x0 is renamed at 50000
+CAUGHT  squash does not reach the multiplier                     | invariant: dead operation in the multiplier at 153840000
+CAUGHT  squash does not reach the divider                        | invariant: dead operation in the divider at 116660000
+CAUGHT  integer unit issues while the bus is taken               | no commit for 3000 clocks: got 000001c0, expected 000001c0 (pc 000001bc, instr
+CAUGHT  multiplier result lost when a load uses the bus          | no commit for 3000 clocks: got 000000fc, expected 000000fc (pc 000000f8, instr
+CAUGHT  full reorder buffer ignored                              | DIV: issue to result -141 WRONG
+CAUGHT  full load/store queue ignored                            | invariant: load/store queue order at 42960000
+CAUGHT  load passes a store with unknown address                 | load waits for the unknown address of a store -28 WRONG
+CAUGHT  load takes data of the oldest matching store             | register value: got 000000c1, expected 00000000 (pc 00000f14, instr 00045183, 
+CAUGHT  load takes a partly matching store as a whole            | load needs a store byte and memory bytes: after the commit 1 WRONG
+CAUGHT  load takes store data that has not arrived               | load of the same address: after the data of the store -27 WRONG
+CAUGHT  load ignores matching stores                             | load takes the data of a store: dispatch to result 14 WRONG
+CAUGHT  load waits for every older store                         | load takes the data of a store: dispatch to result 14 WRONG
+CAUGHT  forwarded bytes in the wrong position                    | register value: got 00000057, expected 00000023 (pc 000001d4, instr 00540183, 
+CAUGHT  answer for a squashed load is accepted                   | register value: got 00006573, expected ffff99db (pc 0000009c, instr 00441503, 
+CAUGHT  trap does not mark loads on their way                    | store data: got 00000000, expected 0000777b (pc 000000e4, instr 00342c23, 5882
+CAUGHT  device is read speculatively                             | register value: got 00000003, expected 00000002 (pc 000003dc, instr 01449083, 
+CAUGHT  misaligned store reaches memory                          | store at the wrong time: got 00000001, expected 00000000 (pc 000001a0, instr 0
+CAUGHT  misaligned jump target is not reported                   | trap: got 00000000, expected 00000001 (pc 000000b8, instr 00a10267, 26265000)
+CAUGHT  branch with misaligned target traps when not taken       | trap: got 00000001, expected 00000000 (pc 000006cc, instr 00228563, 139545000)
+CAUGHT  trap does not empty the core                             | trap at commit: first handler instruction dispatched -215 WRONG
+CAUGHT  CSR instruction does not wait for older ones             | CSR instruction waits until the core is empty -34 WRONG
+CAUGHT  FENCE.I does not wait for older stores                   | register value: got 00000007, expected 0000002a (pc 0000003c, instr 02a00513, 
+CAUGHT  fetch does not wait for JALR                             | JALR: next dispatch 1 WRONG
+CAUGHT  branch history is never trained                          | loop with 20 passes: mispredictions 19 WRONG
+CAUGHT  late recovery is not requested                           | pc: got 00000098, expected 000000a0 (pc 000000a0, instr c0002073, 495000)
+CAUGHT  traps count as retired instructions                      | register value: got 0000007d, expected 0000007b (pc 00000238, instr c02022f3, 
+CAUGHT  MULHSU treats rs2 as signed                              | register value: got 00000000, expected fffffd69 (pc 00000428, instr 0217a1b3, 
+CAUGHT  signed division by zero gives +1                         | register value: got 00000001, expected ffffffff (pc 00000384, instr 0250c2b3, 
+43 of 43 bugs caught
+TEST PASSED
