@@ -67,7 +67,7 @@ def parse_vcd(path, wanted):
                 t = int(s[1:]) * tscale
             elif s[0] in "01xzXZ" and len(s) > 1 and s[1:] in ids:
                 add(changes[ids[s[1:]]], t, s[0])
-            elif s[0] in "bB":
+            elif s[0] in "bB" and len(s[1:].split()) == 2:      # an empty string parameter has no value
                 val, code = s[1:].split()
                 if code in ids:
                     add(changes[ids[code]], t, val)

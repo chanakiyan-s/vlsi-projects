@@ -1,0 +1,60 @@
+     BUFG                            1
+     CARRY4                        162
+     FDCE                         1220
+     FDPE                           78
+     FDRE                           65
+     IBUF                           20
+     INV                          1371
+     LUT1                          135
+     LUT2                          514
+     LUT3                          448
+     LUT4                          393
+     LUT5                          667
+     LUT6                          864
+     MUXF7                         411
+     MUXF8                         139
+     OBUF                           35
+     RAM32M                         16
+     RAMB36E1                        4
+
+   Estimated number of LCs:       2372
+
+27.51. Executing CHECK pass (checking for obvious problems).
+Checking module mini_soc...
+Found and reported 0 problems.
+
+28. Printing statistics.
+
+=== mini_soc ===
+
+   Number of wires:               4491
+   Number of wire bits:          16454
+   Number of public wires:         611
+   Number of public wire bits:    6518
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6543
+     BUFG                            1
+     CARRY4                        162
+     FDCE                         1220
+     FDPE                           78
+     FDRE                           65
+     IBUF                           20
+     INV                          1371
+     LUT1                          135
+     LUT2                          514
+     LUT3                          448
+     LUT4                          393
+     LUT5                          667
+     LUT6                          864
+     MUXF7                         411
+     MUXF8                         139
+     OBUF                           35
+     RAM32M                         16
+     RAMB36E1                        4
+
+Warnings: 20 unique messages, 20 total
+End of script. Logfile hash: a2edec6e2b, CPU: user 43.48s system 0.12s, MEM: 274.05 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 28% 2x hierarchy (12 sec), 18% 43x read_verilog (8 sec), ...

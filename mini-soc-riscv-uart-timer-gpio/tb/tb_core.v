@@ -102,7 +102,8 @@ module tb_core;
             end
             repeat (3) @(negedge clk);
             for (k = 1; k < 32; k = k + 1) begin                      // registers have no reset
-                u_core.u_rf.rf[k] = $random(rs); mon.m.x[k] = u_core.u_rf.rf[k]; end
+                u_core.u_rf.rf[k] = $random(rs); mon.m.x[k] = u_core.u_rf.rf[k];
+                if (mon.tr != 0) $fdisplay(mon.tr, "X %0d %h", k, mon.m.x[k]); end
             rst_n = 1;
             start = mon.retired; asleep = 0; idle = 0; last = -1;
             while (mon.retired - start < len) begin

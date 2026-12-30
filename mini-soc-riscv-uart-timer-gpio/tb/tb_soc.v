@@ -218,6 +218,8 @@ module tb_soc;
                     if (mon.m.in_ram(mon.m.pc) && !in_program(mon.m.pc)) begin left = left + 1; start = -700; end
                     if (mon.m.errors != c0) begin c0 = mon.m.errors; $display("  random program %0d", p); end
                 end
+                for (k = 0; k < RAM_BYTES/4; k = k + 1)               // a store may still be in the buffer
+                    if (dut.u_ram.u_mem.mem[k] !== mon.m.ram[k] && !(dut.u_ram.pending && dut.u_ram.w_addr == k)) check(0, "RAM differs from the model");
                 wait (uart_rxd); arst_n = 0; @(posedge clk);
             end
             $display("Random programs: %0d, %0d instructions, %0d interrupts, %0d left the program area", n, mon.retired - r0, mon.irqs - prev, left);

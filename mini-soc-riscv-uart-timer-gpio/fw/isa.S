@@ -88,7 +88,7 @@ _start:
     li   a2, 0x30000000
     li   s6, 12                               # the handler skips 3 instructions
     li   a4, 9
-    sw   a1, 0(a2)
+    sw   a4, 0(a2)
     sw   x0, 0(a3)
     csrw mscratch, a4
     li   s6, 4
