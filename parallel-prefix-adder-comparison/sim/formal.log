@@ -1,0 +1,15 @@
+Combinational, W = 1 to 40, 48, 53, 63, 64, 65, 100, 127, 128:
+  ripple          48 widths, 0 not proved (37 s)
+  carry-skip      48 widths, 0 not proved (40 s)
+  carry-select    48 widths, 0 not proved (42 s)
+  Sklansky        48 widths, 0 not proved (110 s)
+  Kogge-Stone     48 widths, 0 not proved (141 s)
+  Brent-Kung      48 widths, 0 not proved (182 s)
+  Han-Carlson     48 widths, 0 not proved (113 s)
+  Ladner-Fischer  48 widths, 0 not proved (114 s)
+  Knowles         48 widths, 0 not proved (158 s)
+  Knowles, 2^KF columns share a wire, KF = 0, 2 to 6: 30 configurations, 0 not proved
+  carry-skip and carry-select, block size 1 to 16: 48 configurations, 0 not proved
+With registers, W = 8 and 16, PIPE = 1, 2, 3:
+  54 configurations, 0 not proved
+564 of 564 proofs done
