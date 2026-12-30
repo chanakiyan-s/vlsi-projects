@@ -45,6 +45,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 39 | [MESI cache coherence for N cores](mesi-cache-coherence) | Multicore memory system, cache coherence, formal | 66,797,930 checks over 9 configurations with 2 to 8 cores, MSI, MESI and MOESI compared, litmus tests for memory ordering, coherence and no livelock formally proved for small sizes, 40 injected bugs caught |
 | 40 | [Parallel-prefix adders: nine architectures compared](parallel-prefix-adder-comparison) | Computer arithmetic, logical effort, formal | 17,399,187 checks over 60 configurations, 1 to 128 bits, 564 configurations formally proved equal to a plus sign, 270 million results matched with a real CPU, area, delay, fan-out and wires measured, 30 injected bugs caught |
 | 41 | [Constrained-random, coverage-driven ALU verification](constrained-random-coverage-driven-alu) | Verification methodology, functional coverage | 241,731,162 checks in 121 runs over 4 widths, 100% of 2,743 coverage bins, reached 18 times sooner with coverage feedback, reference model matched with a real CPU, 33 injected bugs caught |
+| 42 | [Hardware trojan detection demo](hardware-trojan-detection-demo) | Hardware security, side channels, formal | 2,036,500 checks, five teaching trojans against eleven detection methods, runtime guard formally proved safe for any untrusted core, 28 injected bugs caught |
 
 ## Run a project
 
