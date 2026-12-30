@@ -30,6 +30,7 @@ module cdc_fifo2 #(parameter DW = 8, parameter STAGES = 2) (
     wire [DW-1:0] c0, c1;
     cdc_net #(.W(DW)) u_data0 (.i(slot0), .o(c0));
     cdc_net #(.W(DW)) u_data1 (.i(slot1), .o(c1));
+    wire sel  = ^rg;
     wire take = (wg_d != rg) && (!d_valid || d_ready);
     always @(posedge d_clk or negedge d_rst_n)
         if (!d_rst_n) begin
@@ -39,7 +40,7 @@ module cdc_fifo2 #(parameter DW = 8, parameter STAGES = 2) (
             if (take)         d_valid <= 1'b1;
             else if (d_ready) d_valid <= 1'b0;
         end
-    always @(posedge d_clk) if (take) d_data <= (^rg) ? c1 : c0;
+    always @(posedge d_clk) if (take) d_data <= sel ? c1 : c0;
 
     cdc_net  #(.W(2), .GRAY(1)) u_wgx (.i(wg), .o(wg_x));
     cdc_net  #(.W(2), .GRAY(1)) u_rgx (.i(rg), .o(rg_x));

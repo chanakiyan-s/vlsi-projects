@@ -1,0 +1,5 @@
+-- must be proved for all clocks, resets and synchroniser results
+cdc_hs4       2 stages, paired resets   sequence                proved       2 s
+cdc_hs4       2 stages, paired resets   hold                    proved       0 s
+cdc_hs4       2 stages, paired resets   early                   proved       0 s
+cdc_hs4       2 stages, paired resets   late                    proved       4 s

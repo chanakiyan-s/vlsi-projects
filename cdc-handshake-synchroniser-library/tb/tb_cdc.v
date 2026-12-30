@@ -25,7 +25,11 @@ module tb_cdc;
     wire [2:0] s_valid, s_ready, d_valid, d_ready;
     wire [3*DW-1:0] s_data, d_data;
     reg  [CW-1:0] s_bin = 0; wire [CW-1:0] d_bin;
-    cdc_lib_top #(.DW(DW), .CW(CW), .EW(EW), .STAGES(STAGES)) dut (.s_clk(s_clk), .s_arst_n(s_arst_n), .s_rst_n(s_rst_n),
+    cdc_lib_top
+`ifndef NETLIST
+        #(.DW(DW), .CW(CW), .EW(EW), .STAGES(STAGES))
+`endif
+        dut (.s_clk(s_clk), .s_arst_n(s_arst_n), .s_rst_n(s_rst_n),
         .d_clk(d_clk), .d_arst_n(d_arst_n), .d_rst_n(d_rst_n), .s_level(s_level), .d_level(d_level),
         .p_pulse(p_pulse), .p_out(p_out), .f_pulse(f_pulse), .f_busy(f_busy), .f_out(f_out),
         .s_valid(s_valid), .s_ready(s_ready), .s_data(s_data), .d_valid(d_valid), .d_ready(d_ready), .d_data(d_data),
@@ -53,6 +57,7 @@ module tb_cdc;
     integer wait_p = 0, wait_l = 0, gap;
     reg l_q = 0;
     reg burst = 0;
+    reg quiet = 0;      // the open-loop source must stop before the destination clock does
     always @(posedge s_clk or negedge s_rst_n)
         if (!s_rst_n) begin p_pulse <= 0; f_pulse <= 0; e_event <= 0; s_level <= 0; wait_p = 0; wait_l = 0; end
         else begin
@@ -63,6 +68,7 @@ module tb_cdc;
             if (e_event &&  e_ready) e_sent = e_sent + 1;
             if (e_event && !e_ready) e_full = e_full + 1;
             wait_p = wait_p + 1; wait_l = wait_l + 1;
+            if (quiet) begin wait_p = 0; wait_l = 0; end
             if (en && d_rst_n && wait_p >= gap && $urandom % 8 < ps) begin p_pulse <= 1; wait_p = 0; end else p_pulse <= 0;
             if (en && d_rst_n && wait_l >= gap && $urandom % 8 < ps) begin s_level <= ~s_level; wait_l = 0; l_sent = l_sent + 1; end
             f_pulse <= en && ($urandom % 8 < ps);
@@ -137,9 +143,11 @@ module tb_cdc;
     function real minr(input real a, input real b); minr = a < b ? a : b; endfunction
     // Legal worst case: data wires use 95% of the STAGES periods that the handshake
     // gives them. Window, hold and Gray skew together stay below one source period.
+    // +plain leaves everything ideal, for runs with the real RTL or the netlist.
+    reg plain = 0;
     task stress(input real a);
         real m;
-        begin
+        if (!plain) begin
             m = minr(2.0*sh, 2.0*dh);
             cdc_cfg.window = 0.45 * m * a;
             cdc_cfg.hold   = 0.04 * m * a;
@@ -172,6 +180,7 @@ module tb_cdc;
     initial begin
         repeat (SEED * 7) c = $urandom;             // Icarus cannot seed $urandom, so skip ahead
         if ($test$plusargs("wave")) begin $dumpfile("sim/cdc.vcd"); $dumpvars(0, tb_cdc); end
+        plain = $test$plusargs("plain");
         $display("STAGES=%0d DW=%0d CW=%0d EW=%0d", STAGES, DW, CW, EW);
         // ---------------------------------------------------------------- T1
         #1 s_arst_n = 0; d_arst_n = 0; #40 s_arst_n = 1; d_arst_n = 1; settle;
@@ -203,7 +212,7 @@ module tb_cdc;
                 for (p = 0; p < 3; p = p + 1) begin
                     case (p) 0: begin ps = 8; pd = 8; end 1: begin ps = 8; pd = 2; end default: begin ps = 1; pd = 8; end endcase
                     n0 = env[0].e.total; n1 = env[1].e.total; n2 = env[2].e.total; ta = $realtime;
-                    en = 1; pd = pd; w = 600.0 * (sh + dh); #(w);
+                    en = 1; w = 600.0 * (sh + dh); #(w);
                     if (p == 0) begin
                         n0 = env[0].e.total - n0; n1 = env[1].e.total - n1; n2 = env[2].e.total - n2;
                         $display("[T2] source %6.1f MHz, destination %6.1f MHz, %0s : ns per word  hs4 %6.1f  hs2 %6.1f  fifo2 %6.1f",
@@ -242,22 +251,21 @@ module tb_cdc;
         clocks(5.0, 6.1); stress(1);
         for (c = 0; c < 20; c = c + 1) begin
             ps = 8; pd = 8; en = 1; #(300 + $urandom % 300);
+            quiet = 1; repeat (4) begin @(posedge s_clk); @(posedge d_clk); end
             stopped = 1; if (c & 1) s_on = 0; else d_on = 0;
             #1000;
             if (c == 10) begin           // reset must work without a clock
                 d_arst_n = 0; #0.1 check(d_valid == 0 && !e_out && d_bin == 0, "reset needs a clock"); #20 d_arst_n = 1; resets = resets + 1;
             end
-            s_on = 1; d_on = 1; settle; stopped = 0;
+            s_on = 1; d_on = 1; settle; stopped = 0; quiet = 0;
             drain;
         end
         $display("[T5] each clock stopped 10 times in the middle of traffic, nothing lost");
 
         // ---------------------------------------------------------- final report
         p_all = p_all + p_got; f_all = f_all + f_got; e_all = e_all + e_got; l_all = l_all + l_got;
-        for (i = 0; i < 1; i = i + 1) begin
-            errors = errors + env[0].e.errors + env[1].e.errors + env[2].e.errors;
-            checks = checks + env[0].e.checks + env[1].e.checks + env[2].e.checks;
-        end
+        errors = errors + env[0].e.errors + env[1].e.errors + env[2].e.errors;
+        checks = checks + env[0].e.checks + env[1].e.checks + env[2].e.checks;
         $display("[LAT] destination edges from accept to visible word, min/max: hs4 %0d/%0d  hs2 %0d/%0d  fifo2 %0d/%0d (%0d measured)",
             env[0].e.lat_min, env[0].e.lat_max, env[1].e.lat_min, env[1].e.lat_max, env[2].e.lat_min, env[2].e.lat_max,
             env[0].e.lat_n + env[1].e.lat_n + env[2].e.lat_n);
@@ -265,7 +273,8 @@ module tb_cdc;
             env[0].e.total, env[1].e.total, env[2].e.total, p_all, f_all, f_ign, e_all, e_full, l_all, g_seen);
         $display("[COV] synchroniser kept the old value %0d times, caught a new one early %0d times, %0d data bits crossed as X, %0d resets",
             cdc_cfg.late, cdc_cfg.early, cdc_cfg.xs, resets);
-        if (f_ign == 0 || e_full == 0 || cdc_cfg.late == 0 || cdc_cfg.early == 0 || cdc_cfg.xs == 0) err("coverage hole");
+        if (f_ign == 0 || e_full == 0 || cdc_cfg.late == 0 || cdc_cfg.early == 0 || cdc_cfg.xs == 0)
+            if (!plain || f_ign == 0 || e_full == 0) err("coverage hole");
         if (errors == 0) $display("*** ALL TESTS PASSED : %0d checks, 0 errors ***\n", checks);
         else             $display("*** TEST FAILED : %0d errors in %0d checks ***\n", errors, checks);
         $finish;

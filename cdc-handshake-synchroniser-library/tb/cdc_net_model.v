@@ -29,13 +29,15 @@ module cdc_net #(parameter W = 1, parameter GRAY = 0) (
                 slow = $urandom % W; fast = (slow + 1 + $urandom % (W > 1 ? W - 1 : 1)) % W;
             end
             for (g = 0; g < W; g = g + 1) begin : g_bit
-                real own, t;
+                real own, t; integer n = 0, tick = 0;
                 initial own = ($urandom % 1000) / 1000.0;
                 always @(i[g]) begin
                     t = (g == slow) ? cdc_cfg.skew : (g == fast) ? 0.0 : own * cdc_cfg.skew;
-                    if (cdc_cfg.skew > 0) o[g] <= #(t) i[g];
+                    n = n + 1;
+                    if (cdc_cfg.skew > 0) tick <= #(t) n;
                     else                  o[g] = i[g];
                 end
+                always @(tick) if (tick == n) o[g] = i[g];
             end
         end
     endgenerate

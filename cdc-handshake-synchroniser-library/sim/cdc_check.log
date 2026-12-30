@@ -1,0 +1,42 @@
+cdc_lib_top: 164 flip-flops, 51 capture another clock's data
+  GRAY      4 bit  u_event.dg                       -> u_event.u_dg.meta
+  GRAY      4 bit  u_event.sg                       -> u_event.u_sg.meta
+  GRAY      2 bit  u_fifo2.rg                       -> u_fifo2.u_rg.meta
+  GRAY      2 bit  u_fifo2.wg                       -> u_fifo2.u_wg.meta
+  GRAY      8 bit  u_gray.g                         -> u_gray.u_sync.meta
+  QUAL      8 bit  u_fifo2.c0 + u_fifo2.c1          -> u_fifo2.d_data
+  QUAL      8 bit  u_hs2.hold                       -> u_hs2.d_data
+  QUAL      8 bit  u_hs4.hold                       -> u_hs4.d_data
+  SYNC      1 bit  u_hs2.ack                        -> u_hs2.u_ack.meta
+  SYNC      1 bit  u_hs2.req                        -> u_hs2.u_req.meta
+  SYNC      1 bit  u_hs4.ack                        -> u_hs4.u_ack.meta
+  SYNC      1 bit  u_hs4.req                        -> u_hs4.u_req.meta
+  SYNC      1 bit  u_pulse.tgl                      -> u_pulse.u_sync.meta
+  SYNC      1 bit  u_pulse_fb.tgl                   -> u_pulse_fb.u_fwd.meta
+  SYNC      1 bit  u_pulse_fb.tgl_q                 -> u_pulse_fb.u_back.meta
+  cdc_lib_top: no violations
+
+naive_bus: 24 flip-flops, 8 capture another clock's data
+  BUS       8 bit  r                                -> u.meta
+  naive_bus: expected BUS, found BUS: ok
+naive_pulse: 4 flip-flops, 1 capture another clock's data
+  SYNC      1 bit  r                                -> u.meta
+  naive_pulse: no violations
+naive_glitch: 4 flip-flops, 1 capture another clock's data
+  LOGIC     1 bit  a + b                            -> u.meta
+  naive_glitch: expected LOGIC, found LOGIC: ok
+naive_onehot: 6 flip-flops, 2 capture another clock's data
+  SYNC      1 bit  a                                -> u_a.meta
+  SYNC      1 bit  b                                -> u_b.meta
+  RELATED   1 bit  a + b                            -> d_wrong
+  naive_onehot: expected RELATED, found RELATED: ok
+naive_direct: 16 flip-flops, 8 capture another clock's data
+  NOSYNC    8 bit  r                                -> d_bus
+  naive_direct: expected NOSYNC, found NOSYNC: ok
+naive_twice: 5 flip-flops, 2 capture another clock's data
+  SYNC      1 bit  r                                -> u_1.meta
+  SYNC      1 bit  r                                -> u_2.meta
+  TWICE     1 bit  r                                -> u_1.meta, u_2.meta
+  naive_twice: expected TWICE, found TWICE: ok
+
+naive_pulse is wrong too, but its structure is fine. Only simulation finds a pulse that is too short.
