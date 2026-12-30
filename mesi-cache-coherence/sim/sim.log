@@ -1,0 +1,140 @@
+== c0: 4 cores, 8 sets, 4 x 32-bit lines, MESI
+  T1 all state changes. Clocks: hit 1, upgrade 3, from another cache 4, from memory 6, dirty miss 8
+  T2 races: upgrade lost to another writer 6 times, write-back no longer needed 32 times
+  T3 400 atomic increments from 4 cores: counter = 400, every ticket given once
+  T4 litmus SB  : 300 runs, forbidden result 0 times
+  T4 litmus MP  : 300 runs, forbidden result 0 times
+  T4 litmus IRIW: 300 runs, forbidden result 0 times
+  T5 spin lock, 80 critical sections: test-and-set 1949 bus transactions, test-and-test-and-set 430
+  T6 200 increments per core of its OWN counter: same line 5005 clocks, 1400 transactions; own line 808 clocks, 2 transactions
+  T7 load then store, 8 private lines: 8 transactions (0 upgrades)
+  T7 one writer, 3 readers, 100 rounds: 100 memory writes, 200 memory reads, 2621 clocks
+  T8 random traffic: 161697 operations finished so far
+  T9 40 resets during random traffic
+  bus: 60171 BusRd, 49360 BusRdX, 8673 BusUpgr, 13899 write-backs, 45119 cache-to-cache, 57162 invalidations
+  covered: upgrade turned into RdX 3084, write-back overtaken 26089, write held by snoop 2023, silent E to M 1127
+  167330 operations, 723907 clocks, 5740253 checks, 0 errors
+== c1: 4 cores, 8 sets, 4 x 32-bit lines, MSI
+  T1 all state changes. Clocks: hit 1, upgrade 3, from another cache 4, from memory 6, dirty miss 8
+  T2 races: upgrade lost to another writer 6 times, write-back no longer needed 32 times
+  T3 400 atomic increments from 4 cores: counter = 400, every ticket given once
+  T4 litmus SB  : 300 runs, forbidden result 0 times
+  T4 litmus MP  : 300 runs, forbidden result 0 times
+  T4 litmus IRIW: 300 runs, forbidden result 0 times
+  T5 spin lock, 80 critical sections: test-and-set 1949 bus transactions, test-and-test-and-set 430
+  T6 200 increments per core of its OWN counter: same line 5005 clocks, 1400 transactions; own line 808 clocks, 2 transactions
+  T7 load then store, 8 private lines: 16 transactions (8 upgrades)
+  T7 one writer, 3 readers, 100 rounds: 100 memory writes, 200 memory reads, 2621 clocks
+  T8 random traffic: 161697 operations finished so far
+  T9 40 resets during random traffic
+  bus: 59874 BusRd, 49749 BusRdX, 9548 BusUpgr, 13967 write-backs, 45189 cache-to-cache, 57231 invalidations
+  covered: upgrade turned into RdX 3180, write-back overtaken 26157, write held by snoop 1861, silent E to M 0
+  167346 operations, 725647 clocks, 5609101 checks, 0 errors
+== c2: 4 cores, 8 sets, 4 x 32-bit lines, MOESI
+  T1 all state changes. Clocks: hit 1, upgrade 3, from another cache 4, from memory 6, dirty miss 8
+  T2 races: upgrade lost to another writer 6 times, write-back no longer needed 45 times
+  T3 400 atomic increments from 4 cores: counter = 400, every ticket given once
+  T4 litmus SB  : 300 runs, forbidden result 0 times
+  T4 litmus MP  : 300 runs, forbidden result 0 times
+  T4 litmus IRIW: 300 runs, forbidden result 0 times
+  T5 spin lock, 80 critical sections: test-and-set 1949 bus transactions, test-and-test-and-set 430
+  T6 200 increments per core of its OWN counter: same line 4005 clocks, 1400 transactions; own line 808 clocks, 2 transactions
+  T7 load then store, 8 private lines: 8 transactions (0 upgrades)
+  T7 one writer, 3 readers, 100 rounds: 0 memory writes, 0 memory reads, 2121 clocks
+  T8 random traffic: 161606 operations finished so far
+  T9 40 resets during random traffic
+  bus: 60268 BusRd, 48556 BusRdX, 9121 BusUpgr, 24408 write-backs, 56957 cache-to-cache, 54503 invalidations
+  covered: upgrade turned into RdX 2550, write-back overtaken 31488, write held by snoop 2145, silent E to M 1181
+  167276 operations, 671843 clocks, 5690521 checks, 0 errors
+== c3: 2 cores, 4 sets, 2 x 32-bit lines, MESI
+  T1 all state changes. Clocks: hit 1, upgrade 3, from another cache 4, from memory 6, dirty miss 8
+  T2 races: upgrade lost to another writer 6 times, write-back no longer needed 32 times
+  T3 200 atomic increments from 2 cores: counter = 200, every ticket given once
+  T4 litmus SB  : 300 runs, forbidden result 0 times
+  T4 litmus MP  : 300 runs, forbidden result 0 times
+  T5 spin lock, 40 critical sections: test-and-set 195 bus transactions, test-and-test-and-set 84
+  T6 200 increments per core of its OWN counter: same line 1805 clocks, 600 transactions; own line 808 clocks, 2 transactions
+  T7 load then store, 4 private lines: 4 transactions (0 upgrades)
+  T7 one writer, 1 readers, 100 rounds: 100 memory writes, 0 memory reads, 1103 clocks
+  T8 random traffic: 80608 operations finished so far
+  T9 40 resets during random traffic
+  bus: 27775 BusRd, 20940 BusRdX, 4824 BusUpgr, 14979 write-backs, 12797 cache-to-cache, 12737 invalidations
+  covered: upgrade turned into RdX 410, write-back overtaken 16830, write held by snoop 1080, silent E to M 2136
+  83802 operations, 421203 clocks, 2014392 checks, 0 errors
+== c4: 2 cores, 1 sets, 1 x 8-bit lines, MESI
+  T1 all state changes. Clocks: hit 1, upgrade 3, from another cache 4, from memory 6, dirty miss 8
+  T2 races: upgrade lost to another writer 6 times, write-back no longer needed 32 times
+  T3 200 atomic increments from 2 cores: counter = 200, every ticket given once
+  T4 litmus SB  : 300 runs, forbidden result 0 times
+  T4 litmus MP  : 300 runs, forbidden result 0 times
+  T5 spin lock, 40 critical sections: test-and-set 202 bus transactions, test-and-test-and-set 202
+  T7 load then store, 1 private lines: 1 transactions (0 upgrades)
+  T7 one writer, 1 readers, 127 rounds: 254 memory writes, 129 memory reads, 2044 clocks
+  T8 random traffic: 78972 operations finished so far
+  T9 40 resets during random traffic
+  bus: 32099 BusRd, 24687 BusRdX, 2122 BusUpgr, 21724 write-backs, 7557 cache-to-cache, 7613 invalidations
+  covered: upgrade turned into RdX 163, write-back overtaken 24561, write held by snoop 1149, silent E to M 2506
+  81857 operations, 495439 clocks, 2242242 checks, 0 errors
+== c5: 3 cores, 2 sets, 8 x 64-bit lines, MOESI
+  T1 all state changes. Clocks: hit 1, upgrade 3, from another cache 4, from memory 6, dirty miss 8
+  T2 races: upgrade lost to another writer 6 times, write-back no longer needed 45 times
+  T3 300 atomic increments from 3 cores: counter = 300, every ticket given once
+  T4 litmus SB  : 300 runs, forbidden result 0 times
+  T4 litmus MP  : 300 runs, forbidden result 0 times
+  T5 spin lock, 60 critical sections: test-and-set 1279 bus transactions, test-and-test-and-set 227
+  T7 load then store, 2 private lines: 2 transactions (0 upgrades)
+  T7 one writer, 2 readers, 100 rounds: 0 memory writes, 0 memory reads, 1701 clocks
+  T8 random traffic: 117349 operations finished so far
+  T9 40 resets during random traffic
+  bus: 45349 BusRd, 35138 BusRdX, 5976 BusUpgr, 25584 write-backs, 27062 cache-to-cache, 25844 invalidations
+  covered: upgrade turned into RdX 747, write-back overtaken 29795, write held by snoop 1590, silent E to M 2030
+  121571 operations, 584676 clocks, 3690633 checks, 0 errors
+== c6: 8 cores, 8 sets, 8 x 32-bit lines, MESI
+  T1 all state changes. Clocks: hit 1, upgrade 3, from another cache 4, from memory 6, dirty miss 8
+  T2 races: upgrade lost to another writer 6 times, write-back no longer needed 32 times
+  T3 800 atomic increments from 8 cores: counter = 800, every ticket given once
+  T4 litmus SB  : 300 runs, forbidden result 0 times
+  T4 litmus MP  : 300 runs, forbidden result 0 times
+  T4 litmus IRIW: 300 runs, forbidden result 0 times
+  T5 spin lock, 160 critical sections: test-and-set 5032 bus transactions, test-and-test-and-set 1842
+  T6 200 increments per core of its OWN counter: same line 11405 clocks, 3000 transactions; own line 808 clocks, 2 transactions
+  T7 load then store, 8 private lines: 8 transactions (0 upgrades)
+  T7 one writer, 7 readers, 100 rounds: 100 memory writes, 600 memory reads, 5821 clocks
+  T8 random traffic: 323100 operations finished so far
+  T9 40 resets during random traffic
+  bus: 124969 BusRd, 108886 BusRdX, 10216 BusUpgr, 11630 write-backs, 107804 cache-to-cache, 168869 invalidations
+  covered: upgrade turned into RdX 11800, write-back overtaken 43174, write held by snoop 4302, silent E to M 490
+  333538 operations, 1407592 clocks, 16207573 checks, 0 errors
+== c7: 5 cores, 16 sets, 4 x 16-bit lines, MSI
+  T1 all state changes. Clocks: hit 1, upgrade 3, from another cache 4, from memory 6, dirty miss 8
+  T2 races: upgrade lost to another writer 6 times, write-back no longer needed 32 times
+  T3 500 atomic increments from 5 cores: counter = 500, every ticket given once
+  T4 litmus SB  : 300 runs, forbidden result 0 times
+  T4 litmus MP  : 300 runs, forbidden result 0 times
+  T4 litmus IRIW: 300 runs, forbidden result 0 times
+  T5 spin lock, 100 critical sections: test-and-set 2732 bus transactions, test-and-test-and-set 693
+  T7 load then store, 16 private lines: 32 transactions (16 upgrades)
+  T7 one writer, 4 readers, 100 rounds: 100 memory writes, 300 memory reads, 3601 clocks
+  T8 random traffic: 197605 operations finished so far
+  T9 40 resets during random traffic
+  bus: 75157 BusRd, 63666 BusRdX, 10035 BusUpgr, 13374 write-backs, 60189 cache-to-cache, 81761 invalidations
+  covered: upgrade turned into RdX 4627, write-back overtaken 30023, write held by snoop 2448, silent E to M 0
+  204486 operations, 882378 clocks, 8673638 checks, 0 errors
+== c8: 8 cores, 1 sets, 4 x 32-bit lines, MOESI
+  T1 all state changes. Clocks: hit 1, upgrade 3, from another cache 4, from memory 6, dirty miss 8
+  T2 races: upgrade lost to another writer 6 times, write-back no longer needed 45 times
+  T3 800 atomic increments from 8 cores: counter = 800, every ticket given once
+  T4 litmus SB  : 300 runs, forbidden result 0 times
+  T4 litmus MP  : 300 runs, forbidden result 0 times
+  T4 litmus IRIW: 300 runs, forbidden result 0 times
+  T5 spin lock, 160 critical sections: test-and-set 6117 bus transactions, test-and-test-and-set 2188
+  T7 load then store, 1 private lines: 1 transactions (0 upgrades)
+  T7 one writer, 7 readers, 100 rounds: 100 memory writes, 108 memory reads, 6626 clocks
+  T8 random traffic: 321234 operations finished so far
+  T9 40 resets during random traffic
+  bus: 128093 BusRd, 109680 BusRdX, 6264 BusUpgr, 41877 write-backs, 138156 cache-to-cache, 135209 invalidations
+  covered: upgrade turned into RdX 10798, write-back overtaken 92550, write held by snoop 5744, silent E to M 1789
+  331507 operations, 1310122 clocks, 16929577 checks, 0 errors
+
+*** ALL TESTS PASSED: 1658713 memory operations, 66797930 checks, 0 errors ***
+tb/tb_mesi.v:29: $finish called at 72235585000 (1ps)

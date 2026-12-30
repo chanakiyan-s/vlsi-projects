@@ -8,7 +8,7 @@ Each core has its own cache, so the same memory line can be in several caches at
 | Parameters | cores, sets, words per line, word width, address width, protocol (MSI, MESI, MOESI) |
 | Core operations | load, store with byte strobes, atomic fetch-and-add, atomic swap |
 | Latency without waiting (measured) | hit 1 clock, upgrade 3, line from another cache 4, from memory 6, dirty miss 8 |
-| Verification | 9 configurations, 2 to 8 cores, **@OPS@ memory operations, @CHK@ checks, 0 errors** ([sim.log](sim/sim.log)) |
+| Verification | 9 configurations, 2 to 8 cores, **1,658,713 memory operations, 66,797,930 checks, 0 errors** ([sim.log](sim/sim.log)) |
 | Formal proof | coherence, no livelock and fair arbitration for 8 small configurations, no time limit (Yosys + Z3, [formal.log](sim/formal.log)) |
 | Bug injection | 40 deliberate bugs, all caught ([bugs.log](sim/bugs.log)) |
 | Lint | Verilator `-Wall` (only `DECLFILENAME` off): clean for all 9 configurations |
