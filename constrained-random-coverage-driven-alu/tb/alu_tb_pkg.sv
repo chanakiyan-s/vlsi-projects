@@ -21,6 +21,10 @@ package alu_tb_pkg;
   // Position of the exact answer of a saturating operation
   typedef enum int { L_IN, L_AT_HI, L_OVER_HI, L_FAR_HI, L_AT_LO, L_UNDER_LO, L_FAR_LO } lim_e;
 
+  // Size of the exact signed product of MUL. HI0 and HI1: it does not fit, although the
+  // high half looks harmless (all zeros or all ones).
+  typedef enum int { M_POS, M_NEG, M_OVER_HI0, M_OVER_HI1, M_FAR } mul_e;
+
   typedef enum int { UNIFORM, CONSTRAINED, FEEDBACK } mode_e;
 
   localparam int FREE = -1;
@@ -92,6 +96,16 @@ package alu_tb_pkg;
     return L_IN;
   endfunction
 
+  function automatic int mul_class(longint unsigned a, longint unsigned b, int W);
+    logic signed [130:0] ea, eb, r, lim;
+    lim = 131'sd1 <<< (W - 1);
+    ea = 131'(a); if (a[W-1]) ea = ea - 2 * lim;
+    eb = 131'(b); if (b[W-1]) eb = eb - 2 * lim;
+    r = ea * eb;
+    if (r >= 0) return r < lim ? M_POS : r < 2 * lim ? M_OVER_HI0 : M_FAR;
+    return r >= -lim ? M_NEG : r >= -2 * lim ? M_OVER_HI1 : M_FAR;
+  endfunction
+
   // ------------------------------------------------------------------ item
   class alu_item;
     int              op;
@@ -102,7 +116,7 @@ package alu_tb_pkg;
 
   // Wishes for the next item. FREE means "you choose".
   class goal;
-    int op = FREE, a_cls = FREE, b_cls = FREE, amt = FREE, junk = FREE, rel = FREE, lim = FREE;
+    int op = FREE, a_cls = FREE, b_cls = FREE, amt = FREE, junk = FREE, rel = FREE, lim = FREE, mul = FREE;
     int clz = FREE, ones = FREE, use_acc = FREE, gap = FREE;
   endclass
 
@@ -110,7 +124,7 @@ package alu_tb_pkg;
   class alu_coverage;
     int W;
     cov_point cp_op, cx_ab, cx_unary, cx_shift, cx_amt, cx_rel, cx_flags, cx_chain, cx_seq,
-              cp_clz, cp_ones, cx_limit, cx_pipe, cp_stall, cp_hazard, cx_q, cp_reset;
+              cp_clz, cp_ones, cx_limit, cx_pipe, cp_stall, cp_hazard, cx_q, cp_reset, cp_mul;
     cov_point all[$];
     int prev_op = FREE;
 
@@ -133,6 +147,7 @@ package alu_tb_pkg;
       cp_hazard = new("cp_hazard_out_stalled", 2); all.push_back(cp_hazard);
       cx_q      = new("cx_q_set_clear", 2, 2, 2); all.push_back(cx_q);
       cp_reset  = new("cp_reset_occupancy", 4);  all.push_back(cp_reset);
+      cp_mul    = new("cp_mul_product_size", 5); all.push_back(cp_mul);
 
       for (int op = 0; op < 32; op++) begin
         int reach = model_reach(op);
@@ -174,6 +189,7 @@ package alu_tb_pkg;
       end
       if (op == ADC || op == SBC) cx_chain.sample(int'(op == SBC), c_in, flags & 3);
       if (is_sat(op)) cx_limit.sample(op - SADD, limit_class(op, a, b, W));
+      if (op == MUL) cp_mul.sample(mul_class(a, b, W));
       if (op == CLZ) begin
         int n = 0;
         while (n < W && !a[W-1-n]) n++;
@@ -311,6 +327,8 @@ package alu_tb_pkg;
           default:  if (lim != FREE && is_sat(it.op)) to_limit(it, lim);
         endcase
       end
+      if (it.op == MUL && (g.mul != FREE || (g.a_cls == FREE && g.b_cls == FREE && $urandom_range(3) == 0)))
+        to_product(it, g.mul != FREE ? g.mul : $urandom_range(4));
       it.a &= m; it.b &= m;
       return it;
     endfunction
@@ -332,12 +350,27 @@ package alu_tb_pkg;
       it.b = (it.op == SADD || it.op == UADD) ? target - it.a : it.a - target;
     endfunction
 
+    // Choose the product first, then divide: b = product / a
+    function void to_product(alu_item it, int cls);
+      longint unsigned half = 64'd1 << (W - 1), p, x, y;
+      if (cls == M_FAR) return;
+      x = (rnd64() & (half - 1)) >> $urandom_range(W - 3, 1);       // any length
+      if (x < 2) x = 2;
+      p = rnd64() & (half - 1);
+      if (cls == M_OVER_HI0 || cls == M_OVER_HI1) p |= half;
+      y = p / x;
+      if (cls == M_NEG || cls == M_OVER_HI1) begin
+        if ($urandom_range(1)) x = 0 - x; else y = 0 - y;
+      end else if ($urandom_range(1)) begin x = 0 - x; y = 0 - y; end
+      it.a = x; it.b = y;
+    endfunction
+
     // Choose one open bin at random and turn it into a goal. Returns 0 if none can be aimed at.
     function bit aim(goal g);
       int n = 0, r, i, j, k;
       cov_point p;
       cov_point pts[$] = '{cov.cp_op, cov.cx_ab, cov.cx_unary, cov.cx_shift, cov.cx_amt, cov.cx_rel,
-                            cov.cx_flags, cov.cx_chain, cov.cx_seq, cov.cp_clz, cov.cp_ones, cov.cx_limit};
+                            cov.cx_flags, cov.cx_chain, cov.cx_seq, cov.cp_clz, cov.cp_ones, cov.cx_limit, cov.cp_mul};
       foreach (pts[x]) n += pts[x].holes();
       if (n == 0) return 0;
       r = $urandom_range(n - 1);
@@ -361,6 +394,7 @@ package alu_tb_pkg;
         "cp_clz_result":       begin g.op = CLZ;  g.clz = i; end
         "cp_popc_result":      begin g.op = POPC; g.ones = i; end
         "cx_saturation_limit": begin g.op = SADD + i; if (j != L_IN) g.lim = j; end
+        "cp_mul_product_size": begin g.op = MUL; g.mul = i; end
         "cx_sequence": begin                   // two operations: this one and the next one
           g.op = op_in_group(i); g.use_acc = FREE;
           next_goal = new;

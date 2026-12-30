@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 P, S, C = "alu_pipe.v", "alu_shift.v", "alu_count.v"
-SEEDS, LIMIT = 10, 200000
+SEEDS, LIMIT, CLOSE_SEEDS = 10, 200000, 20
 MODES = ["uniform", "constrained", "feedback"]
 
 BUGS = [
@@ -73,8 +73,8 @@ def prepare(n, bug):
     subprocess.run(["tools/build.sh", f"{d}/obj", "32"] + [f"{d}/{v}" for v in (P, S, C)], check=True)
     return d
 
-def first_error(d, mode, seed):
-    r = subprocess.run([f"./{d}/obj/Vtb_top", f"+MODE={mode}", f"+N={LIMIT}", "+STOP_FIRST", f"+verilator+seed+{seed}"],
+def first_error(d, mode, seed, *extra):
+    r = subprocess.run([f"./{d}/obj/Vtb_top", f"+MODE={mode}", f"+N={LIMIT}", "+STOP_FIRST", f"+verilator+seed+{seed}", *extra],
                        capture_output=True, text=True)
     m = re.search(r"FIRST_ERROR operation (\d+)", r.stdout)
     if m: return int(m.group(1))
@@ -92,18 +92,22 @@ def one(args):
     n, bug = args
     d = prepare(n, bug)
     res = [[first_error(d, m, s) for s in range(1, SEEDS + 1)] for m in MODES]
-    line = f"{n:>3}  {bug[0]:<74}" + "".join(f"{show(v):>17}" for v in res)
+    # Coverage-driven run that ends at 100% coverage, as a real project would: is the bug missed?
+    escapes = sum(first_error(d, "feedback", s, "+CLOSE") is None for s in range(1, CLOSE_SEEDS + 1))
+    line = f"{n:>3}  {bug[0]:<74}" + "".join(f"{show(v):>17}" for v in res) + f"{escapes:>9}/{CLOSE_SEEDS}"
     if not bug[0].startswith("ABS"):
         shutil.rmtree(d)
     print(line, flush=True)
-    return res
+    return res, escapes
 
 if __name__ == "__main__":
     print(f"W = 32, {SEEDS} seeds, at most {LIMIT:,} operations per run.")
-    print("Each number is the median operation count at the first error; (k/10) = found with only k seeds.\n")
-    print(f"{'':>3}  {'Bug':<74}" + "".join(f"{m:>17}" for m in MODES))
+    print("Each number is the median operation count at the first error; (k/10) = found with only k seeds.")
+    print(f"Escapes: feedback runs (of {CLOSE_SEEDS}) that reach 100% coverage, stop, and have not seen the bug.\n")
+    print(f"{'':>3}  {'Bug':<74}" + "".join(f"{m:>17}" for m in MODES) + f"{'escapes':>12}")
     with ThreadPoolExecutor(2) as ex:
-        res = list(ex.map(one, enumerate(BUGS, 1)))
+        both = list(ex.map(one, enumerate(BUGS, 1)))
+    res = [b[0] for b in both]
     print("\nTriggers without a coverage bin (not counted below):")
     with ThreadPoolExecutor(2) as ex:
         list(ex.map(one, enumerate(HARD, 101)))
@@ -113,6 +117,7 @@ if __name__ == "__main__":
         always = sum(all(x is not None for x in r[i]) for r in res)
         never = sum(all(x is None for x in r[i]) for r in res)
         print(f"{m:<12} found by all {SEEDS} seeds: {always} of {len(BUGS)}, by no seed: {never}")
+    print(f"escapes at 100% coverage: {sum(b[1] for b in both)} of {len(BUGS) * CLOSE_SEEDS} runs")
     ok = all(x is not None for r in res for i in (1, 2) for x in r[i])
     # Coverage without checking: the ABS bug is present, all checkers are off.
     r = subprocess.run(["./build/bugs/b4/obj/Vtb_top", "+MODE=feedback", "+N=200000", "+CLOSE", "+NOCHECK", "+verilator+seed+1"],

@@ -1,0 +1,23 @@
+Coverage plan before cp_mul_product_size, bug 8 (MUL overflow flag), feedback mode, W = 32
+seed  100% coverage at  bug found at
+   1             11098         15609   too late: a run that stops at 100% misses the bug
+   2              8741          1075
+   3              5082          1818
+   4              7433         14014   too late: a run that stops at 100% misses the bug
+   5             10138         14644   too late: a run that stops at 100% misses the bug
+   6              5737         10205   too late: a run that stops at 100% misses the bug
+   7              5548         14975   too late: a run that stops at 100% misses the bug
+   8              6649          8875   too late: a run that stops at 100% misses the bug
+   9              5577           408
+  10              7577          2004
+  11              8271         10175   too late: a run that stops at 100% misses the bug
+  12              8779         27599   too late: a run that stops at 100% misses the bug
+  13              9404         13512   too late: a run that stops at 100% misses the bug
+  14              6379          9442   too late: a run that stops at 100% misses the bug
+  15              7557          2120
+  16              7719         19685   too late: a run that stops at 100% misses the bug
+  17              4524          2987
+  18              8503          1769
+  19              8192         14383   too late: a run that stops at 100% misses the bug
+  20              9574         10245   too late: a run that stops at 100% misses the bug
+13 of 20 runs would reach 100% coverage and still miss the bug.

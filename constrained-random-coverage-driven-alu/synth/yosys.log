@@ -1,0 +1,1321 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/alu_pipe.v rtl/alu_shift.v rtl/alu_count.v; synth -flatten -top alu_pipe; check -assert; stat; write_verilog -noattr synth/alu_pipe_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/alu_pipe.v
+Parsing Verilog input from `rtl/alu_pipe.v' to AST representation.
+Generating RTLIL representation for module `\alu_pipe'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/alu_shift.v
+Parsing Verilog input from `rtl/alu_shift.v' to AST representation.
+Generating RTLIL representation for module `\alu_shift'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/alu_count.v
+Parsing Verilog input from `rtl/alu_count.v' to AST representation.
+Generating RTLIL representation for module `\alu_count'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \alu_pipe
+Used module:     \alu_count
+Used module:     \alu_shift
+Parameter \W = 32
+
+4.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\alu_count'.
+Parameter \W = 32
+Generating RTLIL representation for module `$paramod\alu_count\W=s32'00000000000000000000000000100000'.
+Parameter \W = 32
+
+4.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\alu_shift'.
+Parameter \W = 32
+Generating RTLIL representation for module `$paramod\alu_shift\W=s32'00000000000000000000000000100000'.
+
+4.1.4. Analyzing design hierarchy..
+Top module:  \alu_pipe
+Used module:     $paramod\alu_count\W=s32'00000000000000000000000000100000
+Used module:     $paramod\alu_shift\W=s32'00000000000000000000000000100000
+
+4.1.5. Analyzing design hierarchy..
+Top module:  \alu_pipe
+Used module:     $paramod\alu_count\W=s32'00000000000000000000000000100000
+Used module:     $paramod\alu_shift\W=s32'00000000000000000000000000100000
+Removing unused module `\alu_count'.
+Removing unused module `\alu_shift'.
+Removed 2 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 32 switch rules as full_case in process $proc$rtl/alu_count.v:13$139 in module $paramod\alu_count\W=s32'00000000000000000000000000100000.
+Marked 2 switch rules as full_case in process $proc$rtl/alu_pipe.v:209$86 in module alu_pipe.
+Marked 2 switch rules as full_case in process $proc$rtl/alu_pipe.v:191$82 in module alu_pipe.
+Marked 1 switch rules as full_case in process $proc$rtl/alu_pipe.v:187$80 in module alu_pipe.
+Marked 1 switch rules as full_case in process $proc$rtl/alu_pipe.v:156$68 in module alu_pipe.
+Marked 1 switch rules as full_case in process $proc$rtl/alu_pipe.v:152$66 in module alu_pipe.
+Marked 2 switch rules as full_case in process $proc$rtl/alu_pipe.v:108$49 in module alu_pipe.
+Marked 1 switch rules as full_case in process $proc$rtl/alu_pipe.v:64$14 in module alu_pipe.
+Marked 1 switch rules as full_case in process $proc$rtl/alu_pipe.v:60$12 in module alu_pipe.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 9 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\alu_pipe.$proc$rtl/alu_pipe.v:209$86'.
+Found async reset \rst_n in `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+Found async reset \rst_n in `\alu_pipe.$proc$rtl/alu_pipe.v:187$80'.
+Found async reset \rst_n in `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+Found async reset \rst_n in `\alu_pipe.$proc$rtl/alu_pipe.v:152$66'.
+Found async reset \rst_n in `\alu_pipe.$proc$rtl/alu_pipe.v:64$14'.
+Found async reset \rst_n in `\alu_pipe.$proc$rtl/alu_pipe.v:60$12'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~46 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\alu_count\W=s32'00000000000000000000000000100000.$proc$rtl/alu_count.v:13$139'.
+     1/32: $32\n_clz[7:0]
+     2/32: $31\n_clz[7:0]
+     3/32: $30\n_clz[7:0]
+     4/32: $29\n_clz[7:0]
+     5/32: $28\n_clz[7:0]
+     6/32: $27\n_clz[7:0]
+     7/32: $26\n_clz[7:0]
+     8/32: $25\n_clz[7:0]
+     9/32: $24\n_clz[7:0]
+    10/32: $23\n_clz[7:0]
+    11/32: $22\n_clz[7:0]
+    12/32: $21\n_clz[7:0]
+    13/32: $20\n_clz[7:0]
+    14/32: $19\n_clz[7:0]
+    15/32: $18\n_clz[7:0]
+    16/32: $17\n_clz[7:0]
+    17/32: $16\n_clz[7:0]
+    18/32: $15\n_clz[7:0]
+    19/32: $14\n_clz[7:0]
+    20/32: $13\n_clz[7:0]
+    21/32: $12\n_clz[7:0]
+    22/32: $11\n_clz[7:0]
+    23/32: $10\n_clz[7:0]
+    24/32: $9\n_clz[7:0]
+    25/32: $8\n_clz[7:0]
+    26/32: $7\n_clz[7:0]
+    27/32: $6\n_clz[7:0]
+    28/32: $5\n_clz[7:0]
+    29/32: $4\n_clz[7:0]
+    30/32: $3\n_clz[7:0]
+    31/32: $2\n_clz[7:0]
+    32/32: $1\n_clz[7:0]
+Creating decoders for process `\alu_pipe.$proc$rtl/alu_pipe.v:209$86'.
+     1/1: $0\q_r[0:0]
+Creating decoders for process `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+     1/8: $0\r3_tag[3:0]
+     2/8: $0\r3_err[0:0]
+     3/8: $0\f_v[0:0]
+     4/8: $0\f_c[0:0]
+     5/8: $0\f_z[0:0]
+     6/8: $0\f_n[0:0]
+     7/8: $0\r3_res[31:0]
+     8/8: $0\acc[31:0]
+Creating decoders for process `\alu_pipe.$proc$rtl/alu_pipe.v:187$80'.
+     1/1: $0\r3_v[0:0]
+Creating decoders for process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+     1/13: $0\r2_tag[3:0]
+     2/13: $0\r2_mul_hi[0:0]
+     3/13: $0\r2_mul_lo[0:0]
+     4/13: $0\r2_legal[0:0]
+     5/13: $0\r2_sat[0:0]
+     6/13: $0\r2_wr_v[0:0]
+     7/13: $0\r2_vf[0:0]
+     8/13: $0\r2_c[0:0]
+     9/13: $0\r2_prod[63:0]
+    10/13: $0\r2_lim[31:0]
+    11/13: $0\r2_res[31:0]
+    12/13: $0\c_flag[0:0]
+    13/13: $0\r2_wr_acc[0:0]
+Creating decoders for process `\alu_pipe.$proc$rtl/alu_pipe.v:152$66'.
+     1/1: $0\r2_v[0:0]
+Creating decoders for process `\alu_pipe.$proc$rtl/alu_pipe.v:108$49'.
+     1/7: $2\c1[0:0]
+     2/7: $1\wr_v1[0:0]
+     3/7: $1\v1[0:0]
+     4/7: $1\c1[0:0]
+     5/7: $1\lim1[31:0]
+     6/7: $1\sat1[0:0]
+     7/7: $1\res1[31:0]
+Creating decoders for process `\alu_pipe.$proc$rtl/alu_pipe.v:64$14'.
+     1/5: $0\r1_tag[3:0]
+     2/5: $0\r1_b[31:0]
+     3/5: $0\r1_a[31:0]
+     4/5: $0\r1_op[4:0]
+     5/5: $0\r1_use_acc[0:0]
+Creating decoders for process `\alu_pipe.$proc$rtl/alu_pipe.v:60$12'.
+     1/1: $0\r1_v[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\alu_count\W=s32'00000000000000000000000000100000.\n_clz' from process `$paramod\alu_count\W=s32'00000000000000000000000000100000.$proc$rtl/alu_count.v:13$139'.
+No latch inferred for signal `$paramod\alu_count\W=s32'00000000000000000000000000100000.\n_ones' from process `$paramod\alu_count\W=s32'00000000000000000000000000100000.$proc$rtl/alu_count.v:13$139'.
+No latch inferred for signal `$paramod\alu_count\W=s32'00000000000000000000000000100000.\i' from process `$paramod\alu_count\W=s32'00000000000000000000000000100000.$proc$rtl/alu_count.v:13$139'.
+No latch inferred for signal `\alu_pipe.\res1' from process `\alu_pipe.$proc$rtl/alu_pipe.v:108$49'.
+No latch inferred for signal `\alu_pipe.\c1' from process `\alu_pipe.$proc$rtl/alu_pipe.v:108$49'.
+No latch inferred for signal `\alu_pipe.\v1' from process `\alu_pipe.$proc$rtl/alu_pipe.v:108$49'.
+No latch inferred for signal `\alu_pipe.\wr_v1' from process `\alu_pipe.$proc$rtl/alu_pipe.v:108$49'.
+No latch inferred for signal `\alu_pipe.\sat1' from process `\alu_pipe.$proc$rtl/alu_pipe.v:108$49'.
+No latch inferred for signal `\alu_pipe.\lim1' from process `\alu_pipe.$proc$rtl/alu_pipe.v:108$49'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\alu_pipe.\q_r' using process `\alu_pipe.$proc$rtl/alu_pipe.v:209$86'.
+  created $adff cell `$procdff$458' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\acc' using process `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+  created $adff cell `$procdff$459' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r3_res' using process `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+  created $adff cell `$procdff$460' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\f_n' using process `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+  created $adff cell `$procdff$461' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\f_z' using process `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+  created $adff cell `$procdff$462' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\f_c' using process `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+  created $adff cell `$procdff$463' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\f_v' using process `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+  created $adff cell `$procdff$464' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r3_err' using process `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+  created $adff cell `$procdff$465' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r3_tag' using process `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+  created $adff cell `$procdff$466' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r3_v' using process `\alu_pipe.$proc$rtl/alu_pipe.v:187$80'.
+  created $adff cell `$procdff$467' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_wr_acc' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$468' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\c_flag' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$469' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_res' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$470' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_lim' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$471' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_prod' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$472' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_c' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$473' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_vf' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$474' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_wr_v' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$475' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_sat' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$476' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_legal' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$477' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_mul_lo' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$478' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_mul_hi' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$479' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_tag' using process `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+  created $adff cell `$procdff$480' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r2_v' using process `\alu_pipe.$proc$rtl/alu_pipe.v:152$66'.
+  created $adff cell `$procdff$481' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r1_use_acc' using process `\alu_pipe.$proc$rtl/alu_pipe.v:64$14'.
+  created $adff cell `$procdff$482' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r1_op' using process `\alu_pipe.$proc$rtl/alu_pipe.v:64$14'.
+  created $adff cell `$procdff$483' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r1_a' using process `\alu_pipe.$proc$rtl/alu_pipe.v:64$14'.
+  created $adff cell `$procdff$484' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r1_b' using process `\alu_pipe.$proc$rtl/alu_pipe.v:64$14'.
+  created $adff cell `$procdff$485' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r1_tag' using process `\alu_pipe.$proc$rtl/alu_pipe.v:64$14'.
+  created $adff cell `$procdff$486' with positive edge clock and negative level reset.
+Creating register for signal `\alu_pipe.\r1_v' using process `\alu_pipe.$proc$rtl/alu_pipe.v:60$12'.
+  created $adff cell `$procdff$487' with positive edge clock and negative level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 32 empty switches in `$paramod\alu_count\W=s32'00000000000000000000000000100000.$proc$rtl/alu_count.v:13$139'.
+Removing empty process `$paramod\alu_count\W=s32'00000000000000000000000000100000.$proc$rtl/alu_count.v:13$139'.
+Found and cleaned up 2 empty switches in `\alu_pipe.$proc$rtl/alu_pipe.v:209$86'.
+Removing empty process `alu_pipe.$proc$rtl/alu_pipe.v:209$86'.
+Found and cleaned up 5 empty switches in `\alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+Removing empty process `alu_pipe.$proc$rtl/alu_pipe.v:191$82'.
+Found and cleaned up 1 empty switch in `\alu_pipe.$proc$rtl/alu_pipe.v:187$80'.
+Removing empty process `alu_pipe.$proc$rtl/alu_pipe.v:187$80'.
+Found and cleaned up 1 empty switch in `\alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+Removing empty process `alu_pipe.$proc$rtl/alu_pipe.v:156$68'.
+Found and cleaned up 1 empty switch in `\alu_pipe.$proc$rtl/alu_pipe.v:152$66'.
+Removing empty process `alu_pipe.$proc$rtl/alu_pipe.v:152$66'.
+Found and cleaned up 2 empty switches in `\alu_pipe.$proc$rtl/alu_pipe.v:108$49'.
+Removing empty process `alu_pipe.$proc$rtl/alu_pipe.v:108$49'.
+Found and cleaned up 1 empty switch in `\alu_pipe.$proc$rtl/alu_pipe.v:64$14'.
+Removing empty process `alu_pipe.$proc$rtl/alu_pipe.v:64$14'.
+Found and cleaned up 1 empty switch in `\alu_pipe.$proc$rtl/alu_pipe.v:60$12'.
+Removing empty process `alu_pipe.$proc$rtl/alu_pipe.v:60$12'.
+Cleaned up 46 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\alu_shift\W=s32'00000000000000000000000000100000.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\alu_count\W=s32'00000000000000000000000000100000.
+<suppressed ~1 debug messages>
+Optimizing module alu_pipe.
+<suppressed ~10 debug messages>
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\alu_shift\W=s32'00000000000000000000000000100000.
+Deleting now unused module $paramod\alu_count\W=s32'00000000000000000000000000100000.
+<suppressed ~2 debug messages>
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+<suppressed ~1 debug messages>
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+Removed 7 unused cells and 203 unused wires.
+<suppressed ~9 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module alu_pipe...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+<suppressed ~183 debug messages>
+Removed a total of 61 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $ternary$rtl/alu_pipe.v:139$63: { \u_count.a [31:1] \u_shift.a [0] } -> { 1'0 \u_count.a [30:1] \u_shift.a [0] }
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$359.
+Removed 1 multiplexer ports.
+<suppressed ~39 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_pipe.
+    New ctrl vector for $pmux cell $procmux$362: $auto$opt_reduce.cc:134:opt_pmux$489
+    New ctrl vector for $pmux cell $procmux$369: { $eq$rtl/alu_pipe.v:79$25_Y $procmux$364_CMP $auto$opt_reduce.cc:134:opt_pmux$491 }
+    New ctrl vector for $pmux cell $procmux$427: { $auto$opt_reduce.cc:134:opt_pmux$493 $procmux$441_CMP $procmux$440_CMP $procmux$439_CMP $procmux$438_CMP $procmux$360_CTRL $procmux$436_CMP $procmux$435_CMP $procmux$434_CMP $procmux$433_CMP $procmux$432_CMP $procmux$431_CMP $procmux$430_CMP $procmux$429_CMP \is_abs }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:128:opt_pmux$488: { $procmux$367_CMP [4] $procmux$367_CMP [2] $procmux$366_CMP [1] $procmux$364_CMP $eq$rtl/alu_pipe.v:81$29_Y $eq$rtl/alu_pipe.v:79$25_Y $eq$rtl/alu_pipe.v:79$23_Y $eq$rtl/alu_pipe.v:79$21_Y $eq$rtl/alu_pipe.v:79$20_Y \is_abs }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:128:opt_pmux$490: { $procmux$367_CMP [4] $procmux$367_CMP [2] $procmux$366_CMP [1] $eq$rtl/alu_pipe.v:81$29_Y $eq$rtl/alu_pipe.v:79$23_Y $eq$rtl/alu_pipe.v:79$21_Y $eq$rtl/alu_pipe.v:79$20_Y \is_abs }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:128:opt_pmux$492: { $procmux$367_CMP [4] $procmux$367_CMP [2] $procmux$366_CMP [1] $procmux$364_CMP $eq$rtl/alu_pipe.v:81$29_Y $eq$rtl/alu_pipe.v:79$25_Y $eq$rtl/alu_pipe.v:79$23_Y $eq$rtl/alu_pipe.v:79$21_Y $eq$rtl/alu_pipe.v:79$20_Y }
+  Optimizing cells in module \alu_pipe.
+Performed a total of 6 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+Removed 0 unused cells and 33 unused wires.
+<suppressed ~1 debug messages>
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+
+4.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+4.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_pipe.
+Performed a total of 0 changes.
+
+4.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+
+4.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+
+4.7.16. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking alu_pipe.r2_lim as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_pipe.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$487 ($adff) from module alu_pipe (D = \in_valid, Q = \r1_v).
+Adding EN signal on $procdff$486 ($adff) from module alu_pipe (D = \in_tag, Q = \r1_tag).
+Adding EN signal on $procdff$485 ($adff) from module alu_pipe (D = \in_b, Q = \r1_b).
+Adding EN signal on $procdff$484 ($adff) from module alu_pipe (D = \in_a, Q = \r1_a).
+Adding EN signal on $procdff$483 ($adff) from module alu_pipe (D = \in_op, Q = \r1_op).
+Adding EN signal on $procdff$482 ($adff) from module alu_pipe (D = \in_use_acc, Q = \r1_use_acc).
+Adding EN signal on $procdff$481 ($adff) from module alu_pipe (D = \r1_go, Q = \r2_v).
+Adding EN signal on $procdff$480 ($adff) from module alu_pipe (D = \r1_tag, Q = \r2_tag).
+Adding EN signal on $procdff$479 ($adff) from module alu_pipe (D = $or$rtl/alu_pipe.v:166$73_Y, Q = \r2_mul_hi).
+Adding EN signal on $procdff$478 ($adff) from module alu_pipe (D = $eq$rtl/alu_pipe.v:165$70_Y, Q = \r2_mul_lo).
+Adding EN signal on $procdff$477 ($adff) from module alu_pipe (D = \legal, Q = \r2_legal).
+Adding EN signal on $procdff$476 ($adff) from module alu_pipe (D = \sat1, Q = \r2_sat).
+Adding EN signal on $procdff$475 ($adff) from module alu_pipe (D = \wr_v1, Q = \r2_wr_v).
+Adding EN signal on $procdff$474 ($adff) from module alu_pipe (D = \v1, Q = \r2_vf).
+Adding EN signal on $procdff$473 ($adff) from module alu_pipe (D = \c1, Q = \r2_c).
+Adding EN signal on $procdff$472 ($adff) from module alu_pipe (D = \prod [63:0], Q = \r2_prod).
+Adding EN signal on $procdff$471 ($adff) from module alu_pipe (D = \lim1, Q = \r2_lim).
+Adding EN signal on $procdff$470 ($adff) from module alu_pipe (D = \res1, Q = \r2_res).
+Adding EN signal on $procdff$469 ($adff) from module alu_pipe (D = \c1, Q = \c_flag).
+Adding EN signal on $procdff$468 ($adff) from module alu_pipe (D = $and$rtl/alu_pipe.v:167$75_Y, Q = \r2_wr_acc).
+Adding EN signal on $procdff$467 ($adff) from module alu_pipe (D = \r2_v, Q = \r3_v).
+Adding EN signal on $procdff$466 ($adff) from module alu_pipe (D = \r2_tag, Q = \r3_tag).
+Adding EN signal on $procdff$465 ($adff) from module alu_pipe (D = $not$rtl/alu_pipe.v:197$84_Y, Q = \r3_err).
+Adding EN signal on $procdff$464 ($adff) from module alu_pipe (D = $procmux$296_Y, Q = \f_v).
+Adding EN signal on $procdff$463 ($adff) from module alu_pipe (D = \r2_c, Q = \f_c).
+Adding EN signal on $procdff$462 ($adff) from module alu_pipe (D = $eq$rtl/alu_pipe.v:202$85_Y, Q = \f_z).
+Adding EN signal on $procdff$461 ($adff) from module alu_pipe (D = \res2 [31], Q = \f_n).
+Adding EN signal on $procdff$460 ($adff) from module alu_pipe (D = \res2, Q = \r3_res).
+Adding EN signal on $procdff$459 ($adff) from module alu_pipe (D = \res2, Q = \acc).
+Adding EN signal on $procdff$458 ($adff) from module alu_pipe (D = $0\q_r[0:0], Q = \q_r).
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+Removed 32 unused cells and 32 unused wires.
+<suppressed ~33 debug messages>
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+<suppressed ~2 debug messages>
+
+4.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_pipe.
+Performed a total of 0 changes.
+
+4.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$508 ($adffe) from module alu_pipe (D = \c1, Q = \r2_c).
+
+4.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+<suppressed ~1 debug messages>
+
+4.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_pipe.
+Performed a total of 0 changes.
+
+4.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+
+4.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+
+4.9.23. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 4 bits (of 5) from port B of cell alu_pipe.$eq$rtl/alu_pipe.v:79$21 ($eq).
+Removed top 2 bits (of 5) from port B of cell alu_pipe.$eq$rtl/alu_pipe.v:79$23 ($eq).
+Removed top 2 bits (of 5) from port B of cell alu_pipe.$eq$rtl/alu_pipe.v:79$25 ($eq).
+Removed top 3 bits (of 5) from port B of cell alu_pipe.$eq$rtl/alu_pipe.v:81$29 ($eq).
+Removed top 1 bits (of 33) from port A of cell alu_pipe.$add$rtl/alu_pipe.v:87$35 ($add).
+Removed top 1 bits (of 33) from port B of cell alu_pipe.$add$rtl/alu_pipe.v:87$35 ($add).
+Removed top 32 bits (of 33) from port B of cell alu_pipe.$add$rtl/alu_pipe.v:87$36 ($add).
+Removed top 1 bits (of 5) from port B of cell alu_pipe.$eq$rtl/alu_pipe.v:95$42 ($eq).
+Removed top 1 bits (of 5) from port B of cell alu_pipe.$eq$rtl/alu_pipe.v:95$43 ($eq).
+Removed top 2 bits (of 66) from port Y of cell alu_pipe.$mul$rtl/alu_pipe.v:103$48 ($mul).
+Removed top 2 bits (of 5) from port B of cell alu_pipe.$ne$rtl/alu_pipe.v:167$74 ($ne).
+Removed top 1 bits (of 5) from port B of cell alu_pipe.$procmux$360_CMP1 ($eq).
+Removed top 1 bits (of 5) from port B of cell alu_pipe.$procmux$364_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell alu_pipe.$procmux$366_CMP1 ($eq).
+Removed top 3 bits (of 5) from port B of cell alu_pipe.$procmux$367_CMP2 ($eq).
+Removed top 2 bits (of 5) from port B of cell alu_pipe.$procmux$367_CMP4 ($eq).
+Removed top 1 bits (of 5) from port B of cell alu_pipe.$procmux$438_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell alu_pipe.$procmux$439_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell alu_pipe.$procmux$440_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell alu_pipe.$procmux$441_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell alu_pipe.$flatten\u_shift.$gt$rtl/alu_shift.v:39$179 ($gt).
+Removed top 2 bits (of 8) from port B of cell alu_pipe.$flatten\u_shift.$eq$rtl/alu_shift.v:38$178 ($eq).
+Removed top 32 bits (of 65) from port Y of cell alu_pipe.$flatten\u_shift.$shr$rtl/alu_shift.v:35$176 ($shr).
+Removed top 2 bits (of 8) from mux cell alu_pipe.$flatten\u_count.$procmux$282 ($mux).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$171 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$170 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$169 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$168 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$167 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$166 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$165 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$164 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$163 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$162 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$161 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$160 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$159 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$158 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$157 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$156 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$155 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$154 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$153 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$152 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$151 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$150 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$149 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$148 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$147 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$146 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$145 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$144 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$143 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$142 ($add).
+Removed top 7 bits (of 8) from port A of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$141 ($add).
+Removed top 7 bits (of 8) from port B of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$141 ($add).
+Removed top 6 bits (of 8) from port Y of cell alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$141 ($add).
+Removed top 2 bits (of 8) from wire alu_pipe.$flatten\u_count.$1\n_clz[7:0].
+Removed top 3 bits (of 8) from wire alu_pipe.$flatten\u_count.$2\n_clz[7:0].
+Removed top 3 bits (of 8) from wire alu_pipe.$flatten\u_count.$3\n_clz[7:0].
+Removed top 1 bits (of 8) from wire alu_pipe.$flatten\u_count.$add$rtl/alu_count.v:18$142_Y.
+Removed top 2 bits (of 66) from wire alu_pipe.prod.
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module alu_pipe:
+  creating $macc model for $add$rtl/alu_pipe.v:87$35 ($add).
+  creating $macc model for $add$rtl/alu_pipe.v:87$36 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$141 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$142 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$143 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$144 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$145 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$146 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$147 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$148 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$149 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$150 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$151 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$152 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$153 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$154 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$155 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$156 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$157 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$158 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$159 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$160 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$161 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$162 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$163 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$164 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$165 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$166 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$167 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$168 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$169 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$170 ($add).
+  creating $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$171 ($add).
+  creating $macc model for $mul$rtl/alu_pipe.v:103$48 ($mul).
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$170 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$169 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$168 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$167 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$166 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$165 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$164 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$163 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$162 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$161 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$160 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$159 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$158 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$157 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$156 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$155 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$154 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$153 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$152 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$151 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$150 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$149 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$148 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$147 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$146 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$145 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$144 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$143 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $flatten\u_count.$add$rtl/alu_count.v:18$142 into $flatten\u_count.$add$rtl/alu_count.v:18$171.
+  merging $macc model for $add$rtl/alu_pipe.v:87$35 into $add$rtl/alu_pipe.v:87$36.
+  creating $alu model for $macc $flatten\u_count.$add$rtl/alu_count.v:18$141.
+  creating $alu model for $macc $add$rtl/alu_pipe.v:87$36.
+  creating $macc cell for $flatten\u_count.$add$rtl/alu_count.v:18$171: $auto$alumacc.cc:365:replace_macc$548
+  creating $macc cell for $mul$rtl/alu_pipe.v:103$48: $auto$alumacc.cc:365:replace_macc$549
+  creating $alu model for $flatten\u_shift.$gt$rtl/alu_shift.v:39$179 ($gt): new $alu
+  creating $alu model for $le$rtl/alu_pipe.v:77$18 ($le): new $alu
+  creating $alu model for $eq$rtl/alu_pipe.v:166$72 ($eq): merged with $le$rtl/alu_pipe.v:77$18.
+  creating $alu model for $flatten\u_shift.$eq$rtl/alu_shift.v:38$178 ($eq): merged with $flatten\u_shift.$gt$rtl/alu_shift.v:39$179.
+  creating $alu model for $ne$rtl/alu_pipe.v:100$45 ($ne): merged with $le$rtl/alu_pipe.v:77$18.
+  creating $alu cell for $le$rtl/alu_pipe.v:77$18, $eq$rtl/alu_pipe.v:166$72, $ne$rtl/alu_pipe.v:100$45: $auto$alumacc.cc:485:replace_alu$552
+  creating $alu cell for $flatten\u_shift.$gt$rtl/alu_shift.v:39$179, $flatten\u_shift.$eq$rtl/alu_shift.v:38$178: $auto$alumacc.cc:485:replace_alu$567
+  creating $alu cell for $add$rtl/alu_pipe.v:87$36: $auto$alumacc.cc:485:replace_alu$574
+  creating $alu cell for $flatten\u_count.$add$rtl/alu_count.v:18$141: $auto$alumacc.cc:485:replace_alu$577
+  created 4 $alu and 2 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+<suppressed ~1 debug messages>
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_pipe.
+Performed a total of 0 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+Removed 30 unused cells and 35 unused wires.
+<suppressed ~31 debug messages>
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+
+4.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+4.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_pipe.
+Performed a total of 0 changes.
+
+4.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+
+4.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+
+4.15.16. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+<suppressed ~39 debug messages>
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$279:
+      Old ports: A={ 2'00 $auto$wreduce.cc:461:run$543 [5:0] }, B=8'00011110, Y=$auto$wreduce.cc:461:run$544
+      New ports: A=$auto$wreduce.cc:461:run$543 [5:0], B=6'011110, Y=$auto$wreduce.cc:461:run$544 [5:0]
+      New connections: $auto$wreduce.cc:461:run$544 [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$282:
+      Old ports: A=6'100000, B=6'011111, Y=$auto$wreduce.cc:461:run$543 [5:0]
+      New ports: A=2'10, B=2'01, Y={ $auto$wreduce.cc:461:run$543 [5] $auto$wreduce.cc:461:run$543 [0] }
+      New connections: $auto$wreduce.cc:461:run$543 [4:1] = { $auto$wreduce.cc:461:run$543 [0] $auto$wreduce.cc:461:run$543 [0] $auto$wreduce.cc:461:run$543 [0] $auto$wreduce.cc:461:run$543 [0] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/alu_pipe.v:119$50:
+      Old ports: A=2147483647, B=32'10000000000000000000000000000000, Y=$ternary$rtl/alu_pipe.v:119$50_Y
+      New ports: A=2'01, B=2'10, Y={ $ternary$rtl/alu_pipe.v:119$50_Y [31] $ternary$rtl/alu_pipe.v:119$50_Y [0] }
+      New connections: $ternary$rtl/alu_pipe.v:119$50_Y [30:1] = { $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] $ternary$rtl/alu_pipe.v:119$50_Y [0] }
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$276:
+      Old ports: A=$auto$wreduce.cc:461:run$544, B=8'00011101, Y=$auto$wreduce.cc:461:run$545
+      New ports: A=$auto$wreduce.cc:461:run$544 [5:0], B=6'011101, Y=$auto$wreduce.cc:461:run$545 [5:0]
+      New connections: $auto$wreduce.cc:461:run$545 [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$279:
+      Old ports: A=$auto$wreduce.cc:461:run$543 [5:0], B=6'011110, Y=$auto$wreduce.cc:461:run$544 [5:0]
+      New ports: A={ $auto$wreduce.cc:461:run$543 [5] $auto$wreduce.cc:461:run$543 [0] $auto$wreduce.cc:461:run$543 [0] }, B=3'010, Y={ $auto$wreduce.cc:461:run$544 [5] $auto$wreduce.cc:461:run$544 [1:0] }
+      New connections: $auto$wreduce.cc:461:run$544 [4:2] = { $auto$wreduce.cc:461:run$544 [1] $auto$wreduce.cc:461:run$544 [1] $auto$wreduce.cc:461:run$544 [1] }
+    Consolidated identical input bits for $pmux cell $procmux$404:
+      Old ports: A=0, B={ $ternary$rtl/alu_pipe.v:119$50_Y 32'11111111111111111111111111111111 }, Y=\lim1
+      New ports: A=2'00, B={ $ternary$rtl/alu_pipe.v:119$50_Y [31] $ternary$rtl/alu_pipe.v:119$50_Y [0] 2'11 }, Y={ \lim1 [31] \lim1 [0] }
+      New connections: \lim1 [30:1] = { \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] \lim1 [0] }
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$273:
+      Old ports: A=$auto$wreduce.cc:461:run$545, B=8'00011100, Y=$flatten\u_count.$4\n_clz[7:0]
+      New ports: A=$auto$wreduce.cc:461:run$545 [5:0], B=6'011100, Y=$flatten\u_count.$4\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$4\n_clz[7:0] [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$276:
+      Old ports: A=$auto$wreduce.cc:461:run$544 [5:0], B=6'011101, Y=$auto$wreduce.cc:461:run$545 [5:0]
+      New ports: A={ $auto$wreduce.cc:461:run$544 [5] $auto$wreduce.cc:461:run$544 [1] $auto$wreduce.cc:461:run$544 [1:0] }, B=4'0101, Y={ $auto$wreduce.cc:461:run$545 [5] $auto$wreduce.cc:461:run$545 [2:0] }
+      New connections: $auto$wreduce.cc:461:run$545 [4:3] = { $auto$wreduce.cc:461:run$545 [2] $auto$wreduce.cc:461:run$545 [2] }
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$270:
+      Old ports: A=$flatten\u_count.$4\n_clz[7:0], B=8'00011011, Y=$flatten\u_count.$5\n_clz[7:0]
+      New ports: A=$flatten\u_count.$4\n_clz[7:0] [5:0], B=6'011011, Y=$flatten\u_count.$5\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$5\n_clz[7:0] [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$273:
+      Old ports: A=$auto$wreduce.cc:461:run$545 [5:0], B=6'011100, Y=$flatten\u_count.$4\n_clz[7:0] [5:0]
+      New ports: A={ $auto$wreduce.cc:461:run$545 [5] $auto$wreduce.cc:461:run$545 [2:0] }, B=4'0100, Y={ $flatten\u_count.$4\n_clz[7:0] [5] $flatten\u_count.$4\n_clz[7:0] [2:0] }
+      New connections: $flatten\u_count.$4\n_clz[7:0] [4:3] = { $flatten\u_count.$4\n_clz[7:0] [2] $flatten\u_count.$4\n_clz[7:0] [2] }
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$267:
+      Old ports: A=$flatten\u_count.$5\n_clz[7:0], B=8'00011010, Y=$flatten\u_count.$6\n_clz[7:0]
+      New ports: A=$flatten\u_count.$5\n_clz[7:0] [5:0], B=6'011010, Y=$flatten\u_count.$6\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$6\n_clz[7:0] [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$270:
+      Old ports: A=$flatten\u_count.$4\n_clz[7:0] [5:0], B=6'011011, Y=$flatten\u_count.$5\n_clz[7:0] [5:0]
+      New ports: A={ $flatten\u_count.$4\n_clz[7:0] [5] $flatten\u_count.$4\n_clz[7:0] [2] $flatten\u_count.$4\n_clz[7:0] [2:0] }, B=5'01011, Y={ $flatten\u_count.$5\n_clz[7:0] [5] $flatten\u_count.$5\n_clz[7:0] [3:0] }
+      New connections: $flatten\u_count.$5\n_clz[7:0] [4] = $flatten\u_count.$5\n_clz[7:0] [3]
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$264:
+      Old ports: A=$flatten\u_count.$6\n_clz[7:0], B=8'00011001, Y=$flatten\u_count.$7\n_clz[7:0]
+      New ports: A=$flatten\u_count.$6\n_clz[7:0] [5:0], B=6'011001, Y=$flatten\u_count.$7\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$7\n_clz[7:0] [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$267:
+      Old ports: A=$flatten\u_count.$5\n_clz[7:0] [5:0], B=6'011010, Y=$flatten\u_count.$6\n_clz[7:0] [5:0]
+      New ports: A={ $flatten\u_count.$5\n_clz[7:0] [5] $flatten\u_count.$5\n_clz[7:0] [3:0] }, B=5'01010, Y={ $flatten\u_count.$6\n_clz[7:0] [5] $flatten\u_count.$6\n_clz[7:0] [3:0] }
+      New connections: $flatten\u_count.$6\n_clz[7:0] [4] = $flatten\u_count.$6\n_clz[7:0] [3]
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$261:
+      Old ports: A=$flatten\u_count.$7\n_clz[7:0], B=8'00011000, Y=$flatten\u_count.$8\n_clz[7:0]
+      New ports: A=$flatten\u_count.$7\n_clz[7:0] [5:0], B=6'011000, Y=$flatten\u_count.$8\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$8\n_clz[7:0] [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$264:
+      Old ports: A=$flatten\u_count.$6\n_clz[7:0] [5:0], B=6'011001, Y=$flatten\u_count.$7\n_clz[7:0] [5:0]
+      New ports: A={ $flatten\u_count.$6\n_clz[7:0] [5] $flatten\u_count.$6\n_clz[7:0] [3:0] }, B=5'01001, Y={ $flatten\u_count.$7\n_clz[7:0] [5] $flatten\u_count.$7\n_clz[7:0] [3:0] }
+      New connections: $flatten\u_count.$7\n_clz[7:0] [4] = $flatten\u_count.$7\n_clz[7:0] [3]
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$258:
+      Old ports: A=$flatten\u_count.$8\n_clz[7:0], B=8'00010111, Y=$flatten\u_count.$9\n_clz[7:0]
+      New ports: A=$flatten\u_count.$8\n_clz[7:0] [5:0], B=6'010111, Y=$flatten\u_count.$9\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$9\n_clz[7:0] [7:6] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$261:
+      Old ports: A=$flatten\u_count.$7\n_clz[7:0] [5:0], B=6'011000, Y=$flatten\u_count.$8\n_clz[7:0] [5:0]
+      New ports: A={ $flatten\u_count.$7\n_clz[7:0] [5] $flatten\u_count.$7\n_clz[7:0] [3:0] }, B=5'01000, Y={ $flatten\u_count.$8\n_clz[7:0] [5] $flatten\u_count.$8\n_clz[7:0] [3:0] }
+      New connections: $flatten\u_count.$8\n_clz[7:0] [4] = $flatten\u_count.$8\n_clz[7:0] [3]
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$255:
+      Old ports: A=$flatten\u_count.$9\n_clz[7:0], B=8'00010110, Y=$flatten\u_count.$10\n_clz[7:0]
+      New ports: A=$flatten\u_count.$9\n_clz[7:0] [5:0], B=6'010110, Y=$flatten\u_count.$10\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$10\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$252:
+      Old ports: A=$flatten\u_count.$10\n_clz[7:0], B=8'00010101, Y=$flatten\u_count.$11\n_clz[7:0]
+      New ports: A=$flatten\u_count.$10\n_clz[7:0] [5:0], B=6'010101, Y=$flatten\u_count.$11\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$11\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$249:
+      Old ports: A=$flatten\u_count.$11\n_clz[7:0], B=8'00010100, Y=$flatten\u_count.$12\n_clz[7:0]
+      New ports: A=$flatten\u_count.$11\n_clz[7:0] [5:0], B=6'010100, Y=$flatten\u_count.$12\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$12\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$246:
+      Old ports: A=$flatten\u_count.$12\n_clz[7:0], B=8'00010011, Y=$flatten\u_count.$13\n_clz[7:0]
+      New ports: A=$flatten\u_count.$12\n_clz[7:0] [5:0], B=6'010011, Y=$flatten\u_count.$13\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$13\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$243:
+      Old ports: A=$flatten\u_count.$13\n_clz[7:0], B=8'00010010, Y=$flatten\u_count.$14\n_clz[7:0]
+      New ports: A=$flatten\u_count.$13\n_clz[7:0] [5:0], B=6'010010, Y=$flatten\u_count.$14\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$14\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$240:
+      Old ports: A=$flatten\u_count.$14\n_clz[7:0], B=8'00010001, Y=$flatten\u_count.$15\n_clz[7:0]
+      New ports: A=$flatten\u_count.$14\n_clz[7:0] [5:0], B=6'010001, Y=$flatten\u_count.$15\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$15\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$237:
+      Old ports: A=$flatten\u_count.$15\n_clz[7:0], B=8'00010000, Y=$flatten\u_count.$16\n_clz[7:0]
+      New ports: A=$flatten\u_count.$15\n_clz[7:0] [5:0], B=6'010000, Y=$flatten\u_count.$16\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$16\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$234:
+      Old ports: A=$flatten\u_count.$16\n_clz[7:0], B=8'00001111, Y=$flatten\u_count.$17\n_clz[7:0]
+      New ports: A=$flatten\u_count.$16\n_clz[7:0] [5:0], B=6'001111, Y=$flatten\u_count.$17\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$17\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$231:
+      Old ports: A=$flatten\u_count.$17\n_clz[7:0], B=8'00001110, Y=$flatten\u_count.$18\n_clz[7:0]
+      New ports: A=$flatten\u_count.$17\n_clz[7:0] [5:0], B=6'001110, Y=$flatten\u_count.$18\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$18\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$228:
+      Old ports: A=$flatten\u_count.$18\n_clz[7:0], B=8'00001101, Y=$flatten\u_count.$19\n_clz[7:0]
+      New ports: A=$flatten\u_count.$18\n_clz[7:0] [5:0], B=6'001101, Y=$flatten\u_count.$19\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$19\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$225:
+      Old ports: A=$flatten\u_count.$19\n_clz[7:0], B=8'00001100, Y=$flatten\u_count.$20\n_clz[7:0]
+      New ports: A=$flatten\u_count.$19\n_clz[7:0] [5:0], B=6'001100, Y=$flatten\u_count.$20\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$20\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$222:
+      Old ports: A=$flatten\u_count.$20\n_clz[7:0], B=8'00001011, Y=$flatten\u_count.$21\n_clz[7:0]
+      New ports: A=$flatten\u_count.$20\n_clz[7:0] [5:0], B=6'001011, Y=$flatten\u_count.$21\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$21\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$219:
+      Old ports: A=$flatten\u_count.$21\n_clz[7:0], B=8'00001010, Y=$flatten\u_count.$22\n_clz[7:0]
+      New ports: A=$flatten\u_count.$21\n_clz[7:0] [5:0], B=6'001010, Y=$flatten\u_count.$22\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$22\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$216:
+      Old ports: A=$flatten\u_count.$22\n_clz[7:0], B=8'00001001, Y=$flatten\u_count.$23\n_clz[7:0]
+      New ports: A=$flatten\u_count.$22\n_clz[7:0] [5:0], B=6'001001, Y=$flatten\u_count.$23\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$23\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$213:
+      Old ports: A=$flatten\u_count.$23\n_clz[7:0], B=8'00001000, Y=$flatten\u_count.$24\n_clz[7:0]
+      New ports: A=$flatten\u_count.$23\n_clz[7:0] [5:0], B=6'001000, Y=$flatten\u_count.$24\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$24\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$210:
+      Old ports: A=$flatten\u_count.$24\n_clz[7:0], B=8'00000111, Y=$flatten\u_count.$25\n_clz[7:0]
+      New ports: A=$flatten\u_count.$24\n_clz[7:0] [5:0], B=6'000111, Y=$flatten\u_count.$25\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$25\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$207:
+      Old ports: A=$flatten\u_count.$25\n_clz[7:0], B=8'00000110, Y=$flatten\u_count.$26\n_clz[7:0]
+      New ports: A=$flatten\u_count.$25\n_clz[7:0] [5:0], B=6'000110, Y=$flatten\u_count.$26\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$26\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$204:
+      Old ports: A=$flatten\u_count.$26\n_clz[7:0], B=8'00000101, Y=$flatten\u_count.$27\n_clz[7:0]
+      New ports: A=$flatten\u_count.$26\n_clz[7:0] [5:0], B=6'000101, Y=$flatten\u_count.$27\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$27\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$201:
+      Old ports: A=$flatten\u_count.$27\n_clz[7:0], B=8'00000100, Y=$flatten\u_count.$28\n_clz[7:0]
+      New ports: A=$flatten\u_count.$27\n_clz[7:0] [5:0], B=6'000100, Y=$flatten\u_count.$28\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$28\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$198:
+      Old ports: A=$flatten\u_count.$28\n_clz[7:0], B=8'00000011, Y=$flatten\u_count.$29\n_clz[7:0]
+      New ports: A=$flatten\u_count.$28\n_clz[7:0] [5:0], B=6'000011, Y=$flatten\u_count.$29\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$29\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$195:
+      Old ports: A=$flatten\u_count.$29\n_clz[7:0], B=8'00000010, Y=$flatten\u_count.$30\n_clz[7:0]
+      New ports: A=$flatten\u_count.$29\n_clz[7:0] [5:0], B=6'000010, Y=$flatten\u_count.$30\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$30\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$192:
+      Old ports: A=$flatten\u_count.$30\n_clz[7:0], B=8'00000001, Y=$flatten\u_count.$31\n_clz[7:0]
+      New ports: A=$flatten\u_count.$30\n_clz[7:0] [5:0], B=6'000001, Y=$flatten\u_count.$31\n_clz[7:0] [5:0]
+      New connections: $flatten\u_count.$31\n_clz[7:0] [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+    Consolidated identical input bits for $mux cell $flatten\u_count.$procmux$189:
+      Old ports: A=$flatten\u_count.$31\n_clz[7:0], B=8'00000000, Y=\u_count.n_clz
+      New ports: A=$flatten\u_count.$31\n_clz[7:0] [5:0], B=6'000000, Y=\u_count.n_clz [5:0]
+      New connections: \u_count.n_clz [7:6] = 2'00
+  Optimizing cells in module \alu_pipe.
+Performed a total of 41 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $procmux$427 in front of them:
+        $and$rtl/alu_pipe.v:126$57
+        $and$rtl/alu_pipe.v:123$53
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+<suppressed ~1 debug messages>
+
+4.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+4.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_pipe.
+    New ctrl vector for $pmux cell $procmux$427: { $auto$opt_reduce.cc:134:opt_pmux$493 $procmux$440_CMP $procmux$439_CMP $auto$opt_reduce.cc:134:opt_pmux$584 $procmux$360_CTRL $procmux$436_CMP $procmux$435_CMP $procmux$434_CMP $procmux$433_CMP $procmux$432_CMP $procmux$431_CMP $procmux$430_CMP $procmux$429_CMP \is_abs }
+  Optimizing cells in module \alu_pipe.
+Performed a total of 1 changes.
+
+4.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.20.14. Executing OPT_SHARE pass.
+
+4.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+
+4.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+
+4.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \alu_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+4.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \alu_pipe.
+Performed a total of 0 changes.
+
+4.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+Removed a total of 0 cells.
+
+4.20.22. Executing OPT_SHARE pass.
+
+4.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+
+4.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+
+4.20.26. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper maccmap for cells of type $macc.
+  add $flatten\u_count.$add$rtl/alu_count.v:18$141_Y [1:0] (2 bits, unsigned)
+  add bits { \u_count.a [2] \u_count.a [3] \u_count.a [4] \u_count.a [5] \u_count.a [6] \u_count.a [7] \u_count.a [8] \u_count.a [9] \u_count.a [10] \u_count.a [11] \u_count.a [12] \u_count.a [13] \u_count.a [14] \u_count.a [15] \u_count.a [16] \u_count.a [17] \u_count.a [18] \u_count.a [19] \u_count.a [20] \u_count.a [21] \u_count.a [22] \u_count.a [23] \u_count.a [24] \u_count.a [25] \u_count.a [26] \u_count.a [27] \u_count.a [28] \u_count.a [29] \u_count.a [30] \u_count.a [31] } (30 bits)
+  packed 15 (15) bits / 15 words into adder tree
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$1d1e68f77481583066c6d429218f48ea9d5739b3\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$150d098cb9cca1819459bc5073194c8c53d2862d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$857150d3a9b7fb38b73bbaa31ff652415e553f98\_90_alu for cells of type $alu.
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using template $paramod$521ce43182eecb9f60c72393a788160d2c356bf5\_90_pmux for cells of type $pmux.
+Using template $paramod$f1fc4bc1d42e857fca43ce0fdd0da6ff25c612c4\_90_pmux for cells of type $pmux.
+Using template $paramod$constmap:eb7e13196db966239e372f5bb781e4cd47cdd361$paramod$2afd0fb5f5678414b8f4e5f3a14646b26cf76acc\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+  add { \ma [32] \u_count.a [31:1] \u_shift.a [0] } * { \mb [32] \r1_b } (33x33 bits, signed)
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000001000000 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000111111 for cells of type $fa.
+Using template $paramod$039520c137afc9cd69dd56c3fb11a4e1fbe5f664\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2883 debug messages>
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+<suppressed ~4286 debug messages>
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+<suppressed ~7224 debug messages>
+Removed a total of 2408 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+Removed 157 unused cells and 1070 unused wires.
+<suppressed ~158 debug messages>
+
+4.22.5. Finished fast OPT passes.
+
+4.23. Executing ABC pass (technology mapping using ABC).
+
+4.23.1. Extracting gate netlist of module `\alu_pipe' to `<abc-temp-dir>/input.blif'..
+Extracted 9690 gates and 9906 wires to a netlist network with 214 inputs and 153 outputs.
+
+4.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:      717
+ABC RESULTS:               AND cells:       63
+ABC RESULTS:             ORNOT cells:      116
+ABC RESULTS:              NAND cells:      370
+ABC RESULTS:                OR cells:     1323
+ABC RESULTS:               NOR cells:      334
+ABC RESULTS:              XNOR cells:      576
+ABC RESULTS:               NOT cells:      156
+ABC RESULTS:            ANDNOT cells:     3986
+ABC RESULTS:               XOR cells:     2084
+ABC RESULTS:        internal signals:     9539
+ABC RESULTS:           input signals:      214
+ABC RESULTS:          output signals:      153
+Removing temp directory.
+
+4.24. Executing OPT pass (performing simple optimizations).
+
+4.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alu_pipe.
+<suppressed ~327 debug messages>
+
+4.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\alu_pipe'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu_pipe..
+Removed 2 unused cells and 1254 unused wires.
+<suppressed ~29 debug messages>
+
+4.24.5. Finished fast OPT passes.
+
+4.25. Executing HIERARCHY pass (managing design hierarchy).
+
+4.25.1. Analyzing design hierarchy..
+Top module:  \alu_pipe
+
+4.25.2. Analyzing design hierarchy..
+Top module:  \alu_pipe
+Removed 0 unused modules.
+
+4.26. Printing statistics.
+
+=== alu_pipe ===
+
+   Number of wires:               9668
+   Number of wire bits:          10795
+   Number of public wires:          85
+   Number of public wire bits:    1212
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9983
+     $_ANDNOT_                    3986
+     $_AND_                         63
+     $_DFFE_PN0N_                    2
+     $_DFFE_PN0P_                  259
+     $_MUX_                        717
+     $_NAND_                       369
+     $_NOR_                        334
+     $_NOT_                        154
+     $_ORNOT_                      116
+     $_OR_                        1323
+     $_XNOR_                       576
+     $_XOR_                       2084
+
+4.27. Executing CHECK pass (checking for obvious problems).
+Checking module alu_pipe...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module alu_pipe...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== alu_pipe ===
+
+   Number of wires:               9668
+   Number of wire bits:          10795
+   Number of public wires:          85
+   Number of public wire bits:    1212
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9983
+     $_ANDNOT_                    3986
+     $_AND_                         63
+     $_DFFE_PN0N_                    2
+     $_DFFE_PN0P_                  259
+     $_MUX_                        717
+     $_NAND_                       369
+     $_NOR_                        334
+     $_NOT_                        154
+     $_ORNOT_                      116
+     $_OR_                        1323
+     $_XNOR_                       576
+     $_XOR_                       2084
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\alu_pipe'.
+
+End of script. Logfile hash: 87ef1f9758, CPU: user 2.76s system 0.02s, MEM: 61.73 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 23% 31x opt_expr (0 sec), 19% 1x abc (0 sec), ...
