@@ -39,7 +39,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] riscv-m-extension-multiplier-divider
 - [x] interrupt-controller-plic
 - [x] clock-divider-glitch-free-mux
-- [~] cdc-handshake-synchroniser-library (started 2026-12-30 04:59 IST)
+- [x] cdc-handshake-synchroniser-library
 - [~] parallel-prefix-adder-comparison (started 2026-12-30 05:21 IST)
 - [~] out-of-order-tomasulo-core (started 2026-12-30 05:26 IST)
 - [~] mesi-cache-coherence (started 2026-12-30 05:42 IST)
