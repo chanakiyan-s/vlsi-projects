@@ -45,6 +45,6 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] mesi-cache-coherence
 - [~] hardware-trojan-detection-demo (started 2026-12-30 06:06 IST)
 - [~] constrained-random-coverage-driven-alu (started 2026-12-30 06:22 IST)
-- [ ] formal-verification-fifo-arbiter-properties
+- [~] formal-verification-fifo-arbiter-properties (started 2026-12-30 06:27 IST)
 - [ ] traffic-light-vending-elevator-fsm-set
 - [ ] mini-soc-riscv-uart-timer-gpio
