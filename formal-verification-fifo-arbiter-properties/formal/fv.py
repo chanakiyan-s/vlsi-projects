@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Small library around the open formal tools. The other scripts use it.
+
+  build_aig()  Verilog -> Yosys -> one and-inverter graph (AIGER file)
+  pdr()        proves or refutes every assertion for unlimited time (ABC, PDR = IC3)
+  build_smt2() Verilog -> Yosys -> SMT-LIB 2
+  smtbmc()     bounded check, k-induction or cover search (yosys-smtbmc + Z3)
+"""
+import glob, os, re, signal, subprocess, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RTL = sorted(glob.glob(f"{ROOT}/rtl/*.v"))
+FORMAL = sorted(glob.glob(f"{ROOT}/formal/*.v"))
+
+
+def run(cmd, timeout=600):
+    """Returns (output, seconds). The output is None after a timeout."""
+    t = time.time()
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    try:
+        return p.communicate(timeout=timeout)[0], time.time() - t
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)      # also stops the solver, a child of yosys-smtbmc
+        p.communicate()
+        return None, time.time() - t
+
+
+def yosys(script, timeout=600):
+    out, sec = run(["yosys", "-q", "-p", script], timeout)
+    if out is None or re.search(r"^ERROR|\nERROR", out):
+        raise RuntimeError("yosys failed:\n" + str(out)[-1500:])
+    return out
+
+
+def front(top, params=None, rtl=None, defines=()):
+    d = " ".join("-D" + x for x in defines)
+    p = " ".join(f"-chparam {k} {v}" for k, v in (params or {}).items())
+    return (f"read_verilog -sv -formal {d} -I{ROOT}/formal {' '.join(rtl or RTL)} {' '.join(FORMAL)}; "
+            f"hierarchy -check -top {top} {p}; proc; flatten; opt -full; ")
+
+
+# Undefined values (x) become free inputs (setundef -anyseq), so a proof covers
+# every value they could have. Registers without a reset start with any value.
+TO_AIG = ("memory_map; opt -full; async2sync; techmap; opt -fast; dffunmap; "
+          "setundef -anyseq; abc -g AND -fast; opt_clean; ")
+
+
+def build_aig(aig, top, params=None, rtl=None, defines=(), ascii=False):
+    """Returns the names of the assertions in the order of the AIGER file."""
+    names = aig + ".names"
+    yosys(front(top, params, rtl, defines) + TO_AIG +
+          f"tee -q -o {names} select -list t:$assert; "
+          f"write_aiger {'-ascii' if ascii else ''} -zinit -symbols {aig}")
+    # Yosys deletes an assertion when it becomes the constant 1 while it simplifies
+    # the logic. Such an assertion holds, so it needs no engine.
+    return [l.strip().split("/")[-1].split(".")[-1] for l in open(names) if "/" in l]
+
+
+def pdr(aig, names, timeout=300):
+    """Returns ({assertion: ("PROVED", None) or ("FAILS", clocks) or ("UNKNOWN", None)}, seconds)."""
+    out, sec = run(["yosys-abc", "-c", f"read_aiger {aig}; pdr -a -T {timeout}"], timeout + 30)
+    res = {n: ("UNKNOWN", None) for n in names}
+    if out is None:
+        return res, sec
+    m = re.search(r"All = (\d+)\. Proved = (\d+)\. Disproved = (\d+)\. Undecided = (\d+)", out)
+    if not m:
+        # a circuit that ABC finds trivial, or a single output
+        if "Property proved" in out:
+            return {n: ("PROVED", None) for n in names}, sec
+        f = re.search(r"Output +(\d+) was asserted in frame +(\d+)", out)
+        if f and len(names) == 1:
+            return {names[0]: ("FAILS", int(f.group(2)) + 1)}, sec
+        raise RuntimeError("cannot read the answer of ABC:\n" + out[-800:])
+    if int(m.group(1)) != len(names):
+        raise RuntimeError(f"{m.group(1)} outputs but {len(names)} names")
+    for f in re.finditer(r"Output +(\d+) was asserted in frame +(\d+)", out):
+        res[names[int(f.group(1))]] = ("FAILS", int(f.group(2)) + 1)
+    nfail = sum(v[0] == "FAILS" for v in res.values())
+    if nfail != int(m.group(3)):
+        raise RuntimeError("count of failed outputs does not match:\n" + out[-800:])
+    if int(m.group(4)) == 0:
+        res = {n: (v if v[0] == "FAILS" else ("PROVED", None)) for n, v in res.items()}
+    return res, sec
+
+
+def build_smt2(smt2, top, params=None, rtl=None, defines=()):
+    yosys(front(top, params, rtl, defines) +
+          f"memory_map; opt -full; async2sync; dffunmap; setundef -anyseq; opt_clean; write_smt2 -wires {smt2}")
+
+
+def smtbmc(smt2, *args, timeout=600):
+    return run(["yosys-smtbmc", "-s", "z3", *map(str, args), smt2], timeout)
