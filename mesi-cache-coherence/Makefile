@@ -1,4 +1,4 @@
-# Usage:  make sim     -> self-checking testbench, Icarus Verilog (9 configurations, about 5 minutes)
+# Usage:  make sim     -> self-checking testbench, Icarus Verilog (9 configurations, about 10 minutes)
 #         make quick   -> only the default configuration
 #         make lint    -> Verilator lint, the same 9 configurations
 #         make synth   -> Yosys generic synthesis of the default design

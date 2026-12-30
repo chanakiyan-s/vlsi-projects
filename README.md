@@ -42,6 +42,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 36 | [RISC-V M extension: multiply and divide unit](riscv-m-extension-multiplier-divider) | Processor design, computer arithmetic, formal | 55,314,006 checks over 144 configurations, 8,110,080 results matched with a RISC-V emulator, runs C programs inside the 5-stage pipeline, small widths formally proved for all operation orders, 39 injected bugs caught |
 | 37 | [Clock divider and glitch-free clock mux](clock-divider-glitch-free-mux) | Clocking, clock-domain crossing, formal | 3,853,335 checks in 4 runs, gate-level run with random delays, no short pulse in either; the classic mux shown to fail when select turns back early, safe N-input version formally proved, 33 injected bugs caught |
 | 38 | [CDC handshake and synchroniser library](cdc-handshake-synchroniser-library) | Clock-domain crossing, structural CDC check, formal | 4,756,791 checks over 6 runs with metastability and wire-skew models, 41 unbounded proofs for all clock ratios and resets, own CDC checker, common mistakes measured, 26 injected bugs caught |
+| 39 | [MESI cache coherence for N cores](mesi-cache-coherence) | Multicore memory system, cache coherence, formal | 66,797,930 checks over 9 configurations with 2 to 8 cores, MSI, MESI and MOESI compared, litmus tests for memory ordering, coherence and no livelock formally proved for small sizes, 40 injected bugs caught |
 
 ## Run a project
 
