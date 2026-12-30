@@ -10,7 +10,7 @@ A complete small microcontroller. A 5-stage RISC-V core runs C programs from RAM
 | Peripherals | UART with FIFOs, 32-bit timer with PWM, 16 GPIO pins, PLIC with 3 sources |
 | Verification | reference model follows every instruction: **1,249,193 instructions, 11,381,729 checks, 0 errors** |
 | Second opinion | 83,562 instructions replayed with Unicorn (the emulator based on QEMU), 0 differences |
-| Bug injection | @BUGS@ deliberate bugs, all caught |
+| Bug injection | 44 deliberate bugs, all caught |
 | Benchmark | 1.378 clocks per instruction over 5 C programs, results equal to the PC |
 | Lint | Verilator `-Wall` with the `DECLFILENAME` and `UNUSEDSIGNAL` warnings turned off: clean |
 | Synthesis (Yosys) | 13,935 generic cells, of which 2,579 are flip-flops, plus the two memories |
@@ -98,7 +98,7 @@ Why not simply decide in EX? The instruction there may be a store whose address 
 
 A second trap for the designer: if the instruction in EX writes `mstatus` or `mie`, the decision in ID would use the old value. ID waits one clock in this case (`csr_wait`).
 
-### 5. A bug that the firmware found
+### 5. A bug found while writing the firmware
 In the first version, ID didn't wait. It simply did not interrupt an instruction directly behind a CSR instruction. All 1,000 random programs passed. Then I wrote the main loop of the console:
 
 ```c
@@ -144,7 +144,7 @@ The timer has its own input into the core (cause 7), so its handler needs no cla
 | collatz (short loops) | 90,963 | 62,523 | 1.455 |
 | **all** | **312,383** | **226,711** | **1.378** |
 
-Almost all the lost clocks are taken branches, 2 clocks each, because fetches and RAM accesses never wait. A branch predictor is the first thing to add, then the M extension.
+About 96 % of the lost clocks are taken jumps and branches, 2 clocks each, because fetches and RAM accesses never wait. A branch predictor is the first thing to add, then the M extension.
 
 * Interrupt latency out of WFI: 2 clocks from the line to the trap. In the random programs up to 7, because a bus access has to finish first.
 * The timer interrupt was exact: 20 periods of 700 clocks took 14,000 clocks, measured by the software with `mcycle`.
@@ -209,7 +209,7 @@ make console   # boot over the UART and the demo session
 make lint
 make synth     # generic gates
 make fpga      # resources in a Xilinx 7-series FPGA
-make bugs      # @BUGS@ planted bugs, about half an hour
+make bugs      # 44 planted bugs, about half an hour
 make unicorn   # needs: pip install unicorn
 make fw        # compile the firmware again, needs gcc-riscv64-unknown-elf
 ```

@@ -47,4 +47,4 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] constrained-random-coverage-driven-alu
 - [x] formal-verification-fifo-arbiter-properties
 - [x] traffic-light-vending-elevator-fsm-set
-- [~] mini-soc-riscv-uart-timer-gpio (started 2026-12-30 08:59 IST)
+- [x] mini-soc-riscv-uart-timer-gpio

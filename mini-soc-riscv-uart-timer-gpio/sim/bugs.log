@@ -1,0 +1,45 @@
+CAUGHT  pipeline: no load-use stall                                  | core | register value: got 20000f80, expected 20000100 (pc 20000018
+CAUGHT  pipeline: no forwarding from WB to operand B                 | core | register value: got e708058e, expected 20000100 (pc 20000018
+CAUGHT  pipeline: older result wins over the newer one               | core | register value: got 20001000, expected 20000e00 (pc 20000134
+CAUGHT  pipeline: register x0 is forwarded                           | core | mtval: got 00000010, expected 00000000 (pc 20001130
+CAUGHT  pipeline: WB moves on during a bus wait                      | core | register write enable: got 00000000, expected 00000001 (pc 200010b4
+CAUGHT  pipeline: jump taken before the bus wait ends                | core | pc: got 200010dc, expected 200010c4 (pc 200010c4
+CAUGHT  bus error: the instruction in EX is not cancelled            | core | mepc: got 200010b8, expected 20000100 (pc 20000100
+CAUGHT  bus error: the load still writes its register                | core | register write enable: got 00000001, expected 00000000 (pc 20000100
+CAUGHT  bus error: mepc of the wrong instruction                     | core | mepc: got 200010b8, expected 200010b4 (pc 200010b4
+CAUGHT  bus error: store reported as load                            | core | cause: got 00000005, expected 00000007 (pc 200010b4
+CAUGHT  trap: misaligned access goes to the bus                      | core | bus access without an instruction: got 00000001, expected 00000000 (pc 20000100
+CAUGHT  trap: jump writes its register before it traps               | core | pc: got 20001098, expected 20000100 (pc 20000100
+CAUGHT  trap: JALR does not clear bit 0                              | core | mepc: got 20001081, expected 20001080 (pc 20001080
+CAUGHT  interrupt: decision ignores a CSR write in EX                | core | instruction executed, but an interrupt was due: got 00000001, expected 00000000 (pc 20000064
+CAUGHT  interrupt: taken in EX, too late for the bus                 | core | WFI ended without an interrupt: got 00000000, expected 00000000 (pc 20001050
+CAUGHT  interrupt: timer before external                             | core | interrupt number: got 00000007, expected 0000000b (pc 20001054
+CAUGHT  interrupt: MPIE not saved                                    | core | register value: got 00001800, expected 00001880 (pc 20000154
+CAUGHT  interrupt: MRET does not restore MIE                         | core | register value: got 00001800, expected 00001880 (pc 20000154
+CAUGHT  interrupt: exceptions vectored too                           | core | pc: got 20000108, expected 20000100 (pc 20000100
+CAUGHT  WFI: does not wake up while MIE is 0                         | core | sleeps although an interrupt is enabled: got 00000000, expected 00000000 (pc 200012b0
+CAUGHT  WFI: is a NOP                                                | core | WFI ended without an interrupt: got 00000000, expected 00000000 (pc 20001050
+CAUGHT  FENCE.I: does not wait for the store                         | core | instruction word: got 00000013, expected 2f318213 (pc 20001018
+CAUGHT  FENCE.I: does not wait for the write buffer                  | rand | instruction word: got 00000013, expected b8620893 (pc 200010d4
+CAUGHT  FENCE.I: is a NOP                                            | core | instruction word: got 00000013, expected 2f318213 (pc 20001018
+CAUGHT  counters: instruction in MEM not counted in a read           | core | register value: got 0000006e, expected 0000006f (pc 200010b4
+CAUGHT  counters: write to minstret also counts itself               | core | register value: got 0000015d, expected 0000015c (pc 2000113c
+CAUGHT  counters: carry lost when mcycleh is written                 | core | register value: got 0000004b, expected 0000004c (pc 2000107c
+CAUGHT  CSR: CSRRS with x0 writes                                    | isa  | register value: got 0000000a, expected 0000000b (pc 200005f0
+CAUGHT  CSR: read-only CSR can be written without a trap             | core | instruction executed that must trap, cause: got ffffffff, expected 00000002 (pc 200010bc
+CAUGHT  decoder: MUL executed as ADD                                 | isa  | instruction executed that must trap, cause: got ffffffff, expected 00000002 (pc 200000e8
+CAUGHT  decoder: SRAI executed as SRLI                               | core | register value: got 000ec809, expected fffec809 (pc 20000100
+CAUGHT  RAM: load does not look into the write buffer                | rand | register value: got e76fdace, expected 3ebedace (pc 20001010
+CAUGHT  RAM: buffer forwards the whole word                          | rand | register value: got 3ebe3ebe, expected 3ebedace (pc 20001010
+CAUGHT  RAM: buffered write is dropped                               | rand | register value: got e76fdace, expected 3ebedace (pc 20001024
+CAUGHT  RAM: address phase taken while the bus is busy               | isa  | register value: got 00000009, expected 00000005 (pc 20000520
+CAUGHT  bus: answer selected by the current address                  | isa  | directed ISA test
+CAUGHT  bus: ERROR lasts only one clock                              | isa  | bus rule: AHB ERROR without its first cycle
+CAUGHT  bus: ROM writes ignored instead of refused                   | isa  | instruction executed that must trap, cause: got ffffffff, expected 00000007 (pc 2000035c
+CAUGHT  UART: reading STATUS removes a byte                          | peri | peripheral test
+CAUGHT  UART: overrun flag missing                                   | peri | peripheral test
+CAUGHT  UART: interrupt although switched off                        | peri | peripheral test
+CAUGHT  SoC: UART and GPIO interrupts swapped                        | peri | peripheral test
+CAUGHT  SoC: ext_irq level triggered                                 | peri | peripheral test
+CAUGHT  SoC: timer registers selected for the UART                   | isa  | directed ISA test
+44 of 44 bugs caught
