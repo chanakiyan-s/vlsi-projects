@@ -1,0 +1,11 @@
+core: 10129 cells, 1688 flip-flops, longest path 113 gates
+the path goes through:
+  memwb_rd > haddr > iaddr > pc
+size of each block, synthesised alone (cells / flip-flops):
+  rv32_core          9674 / 1688
+  ahb_ram             191 / 54
+  ahb_fabric          237 / 5
+  ahb_apb_bridge      616 / 155
+  apb_uart           1259 / 378
+  apb_timer_gpio     1781 / 280
+  plic                369 / 31

@@ -1,0 +1,67 @@
+== Core alone, random programs
+1000 programs, 596615 instructions, 16212 traps of which 11196 interrupts, 1040867 clocks
+12 programs ended early: jump out of the program area 0, asleep with interrupts off 12
+5585646 checks by the model, 0 errors, 0 bus rule errors
+  trap: jump to a misaligned address                     191
+  trap: fetch where no memory is                         41
+  trap: illegal instruction                              1930
+  trap: EBREAK                                           246
+  trap: misaligned load                                  1083
+  trap: bus error on a load                              590
+  trap: misaligned store                                 310
+  trap: bus error on a store                             361
+  trap: ECALL                                            264
+  interrupt: timer                                       4848
+  interrupt: external                                    6348
+  interrupt with vectored mtvec                          5358
+  interrupt while a bus access finishes                  624
+  bus error, cancels a bus access in EX                  252
+  bus error, cancels a jump or trap in EX                142
+  bus error, cancels a CSR write in EX                   36
+  load-use stall                                         2522
+  load-use stall during a bus wait                       410
+  forward MEM to operand A                               110716
+  forward MEM to operand B                               44164
+  forward WB to operand A                                57674
+  forward WB to operand B                                24031
+  forwarding held during a bus wait                      11193
+  FENCE.I waits for a bus access                         3318
+  asleep in WFI (clocks)                                 35970
+  both interrupts at the same time                       3574
+  jump held during a bus wait                            9987
+  CSR access next to a bus access                        16980
+  address phase held during a bus wait                   57263
+  CSR write while an interrupt is pending                13032
+  coverage goals reached: 30 of 30
+CORE TEST PASSED
+== SoC
+ISA test: traps, CSRs, FENCE.I, WFI, vectored interrupts   716 instructions
+Peripheral test: GPIO, timer, PWM, UART, PLIC, bus errors   20 PWM periods and 9 UART bits measured
+Benchmark              result    clocks  instructions   CPI
+        sort         b0b44450     35948     27990    1.284
+       crc32         6aa6037f     39441     31243    1.262
+      matmul         c7b0edc5    110211     76495    1.441
+     strings         0f12e374     35820     28460    1.259
+     collatz         00ab007c     90963     62523    1.455
+  all                              312383    226711    1.378
+Boot over UART: 3 bad images refused, 2288 bytes loaded and started
+    > l a5  ->  ok
+    > r 40001104  ->  000000a5
+    > w 20003000 cafe1234  ->  ok
+    > r 20003000  ->  cafe1234
+    > r 30000000  ->  bus error
+    > w 0 1  ->  bus error
+    > r 40000200  ->  bus error
+    > r 0  ->  00000297
+    > b  ->  0003 0004
+    > t  ->  00000010
+    > t  ->  00000025
+    > xyz  ->  unknown command
+  the CPU slept 77 % of the session
+Random programs: 300, 204837 instructions, 1069 interrupts, 0 left the program area
+Interrupt latency: 1 to 7 clocks from the line to the trap, 2 out of WFI
+RAM write buffer: used 3258 times, a load took bytes from it 2012 times
+652578 instructions, 4083 traps of which 1232 interrupts, 1263514 clocks
+5795550 checks by the model, 533 by the testbench, 0 errors (bus rules: AHB 0, APB 0)
+SOC TEST PASSED
+ALL TESTS PASSED

@@ -3750,6 +3750,6 @@ Found and reported 0 problems.
 29.2. Executing DEMUXMAP pass.
 Dumping module `\mini_soc'.
 
-End of script. Logfile hash: b0b790928f, CPU: user 28.02s system 0.06s, MEM: 141.20 MB peak
+End of script. Logfile hash: b0b790928f, CPU: user 27.90s system 0.04s, MEM: 141.79 MB peak
 Yosys 0.33 (git sha1 2584903a060)
 Time spent: 43% 2x hierarchy (12 sec), 21% 27x read_verilog (6 sec), ...
