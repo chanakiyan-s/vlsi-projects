@@ -43,7 +43,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [~] parallel-prefix-adder-comparison (started 2026-12-30 05:21 IST)
 - [~] out-of-order-tomasulo-core (started 2026-12-30 05:26 IST)
 - [~] mesi-cache-coherence (started 2026-12-30 05:42 IST)
-- [ ] hardware-trojan-detection-demo
+- [~] hardware-trojan-detection-demo (started 2026-12-30 06:06 IST)
 - [ ] constrained-random-coverage-driven-alu
 - [ ] formal-verification-fifo-arbiter-properties
 - [ ] traffic-light-vending-elevator-fsm-set
