@@ -26,6 +26,7 @@ module tb_vending;
             if (!ok) begin
                 errors = errors + 1;
                 if (errors < 10) $display("ERROR t=%0t: %0s (credit %0d, 5:%0d 10:%0d 20:%0d)", $time, what, credit, t[0], t[1], t[2]);
+                if ($test$plusargs("stop")) $finish(0);    // used by make bugs
             end
         end
     endtask

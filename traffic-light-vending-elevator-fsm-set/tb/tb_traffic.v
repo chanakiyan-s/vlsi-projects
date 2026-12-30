@@ -25,6 +25,7 @@ module tb_traffic;
             if (!ok) begin
                 errors = errors + 1;
                 if (errors < 10) $display("ERROR t=%0t: %0s (main %b side %b walk %b)", $time, what, m0, s0, w0);
+                if ($test$plusargs("stop")) $finish(0);    // used by make bugs
             end
         end
     endtask

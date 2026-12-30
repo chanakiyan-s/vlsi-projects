@@ -1,0 +1,47 @@
+CAUGHT  traffic: yellow one tick short                                     | lamps differ from the timetable
+CAUGHT  traffic: no all-red after side yellow                              | lamps differ from the timetable
+CAUGHT  traffic: timer not cleared on a state change                       | lamps differ from the timetable
+CAUGHT  traffic: emergency cuts the clearing time of pedestrians           | lamps differ from the timetable
+CAUGHT  traffic: car on the side road is not remembered                    | lamps differ from the timetable
+CAUGHT  traffic: request cleared when its phase ends                       | button lamp
+CAUGHT  traffic: no maximum for main green                                 | lamps differ from the timetable
+CAUGHT  traffic: side road before pedestrians                              | lamps differ from the timetable
+MISSED  traffic: both emergencies give green to the side road
+CAUGHT  traffic: flashing out of phase by a missing blink                  | lamps differ from the timetable
+CAUGHT  traffic: 'last' not updated after the pedestrians                  | button lamp
+CAUGHT  monitor: does not look at the pedestrians                          | monitor missed a fault
+CAUGHT  monitor: fault not remembered                                      | fault must hold flashing red
+CAUGHT  monitor: measures the flashing yellow of the night                 | lamps differ from the timetable
+CAUGHT  monitor: tick not delayed like the lamps                           | lamps differ from the timetable
+CAUGHT  monitor: fault does not switch off 'walk'                          | fault must hold flashing red
+CAUGHT  vending: change paid from an empty tube                            | coin paid that is not there
+CAUGHT  vending: change not checked before the sale                        | message after a button
+CAUGHT  vending: check ignores how many 10s there are                      | payable(2) with 0 0 0
+CAUGHT  vending: price compared with > in place of >=                      | message after a button
+CAUGHT  vending: paid when the motor starts, not at the drop               | credit on the display
+CAUGHT  vending: jam keeps the money                                       | credit on the display
+CAUGHT  vending: jammed motor is used again                                | message after a button
+CAUGHT  vending: full tube overflows                                       | money in the machine does not add up
+CAUGHT  vending: button wins over cancel                                   | change is missing
+CAUGHT  vending: coin accepted during the payout                           | coin answer
+CAUGHT  vending: credit limit off by one coin                              | money in the machine does not add up
+CAUGHT  vending: service door open while a customer pays                   | money in the machine does not add up
+CAUGHT  vending: exact-money lamp ignores 15 rupees                        | exact-money lamp
+CAUGHT  vending: change leaves without the ready signal                    | money in the machine does not add up
+CAUGHT  elevator: stops for hall calls in the wrong direction              | stopped without a reason
+CAUGHT  elevator: turns round with calls ahead                             | stopped without a reason
+CAUGHT  elevator: both hall calls cleared at one stop                      | call lamps differ from the ledger
+MISSED  elevator: press lost while the door starts to close
+CAUGHT  elevator: stuck button counts as a new press                       | call lamps differ from the ledger
+CAUGHT  elevator: tapping holds the door for ever                          | tapping a button keeps the lift
+CAUGHT  elevator: light barrier ignored while closing                      | door must reopen
+CAUGHT  elevator: overload ignored                                         | overload must hold the door
+CAUGHT  elevator: door contact does not cut the motor                      | door contact must cut the motor at once
+CAUGHT  elevator: leaves before the door is closed                         | lift never comes to rest
+CAUGHT  elevator: no time limit for the motor                              | fault not detected
+CAUGHT  elevator: implausible sensors accepted                             | fault not detected
+MISSED  elevator: fire recall opens the door on the way
+CAUGHT  elevator: 'down' accepted on the ground floor                      | call lamps differ from the ledger
+CAUGHT  elevator: call behind forgotten at a turn                          | a passenger is carried in the wrong direction
+CAUGHT  elevator: goes the wrong way after homing                          | started without a call ahead
+43 of 46 bugs caught

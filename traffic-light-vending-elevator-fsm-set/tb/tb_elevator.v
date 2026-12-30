@@ -39,6 +39,7 @@ module tb_elevator;
             if (!ok) begin
                 errors = errors + 1;
                 if (errors < 10) $display("ERROR N=%0d t=%0t: %0s (pos %0d door %0d)", N, $time, what, pos, door);
+                if ($test$plusargs("stop")) $finish(0);    // used by make bugs
             end
         end
     endtask
@@ -146,6 +147,8 @@ module tb_elevator;
                 check(lamp_up || lamp_dn, "arrow missing while the door is open");
             end
             check(call_up === lu && call_dn === ld && call_car === lc, "call lamps differ from the ledger");
+            if (fire && door_open && !was_open)
+                check(level(pos) == 0 || obstruct || overload || pulled, "fire: door opened on the way");
             // motor start: is the direction right? (rule: go on while there are calls ahead)
             if ((motor_up || motor_dn) && !(was_up || was_dn) && !fire && !homing && healthy && !recall_run) begin
                 p = motor_up ? 1 : -1;
@@ -248,6 +251,12 @@ module tb_elevator;
         until_open(0, 500, "open at 0"); j = 0;
         while (level(pos) == 0 && j < 2000) begin btn_open = j[1]; clock; j = j + 1; end
         btn_open = 0; check(j < (T_HOLD + T_DWELL + 4) * TICK + 60, "tapping a button keeps the lift"); until_quiet(5000);
+        // a call for this floor in the very clock in which the door gives up waiting: it must be kept
+        for (q = 0; q < 2; q = q + 1) begin
+            finger(2, 0); until_open(0, 5000, "back at 0"); finger(2, N-1); j = 0;
+            while (level(pos) == 0 && j < 2000) begin if (door_open) stuck_c[0] = j[0] ^ q[0]; clock; j = j + 1; end
+            stuck_c = 0; check(lc[0] || level(pos) != 0, "the late call is lost"); until_quiet(5000);
+        end
         // obstruction while closing reopens the door; the close button shortens the stop
         finger(2, 0); until_quiet(9000); finger(2, 0); until_open(0, 100, "open button of this floor");
         while (door_open) clock; clock; clock; obstruct = 1; clock; clock; check(door_open, "door must reopen"); run(30); obstruct = 0;
@@ -267,6 +276,11 @@ module tb_elevator;
             fire = 1; until_open(0, 4000, "fire recall to floor 0");
             run(600); check(door_opened && level(pos) == 0 && lu == 0 && ld == 0 && lc == 0, "stay at 0 with the door open");
             check(aboard == 0, "people still inside"); fire = 0; run(3000);
+        end
+        // fire in every clock around the arrival at floor 1: the door must stay closed there
+        for (j = 0; j < 45; j = j + 1) begin
+            reset(0, 0); if (j[0]) finger(0, N > 2 ? 1 : 0); finger(2, 1); run(j); fire = 1;
+            until_open(0, 1000, "fire recall to floor 0"); fire = 0; until_quiet(3000);
         end
         // 6. Failures: the motor must stop and stay off
         for (j = 0; j < 4; j = j + 1) begin

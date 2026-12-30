@@ -49,7 +49,6 @@ module traffic_light #(
     reg           side_req, ped_req, blink;
 
     wire waiting   = side_req || ped_req;
-    wire emg_s     = emg_side && !emg_main;          // main road wins a tie
     wire main_min  = cnt >= T_MAIN_MIN[TW-1:0] - 1'b1;
     wire main_max  = cnt >= T_MAIN_MAX[TW-1:0] - 1'b1;
     wire side_min  = cnt >= T_SIDE_MIN[TW-1:0] - 1'b1;
@@ -61,17 +60,17 @@ module traffic_light #(
         last_n = last;
         case (state)
             MAIN_G: if (main_min && !emg_main &&
-                        (emg_s || night || (waiting && (!car_main || main_max)))) next = MAIN_Y;
+                        (emg_side || night || (waiting && (!car_main || main_max)))) next = MAIN_Y;
             MAIN_Y: if (cnt >= T_YELLOW[TW-1:0] - 1'b1) next = ALLRED;
             SIDE_G: if (side_min && (emg_main ||
-                        (!emg_s && (night || !car_side || side_max))))            next = SIDE_Y;
+                        (!emg_side && (night || !car_side || side_max))))            next = SIDE_Y;
             SIDE_Y: if (cnt >= T_YELLOW[TW-1:0] - 1'b1) next = ALLRED;
             WALK:   if (cnt >= T_WALK[TW-1:0] - 1'b1 || emg_main || emg_side)     next = CLEAR;
             CLEAR:  if (cnt >= T_CLEAR[TW-1:0] - 1'b1) next = ALLRED;
             FLASH:  if (!night || emg_main || emg_side)                           next = ALLRED;
             ALLRED: if (cnt >= T_ALLRED[TW-1:0] - 1'b1) begin
                 // The only place where the next user of the crossing is chosen.
-                if      (emg_main)                    begin next = MAIN_G; last_n = L_MAIN; end
+                if      (emg_main)                    begin next = MAIN_G; last_n = L_MAIN; end   // wins a tie
                 else if (emg_side)                    begin next = SIDE_G; last_n = L_SIDE; end
                 else if (night)                       begin next = FLASH;  last_n = L_SIDE; end
                 else if (ped_req  && last == L_MAIN)  begin next = WALK;   last_n = L_PED;  end
