@@ -10,10 +10,10 @@ An RV32IM processor that does not wait. While a division runs for 33 clocks, lat
 | Speculation | 64 two-bit counters, 4 rename checkpoints, recovery before the branch commits |
 | Memory | Loads pass older stores, take data from them, and answers may return in any order |
 | Speed | Up to **2.37x faster in clocks** than the same core with in-order issue (matrix product, 10-clock memory) |
-| Test | 10 configurations, @CHECKS@ against a reference model, **0 errors** ([sim.log](sim/sim.log)) |
-| Inside checks | @INV@ clocks in which the rename table was rebuilt from scratch and compared |
+| Test | 10 configurations, 15,328,878 checks against a reference model, **0 errors** ([sim.log](sim/sim.log)) |
+| Inside checks | 29,855,842 clocks in which the rename table was rebuilt from scratch and compared |
 | Other people's code | 1,000 random programs, same results as the QEMU-based emulator Unicorn ([emulator.log](sim/emulator.log)) |
-| Bug injection | @BUGS@ deliberate bugs, all caught ([bugs.log](sim/bugs.log)) |
+| Bug injection | 43 deliberate bugs, all caught ([bugs.log](sim/bugs.log)) |
 | Lint | Verilator `-Wall` with `DECLFILENAME` and `UNUSEDSIGNAL` off: clean for 4 configurations |
 | Synthesis (Yosys) | 49,265 generic cells, of which 5,461 flip-flops |
 
@@ -178,7 +178,16 @@ One checkpoint can be *worse* than none: the second branch must wait in dispatch
 ### Size
 From [compare.log](synth/compare.log), without the multiplier, mapped to 2-input gates and 2:1 multiplexers. Depth is the longest chain of gates.
 
-@SIZE@
+| Configuration | Gates | Flip-flops | Depth |
+|---|---|---|---|
+| **Default:** ROB 16, 4 checkpoints | 51,603 | 5,282 | 117 |
+| No checkpoints, recover at commit | 46,658 | 4,614 | 119 |
+| 8 checkpoints | 55,564 | 5,946 | 115 |
+| ROB 8 | 46,331 | 4,424 | 122 |
+| ROB 32 | 63,535 | 6,788 | 128 |
+| Load/store queue 4 | 40,053 | 4,876 | 116 |
+
+A 16-entry load/store queue is tested in simulation, but it has no size here: Yosys 0.33 did not finish it in 28 minutes, and I stopped it.
 
 **The longest path is the classic one:** find the oldest ready instruction (31 gates alone), calculate (62 alone, mostly the simple ripple-carry adder of this mapping), then send the result everywhere, all in one clock. Dependent instructions run back to back only because this loop closes in one clock, so it cannot simply be cut with a register. Real cores use fast adders and wake up the consumer *before* the result is ready. The load/store queue alone needs 88 gates.
 
@@ -191,7 +200,7 @@ From [compare.log](synth/compare.log), without the multiplier, mapped to 2-input
 | Random programs | 1,000 per configuration. Few registers and 32 bytes of data, so nearly everything depends on something recent. Traps, misaligned jumps, illegal instructions, CSRs, MRET |
 | Hostile memory | Random latency, answers in random order, random stalls, and a device register that counts how often it is read |
 | Invariants `tb/invariants.v` | In every clock: rebuild the rename table by walking through the reorder buffer and compare. No station waits for an instruction that is gone. No checkpoint leaks |
-| Exact timing | @TIMING@ clock counts worked out by hand, such as "consumer issues 1 clock after the result" |
+| Exact timing | 37 clock counts worked out by hand, such as "consumer issues 1 clock after the result" |
 | Coverage | The test fails if a listed situation never happened, such as a squash inside the divider, or a commit in the clock of a recovery |
 | C programs | Result equal to the same program compiled for the PC. One program changes its own code |
 | Emulator | 1,000 other random programs, results from Unicorn |
@@ -214,7 +223,7 @@ make trace      # the table of step 1
 make sim        # Verilator: 10 configurations, about 5 minutes
 make bench      # C programs on 12 different cores
 make emulator   # needs: pip install unicorn
-make bugs       # plant @BUGS@ bugs, about 15 minutes
+make bugs       # plant 43 bugs, about 15 minutes
 make lint
 make synth      # about 4 minutes
 ```

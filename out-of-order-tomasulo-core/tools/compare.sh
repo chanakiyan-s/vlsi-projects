@@ -1,6 +1,7 @@
 #!/bin/bash
 # Size (2-input gates and 2:1 multiplexers) and longest chain of gates for several cores.
 # Adders are mapped to the simplest form (ripple carry), so the depth is pessimistic.
+# A 16-entry load/store queue is not in the list: Yosys 0.33 did not finish it in 28 minutes.
 # The multiplier is left out (black box): its size does not depend on the configuration.
 cd "$(dirname "$0")/.." || exit 1
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
@@ -21,7 +22,6 @@ no checkpoints, recover at commit|-set CKPTS 0
 ROB 8|-set ROB_AW 3
 ROB 32|-set ROB_AW 5
 load/store queue 4|-set LSQ_AW 2
-load/store queue 16|-set LSQ_AW 4
 C
 echo; echo "longest chain of gates inside single blocks, default sizes"
 for m in reservation_station alu load_store_queue rename_table reorder_buffer; do
