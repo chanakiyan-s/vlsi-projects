@@ -1,242 +1,305 @@
-// Self-checking testbench for traffic_top. The reference model below is a
-// timetable: it holds "what is shown" and "how many seconds are left at least
-// and at most", and is written without looking at the states of the RTL.
+// Self-checking testbench for elevator_ctrl: a building with a car, a door and
+// passengers. The passengers know nothing about the RTL. They press buttons, get
+// in when the arrow shows their direction, and must arrive.
 `timescale 1ns/1ps
-module tb_traffic;
-    parameter MMIN = 6, MMAX = 15, SMIN = 4, SMAX = 10, YEL = 3, AR = 2, WLK = 5, CLR = 4;
-    parameter N_RANDOM = 400000;
-    reg clk = 0, rst_n = 0, tick = 0;
-    reg cm = 0, cs = 0, pb = 0, em = 0, es = 0, night = 0;
+module tb_elevator;
+    parameter N = 6, FW = 3;
+    parameter N_CLOCKS = 300000;
+    localparam S = 20, DOOR = 8, NP = 30, SEATS = 8;     // steps per floor, door steps, people
+    localparam T_DWELL = 4, T_HOLD = 12, T_TRAVEL = 20, TICK = 8;
+    reg clk = 0, rst_n = 1, tick = 0;
     always #5 clk = ~clk;
+    reg [N-1:0] btn_up = 0, btn_dn = 0, btn_car = 0;
+    reg btn_open = 0, btn_close = 0, obstruct = 0, overload = 0, fire = 0;
+    wire motor_up, motor_dn, door_open, lamp_up, lamp_dn, fault;
+    wire [N-1:0] call_up, call_dn, call_car; wire [FW-1:0] floor;
 
-    wire [2:0] m0, s0, m1, s1, cause0, cause1;
-    wire w0, d0, p0, f0, w1, d1, p1, f1;
-    traffic_top #(.ONEHOT(0), .T_MAIN_MIN(MMIN), .T_MAIN_MAX(MMAX), .T_SIDE_MIN(SMIN), .T_SIDE_MAX(SMAX),
-                  .T_YELLOW(YEL), .T_ALLRED(AR), .T_WALK(WLK), .T_CLEAR(CLR)) dut
-        (clk, rst_n, tick, cm, cs, pb, em, es, night, m0, s0, w0, d0, p0, f0, cause0);
-    traffic_top #(.ONEHOT(1), .T_MAIN_MIN(MMIN), .T_MAIN_MAX(MMAX), .T_SIDE_MIN(SMIN), .T_SIDE_MAX(SMAX),
-                  .T_YELLOW(YEL), .T_ALLRED(AR), .T_WALK(WLK), .T_CLEAR(CLR)) dut1
-        (clk, rst_n, tick, cm, cs, pb, em, es, night, m1, s1, w1, d1, p1, f1, cause1);
+    // ---- the building ------------------------------------------------------
+    integer pos = 0, door = 0, slow = 0, speed = 1;
+    reg     motor_broken = 0, pulled = 0; reg [N-1:0] sns_bad = 0;
+    reg  [N-1:0] sns;
+    integer z;
+    always @* begin
+        sns = sns_bad;
+        for (z = 0; z < N; z = z + 1) if (pos >= z*S - 2 && pos <= z*S + 2) sns[z] = 1;
+    end
+    wire door_closed = door == 0 && !pulled, door_opened = door == DOOR;
 
-    integer errors = 0, checks = 0, seed = 1, i, j;
+    elevator_ctrl #(.N(N), .FW(FW), .T_DWELL(T_DWELL), .T_HOLD(T_HOLD), .T_TRAVEL(T_TRAVEL)) dut (
+        .clk(clk), .rst_n(rst_n), .tick(tick), .btn_up(btn_up), .btn_dn(btn_dn), .btn_car(btn_car),
+        .btn_open(btn_open), .btn_close(btn_close), .obstruct(obstruct), .overload(overload), .fire(fire),
+        .sns(sns), .door_opened(door_opened), .door_closed(door_closed), .motor_up(motor_up), .motor_dn(motor_dn),
+        .door_open(door_open), .floor(floor), .lamp_up(lamp_up), .lamp_dn(lamp_dn),
+        .call_up(call_up), .call_dn(call_dn), .call_car(call_car), .fault(fault));
+
+    integer errors = 0, checks = 0, seed = 3, i, j, q;
     task check(input ok, input [56*8-1:0] what);
         begin
             checks = checks + 1;
             if (!ok) begin
                 errors = errors + 1;
-                if (errors < 10) $display("ERROR t=%0t: %0s (main %b side %b walk %b)", $time, what, m0, s0, w0);
+                if (errors < 10) $display("ERROR N=%0d t=%0t: %0s (pos %0d door %0d)", N, $time, what, pos, door);
+            end
+        end
+    endtask
+    function integer level(input integer p);    // floor number if the car is level, else -1
+        level = ((p + 2) % S <= 4) ? (p + 2) / S : -1;
+    endfunction
+
+    // ---- the ledger: open calls, kept by the testbench ----------------------
+    reg [N-1:0] lu, ld, lc, pu, pd, pc;
+    integer age_u [0:31], age_d [0:31], age_c [0:31], max_age;      // floors passed since the call
+    integer here, last_dir, was_pos, was_level, stops, trips;
+    reg     was_fault, was_up, was_dn, was_open, any_ahead, any_behind, must_stop;
+    reg     expect_run; integer expect_stop;
+    reg     healthy;            // no injected failure at the moment
+    task look(input integer f, input integer dir);  // calls ahead of floor f?
+        integer x;
+        begin
+            any_ahead = 0; any_behind = 0;
+            for (x = 0; x < N; x = x + 1) if (lu[x] || ld[x] || lc[x]) begin
+                if ((x - f) * dir > 0) any_ahead = 1;
+                if ((x - f) * dir < 0) any_behind = 1;
             end
         end
     endtask
 
-    // ---- reference timetable -------------------------------------------------
-    // show: "M" "m" main green/yellow, "S" "s" side, "W" "c" walk/clear, "r" all red, "F" night
-    reg [7:0] show, turn;
-    integer   left, spent;          // left: fixed seconds to go; spent: seconds of green so far
-    reg       want_s, want_p, odd;
-    reg       is_go;
-    task ref_reset; begin show = "r"; turn = "S"; left = AR; spent = 0; want_s = 0; want_p = 0; odd = 0; end endtask
-    task go(input [7:0] w, input integer t); begin show = w; left = t; spent = 0; end endtask
-    task choose;
-        if      (em)                    begin go("M", 0);   turn = "M"; end
-        else if (es)                    begin go("S", 0);   turn = "S"; end
-        else if (night)                 begin go("F", 0);   turn = "S"; end
-        else case (turn)
-            "M": if (want_p)            begin go("W", WLK); turn = "W"; end
-                 else if (want_s)       begin go("S", 0);   turn = "S"; end
-                 else                         go("M", 0);
-            "W": if (want_s)            begin go("S", 0);   turn = "S"; end
-                 else                   begin go("M", 0);   turn = "M"; end
-            default:                    begin go("M", 0);   turn = "M"; end
-        endcase
-    endtask
-    reg [7:0] was;
-    reg       others;
-    task ref_clock;     // called with the inputs that the next clock edge will see
+    // ---- people ---------------------------------------------------------------
+    integer from [0:NP-1], to [0:NP-1], st [0:NP-1], born [0:NP-1];   // st 0 away, 1 waiting, 2 aboard
+    integer aboard, carried, longest, now, people, t_open, dwell;
+    integer h_u [0:31], h_d [0:31], h_c [0:31];                        // how long a finger stays on a button
+    task finger(input integer kind, input integer f);
+        integer n;
         begin
-            was = show;
-            others = want_s || want_p;
-            if (tick) begin
-                odd = !odd; spent = spent + 1; left = left - 1;
-                case (show)
-                    "r": if (left <= 0) choose;
-                    "m", "s": if (left <= 0) go("r", AR);
-                    "c": if (left <= 0) go("r", AR);
-                    "W": if (left <= 0 || em || es) go("c", CLR);
-                    "F": if (em || es || !night) go("r", AR);
-                    "M": if (spent >= MMIN && !em) begin
-                            if (es || night) go("m", YEL);
-                            else if (others && (!cm || spent >= MMAX)) go("m", YEL);
-                         end
-                    "S": if (spent >= SMIN) begin
-                            if (em) go("s", YEL);
-                            else if (!es && (night || !cs || spent >= SMAX)) go("s", YEL);
-                         end
-                endcase
-            end
-            if (was != "S" && cs) want_s = 1;
-            if (was != "W" && pb) want_p = 1;
-            if (tick && show == "S") want_s = 0;
-            if (tick && show == "W") want_p = 0;
-        end
-    endtask
-
-    // lamps = function of the timetable, one clock later
-    reg [2:0] xm, xs; reg xw, xd;
-    task lamps;
-        begin
-            xm = 3'b100; xs = 3'b100; xw = 0; xd = 1;
-            case (show)
-                "M": xm = 3'b001;  "m": xm = 3'b010;
-                "S": xs = 3'b001;  "s": xs = 3'b010;
-                "W": begin xw = 1; xd = 0; end
-                "c": xd = odd;
-                "F": begin xm = odd ? 3'b010 : 0; xs = odd ? 3'b100 : 0; xd = 0; end
-                default: ;
-            endcase
-        end
-    endtask
-
-    // ---- measurements that use lamps only ---------------------------------------
-    integer seen [0:255];           // clocks spent in each part of the timetable
-    integer wait_s = 0, wait_p = 0, max_s = 0, max_p = 0, yel_t = 0;
-    localparam BOUND_S = YEL + AR + MMAX + YEL + AR + WLK + CLR + AR;
-    localparam BOUND_P = CLR + AR + SMAX + YEL + AR + MMAX + YEL + AR;
-    reg [2:0] pm = 3'b100;
-    reg       quiet = 0;            // no emergency or night mode since the request
-
-    task step(input t);             // one clock
-        begin
-            tick = t;
-            lamps;                  // expected after the edge: from the state before it
-            ref_clock;
-            @(posedge clk); #1;
-            check(m0 === xm && s0 === xs && w0 === xw && d0 === xd, "lamps differ from the timetable");
-            check({m1, s1, w1, d1, p1, f1} === {m0, s0, w0, d0, p0, f0}, "one-hot and binary version differ");
-            check(p0 === want_p, "button lamp");
-            check(!f0, "monitor reports a fault in a healthy system");
-            check(!((m0[0] || m0[1]) && (s0[0] || s0[1])) || night, "both roads open");
-            check(!(w0 && (m0 != 3'b100 || s0 != 3'b100)), "people and cars together");
-            if (pm == 3'b001) check(m0 == 3'b001 || m0 == 3'b010, "main green without yellow");
-            pm = m0;
-            if(f0 && errors<3) $display("cause %0d dark %0d %0d wg %b %b yel %0d",cause0,dut.u_mon.dark_m,dut.u_mon.dark_s,dut.u_mon.was_go_m,dut.u_mon.was_go_s,dut.u_mon.yel_m); seen[show] = seen[show] + 1;
-            // longest waiting time in ticks, only without emergencies
-            quiet = !(em || es || night) && (quiet || (!want_s && !want_p));
-            if (!quiet || !want_s) wait_s = 0; else if (t) wait_s = wait_s + 1;
-            if (!quiet || !want_p) wait_p = 0; else if (t) wait_p = wait_p + 1;
-            if (wait_s > max_s) max_s = wait_s;
-            if (wait_p > max_p) max_p = wait_p;
-            check(wait_s <= BOUND_S && wait_p <= BOUND_P, "somebody waits too long");
-        end
-    endtask
-    task sec(input integer n); integer q; begin
-        for (q = 0; q < n; q = q + 1) begin step(1); step(0); step(0); end
-    end endtask
-    task reset; begin
-        {cm, cs, pb, em, es, night, tick} = 0; pm = 3'b100; quiet = 0;
-        rst_n = 1; #1; rst_n = 0; ref_reset; #2;
-        check(m0 === 3'b100 && s0 === 3'b100 && w0 === 0 && d0 === 1, "reset is not all red");
-        @(posedge clk); #1; rst_n = 1;
-    end endtask
-
-    // Expected lamp for each second, written by hand. x means "either"
-    task expect_for(input integer n, input [2:0] m, input [2:0] s, input w, input [56*8-1:0] what);
-        integer q;
-        for (q = 0; q < n; q = q + 1) begin
-            check(m0 === m && s0 === s && w0 === w, what); sec(1);
-        end
-    endtask
-    task settle; begin step(0); end endtask
-
-    integer fault_runs = 0;
-    task inject(input integer kind);    // broken lamp drivers: the monitor must react
-        integer q; reg hit;
-        begin
-            reset; pb = 1; cs = 1; sec(3); pb = 0;
-            // wait until main is green, then break something
-            while (m0 != 3'b001) step(1);
+            n = 1 + ($random(seed) & 3);
             case (kind)
-                0: force dut.u_ctl.side_o = 3'b001;       // second green
-                1: force dut.u_ctl.main_o = 3'b101;       // two lamps
-                2: force dut.u_ctl.main_o = 3'b000;       // dead signal
-                3: force dut.u_ctl.main_o = 3'b100;       // green to red
-                4: force dut.u_ctl.walk_o = 1'b1;
-                5: begin while (m0 != 3'b010) step(1); step(1); force dut.u_ctl.main_o = 3'b100; end // short yellow
+                0: if (h_u[f] == 0 && !btn_up[f])  h_u[f] = n;
+                1: if (h_d[f] == 0 && !btn_dn[f])  h_d[f] = n;
+                2: if (h_c[f] == 0 && !btn_car[f]) h_c[f] = n;
             endcase
-            hit = 0;
-            for (q = 0; q < 30 && !hit; q = q + 1) begin tick = 1; @(posedge clk); #1; hit = f0; end
-            check(hit && q <= 6, "monitor missed a fault");
-            $display("kind %0d hit %b q %0d cause %0d",kind,hit,q,cause0); check(cause0 == (kind == 0 || kind == 4 ? 1 : kind == 1 ? 2 : 4), "cause code");
-            release dut.u_ctl.side_o; release dut.u_ctl.main_o; release dut.u_ctl.walk_o;
-            for (q = 0; q < 40; q = q + 1) begin
-                @(posedge clk); #1;
-                check(f0 && m0[1:0] == 0 && s0[1:0] == 0 && m0 == s0 && !w0 && d0, "fault must hold flashing red");
-            end
-            fault_runs = fault_runs + 1;
+        end
+    endtask
+    task live;                  // one clock in the life of all passengers
+        integer p, f;
+        begin
+            f = level(pos);
+            for (p = 0; p < NP; p = p + 1) case (st[p])
+                0: if (p < people && ($random(seed) & 1023) == 0) begin
+                       from[p] = $unsigned($random(seed)) % N;
+                       to[p] = ($random(seed) & 1) ? 0 : $unsigned($random(seed)) % N;
+                       if (from[p] != to[p]) begin st[p] = 1; born[p] = now; end
+                   end
+                1: if (door_opened && f == from[p] && (to[p] > from[p] ? lamp_up : lamp_dn) && aboard < SEATS && !fire) begin
+                       if (($random(seed) & 3) == 0) begin st[p] = 2; aboard = aboard + 1; finger(2, to[p]); end
+                   end else if (!(to[p] > from[p] ? lu[from[p]] : ld[from[p]]) && !(door_open && f == from[p]) && ($random(seed) & 15) == 0)
+                       finger(to[p] > from[p] ? 0 : 1, from[p]);
+                2: if (door_opened && (f == to[p] || fire)) begin
+                       if (($random(seed) & 1) == 0 || !door_open) begin
+                           st[p] = 0; aboard = aboard - 1;
+                           if (!fire) begin
+                               carried = carried + 1;
+                               if (now - born[p] > longest) longest = now - born[p];
+                           end
+                       end
+                   end else if (!lc[to[p]] && ($random(seed) & 7) == 0) finger(2, to[p]);
+            endcase
         end
     endtask
 
-    integer d_cm, d_cs, d_pb, d_em, d_n, d_t;
-    initial begin
-        for (i = 0; i < 256; i = i + 1) seen[i] = 0;
-        if ($test$plusargs("vcd")) begin $dumpfile("sim/traffic.vcd"); $dumpvars(0, tb_traffic); end
-        // 1. The full cycle with everybody waiting, second by second
-        reset; cm = 1; cs = 1; pb = 1;
-        settle;
-        expect_for(AR,   3'b100, 3'b100, 0, "start: all red");       pb = 0;
-        expect_for(MMAX, 3'b001, 3'b100, 0, "main green, maximum");
-        expect_for(YEL,  3'b010, 3'b100, 0, "main yellow");
-        expect_for(AR,   3'b100, 3'b100, 0, "all red");
-        expect_for(WLK,  3'b100, 3'b100, 1, "walk");
-        expect_for(CLR + AR, 3'b100, 3'b100, 0, "clear and all red");
-        expect_for(SMAX, 3'b100, 3'b001, 0, "side green, maximum");
-        expect_for(YEL,  3'b100, 3'b010, 0, "side yellow");
-        expect_for(AR,   3'b100, 3'b100, 0, "all red");
-        // 2. Nobody else: main stays green for ever; one side car gets the minimum
-        reset; settle; sec(AR + 60);
-        check(m0 === 3'b001, "main must stay green when nobody waits");
-        cs = 1; step(0); cs = 0; sec(1);
-        check(m0 === 3'b010, "a side car is served at once after a long green");
-        sec(YEL + AR); expect_for(SMIN, 3'b100, 3'b001, 0, "side green, minimum");
-        check(s0 === 3'b010, "side yellow after the minimum");
-        // 3. Emergency and night mode, asked for at every second of the full cycle
-        for (j = 0; j < 3; j = j + 1)
-            for (i = 0; i < 60; i = i + 1) begin
-                reset; cm = 1; cs = 1; pb = 1; sec(i); pb = 0;
-                em = j == 0; es = j == 1; night = j == 2; sec(30);
-                check(j == 0 ? m0 === 3'b001 : j == 1 ? s0 === 3'b001 : d0 === 0 && !w0 && m0 != 3'b001,
-                      "emergency or night mode not reached");
-                em = 0; es = 0; night = 0; sec(20);
+    // ---- one clock: checks, plant, ledger -----------------------------------
+    reg people_on; reg [N-1:0] stuck_u, stuck_c;
+    integer hold_ticks;
+    task clock;
+        integer p;
+        begin
+            now = now + 1;
+            tick = (now % TICK) == 0;
+            for (p = 0; p < N; p = p + 1) begin
+                btn_up[p]  = h_u[p] > 0 || stuck_u[p]; if (h_u[p] > 0) h_u[p] = h_u[p] - 1;
+                btn_dn[p]  = h_d[p] > 0;               if (h_d[p] > 0) h_d[p] = h_d[p] - 1;
+                btn_car[p] = h_c[p] > 0 || stuck_c[p]; if (h_c[p] > 0) h_c[p] = h_c[p] - 1;
             end
-        // both emergencies: main road first, then the side road
-        reset; em = 1; es = 1; sec(30); check(m0 === 3'b001, "main road emergency first");
-        em = 0; sec(30); check(s0 === 3'b001, "then the side road");
-        // 4. Lamp faults
-        for (i = 0; i < 6; i = i + 1) inject(i);
-        // 5. Random traffic with changing densities
-        reset;
-        for (i = 0; i < N_RANDOM; i = i + 1) begin
-            if (i % 2000 == 0) begin
-                d_cm = $random(seed) & 127; d_cs = $random(seed) & 127; d_pb = $random(seed) & 63;
-                d_em = ($random(seed) & 3) ? 0 : 4; d_n = ($random(seed) & 3) ? 0 : 6; d_t = 1 + ($random(seed) & 3);
-                if (($random(seed) & 7) == 0) begin d_cm = 127; d_cs = 127; end
+            was_up = motor_up; was_dn = motor_dn; was_open = door_open; was_level = level(pos); was_fault = fault;
+            // calls as they stand when the controller decides
+            look(here, last_dir);
+            #1;
+            check(!(motor_up && motor_dn), "both motor directions");
+            check(!((motor_up || motor_dn) && !door_closed), "motor runs with an open door");
+            check(!(door_open && level(pos) < 0), "door opens between floors");
+            check(!(door_open && (motor_up || motor_dn)), "door command while the motor runs");
+            check(!(lamp_up && lamp_dn), "both arrows");
+            if (healthy) check(!fault, "fault without a reason");
+            if (motor_up || motor_dn) begin
+                for (p = 0; p < NP; p = p + 1) if (st[p] == 2 && !fire && dut.up == motor_up && !recall_run)
+                    check((to[p] > from[p]) == motor_up, "a passenger is carried in the wrong direction");
             end
-            if (($random(seed) & 7) == 0) cm = ($random(seed) & 127) <= d_cm;
-            if (($random(seed) & 7) == 0) cs = ($random(seed) & 127) <= d_cs;
-            pb = ($random(seed) & 255) < d_pb;
-            em = d_em != 0 && (em ? ($random(seed) & 63) != 0 : ($random(seed) & 255) < d_em);
-            es = d_em != 0 && (es ? ($random(seed) & 63) != 0 : ($random(seed) & 255) < d_em);
-            night = d_n != 0 && (night ? ($random(seed) & 63) != 0 : ($random(seed) & 255) < d_n);
-            if (($random(seed) & 16383) == 0) reset;
-            step(($random(seed) & 3) < d_t);
+            @(posedge clk); #1;
+            // the ledger learns the new presses, except in fire mode, homing or fault
+            lu = lu | (btn_up & ~pu); ld = ld | (btn_dn & ~pd); lc = lc | (btn_car & ~pc);
+            lu[N-1] = 0; ld[0] = 0;
+            pu = btn_up; pd = btn_dn; pc = btn_car;
+            if (fire || homing || was_fault) begin lu = 0; ld = 0; lc = 0; end
+            homing = dut.state == 0;
+            if (door_open && !fire) begin
+                here = level(pos); lc[here] = 0;
+                if (lamp_up) lu[here] = 0; if (lamp_dn) ld[here] = 0;
+                check(lamp_up || lamp_dn, "arrow missing while the door is open");
+            end
+            check(call_up === lu && call_dn === ld && call_car === lc, "call lamps differ from the ledger");
+            // motor start: is the direction right? (rule: go on while there are calls ahead)
+            if ((motor_up || motor_dn) && !(was_up || was_dn) && !fire && !homing && healthy && !recall_run) begin
+                p = motor_up ? 1 : -1;
+                if (p != last_dir) check(!any_ahead, "turned round although there are calls ahead");
+                look(here, p); check(any_ahead, "started without a call ahead");
+                last_dir = p;
+            end
+            if (door_open) last_dir = lamp_up ? 1 : lamp_dn ? -1 : last_dir;
+            // stop at a floor exactly when there is a reason
+            if (expect_run && !fire && healthy) begin
+                check((motor_up || motor_dn) == !must_stop, must_stop ? "passed a floor with a call" : "stopped without a reason");
+                if (must_stop) stops = stops + 1;
+            end
+            expect_run = 0;
+            // the car and the door move
+            slow = slow + 1;
+            if (slow >= speed) begin
+                slow = 0;
+                if (!motor_broken) pos = pos + (motor_up ? 1 : 0) - (motor_dn ? 1 : 0);
+                if (door_open) begin if (door < DOOR) door = door + 1; end
+                else if (door > 0 && !(obstruct && door < 5)) door = door - 1;     // blocked by a person
+            end
+            check(pos >= -2 && pos <= (N-1)*S + 2, "car left the shaft");
+            // arrival at a new floor
+            if (level(pos) >= 0 && was_level < 0) begin
+                here = level(pos); trips = trips + 1;
+                for (p = 0; p < N; p = p + 1) begin
+                    age_u[p] = lu[p] ? age_u[p] + 1 : 0; age_d[p] = ld[p] ? age_d[p] + 1 : 0; age_c[p] = lc[p] ? age_c[p] + 1 : 0;
+                    if (age_u[p] > max_age) max_age = age_u[p];
+                    if (age_d[p] > max_age) max_age = age_d[p];
+                    if (age_c[p] > max_age) max_age = age_c[p];
+                end
+                if (motor_up || motor_dn) begin
+                    p = motor_up ? 1 : -1; look(here, p);
+                    must_stop = lc[here] || (motor_up ? lu[here] : ld[here]) || !any_ahead;
+                    expect_run = !homing; recall_run = 0;
+                end
+            end
+            for (p = 0; p < N; p = p + 1) begin
+                if (!lu[p]) age_u[p] = 0; if (!ld[p]) age_d[p] = 0; if (!lc[p]) age_c[p] = 0;
+            end
+            if (fire) recall_run = 1;           // after a recall the car may finish its way first
+            if (door_open) recall_run = 0;
+            check(max_age <= 2*(N-1), "a call was passed too often");
+            if (people_on) live;
         end
-        $display("  shown (clocks): main green %0d yellow %0d, side green %0d yellow %0d, walk %0d clear %0d, all red %0d, night %0d",
-                 seen["M"], seen["m"], seen["S"], seen["s"], seen["W"], seen["c"], seen["r"], seen["F"]);
-        $display("  longest wait: side car %0d ticks (limit %0d), pedestrian %0d ticks (limit %0d); %0d lamp faults caught",
-                 max_s, BOUND_S, max_p, BOUND_P, fault_runs);
-        check(max_s > BOUND_S - 4 && max_p > BOUND_P - 4, "random traffic never came near the worst case");
-        if (errors == 0) $display("PASSED traffic: %0d checks, 0 errors", checks);
-        else             $display("FAILED traffic: %0d errors in %0d checks", errors, checks);
+    endtask
+    reg homing, recall_run;
+
+    task reset(input integer p, input integer d);   // start anywhere in the shaft
+        integer x;
+        begin
+            {btn_up, btn_dn, btn_car, btn_open, btn_close, obstruct, overload, fire, pulled, motor_broken, sns_bad} = 0;
+            stuck_u = 0; stuck_c = 0; pos = p; door = d; people_on = 0; aboard = 0;
+            for (x = 0; x < NP; x = x + 1) st[x] = 0;
+            for (x = 0; x < 32; x = x + 1) begin h_u[x] = 0; h_d[x] = 0; h_c[x] = 0; age_u[x] = 0; age_d[x] = 0; age_c[x] = 0; end
+            lu = 0; ld = 0; lc = 0; pu = 0; pd = 0; pc = 0; homing = 1; recall_run = 0; expect_run = 0; healthy = 1;
+            here = 0; last_dir = -1; max_age = 0;
+            rst_n = 1; #1; rst_n = 0; #1; check(!motor_up && !(door_open), "outputs in reset");
+            @(posedge clk); #1; rst_n = 1;
+            x = 0; while (homing && x < 2000) begin clock; x = x + 1; end
+            check(!homing && level(pos) == (p + 2) / S, "homing"); here = level(pos);
+        end
+    endtask
+    task run(input integer n); integer x; for (x = 0; x < n; x = x + 1) clock; endtask
+    task until_open(input integer f, input integer limit, input [56*8-1:0] what);
+        integer x;
+        begin
+            x = 0; while (!(door_opened && level(pos) == f) && x < limit) begin clock; x = x + 1; end
+            check(door_opened && level(pos) == f, what);
+        end
+    endtask
+    task until_quiet(input integer limit);
+        integer x;
+        begin
+            run(6); x = 0; while ((lu != 0 || ld != 0 || lc != 0 || door != 0 || door_open || motor_up || motor_dn) && x < limit) begin clock; x = x + 1; end
+            check(x < limit, "lift never comes to rest"); run(3);
+        end
+    endtask
+
+    initial begin
+        carried = 0; longest = 0; now = 0; stops = 0; trips = 0; people = NP; q = 0;
+        if ($test$plusargs("vcd")) begin $dumpfile("sim/elevator.vcd"); $dumpvars(0, tb_elevator); end
+        // 1. Homing from every position in the shaft, also with an open door
+        for (i = 0; i <= (N-1)*S; i = i + 3) reset(i, (level(i) >= 0) ? i % 9 : 0);
+        // 2. Dwell time: open for T_DWELL ticks after the door is open
+        reset(0, 0); finger(2, N-1); until_open(N-1, 5000, "car call to the top");
+        for (i = 0; door_open && i < 1000; i = i + 1) clock;
+        check(i > (T_DWELL-1)*TICK && i <= (T_DWELL+1)*TICK + 2, "dwell time"); until_quiet(5000);
+        // "up" on the top floor and "down" on the ground floor do not exist
+        h_u[N-1] = 2; h_d[0] = 2; run(20); check(!door_open && !motor_dn && !motor_up, "impossible buttons");
+        // 3. Light barrier and overload hold the door for any time; a finger on the button does not
+        finger(2, N-1); until_open(N-1, 5000, "open at the top"); obstruct = 1; run(3000); check(door_open, "light barrier must hold the door"); obstruct = 0;
+        until_quiet(500);
+        finger(2, N-1); until_open(N-1, 5000, "open at the top"); overload = 1; run(3000); check(door_open, "overload must hold the door"); overload = 0; until_quiet(500);
+        stuck_c[N-1] = 1; stuck_u[1 % (N-1)] = 1; run(200); finger(2, 0); until_open(0, 6000, "stuck buttons block the lift");
+        stuck_c = 0; stuck_u = 0; until_quiet(5000);
+        // many presses in a row keep the door only for T_HOLD ticks
+        finger(2, 0); finger(2, N-1);
+        until_open(0, 500, "open at 0"); j = 0;
+        while (level(pos) == 0 && j < 2000) begin btn_open = j[1]; clock; j = j + 1; end
+        btn_open = 0; check(j < (T_HOLD + T_DWELL + 4) * TICK + 60, "tapping a button keeps the lift"); until_quiet(5000);
+        // obstruction while closing reopens the door; the close button shortens the stop
+        finger(2, 0); until_quiet(9000); finger(2, 0); until_open(0, 100, "open button of this floor");
+        while (door_open) clock; clock; clock; obstruct = 1; clock; clock; check(door_open, "door must reopen"); run(30); obstruct = 0;
+        btn_close = 1; clock; clock; check(!door_open, "close button"); btn_close = 0; until_quiet(500);
+        btn_open = 1; run(10); check(door_open, "open button at rest"); btn_open = 0; until_quiet(1000);
+        // 4. Order of a round trip, written by hand: car goes 0 -> up calls -> top -> down call
+        if (N >= 5) begin
+            finger(0, 1); finger(1, 2); finger(2, 3);
+            until_open(1, 2000, "first 1 (up)"); check(lamp_up, "arrow up at 1");
+            until_open(3, 2000, "then 3 (car), 2 wants to go down");
+            check(ld[2], "floor 2 still waits");
+            until_open(2, 2000, "then 2 (down)"); check(lamp_dn, "arrow down at 2"); until_quiet(5000);
+        end
+        // 5. Fire recall from many positions of a busy lift
+        for (j = 0; j < 40; j = j + 1) begin
+            reset(0, 0); people_on = 1; run(1500 + 37 * j);
+            fire = 1; until_open(0, 4000, "fire recall to floor 0");
+            run(600); check(door_opened && level(pos) == 0 && lu == 0 && ld == 0 && lc == 0, "stay at 0 with the door open");
+            check(aboard == 0, "people still inside"); fire = 0; run(3000);
+        end
+        // 6. Failures: the motor must stop and stay off
+        for (j = 0; j < 4; j = j + 1) begin
+            reset(0, 0); finger(2, N-1); while (level(pos) >= 0) clock; run(3);
+            healthy = 0;
+            case (j)
+                0: begin motor_broken = 1; run((T_TRAVEL + 1) * TICK + 10); end
+                1: begin pulled = 1; #1; check(!motor_up, "door contact must cut the motor at once"); run(2); pulled = 0; end
+                2: begin sns_bad = 3; run(2); sns_bad = 0; end
+                3: begin if (N > 2) begin sns_bad = 1 << (N-1); run(2); end else begin motor_broken = 1; run(200); end sns_bad = 0; end
+            endcase
+            motor_broken = 0; check(fault, "fault not detected"); q = pos; finger(2, 0); finger(0, 0); run(500);
+            check(fault && pos == q && !door_open, "must stay stopped after a fault");
+        end
+        q = 40;
+        // 7. A long day with people, changing speed, crowds and children at the buttons
+        reset(0, 0); people_on = 1;
+        for (i = 0; i < N_CLOCKS; i = i + 1) begin
+            if (i % 5000 == 0) begin speed = 1 + ($random(seed) & 1); people = ($random(seed) & 1) ? NP : 2 + ($random(seed) & 3); end
+            obstruct = door_open && (obstruct ? ($random(seed) & 7) != 0 : ($random(seed) & 255) == 0) || (!door_open && door > 5 && ($random(seed) & 255) == 0);
+            btn_open  = ($random(seed) & 511) == 0; btn_close = ($random(seed) & 255) == 0;
+            overload  = door_open && aboard == SEATS && ($random(seed) & 31) == 0;
+            if (i == N_CLOCKS - 40000) people = 0;          // evening: everybody must get home
+            clock;
+        end
+        j = 0; for (i = 0; i < NP; i = i + 1) if (st[i] != 0) j = j + 1;
+        if (j) for (i=0;i<NP;i=i+1) if (st[i]!=0) $display("p%0d st%0d %0d->%0d born %0d now %0d aboard %0d calls %b %b %b up %b state %0d", i,st[i],from[i],to[i],born[i],now,aboard,lu,ld,lc,dut.up,dut.state); check(j == 0, "somebody never arrived");
+        until_quiet(2000);
+        $display("  N=%0d: %0d passengers carried, %0d floors passed, %0d stops checked, longest trip %0d ticks, a call was passed by at most %0d floor arrivals (limit %0d)",
+                 N, carried, trips, stops, longest / TICK, max_age, 2*(N-1));
+        check(carried > 500, "random test too weak");
+        if (errors == 0) $display("PASSED elevator N=%0d: %0d checks, 0 errors", N, checks);
+        else             $display("FAILED elevator N=%0d: %0d errors in %0d checks", N, errors, checks);
         $finish;
     end
 endmodule

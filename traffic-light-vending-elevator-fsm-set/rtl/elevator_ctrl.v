@@ -102,8 +102,13 @@ module elevator_ctrl #(
                                 (state == CLOSING && door_closed && !reopen && stop_closed));
     wire open_up    = up ^ ((state == CLOSING) ? turn_c : turn_a);
 
-    // While the door is open, the call in the car and the hall call of the served direction are answered.
-    wire serve_now = start_open || at_open;
+    wire idle_open  = state == IDLE && !start_open && (!door_closed || (btn_open && !open_q && !fire));
+    wire do_close   = state == OPEN && !reopen && !recalled && (timer >= T_DWELL[5:0] || btn_close || fire);
+    wire do_reopen  = state == CLOSING && (reopen || recalled);
+
+    // While the door command is "open", the call in the car and the hall call of the served
+    // direction are answered. A press in the very clock in which the door starts to close is kept.
+    wire serve_now = start_open || idle_open || do_reopen || (at_open && !do_close);
     wire dir_now   = start_open ? open_up : up;
     wire [N-1:0] clr_car = serve_now ? here : {N{1'b0}};
     wire [N-1:0] clr_up  = (serve_now &&  dir_now) ? here : {N{1'b0}};
@@ -135,13 +140,12 @@ module elevator_ctrl #(
                       else if (timer >= T_TRAVEL[5:0]) state <= FAULT;
                 IDLE: begin
                     timer <= 0; hold <= 0;
-                    if (!door_closed)                state <= OPENING;   // someone pulled the door
+                    if (start_open) begin up <= open_up; state <= OPENING; end
+                    else if (idle_open)              state <= OPENING;   // button, or someone pulled the door
                     else if (fire) begin
                         if (floor == 0)              state <= OPENING;
                         else begin up <= 1'b0;       state <= MOVE; end
                     end
-                    else if (start_open) begin up <= open_up; state <= OPENING; end
-                    else if (btn_open && !open_q)    state <= OPENING;
                     else if (ahead)                  state <= MOVE;
                     else if (behind) begin up <= !up; state <= MOVE; end
                 end
@@ -156,9 +160,9 @@ module elevator_ctrl #(
                     if (door_opened) state <= OPEN;
                 end
                 OPEN: if (reopen)                    timer <= 0;
-                      else if (!recalled && (timer >= T_DWELL[5:0] || btn_close || fire)) state <= CLOSING;
+                      else if (do_close)             state <= CLOSING;
                 CLOSING:
-                    if (reopen || recalled)          begin timer <= 0; state <= OPENING; end
+                    if (do_reopen)                   begin timer <= 0; state <= OPENING; end
                     else if (door_closed) begin
                         timer <= 0; hold <= 0;
                         if (fire)                    state <= IDLE;
