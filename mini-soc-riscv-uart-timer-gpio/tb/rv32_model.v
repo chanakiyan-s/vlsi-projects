@@ -29,7 +29,7 @@ module rv32_model #(parameter ROM_BYTES = 1024, parameter RAM_BYTES = 16384);
     end endtask
 
     task reset; begin
-        for (k = 0; k < 32; k = k + 1) x[k] = 0;
+        x[0] = 0;                                     // the others: the testbench writes them
         pc = 0; mie = 0; mpie = 0; en_t = 0; en_e = 0;
         mtvec = 0; mscratch = 0; mepc = 0; mcause = 0; mtval = 0; instret = 0; cyc_off = 0;
     end endtask

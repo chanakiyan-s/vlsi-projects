@@ -3,7 +3,7 @@
 # The hex files are part of the project, so the simulation works without the compiler.
 cd "$(dirname "$0")/../fw" || exit 1
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-CC="riscv64-unknown-elf-gcc -march=rv32i_zicsr_zifencei -mabi=ilp32 -Wall -Wextra -O2 -ffreestanding -fno-builtin --param=min-pagesize=0 -nostdlib -Wl,--build-id=none,--no-warn-rwx-segments"
+CC="riscv64-unknown-elf-gcc -march=rv32i_zicsr_zifencei -mabi=ilp32 -Wall -Wextra -O2 -ffreestanding -fno-builtin --param=min-pagesize=0 -fno-delete-null-pointer-checks -nostdlib -Wl,--build-id=none,--no-warn-rwx-segments"
 set -e
 build() {   # name | linker script | sources
     local n=$1 l=$2; shift 2

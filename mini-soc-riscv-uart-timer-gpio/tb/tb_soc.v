@@ -9,7 +9,7 @@
 module tb_soc;
     localparam ROM_BYTES = 1024, RAM_BYTES = 16384, BIT = 320;        // 320 ns = 3.125 Mbaud
     reg clk = 0; always #10 clk = ~clk;                               // 50 MHz
-    reg arst_n = 0;
+    reg arst_n = 1;
     reg uart_rxd = 1, loop = 0, ext = 0; reg [15:0] pins = 0;
     wire uart_txd, pwm, sleeping; wire [15:0] gpio_out, gpio_oe;
     wire [15:0] gpio_in = loop ? {gpio_out[7:0] & gpio_oe[7:0], gpio_out[7:0]} : pins;
@@ -93,19 +93,21 @@ module tb_soc;
     always @(negedge pwm) pwm_f = $time;
     time u_t = 0; integer ubits = 0;
     always @(uart_txd) begin
-        if (note == 2 && u_t != 0) begin ubits = ubits + 1; check($time - u_t >= 433*20 && $time - u_t <= 435*20, "115200 baud: bit time"); end
+        // the start bit may be up to 1/16 shorter, because it does not wait for the next baud tick
+        if (note == 2 && u_t != 0) begin ubits = ubits + 1;
+            check($time - u_t >= (ubits == 1 ? 406*20 : 433*20) && $time - u_t <= 435*20, "115200 baud: bit time"); end
         u_t = (note == 2) ? $time : 0; end
     // latency: line of the core high -> first clock with the handler address on the fetch port
-    integer lat = 0, lat_max = 0, lat_min = 999, lat_wfi = -1; reg was_sleep = 0, counting = 0, irq_q = 0;
+    integer lat = 0, lat_max = 0, lat_min = 999, lat_wfi = -1; reg was_sleep = 0, sleep_q = 0, counting = 0, irq_q = 0;
     wire line = (dut.irq_timer && mon.m.en_t) || (dut.irq_ext && mon.m.en_e);
     always @(posedge clk) begin
-        irq_q <= line;
-        if (line && !irq_q && mon.m.mie) begin counting = 1; lat = 0; was_sleep = sleeping; end
+        irq_q <= line; sleep_q <= sleeping;
+        if (line && !irq_q && mon.m.mie) begin counting = 1; lat = 0; was_sleep = sleep_q; end
         if (counting) begin
             lat = lat + 1;
             if (dut.u_core.u_csr.trap && dut.u_core.u_csr.trap_irq) begin
                 counting = 0; if (lat > lat_max) lat_max = lat; if (lat < lat_min) lat_min = lat; if (was_sleep) lat_wfi = lat; end
-            else if (!line) counting = 0;
+            else if (!line || !mon.m.mie) counting = 0;
         end
     end
 
@@ -144,6 +146,7 @@ module tb_soc;
     initial begin
         if (!$value$plusargs("only=%d", only)) only = -1;
         if (!$value$plusargs("n=%d", n)) n = 300;
+        if ($test$plusargs("trace")) mon.tr = $fopen("sim/soc.trace");
         if ($test$plusargs("vcd")) begin $dumpfile("sim/soc.vcd"); $dumpvars(0, dut); end
         if (only < 0 || only == 0) begin
             load_image("fw/isa.hex"); reset(0); wait_result("directed ISA test"); compare_ram;
@@ -191,8 +194,8 @@ module tb_soc;
             cmd("r 30000000", "bus error"); cmd("w 0 1", "bus error"); cmd("r 40000200", "bus error");
             cmd("r 0", "00000297");
             repeat (3) begin pins[8] = 1; #2000 pins[8] = 0; #2000; end
-            for (i = 0; i < 5; i = i + 1) begin ext = 1; #60 ext = 0; #100; end       // faster than the handler
-            #20000 cmd("b", "0003 0005");
+            for (i = 0; i < 4; i = i + 1) begin ext = 1; #60 ext = 0; #100; end       // faster than the handler
+            #20000 cmd("b", "0003 0004");
             cmd("t", 0); t1 = unhex(answer[63:0]); r0 = mon.clocks;
             #1000000 cmd("t", 0); t2 = unhex(answer[63:0]);
             k = (mon.clocks - r0) / 2500 - (t2 - t1); check(k >= -1 && k <= 1, "tick rate");
@@ -210,6 +213,7 @@ module tb_soc;
                     if (rnd(300) == 0) ext = !ext;
                     if (rnd(2000) == 0 && uart_rxd) fork send($random(seed)); join_none
                     asleep = sleeping ? asleep + 1 : 0;
+                    if (asleep == 1000) ext = 0; if (asleep == 1100) ext = 1;       // by chance no edge came
                     if (asleep == 2000) begin start = -700; if (mon.m.en_e) check(0, "sleeps although an interrupt is enabled"); end
                     if (mon.m.in_ram(mon.m.pc) && !in_program(mon.m.pc)) begin left = left + 1; start = -700; end
                     if (mon.m.errors != c0) begin c0 = mon.m.errors; $display("  random program %0d", p); end

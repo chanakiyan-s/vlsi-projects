@@ -90,6 +90,7 @@ int main(void)
     // ---------------------------------------------------- PLIC: order of three interrupts
     irq_off();
     PLIC_PRIO(IRQ_UART) = 5; PLIC_PRIO(IRQ_GPIO) = 2; PLIC_PRIO(IRQ_PIN) = 7; PLIC_ENABLE = 0xE;
+    for (uint32_t id; (id = PLIC_CLAIM) != 0; ) PLIC_CLAIM = id;       // edges from the GPIO test
     GPIO_IRQ_ST = 0xFFFF; GPIO_IRQ_EN = 0x0100;     // GPIO 8 = GPIO 0, rising edge
     UART_DATA = 1; while (!(UART_STATUS & 1)) ; UART_CTRL = 1;
     GPIO_OUT = 1;                                   // GPIO interrupt and ext_irq at once

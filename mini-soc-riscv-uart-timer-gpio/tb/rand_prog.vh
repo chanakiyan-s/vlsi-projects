@@ -54,7 +54,9 @@
             gw = {g12[11:5], src(0), 5'd30, 3'd0, g12[4:0], 7'h23}; gw[13:12] = rnd(3);
             if (rnd(2)) begin gw[31:25] = 0; gw[11] = 0; end
             if (rnd(8)) begin if (gw[13:12] != 0) gw[7] = 0; if (gw[13:12] == 2) gw[8] = 0; end
-            put(gw); end
+            put(gw);
+            if (rnd(3) == 0) put({gw[31:25], gw[11:9], 2'd0, 5'd30, 3'd2, dst(0), 7'h03});     // read it back at once
+            end
         26, 27, 28: begin                                             // branch, mostly forward
             gbr = rnd(8) ? 4 * (1 + rnd(12)) : -4 * (1 + rnd(12));
             if (rnd(40) == 0) gbr[1] = 1;
