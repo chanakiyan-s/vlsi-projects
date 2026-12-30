@@ -51,7 +51,17 @@ module tb_ooo_core;
         imem_data = unified ? dm[imem_addr[15:2]] : prog[(imem_addr & code_mask) >> 2];
         if (!imem_valid) imem_data = 32'hDEAD_BEEF;
     end
-    function [7:0] pat(input [31:0] a); pat = a[9:2] ^ a[17:10] ^ {a[1:0], 6'h15}; endfunction
+    // addresses above the 64 KB: a short list of written bytes, everything else reads a pattern
+    reg [31:0] far_a [0:1023];
+    reg [7:0]  far_d [0:1023];
+    integer    far_n;
+    function [7:0] pat(input [31:0] a);
+        integer j;
+        begin
+            pat = a[9:2] ^ a[17:10] ^ {a[1:0], 6'h15};
+            for (j = 0; j < far_n; j = j + 1) if (far_a[j] == a) pat = far_d[j];
+        end
+    endfunction
 
     integer lat = 1;             // 0: random latency, answers in random order
     integer cyc = 0;
@@ -68,13 +78,16 @@ module tb_ooo_core;
         end
     endfunction
     always @(posedge clk) if (rst) begin
-        pend = 0; dmem_rvalid <= 0; dev = 0;
+        pend = 0; dmem_rvalid <= 0; dev = 0; far_n = 0;
     end else begin
         if (dmem_valid & dmem_ready) begin
             if (dmem_addr[1:0] != 0) err("unaligned memory address", dmem_addr, 0);
             if (dmem_we) begin
                 for (i = 0; i < 4; i = i + 1) if (dmem_wstrb[i]) begin
                     if (dmem_addr < 32'h10000) dm[dmem_addr[15:2]][8*i +: 8] = dmem_wdata[8*i +: 8];
+                    else if (!dmem_addr[31]) begin
+                        far_a[far_n] = dmem_addr + i; far_d[far_n] = dmem_wdata[8*i +: 8]; far_n = far_n + 1;
+                    end
                 end
                 if (dmem_addr[31])
                     dev = dev + (dmem_wdata & {{8{dmem_wstrb[3]}}, {8{dmem_wstrb[2]}}, {8{dmem_wstrb[1]}}, {8{dmem_wstrb[0]}}});
@@ -109,6 +122,7 @@ module tb_ooo_core;
     always @(posedge clk) begin
         cyc = cyc + 1;
         if (running) begin
+            tracer;
             if (commit_valid & trap_valid) err("commit and trap together", 1, 0);
             if (commit_valid | trap_valid) begin
                 ref_m.step(dut.com_value);
@@ -176,7 +190,7 @@ module tb_ooo_core;
 
     task start;
         begin
-            rst = 1; running = 0; inv_on = 0; idle = 0; steps = 0; retired = 0; ended = 0;
+            rst = 1; running = 0; inv_on = 0; idle = 0; steps = 0; retired = 0; ended = 0; tn = 0;
             repeat (2) @(negedge clk);
             ref_m.reset; ref_m.unified = unified; ref_m.code_mask = code_mask;
             for (k = 0; k < 16384; k = k + 1) begin
@@ -202,8 +216,8 @@ module tb_ooo_core;
 
     `include "encode.vh"
     `include "random_program.vh"
-    `include "timing_tests.vh"
     `include "trace.vh"
+    `include "timing_tests.vh"
 
     integer seeds, first, s, t_on, trace_on, n0, max_steps;
     reg [8*200-1:0] hex;
@@ -234,7 +248,7 @@ module tb_ooo_core;
                 @(negedge clk);
                 finish_program;
             end
-            coverage_report;
+            if (seeds >= 100) coverage_report;
         end
         errors = errors + inv_errors;
         $display("%0d instructions compared, %0d invariant checks, %0d errors", checks, inv_checks, errors);

@@ -1,0 +1,197 @@
+== ROB 16, stations 4+2, load/store queue 8, 4 loads in flight, 4 checkpoints, out of order
+  coverage:
+    branches committed                           170824                     
+    mispredictions, recovered at once            23453                     
+    mispredictions, recovered at commit          0                     
+    recovery and register commit in one clock    11441                     
+    squashed inside the multiplier               959                     
+    squashed inside the divider                  262                     
+    load took its data from a store              11770                     
+    load waited for a store                      81164                     
+    load passed an older store                   26686                     
+    load held back by an unknown address         349391                     
+    answer for a squashed load dropped           2765                     
+    trap while loads are on their way            1230                     
+    device reads                                 9010                     
+    reorder buffer full                          238213                     
+    load/store queue full                        222249                     
+    no checkpoint free                           88                     
+    two units want the bus                       8804                     
+    CSR, MRET                                    69084                     
+    trap: misaligned jump                        999                     
+    trap: illegal instruction                    1214                     
+    trap: EBREAK                                 284                     
+    trap: misaligned load                        1987                     
+    trap: misaligned store                       1819                     
+    trap: ECALL                                  364                     
+1532834 instructions compared, 2776292 invariant checks, 0 errors
+TEST PASSED
+== ROB 16, stations 4+2, load/store queue 8, 4 loads in flight, 0 checkpoints, out of order
+  coverage:
+    branches committed                           170822                     
+    mispredictions, recovered at once            0                     
+    mispredictions, recovered at commit          20873                     
+    recovery and register commit in one clock    0                     
+    squashed inside the multiplier               0                     
+    squashed inside the divider                  0                     
+    load took its data from a store              12077                     
+    load waited for a store                      80708                     
+    load passed an older store                   27157                     
+    load held back by an unknown address         374783                     
+    answer for a squashed load dropped           6920                     
+    trap while loads are on their way            1199                     
+    device reads                                 9010                     
+    reorder buffer full                          249240                     
+    load/store queue full                        223560                     
+    no checkpoint free                           0                     
+    two units want the bus                       9507                     
+    CSR, MRET                                    69084                     
+    trap: misaligned jump                        999                     
+    trap: illegal instruction                    1214                     
+    trap: EBREAK                                 284                     
+    trap: misaligned load                        1986                     
+    trap: misaligned store                       1819                     
+    trap: ECALL                                  364                     
+1532836 instructions compared, 2915436 invariant checks, 0 errors
+TEST PASSED
+== ROB 16, stations 4+2, load/store queue 8, 4 loads in flight, 4 checkpoints, in-order issue
+  coverage:
+    branches committed                           170823                     
+    mispredictions, recovered at once            22047                     
+    mispredictions, recovered at commit          0                     
+    recovery and register commit in one clock    9929                     
+    squashed inside the multiplier               0                     
+    squashed inside the divider                  0                     
+    load took its data from a store              7706                     
+    load waited for a store                      42117                     
+    load passed an older store                   18135                     
+    load held back by an unknown address         161608                     
+    answer for a squashed load dropped           1372                     
+    trap while loads are on their way            786                     
+    device reads                                 9010                     
+    reorder buffer full                          65994                     
+    load/store queue full                        58116                     
+    no checkpoint free                           0                     
+    two units want the bus                       6048                     
+    CSR, MRET                                    69096                     
+    trap: misaligned jump                        999                     
+    trap: illegal instruction                    1214                     
+    trap: EBREAK                                 284                     
+    trap: misaligned load                        1989                     
+    trap: misaligned store                       1819                     
+    trap: ECALL                                  364                     
+1532763 instructions compared, 3151524 invariant checks, 0 errors
+TEST PASSED
+== ROB 16, stations 4+2, load/store queue 8, 4 loads in flight, 1 checkpoints, out of order
+  coverage:
+    branches committed                           170824                     
+    mispredictions, recovered at once            22851                     
+    mispredictions, recovered at commit          0                     
+    recovery and register commit in one clock    11392                     
+    squashed inside the multiplier               830                     
+    squashed inside the divider                  213                     
+    load took its data from a store              11676                     
+    load waited for a store                      79762                     
+    load passed an older store                   26337                     
+    load held back by an unknown address         346452                     
+    answer for a squashed load dropped           2611                     
+    trap while loads are on their way            1233                     
+    device reads                                 9010                     
+    reorder buffer full                          222497                     
+    load/store queue full                        217455                     
+    no checkpoint free                           53149                     
+    two units want the bus                       8787                     
+    CSR, MRET                                    69094                     
+    trap: misaligned jump                        999                     
+    trap: illegal instruction                    1214                     
+    trap: EBREAK                                 284                     
+    trap: misaligned load                        1989                     
+    trap: misaligned store                       1819                     
+    trap: ECALL                                  364                     
+1532842 instructions compared, 2782508 invariant checks, 0 errors
+TEST PASSED
+== ROB 32, stations 8+4, load/store queue 16, 8 loads in flight, 8 checkpoints, out of order
+  coverage:
+    branches committed                           170822                     
+    mispredictions, recovered at once            25329                     
+    mispredictions, recovered at commit          0                     
+    recovery and register commit in one clock    11368                     
+    squashed inside the multiplier               1264                     
+    squashed inside the divider                  464                     
+    load took its data from a store              20314                     
+    load waited for a store                      174435                     
+    load passed an older store                   28935                     
+    load held back by an unknown address         458238                     
+    answer for a squashed load dropped           3307                     
+    trap while loads are on their way            1306                     
+    device reads                                 9010                     
+    reorder buffer full                          103900                     
+    load/store queue full                        104895                     
+    no checkpoint free                           0                     
+    two units want the bus                       12772                     
+    CSR, MRET                                    69086                     
+    trap: misaligned jump                        999                     
+    trap: illegal instruction                    1214                     
+    trap: EBREAK                                 284                     
+    trap: misaligned load                        1987                     
+    trap: misaligned store                       1819                     
+    trap: ECALL                                  364                     
+1532839 instructions compared, 2648464 invariant checks, 0 errors
+TEST PASSED
+== ROB 64, stations 12+6, load/store queue 16, 8 loads in flight, 6 checkpoints, out of order
+  coverage:
+    branches committed                           170822                     
+    mispredictions, recovered at once            25754                     
+    mispredictions, recovered at commit          0                     
+    recovery and register commit in one clock    11005                     
+    squashed inside the multiplier               1373                     
+    squashed inside the divider                  515                     
+    load took its data from a store              21072                     
+    load waited for a store                      197215                     
+    load passed an older store                   29395                     
+    load held back by an unknown address         487681                     
+    answer for a squashed load dropped           3441                     
+    trap while loads are on their way            1310                     
+    device reads                                 9010                     
+    reorder buffer full                          6394                     
+    load/store queue full                        183130                     
+    no checkpoint free                           271                     
+    two units want the bus                       13787                     
+    CSR, MRET                                    69086                     
+    trap: misaligned jump                        999                     
+    trap: illegal instruction                    1214                     
+    trap: EBREAK                                 284                     
+    trap: misaligned load                        1986                     
+    trap: misaligned store                       1819                     
+    trap: ECALL                                  364                     
+1532845 instructions compared, 2640401 invariant checks, 0 errors
+TEST PASSED
+== ROB 8, stations 2+2, load/store queue 4, 2 loads in flight, 2 checkpoints, out of order
+  coverage:
+    branches committed                           170824                     
+    mispredictions, recovered at once            22642                     
+    mispredictions, recovered at commit          0                     
+    recovery and register commit in one clock    11634                     
+    squashed inside the multiplier               335                     
+    squashed inside the divider                  137                     
+    load took its data from a store              5243                     
+    load waited for a store                      26114                     
+    load passed an older store                   18102                     
+    load held back by an unknown address         272999                     
+    answer for a squashed load dropped           1689                     
+    trap while loads are on their way            786                     
+    device reads                                 9010                     
+    reorder buffer full                          539587                     
+    load/store queue full                        427234                     
+    no checkpoint free                           934                     
+    two units want the bus                       6384                     
+    CSR, MRET                                    69080                     
+    trap: misaligned jump                        999                     
+    trap: illegal instruction                    1214                     
+    trap: EBREAK                                 284                     
+    trap: misaligned load                        1987                     
+    trap: misaligned store                       1818                     
+    trap: ECALL                                  364                     
+1532769 instructions compared, 3100010 invariant checks, 0 errors
+TEST PASSED
+== ROB 4, stations 2+2, load/store queue 4, 1 loads in flight, 4 checkpoints, out of order

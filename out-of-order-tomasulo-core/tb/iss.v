@@ -23,12 +23,20 @@ module iss;
         integer i;
         begin
             for (i = 0; i < 32; i = i + 1) x[i] = 0;
-            pc = 0; mepc = 0; mtvec = 32'h10; mscratch = 0; mtval = 0; mcause = 0; instret = 0; dev = 0;
+            pc = 0; mepc = 0; mtvec = 32'h10; mscratch = 0; mtval = 0; mcause = 0; instret = 0; dev = 0; far_n = 0;
         end
     endtask
 
-    function [7:0] rdb(input [31:0] a);        // unmapped addresses return a pattern
-        rdb = (a < 32'h10000) ? m[a[15:0]] : (a[9:2] ^ a[17:10] ^ {a[1:0], 6'h15});
+    // addresses above the 64 KB: a short list of written bytes, everything else reads a pattern
+    reg [31:0] far_a [0:1023];
+    reg [7:0]  far_d [0:1023];
+    integer    far_n;
+    function [7:0] rdb(input [31:0] a);
+        integer j;
+        begin
+            rdb = (a < 32'h10000) ? m[a[15:0]] : (a[9:2] ^ a[17:10] ^ {a[1:0], 6'h15});
+            if (a >= 32'h10000) for (j = 0; j < far_n; j = j + 1) if (far_a[j] == a) rdb = far_d[j];
+        end
     endfunction
 
     task fault(input [3:0] c, input [31:0] v);
@@ -100,6 +108,9 @@ module iss;
                             o_strb[ea[1:0] + i] = 1;
                             o_sdata = o_sdata | (((b >> (8 * i)) & 32'hFF) << (8 * (ea[1:0] + i)));
                             if (ea < 32'h10000) m[ea[15:0] + i] = b >> (8 * i);
+                            else if (!ea[31]) begin
+                                far_a[far_n] = ea + i; far_d[far_n] = b >> (8 * i); far_n = far_n + 1;
+                            end
                         end
                         if (ea[31]) dev = dev + o_sdata;
                     end

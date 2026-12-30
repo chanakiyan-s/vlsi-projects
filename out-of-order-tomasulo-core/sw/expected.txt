@@ -1,0 +1,9 @@
+crc 1a5c07a3
+divide 8377d30a
+fib 00000179
+list 8a764eac
+matmul 128d6bb8
+selfmod 0000002a
+sieve 0000012f
+sort c24fa4ed
+triad 578af960

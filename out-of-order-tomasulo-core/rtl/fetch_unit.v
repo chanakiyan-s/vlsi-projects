@@ -25,8 +25,8 @@ module fetch_unit #(
 );
     reg [31:0] pc;
     reg        wait_jalr;
-    reg [1:0]  bht [0:(1<<BHT_AW)-1];
-    wire [1:0] ctr = bht[pc[BHT_AW+1:2]];
+    reg [(2<<BHT_AW)-1:0] bht;                    // 2-bit counters: 0, 1 not taken; 2, 3 taken
+    wire [1:0] ctr = bht[{pc[BHT_AW+1:2], 1'b0} +: 2];
     wire [31:0] in = imem_data;
     wire is_jal  = (in[6:0] == 7'b1101111);
     wire is_jalr = (in[6:0] == 7'b1100111);
@@ -39,7 +39,7 @@ module fetch_unit #(
     assign imem_addr = pc;
 
     wire [BHT_AW-1:0] ti = tr_pc[BHT_AW+1:2];
-    integer i;
+    wire [1:0] old = bht[{ti, 1'b0} +: 2];
     always @(posedge clk) begin
         if (rst) begin
             pc <= RESET_PC; ib_valid <= 1'b0; wait_jalr <= 1'b0;
@@ -53,10 +53,8 @@ module fetch_unit #(
             end else if (ib_take) ib_valid <= 1'b0;
         end
         if (go) begin ib_pc <= pc; ib_instr <= in; ib_taken <= guess; end
-        if (rst) for (i = 0; i < (1 << BHT_AW); i = i + 1) bht[i] <= 2'b01;
-        else if (tr_valid) begin
-            if (tr_taken & (bht[ti] != 2'b11)) bht[ti] <= bht[ti] + 2'b01;
-            if (~tr_taken & (bht[ti] != 2'b00)) bht[ti] <= bht[ti] - 2'b01;
-        end
+        if (rst) bht <= {(1 << BHT_AW){2'b01}};
+        else if (tr_valid & tr_taken  & (old != 2'b11)) bht[{ti, 1'b0} +: 2] <= old + 2'b01;
+        else if (tr_valid & ~tr_taken & (old != 2'b00)) bht[{ti, 1'b0} +: 2] <= old - 2'b01;
     end
 endmodule
