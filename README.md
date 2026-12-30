@@ -40,6 +40,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 34 | [Weight-stationary TPU with INT8 requantisation](weight-stationary-tpu-int8-requantise) | AI hardware, INT8 inference, formal | 8,106,787 checks over 6 configurations, exact clock counts, 295,519 outputs matched with ONNX Runtime, rounding formally proved, digit network on the RTL, 43 injected bugs caught |
 | 35 | [RISC-V interrupt controller (PLIC)](interrupt-controller-plic) | SoC peripheral, interrupts, formal | 1,012,281 checks over 10 configurations up to 1,023 sources, matched with QEMU, formally proved against a specification model, longest path cut from 151 to 28 gates, 35 injected bugs caught |
 | 36 | [RISC-V M extension: multiply and divide unit](riscv-m-extension-multiplier-divider) | Processor design, computer arithmetic, formal | 55,314,006 checks over 144 configurations, 8,110,080 results matched with a RISC-V emulator, runs C programs inside the 5-stage pipeline, small widths formally proved for all operation orders, 39 injected bugs caught |
+| 37 | [Clock divider and glitch-free clock mux](clock-divider-glitch-free-mux) | Clocking, clock-domain crossing, formal | 3,853,335 checks in 4 runs, gate-level run with random delays, no short pulse in either; the classic mux shown to fail when select turns back early, safe N-input version formally proved, 33 injected bugs caught |
 
 ## Run a project
 

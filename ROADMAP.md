@@ -38,7 +38,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] weight-stationary-tpu-int8-requantise
 - [x] riscv-m-extension-multiplier-divider
 - [x] interrupt-controller-plic
-- [~] clock-divider-glitch-free-mux (started 2026-12-30 04:41 IST)
+- [x] clock-divider-glitch-free-mux
 - [~] cdc-handshake-synchroniser-library (started 2026-12-30 04:59 IST)
 - [~] parallel-prefix-adder-comparison (started 2026-12-30 05:21 IST)
 - [~] out-of-order-tomasulo-core (started 2026-12-30 05:26 IST)
