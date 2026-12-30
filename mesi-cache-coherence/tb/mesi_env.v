@@ -392,7 +392,8 @@ module mesi_env #(
         mark;
     end endtask
 
-    integer i, r0, r1, r2, r3, sum, l0, l1, rounds;
+    reg [DW-1:0] sum_exp;
+    integer i, sum, l0, l1, rounds;
     integer L_hit, L_miss, L_c2c, L_upg, L_wb;
     integer t_false, t_sep, x_false, x_sep, x_tas, x_ttas, t_tas, t_ttas;
     initial begin
@@ -441,9 +442,9 @@ module mesi_env #(
         for (i = 0; i < 24; i = i + 1) begin
             // both share the line, both store
             op(0, LOAD, addr_of(l0,0), 0); op(1, LOAD, addr_of(l0,0), 0);
-            r0 = flat[addr_of(l0,0) >> OFF];
+            sum_exp = flat[addr_of(l0,0) >> OFF] + 2;      // DW bits wide, so it wraps like the RTL
             fork op(0, ADD, addr_of(l0,0), 1); begin repeat (i % 8) @(posedge clk); op(1, ADD, addr_of(l0,0), 1); end join
-            `CHK(flat[addr_of(l0,0) >> OFF] == ((r0 + 2) & {DW{1'b1}}), "an update was lost")
+            `CHK(flat[addr_of(l0,0) >> OFF] == sum_exp, "an update was lost")
             // core 0 writes a dirty line back while core 1 asks for it
             op(0, STORE, addr_of(l0,0), i);
             fork op(0, LOAD, addr_of(l1,0), 0); begin repeat (i % 8) @(posedge clk); op(1, i[3] ? STORE : LOAD, addr_of(l0,0), 77); end join

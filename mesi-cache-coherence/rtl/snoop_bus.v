@@ -43,6 +43,7 @@ module snoop_bus #(
     output wire [LA-1:0]   ev_addr
 `ifdef FORMAL
     , output wire [2:0]    f_bus,
+    output wire [CW-1:0]   f_last,
     output wire [LB-1:0]   f_line,
     output wire            f_shared, f_dirty
 `endif
@@ -138,6 +139,7 @@ module snoop_bus #(
     assign ev_addr  = addr;
 `ifdef FORMAL
     assign f_bus = bs;
+    assign f_last = last;
     assign f_line = line;
     assign f_shared = shared;
     assign f_dirty = dirty;

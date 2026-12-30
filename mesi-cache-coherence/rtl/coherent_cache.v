@@ -44,8 +44,15 @@ module coherent_cache #(
     output wire            snp_dirty,
     output wire [LB-1:0]   snp_line
 `ifdef FORMAL
-    , output wire [3*SETS-1:0] f_state,
-    output wire            f_busy
+    , input wire [LA-1:0]  f_look,        // the proof looks at this line
+    output wire [2:0]      f_st, f_own,   // its state here; state at the place we use
+    output wire [LB-1:0]   f_data,
+    output wire            f_busy,
+    output wire [1:0]      f_op,
+    output wire [LA-1:0]   f_line,
+    output wire [((LINE_WORDS < 2) ? 1 : $clog2(LINE_WORDS))-1:0] f_word,
+    output wire [DW-1:0]   f_wdata,
+    output wire [DW/8-1:0] f_wstrb
 `endif
 );
     localparam [2:0] I = 3'd0, S = 3'd1, E = 3'd2, M = 3'd3, O = 3'd4;
@@ -154,7 +161,17 @@ module coherent_cache #(
             data[idx] <= merged;
 
 `ifdef FORMAL
-    assign f_state = state;
+    wire [IW-1:0] fidx;
+    generate if (SL == 0) begin : g_f1 assign fidx = 1'b0; end
+             else begin : g_f assign fidx = f_look[IW-1:0]; end endgenerate
+    assign f_st    = (tag[fidx] == f_look[LA-1 -: TW]) ? state[3*fidx +: 3] : I;
+    assign f_own   = st;
+    assign f_data  = data[fidx];
     assign f_busy  = busy;
+    assign f_op    = op;
+    assign f_line  = line_a;
+    assign f_word  = word;
+    assign f_wdata = wdata;
+    assign f_wstrb = wstrb;
 `endif
 endmodule

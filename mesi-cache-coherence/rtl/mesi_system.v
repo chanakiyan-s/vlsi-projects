@@ -35,14 +35,18 @@ module mesi_system #(
     output wire [1:0]        ev_cmd,
     output wire [LA-1:0]     ev_addr
 `ifdef FORMAL
-    , output wire [3*SETS*N-1:0] f_state,
-    output wire [N-1:0]      f_busy, f_req,
-    output wire [2*N-1:0]    f_cmd,
-    output wire [LA*N-1:0]   f_reqaddr,
-    output wire [LB*N-1:0]   f_wline,
-    output wire [N-1:0]      f_done,
+    , input wire [LA-1:0]    f_look,
+    output wire [3*N-1:0]    f_st, f_own,
+    output wire [LB*N-1:0]   f_data,
+    output wire [N-1:0]      f_busy, f_req, f_done,
+    output wire [2*N-1:0]    f_op, f_cmd,
+    output wire [LA*N-1:0]   f_line, f_reqaddr,
+    output wire [((LINE_WORDS < 2) ? 1 : $clog2(LINE_WORDS))*N-1:0] f_word,
+    output wire [DW*N-1:0]   f_wdata,
+    output wire [DW/8*N-1:0] f_wstrb,
     output wire [2:0]        f_bus,
-    output wire [LB-1:0]     f_line,
+    output wire [CW-1:0]     f_last,
+    output wire [LB-1:0]     f_busline,
     output wire              f_shared, f_dirty
 `endif
 );
@@ -54,6 +58,10 @@ module mesi_system #(
     wire [LB-1:0]   fill_line;
     wire            snp_inv, snp_keep;
     wire [LA-1:0]   snp_addr;
+
+`ifdef FORMAL
+    localparam FW = (LINE_WORDS < 2) ? 1 : $clog2(LINE_WORDS);
+`endif
 
     genvar c;
     generate for (c = 0; c < N; c = c + 1) begin : g_core
@@ -69,7 +77,9 @@ module mesi_system #(
             .snp_valid(snp_valid[c]), .snp_inv(snp_inv), .snp_keep(snp_keep), .snp_addr(snp_addr),
             .snp_hit(snp_hit[c]), .snp_dirty(snp_dirty[c]), .snp_line(snp_line[LB*c +: LB])
 `ifdef FORMAL
-            , .f_state(f_state[3*SETS*c +: 3*SETS]), .f_busy(f_busy[c])
+            , .f_look(f_look), .f_st(f_st[3*c +: 3]), .f_own(f_own[3*c +: 3]), .f_data(f_data[LB*c +: LB]),
+            .f_busy(f_busy[c]), .f_op(f_op[2*c +: 2]), .f_line(f_line[LA*c +: LA]), .f_word(f_word[FW*c +: FW]),
+            .f_wdata(f_wdata[DW*c +: DW]), .f_wstrb(f_wstrb[DW/8*c +: DW/8])
 `endif
         );
     end endgenerate
@@ -84,14 +94,13 @@ module mesi_system #(
         .mem_wline(mem_wline), .mem_rvalid(mem_rvalid), .mem_rline(mem_rline),
         .ev_valid(ev_valid), .ev_core(ev_core), .ev_cmd(ev_cmd), .ev_addr(ev_addr)
 `ifdef FORMAL
-        , .f_bus(f_bus), .f_line(f_line), .f_shared(f_shared), .f_dirty(f_dirty)
+        , .f_bus(f_bus), .f_last(f_last), .f_line(f_busline), .f_shared(f_shared), .f_dirty(f_dirty)
 `endif
     );
 `ifdef FORMAL
     assign f_req = req;
     assign f_cmd = req_cmd;
     assign f_reqaddr = req_addr;
-    assign f_wline = req_wline;
     assign f_done = done;
 `endif
 endmodule
