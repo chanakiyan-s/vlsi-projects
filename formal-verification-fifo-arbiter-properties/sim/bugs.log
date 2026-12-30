@@ -11,9 +11,9 @@ push and pop together counts as pop                        11        5  F1 F2 F3
 refused word overwrites memory                              8        8  F4 F5
 reset forgets the read pointer                              4        4  F4 F5
 RARE: one data value of 2^32 is damaged                MISSED        4  F5
-   3 more simulations of 1,000,000 clocks each   MISSED, MISSED, MISSED; PDR needed 0.1 s
+   3 more simulations of 1,000,000 clocks each   MISSED, MISSED, MISSED; PDR: 0.1 s, trace of 4 clocks
 RARE: word lost after 100 full clocks in a row         MISSED  timeout  F1 F2 F3 F4 F5
-   3 more simulations of 1,000,000 clocks each   clock 79772, clock 218323, clock 71003; PDR needed 3.9 s
+   3 more simulations of 1,000,000 clocks each   clock 79772, clock 218323, clock 71003; PDR: 2.7 s, trace of 107 clocks
 turn moves on without a transfer                           13        4  A4 A5 A6
 grant stays after its requester gave up                    19        4  A2 A6
 better request steals a stalled grant                      13        4  A4 A6
@@ -28,7 +28,8 @@ arbiter does not know about the stall                       5        5  M5 M7
 arbiter believes there is always a stall                    7        6  M7
 data of all FIFOs mixed together                            4        4  M1 M2 M3 M5 M6 M7
 source number of the neighbour                              4        4  M1 M2 M3 M6 M7
+source number can be 3 with 3 inputs                        4        4  M1 M2 M3 M4 M6 M7
 
-25 bugs: simulation caught 23, formal caught 25
-Rules that no bug has broken: M4
+26 bugs: simulation caught 24, formal caught 26
+Rules that no bug has broken: none
 TEST PASSED

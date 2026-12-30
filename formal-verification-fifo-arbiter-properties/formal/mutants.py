@@ -54,7 +54,7 @@ def simulate(rtl, dev, p, clocks, seed=1):
 def formal(rtl, dev, p):
     names, _ = fv.build_aig(W + "/m.aig", "f_" + dev, p, rtl=rtl)
     r, sec = fv.pdr(W + "/m.aig", names, 300)
-    return sorted(n[:2] for n in names if r[n][0] == "FAILS"), max((v[1] for v in r.values() if v[1]), default=0), sec
+    return sorted(n[:2] for n in names if r[n] == "FAILS"), sec
 
 
 SIM = 20000
@@ -79,7 +79,7 @@ for name, f, a, b, dev, p in BUGS:
         rtl.append(f"{d}/{os.path.basename(src)}")
         open(rtl[-1], "w").write(s)
     clk, _ = simulate(rtl, dev, p, SIM)
-    rules, length, sec = formal(rtl, dev, p)
+    rules, sec = formal(rtl, dev, p)
     broken |= set(rules)
     fv.build_smt2(W + "/m.smt2", "f_" + dev, p, rtl=rtl)
     n, bn, bsec = fv.bmc(W + "/m.smt2", 20, timeout=60)
@@ -90,6 +90,7 @@ for name, f, a, b, dev, p in BUGS:
     print(f"{name:48} {'MISSED' if clk is None else clk:>12} {'> 20' if n is None else n:>8}  {' '.join(rules) or 'none'}", flush=True)
     if "RARE" in name:
         c2 = [simulate(rtl, dev, p, 1000000, s)[0] for s in (2, 3, 4)]
+        length, sec = fv.trace_length(W + "/m.aig")
         print(f"{'   3 more simulations of 1,000,000 clocks each':48} {', '.join('MISSED' if c is None else 'clock ' + str(c) for c in c2)}; PDR: {sec:.1f} s, trace of {length} clocks", flush=True)
 print(f"\n{len(BUGS)} bugs: simulation caught {by_sim}, formal caught {by_formal}")
 never = [r for r in RULES if r not in broken]

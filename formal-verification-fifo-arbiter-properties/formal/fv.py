@@ -63,30 +63,38 @@ def build_aig(aig, top, params=None, rtl=None, defines=(), ascii=False):
 
 
 def pdr(aig, names, timeout=300):
-    """Returns ({assertion: ("PROVED", None) or ("FAILS", clocks) or ("UNKNOWN", None)}, seconds)."""
+    """Returns ({assertion: "PROVED" or "FAILS" or "UNKNOWN"}, seconds).
+    With several outputs ABC prints only the frame in which PDR worked when it found the
+    counterexample. That is NOT the length of the trace. For the length, use trace_length()."""
     out, sec = run(["yosys-abc", "-c", f"read_aiger {aig}; pdr -a -T {timeout}"], timeout + 30)
-    res = {n: ("UNKNOWN", None) for n in names}
+    res = {n: "UNKNOWN" for n in names}
     if out is None:
         return res, sec
     m = re.search(r"All = (\d+)\. Proved = (\d+)\. Disproved = (\d+)\. Undecided = (\d+)", out)
     if not m:
         # a circuit that ABC finds trivial, or a single output
         if "Property proved" in out:
-            return {n: ("PROVED", None) for n in names}, sec
+            return {n: "PROVED" for n in names}, sec
         f = re.search(r"Output +(\d+) was asserted in frame +(\d+)", out)
         if f and len(names) == 1:
-            return {names[0]: ("FAILS", int(f.group(2)) + 1)}, sec
+            return {names[0]: "FAILS"}, sec
         raise RuntimeError("cannot read the answer of ABC:\n" + out[-800:])
     if int(m.group(1)) != len(names):
         raise RuntimeError(f"{m.group(1)} outputs but {len(names)} names")
     for f in re.finditer(r"Output +(\d+) was asserted in frame +(\d+)", out):
-        res[names[int(f.group(1))]] = ("FAILS", int(f.group(2)) + 1)
-    nfail = sum(v[0] == "FAILS" for v in res.values())
+        res[names[int(f.group(1))]] = "FAILS"
+    nfail = sum(v == "FAILS" for v in res.values())
     if nfail != int(m.group(3)):
         raise RuntimeError("count of failed outputs does not match:\n" + out[-800:])
     if int(m.group(4)) == 0:
-        res = {n: (v if v[0] == "FAILS" else ("PROVED", None)) for n, v in res.items()}
+        res = {n: ("FAILS" if v == "FAILS" else "PROVED") for n, v in res.items()}
     return res, sec
+
+
+def trace_length(aig, timeout=300):
+    """PDR for all rules together. Returns (clocks of its counterexample, seconds)."""
+    out, sec = run(["yosys-abc", "-c", f"read_aiger {aig}; pdr -T {timeout}; print_status"], timeout + 30)
+    return int(re.search(r"CEX: Po = +\d+ +Frame = +(\d+)", out).group(1)) + 1, sec
 
 
 def build_smt2(smt2, top, params=None, rtl=None, defines=()):

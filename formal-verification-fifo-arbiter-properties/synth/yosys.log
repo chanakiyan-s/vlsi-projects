@@ -961,6 +961,6 @@ Found and reported 0 problems.
 7.2. Executing DEMUXMAP pass.
 Dumping module `\stream_merge'.
 
-End of script. Logfile hash: 6140847b98, CPU: user 0.32s system 0.01s, MEM: 17.96 MB peak
+End of script. Logfile hash: 6140847b98, CPU: user 0.32s system 0.00s, MEM: 17.92 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 26% 24x opt_expr (0 sec), 17% 1x abc (0 sec), ...
+Time spent: 27% 24x opt_expr (0 sec), 16% 21x opt_clean (0 sec), ...
