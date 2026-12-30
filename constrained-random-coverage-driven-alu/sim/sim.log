@@ -1,0 +1,45 @@
+== Reference model against the real processor
+reference model against the x86-64 processor: 58000000 operations, 88000000 checks, 0 mismatches
+
+== Every operand pair, every operation code, both carry values, W = 8
+RESULT PASS W=8 mode=exhaustive operations=5505068 clocks=5505072 resets=0 checks=38535488 errors=0
+
+== Example of a coverage report: W = 32, feedback mode, seed 1
+  cp_op                    32    of 32    bins  100.00%
+  cx_op_a_b                1078  of 1078  bins  100.00%
+  cx_unary_a               21    of 21    bins  100.00%
+  cx_shift_a_amt           196   of 196   bins  100.00%
+  cx_shift_exact_junk      264   of 264   bins  100.00%
+  cx_op_relation           75    of 75    bins  100.00%
+  cx_op_flags              331   of 331   bins  100.00%
+  cx_carry_chain           16    of 16    bins  100.00%
+  cx_sequence              600   of 600   bins  100.00%
+  cp_clz_result            33    of 33    bins  100.00%
+  cp_popc_result           33    of 33    bins  100.00%
+  cx_saturation_limit      24    of 24    bins  100.00%
+  cx_occupancy_in_out      16    of 16    bins  100.00%
+  cp_full_stall_length     5     of 5     bins  100.00%
+  cp_hazard_out_stalled    2     of 2     bins  100.00%
+  cx_q_set_clear           8     of 8     bins  100.00%
+  cp_reset_occupancy       4     of 4     bins  100.00%
+  cp_mul_product_size      5     of 5     bins  100.00%
+CLOSED_AT 7134
+COVERAGE 2743 of 2743 bins = 100.00%
+RESULT PASS W=32 mode=feedback operations=7134 clocks=16504 resets=13 checks=100423 errors=0
+
+== Runs until coverage is 100% (constrained, feedback) and a fixed length (uniform), 10 seeds each
+W=8   uniform      10/10 passed    2000000 operations   31137624 checks  lowest coverage  83.91%
+W=8   constrained  10/10 passed    1089432 operations   16022319 checks  lowest coverage 100.00%  closed after 58682 to 286818, median 87498
+W=8   feedback     10/10 passed      75042 operations    1090836 checks  lowest coverage 100.00%  closed after 4268 to 12209, median 6691
+W=16  uniform      10/10 passed    2000000 operations   31137624 checks  lowest coverage  60.90%
+W=16  constrained  10/10 passed    1228804 operations   18034045 checks  lowest coverage 100.00%  closed after 67313 to 240933, median 111704
+W=16  feedback     10/10 passed      78059 operations    1152360 checks  lowest coverage 100.00%  closed after 5428 to 10470, median 7738
+W=32  uniform      10/10 passed    2000000 operations   31137624 checks  lowest coverage  59.86%
+W=32  constrained  10/10 passed    1555725 operations   22895710 checks  lowest coverage 100.00%  closed after 82058 to 261427, median 134615
+W=32  feedback     10/10 passed      78312 operations    1148010 checks  lowest coverage 100.00%  closed after 4590 to 10711, median 7510
+W=64  uniform      10/10 passed    2000000 operations   31137624 checks  lowest coverage  59.19%
+W=64  constrained  10/10 passed    1167629 operations   17123135 checks  lowest coverage 100.00%  closed after 59809 to 285018, median 89722
+W=64  feedback     10/10 passed      79830 operations    1178763 checks  lowest coverage 100.00%  closed after 5018 to 12124, median 7970
+
+TOTAL 121 runs, 121 passed, 18,857,901 operations, 16,382 resets, 241,731,162 checks, 0 errors
+ALL TESTS PASSED
