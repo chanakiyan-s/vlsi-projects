@@ -244,7 +244,7 @@ To run your own C program, put it in `sw/`, run `make programs` (needs `gcc-risc
 13. **What has Spectre to do with it?** A squashed load leaves no trace in the registers, but its request did reach the memory system. In this core you can see it: the answer comes back and is dropped. With a cache, the line would stay there, and its timing can be measured.
 
 ## Extensions to try
-- A return address stack, from the [branch predictor](../branch-predictor-bht-btb) project.
+- A return address stack, like the one in my `branch-predictor-bht-btb` project.
 - Dispatch and commit two instructions per clock, with two result buses.
 - Let loads pass stores with unknown addresses, and repeat them if the guess was wrong.
 - Interrupts: take them at commit, like a trap.

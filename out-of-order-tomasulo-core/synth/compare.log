@@ -2,3 +2,6 @@ configuration                                     gates    flops  depth
 default: ROB 16, 4 checkpoints                    51603     5282    117
 no checkpoints, recover at commit                 46658     4614    119
 8 checkpoints                                     55564     5946    115
+ROB 8                                             46331     4424    122
+ROB 32                                            63535     6788    128
+load/store queue 4                                40053     4876    116

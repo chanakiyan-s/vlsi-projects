@@ -279,3 +279,43 @@ TEST PASSED
 1532770 checks against the reference model, 3142243 invariant checks, 0 errors
 TEST PASSED
 == exact timing, default configuration
+  independent ADDI: dispatch to issue                                1        ok
+  independent ADDI: dispatch to commit                               2        ok
+  30 independent ADDI: gaps in the commit stream                     0        ok
+  30 dependent ADDI: gaps in the issue stream                        0        ok
+  DIV: issue to result                                               33       ok
+  consumer of DIV: issue after its result                            1        ok
+  write after write: x10 = 3 does not wait for DIV                   1        ok
+  consumer of the new x10 does not wait either                       1        ok
+  second DIV waits until the divider is free                         1        ok
+  DIV commits one clock after its result                             1        ok
+  16 entries: number 17 enters one clock after DIV has left          1        ok
+  4 wait for one DIV: issued out of age order                        0        ok
+  MUL: issue to result                                               3        ok
+  4 independent MUL: last result after the first                     3        ok
+  dependent MUL: issue after the result it needs                     1        ok
+  load, memory latency 1: dispatch to result                         4        ok
+  consumer of the load: issue after its result                       1        ok
+  load, memory latency 10: dispatch to result                        13       ok
+  4 loads overlap: fourth result after the first                     3        ok
+  fifth load waits for a free request buffer                         11       ok
+  load takes the data of a store: dispatch to result                 3        ok
+  load passes a store whose data is late                             4        ok
+  load of the same address: after the data of the store              2        ok
+  load waits for the unknown address of a store                      4        ok
+  load needs a store byte and memory bytes: after the commit         3        ok
+  mispredicted branch: issue to dispatch of the right path           2        ok
+  the dispatched instruction is the branch target                    12       ok
+  recovery did not wait for the older DIV                            1        ok
+  branch waits for a MUL: wrong instructions squashed                3        ok
+  right path starts 2 clocks after the branch issues                 2        ok
+  squashed instructions left no trace in x11: 20 - 9 skipped         11       ok
+  branch, right guess: next dispatch                                 1        ok
+  JAL: next dispatch                                                 1        ok
+  JALR: next dispatch                                                3        ok
+  loop with 20 passes: mispredictions                                2        ok
+  CSR instruction waits until the core is empty                      1        ok
+  trap at commit: first handler instruction dispatched               2        ok
+900 checks against the reference model, 1230 invariant checks, 0 errors
+TEST PASSED
+ALL CONFIGURATIONS PASSED

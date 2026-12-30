@@ -1,0 +1,8 @@
+sim/*.vvp
+sim/*.vcd
+synth/*_netlist.v
+synth/full.log
+obj_dir/
+*.fst
+__pycache__/
+*.pyc

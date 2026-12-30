@@ -8225,6 +8225,6 @@ Found and reported 0 problems.
 Dumping module `\ooo_core'.
 
 Warnings: 10 unique messages, 26 total
-End of script. Logfile hash: 24d018f109, CPU: user 173.51s system 0.60s, MEM: 1438.01 MB peak
+End of script. Logfile hash: 24d018f109, CPU: user 145.76s system 0.55s, MEM: 1438.29 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 67% 1x share (118 sec), 8% 83x opt_expr (15 sec), ...
+Time spent: 67% 1x share (100 sec), 9% 83x opt_expr (14 sec), ...
