@@ -1,0 +1,9 @@
+sim/*.vvp
+sim/*.vcd
+sim/*.trace
+synth/*_netlist.v
+*.fst
+*.elf
+*.o
+*.bin
+__pycache__/
