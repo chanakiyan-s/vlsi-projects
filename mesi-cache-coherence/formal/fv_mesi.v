@@ -27,6 +27,7 @@ module fv_mesi #(parameter N = 3, SETS = 1, LINE_WORDS = 1, DW = 8, AW = 2, PROT
     wire [LB-1:0] mem_wline, f_busline;
     wire [CW-1:0] ev_core, f_last;
     wire [1:0] ev_cmd;
+    wire [3*SETS*N-1:0] f_state;
     wire [3*N-1:0] f_st, f_own;
     wire [LB*N-1:0] f_data;
     wire [2*N-1:0] f_op, f_cmd;
@@ -99,8 +100,16 @@ module fv_mesi #(parameter N = 3, SETS = 1, LINE_WORDS = 1, DW = 8, AW = 2, PROT
         end
     function [31:0] dist(input [31:0] c, input [31:0] l); dist = (c > l) ? c - l - 1 : c + N - l - 1; endfunction
 
+    reg legal_all;                             // every set of every cache
+    integer m;
+    always @* begin
+        legal_all = 1;
+        for (m = 0; m < SETS*N; m = m + 1)
+            if (f_state[3*m +: 3] > O || (PROTO != 2 && f_state[3*m +: 3] == O)) legal_all = 0;
+    end
+
     // Yosys wants one label per assertion, so each core sets one bit of a vector
-    wire [N-1:0] ok_a_legal, ok_a_single, ok_a_owner, ok_a_value, ok_a_read, ok_a_answer, ok_a_finish, ok_a_two, ok_a_fair, ok_h_busy, ok_h_req, ok_h_word, ok_h_wbd, ok_h_own, ok_h_pass, ok_h_pass0, ok_h_stable, ok_h_wb, ok_h_fly1, ok_h_fly2, ok_h_fly3, ok_h_after;
+    wire [N-1:0] ok_a_legal, ok_a_single, ok_a_owner, ok_a_value, ok_a_read, ok_a_answer, ok_a_finish, ok_a_two, ok_a_fair, ok_h_busy, ok_h_req, ok_h_word, ok_h_wbd, ok_h_pass, ok_h_pass0, ok_h_stable, ok_h_wb, ok_h_fly1, ok_h_fly2, ok_h_fly3, ok_h_after;
     genvar g;
     generate for (g = 0; g < N; g = g + 1) begin : p
         wire [2:0] st = f_st[3*g +: 3];
@@ -127,7 +136,6 @@ module fv_mesi #(parameter N = 3, SETS = 1, LINE_WORDS = 1, DW = 8, AW = 2, PROT
         assign ok_h_req[g] = !f_busy[g] || (f_op[2*g +: 2] == op_s[g] && f_line[LA*g +: LA] == a_s[g][AW-1 -: LA] && f_wdata[DW*g +: DW] == w_s[g] && f_wstrb[DW/8*g +: DW/8] == s_s[g]);
         assign ok_h_word[g] = !f_busy[g] || f_word[FW*g +: FW] == wd;
         assign ok_h_wbd[g] = !wbd[g] || (f_busy[g] && (filled[g] || f_own[3*g +: 3] == I));
-        assign ok_h_own[g] = f_own[3*g +: 3] <= O && !(PROTO != 2 && f_own[3*g +: 3] == O);
         assign ok_h_pass[g] = !f_req[g] || (bus && ev_core == g) || passed[g] + ((grant_q && ev_core != g) ? 1 : 0) + dist(g, f_last) <= N-1;
         assign ok_h_pass0[g] = !(bus && ev_core == g && !grant_q) || passed[g] == 0;
         assign ok_h_stable[g] = !hold || (f_req[g] && f_cmd[2*g +: 2] == ev_cmd && f_reqaddr[LA*g +: LA] == mem_addr);
@@ -147,11 +155,12 @@ module fv_mesi #(parameter N = 3, SETS = 1, LINE_WORDS = 1, DW = 8, AW = 2, PROT
         a_finish: assert (&ok_a_finish);
         a_two: assert (&ok_a_two);
         a_fair: assert (&ok_a_fair);
+`ifndef VISIBLE     // with VISIBLE, only what a core can notice is checked
+        h_all: assert (legal_all);
         h_busy: assert (&ok_h_busy);
         h_req: assert (&ok_h_req);
         h_word: assert (&ok_h_word);
         h_wbd: assert (&ok_h_wbd);
-        h_own: assert (&ok_h_own);
         h_pass: assert (&ok_h_pass);
         h_pass0: assert (&ok_h_pass0);
         h_stable: assert (&ok_h_stable);
@@ -175,6 +184,7 @@ module fv_mesi #(parameter N = 3, SETS = 1, LINE_WORDS = 1, DW = 8, AW = 2, PROT
         h_dir:  assert (!(f_bus == MEMR || f_bus == WAIT) || !f_dirty);
         // a clean line is in memory, unless the bus is just taking care of it
         a_memory: assert (|drt || mem_line == ref_line || (on && f_bus == FILL && f_dirty) || after);
+`endif
     end
 `ifdef COVER
     reg [N-1:0] was_upgr; always @(posedge clk) for (q = 0; q < N; q = q + 1) was_upgr[q] <= rst_n && f_req[q] && f_cmd[2*q +: 2] == UPGR;

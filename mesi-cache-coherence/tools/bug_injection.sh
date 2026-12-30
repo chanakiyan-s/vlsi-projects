@@ -45,13 +45,13 @@ b "0"   "store miss reads without asking for ownership"         $C "is_wr ? RDX 
 b "0"   "command frozen: a lost upgrade is not converted"       $C "assign bus_cmd   = victim ? WB : match ? UPGR : is_wr ? RDX : RD;" "reg fz; reg [1:0] fc; wire [1:0] cc = victim ? WB : match ? UPGR : is_wr ? RDX : RD;
     always @(posedge clk or negedge rst_n) if (!rst_n) fz <= 0; else begin fz <= bus_req && !bus_done; if (!fz) fc <= cc; end
     assign bus_cmd = fz ? fc : cc;"
-b "0"   "fetch-and-add is not atomic: adds to 0 if just filled" $C "(op == 2'd2) ? cpu_rdata + wdata" "(op == 2'd2) ? cpu_rdata + wdata + {{(DW-1){1'b0}}, snp_valid}"
+b "0"   "fetch-and-add adds 1 too much during a snoop"          $C "(op == 2'd2) ? cpu_rdata + wdata" "(op == 2'd2) ? cpu_rdata + wdata + {{(DW-1){1'b0}}, snp_valid}"
 b "0"   "byte strobes ignored"                                  $C "op != 2'd1 || wstrb[b]" "1'b1"
 b "0"   "byte strobes used for swap"                            $C "op != 2'd1 || wstrb[b]" "op == 2'd2 || wstrb[b]"
 b "0"   "tag not written on a fill"                             $C "tag[idx]  <= line_a[LA-1 -: TW];" ""
-b "0"   "tag overwritten by an upgrade or write-back too early"  $C "(bus_cmd == RD || bus_cmd == RDX)" "(bus_cmd != UPGR)"
+b "0"   "fetch-and-add allowed on a shared line"                $C "(!is_wr || st == M || st == E)" "(!is_wr || op == 2'd2 || st == M || st == E)"
 b "0"   "reset does not clear the states"                       $C "if (!rst_n) state <= {SETS{I}};" "if (!rst_n) state <= state;"
-b "0"   "bus: requester snoops itself"                          $B "(bs == SNOOP) ? ~me" "(bs == SNOOP) ? {N{1'b1}}"
+b "0"   "bus: write-back data always from core 0"               $B "line <= req_wline[LB*win +: LB]" "line <= req_wline[0 +: LB]"
 b "0"   "bus: last core is never snooped"                       $B "(bs == SNOOP) ? ~me" "(bs == SNOOP) ? (~me & ({N{1'b1}} >> 1))"
 b "0"   "bus: E given although others have the line"            $B "(shared || PROTO == 0) ? S : E" "(PROTO == 0) ? S : E"
 b "0"   "bus: E never given"                                    $B "(shared || PROTO == 0) ? S : E" "S"
@@ -63,7 +63,9 @@ b "0"   "bus: old memory data used although a cache is dirty"   $B "(|snp_dirty)
 b "0"   "bus: fixed priority instead of round robin"            $B "last <= win;" ""
 b "0"   "bus: memory data taken without waiting"                $B "if (mem_rvalid) bs <= FILL" "bs <= FILL"
 b "0"   "bus: write-back does not wait for the memory"          $B "MEMW:  if (mem_ready)  bs" "MEMW:  bs"
-b "0"   "bus: write-back finished one clock early for the cache" $B "(bs == MEMW && cmd == WB && mem_ready)" "(bs == MEMW && cmd == WB && first)"
+b "0"   "writes always go to word 0 of the line"                $C "merged[DW*word + 8*b +: 8]" "merged[8*b +: 8]"
+b "0"   "swap returns the new value"                            $C "line[DW*word +: DW]" "(op == 2'd3) ? wdata : line[DW*word +: DW]"
+b "0"   "bus: snoop looks at the data of the wrong core"        $B "snp_line[LB*c +: LB]" "snp_line[LB*((c+1)%N) +: LB]"
 b "0"   "bus: MESI keeps the owner like MOESI"                  $B "snp_keep  = (PROTO == 2)" "snp_keep  = 1'b1"
 b "2"   "MOESI: owner does not stay owner"                      $B "snp_keep  = (PROTO == 2)" "snp_keep  = 1'b0"
 wait

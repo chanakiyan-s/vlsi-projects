@@ -1,0 +1,4 @@
+cores | flip-flops | other cells | gates on the longest path (8 sets, 4 x 32-bit lines, generic Yosys gates)
+2 | 2809 | 11725 | 29
+4 | 5451 | 23250 | 29
+8 | 10733 | 45997 | 32

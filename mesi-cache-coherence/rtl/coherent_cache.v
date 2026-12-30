@@ -45,6 +45,7 @@ module coherent_cache #(
     output wire [LB-1:0]   snp_line
 `ifdef FORMAL
     , input wire [LA-1:0]  f_look,        // the proof looks at this line
+    output wire [3*SETS-1:0] f_state,
     output wire [2:0]      f_st, f_own,   // its state here; state at the place we use
     output wire [LB-1:0]   f_data,
     output wire            f_busy,
@@ -165,6 +166,7 @@ module coherent_cache #(
     generate if (SL == 0) begin : g_f1 assign fidx = 1'b0; end
              else begin : g_f assign fidx = f_look[IW-1:0]; end endgenerate
     assign f_st    = (tag[fidx] == f_look[LA-1 -: TW]) ? state[3*fidx +: 3] : I;
+    assign f_state = state;
     assign f_own   = st;
     assign f_data  = data[fidx];
     assign f_busy  = busy;

@@ -1,0 +1,41 @@
+CAUGHT  store allowed in S, no upgrade                             | c0: S or O, other core stores
+CAUGHT  store on E does not become M                               | c0: store on own clean line
+CAUGHT  E asks the bus before a store                              | c0: transaction was not necessary
+CAUGHT  store slips in during a snoop of the same line             | c0: wrong data written to memory
+CAUGHT  snoop hit without comparing the tag                        | c0: state differs from the protocol table
+CAUGHT  lookup ignores the tag                                     | c0: wrong read data
+CAUGHT  lookup ignores the I state                                 | c0: I, load alone
+CAUGHT  a write snoop leaves the line in S                         | c0: a writable copy is not the only copy
+CAUGHT  a read snoop invalidates too much                          | c0: state differs from the protocol table
+CAUGHT  dirty line not reported to the bus                         | c0: memory access not expected
+CAUGHT  MOESI: owned line not reported as dirty                    | c2: memory access not expected
+CAUGHT  MOESI: owned victim dropped                                | c2: wrong bus command
+CAUGHT  dirty victim dropped                                       | c0: wrong bus command
+CAUGHT  clean victim written back                                  | c0: wrong bus command
+CAUGHT  write-back uses the address of the new line                | c0: wrong bus address
+CAUGHT  store miss reads without asking for ownership              | c0: wrong bus command
+CAUGHT  command frozen: a lost upgrade is not converted            | c0: wrong bus command
+CAUGHT  fetch-and-add adds 1 too much during a snoop               | c0: a cache holds an old value
+CAUGHT  byte strobes ignored                                       | c0: a cache holds an old value
+CAUGHT  byte strobes used for swap                                 | c0: a cache holds an old value
+CAUGHT  tag not written on a fill                                  | c0: a cache holds an old value
+CAUGHT  fetch-and-add allowed on a shared line                     | c0: an update was lost
+CAUGHT  reset does not clear the states                            | c0: I, load alone
+CAUGHT  bus: write-back data always from core 0                    | c0: wrong data written to memory
+CAUGHT  bus: last core is never snooped                            | c0: memory access not expected
+CAUGHT  bus: E given although others have the line                 | c0: a writable copy is not the only copy
+CAUGHT  bus: E never given                                         | c0: state differs from the protocol table
+CAUGHT  MSI: E given                                               | c1: state differs from the protocol table
+CAUGHT  bus: upgrade treated as a read snoop                       | c0: a writable copy is not the only copy
+CAUGHT  bus: shared dirty line not written to memory               | c0: memory access missing
+CAUGHT  bus: needless memory write when ownership moves            | c0: memory access not expected
+CAUGHT  bus: old memory data used although a cache is dirty        | c0: memory access not expected
+CAUGHT  bus: fixed priority instead of round robin                 | c0: unfair arbitration
+CAUGHT  bus: memory data taken without waiting                     | c0: a cache holds an old value
+CAUGHT  bus: write-back does not wait for the memory               | c0: memory access missing
+CAUGHT  writes always go to word 0 of the line                     | c0: a cache holds an old value
+CAUGHT  swap returns the new value                                 | c0: wrong read data
+CAUGHT  bus: snoop looks at the data of the wrong core             | c0: wrong data written to memory
+CAUGHT  bus: MESI keeps the owner like MOESI                       | c0: two owners
+CAUGHT  MOESI: owner does not stay owner                           | c2: memory is old, but no cache is dirty
+40 of 40 bugs caught

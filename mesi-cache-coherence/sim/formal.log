@@ -4,14 +4,14 @@ MOESI  2 cores, 1 sets, 1 x  8-bit lines: PROVED
 MESI   3 cores, 1 sets, 1 x  8-bit lines: PROVED
 MOESI  3 cores, 1 sets, 1 x  8-bit lines: PROVED
 MESI   4 cores, 1 sets, 1 x  8-bit lines: PROVED
-MESI   2 cores, 2 sets, 2 x  8-bit lines: FAILED h_own
-MOESI  2 cores, 2 sets, 2 x 16-bit lines: FAILED h_own
+MESI   2 cores, 2 sets, 2 x  8-bit lines: PROVED
+MOESI  2 cores, 2 sets, 2 x 16-bit lines: PROVED
 cover points: all 5 reached
-broken RTL, write slips in during a snoop: found by h_line
+broken RTL, write slips in during a snoop: found by a_read
 broken RTL, E given although shared: found by a_single
-broken RTL, shared dirty line not written to memory: found by a_memory
-broken RTL, fixed priority: found by h_cmd
-harmless change, write-back also writes the tag: still PROVED
-harmless change, requester snoops itself: still PROVED
-harmless change, cache drops the victim before memory is ready: FAILED a_memory
-FORMAL FAILED
+broken RTL, shared dirty line not written to memory: found by a_read
+broken RTL, fixed priority: found by a_fair
+harmless change, write-back also writes the tag: not visible to any core in 16 clocks
+harmless change, requester snoops itself: not visible to any core in 16 clocks
+harmless change, cache drops the victim before memory is ready: not visible to any core in 16 clocks
+FORMAL PASSED

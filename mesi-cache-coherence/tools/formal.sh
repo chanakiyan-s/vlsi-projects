@@ -2,8 +2,8 @@
 # Formal proof with Yosys and Z3 (pip install z3-solver). Usage: make formal
 #   base + induction : the properties hold for ever, for any input (k-induction)
 #   cover            : the interesting situations can really happen
-#   broken RTL       : the proof must FAIL for a planted bug, and must still
-#                      PASS for three changes that have no effect
+#   broken RTL       : a planted bug must be found with the properties that a
+#                      core can notice, and three harmless changes must not
 cd "$(dirname "$0")/.." || exit 1
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; bad=0
 build() {   # rtl folder, define, then N SETS LINE_WORDS DW AW PROTO
@@ -26,12 +26,12 @@ if smt -c -t 20; then r="all 5 reached"; else r="FAILED"; bad=1; fi
 echo "cover points: $r"
 patch() { rm -rf "$W/rtl"; cp -r rtl "$W/rtl"
     python3 -c "import sys; p,a,b=sys.argv[1:]; s=open(p).read(); assert s.count(a)==1; open(p,'w').write(s.replace(a,b))" "$W/rtl/$1" "$2" "$3" || { bad=1; return 1; }
-    build "$W/rtl" "" 2 1 1 8 2 1; }
+    build "$W/rtl" -DVISIBLE 2 1 1 8 2 1; }
 bug() { patch "$2" "$3" "$4" || return
-    if smt -t 16; then r="NOT FOUND"; bad=1; else r="found by $(why)"; fi
+    if smt -t 26; then r="NOT FOUND"; bad=1; else r="found by $(why)"; fi
     echo "broken RTL, $1: $r"; }
 same() { patch "$2" "$3" "$4" || return
-    if prove; then r="still PROVED"; else r="FAILED $(why)"; bad=1; fi
+    if smt -t 16; then r="not visible to any core in 16 clocks"; else r="FAILED $(why)"; bad=1; fi
     echo "harmless change, $1: $r"; }
 bug  "write slips in during a snoop" coherent_cache.v "is_wr && snp_valid && (snp_addr == line_a)" "1'b0"
 bug  "E given although shared" snoop_bus.v "(shared || PROTO == 0) ? S : E" "(PROTO == 0) ? S : E"

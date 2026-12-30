@@ -36,6 +36,7 @@ module mesi_system #(
     output wire [LA-1:0]     ev_addr
 `ifdef FORMAL
     , input wire [LA-1:0]    f_look,
+    output wire [3*SETS*N-1:0] f_state,
     output wire [3*N-1:0]    f_st, f_own,
     output wire [LB*N-1:0]   f_data,
     output wire [N-1:0]      f_busy, f_req, f_done,
@@ -77,7 +78,7 @@ module mesi_system #(
             .snp_valid(snp_valid[c]), .snp_inv(snp_inv), .snp_keep(snp_keep), .snp_addr(snp_addr),
             .snp_hit(snp_hit[c]), .snp_dirty(snp_dirty[c]), .snp_line(snp_line[LB*c +: LB])
 `ifdef FORMAL
-            , .f_look(f_look), .f_st(f_st[3*c +: 3]), .f_own(f_own[3*c +: 3]), .f_data(f_data[LB*c +: LB]),
+            , .f_look(f_look), .f_state(f_state[3*SETS*c +: 3*SETS]), .f_st(f_st[3*c +: 3]), .f_own(f_own[3*c +: 3]), .f_data(f_data[LB*c +: LB]),
             .f_busy(f_busy[c]), .f_op(f_op[2*c +: 2]), .f_line(f_line[LA*c +: LA]), .f_word(f_word[FW*c +: FW]),
             .f_wdata(f_wdata[DW*c +: DW]), .f_wstrb(f_wstrb[DW/8*c +: DW/8])
 `endif
