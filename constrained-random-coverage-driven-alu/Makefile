@@ -2,9 +2,10 @@
 #         make run MODE=feedback SEED=3 N=20000 W=32     -> one run
 #         make lint   -> Verilator lint of the RTL in 4 widths
 #         make synth  -> Yosys synthesis
-#         make bugs   -> bug injection with three kinds of stimulus (about 10 minutes)
+#         make bugs   -> bug injection with three kinds of stimulus (about 12 minutes)
 #         make curve  -> coverage against number of operations
 #         make rank   -> merge many runs and rank the seeds
+#         make codecov -> line, branch and toggle coverage of the RTL
 #         make png    -> redraw the waveform
 TOP    = alu_pipe
 RTL    = rtl/alu_pipe.v rtl/alu_shift.v rtl/alu_count.v
@@ -47,6 +48,9 @@ curve: build/w32/Vtb_top
 rank: build/w32/Vtb_top
 	@set -o pipefail; python3 tools/rank_seeds.py | tee sim/rank.log
 
+codecov:
+	@set -o pipefail; tools/code_coverage.sh | tee sim/code_coverage.log
+
 png: build/w8/Vtb_top
 	./build/w8/Vtb_top +MODE=constrained +N=60 +WAVE +verilator+seed+$(SEED) > /dev/null
 	python3 tools/vcd2png.py sim/tb_top.vcd docs/waveform.png 30 330 clk in_valid in_ready in_op in_a in_b in_use_acc hazard out_valid out_ready out_res out_flags q
@@ -54,5 +58,5 @@ png: build/w8/Vtb_top
 clean:
 	rm -rf build sim/*.vcd sim/cov synth/*_netlist.v
 
-.PHONY: all sim run lint synth bugs curve rank png clean
+.PHONY: all sim run lint synth bugs curve rank codecov png clean
 .PRECIOUS: build/w%/Vtb_top

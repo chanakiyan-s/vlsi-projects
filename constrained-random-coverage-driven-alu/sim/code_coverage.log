@@ -1,0 +1,46 @@
+uniform random, operations=1000, functional COVERAGE 979 of 2743 bins = 35.69%
+    branch      23 of    24 points   95.83%
+    line        38 of    38 points  100.00%
+    toggle    1246 of  1425 points   87.44%
+    open: alu_count.v:11 toggle n_clz, 2 bits between 6 and 7
+    open: alu_count.v:11 toggle n_ones, 2 bits between 6 and 7
+    open: alu_count.v:21 toggle clz_x, 34 bits between 6 and 39
+    open: alu_count.v:22 toggle ones_x, 34 bits between 6 and 39
+    open: alu_count.v:25 toggle unused
+    open: alu_count.v:6 toggle clz, 26 bits between 6 and 31
+    open: alu_count.v:7 toggle ones, 26 bits between 6 and 31
+    open: alu_pipe.v:129 branch else
+    open: alu_pipe.v:150 toggle unused
+    open: alu_pipe.v:92 toggle clz, 26 bits between 6 and 31
+    open: alu_pipe.v:92 toggle ones, 26 bits between 6 and 31
+    open: alu_shift.v:36 toggle unused
+uniform random, operations=7134, functional COVERAGE 1408 of 2743 bins = 51.33%
+    branch      24 of    24 points  100.00%
+    line        38 of    38 points  100.00%
+    toggle    1246 of  1425 points   87.44%
+    open: alu_count.v:11 toggle n_clz, 2 bits between 6 and 7
+    open: alu_count.v:11 toggle n_ones, 2 bits between 6 and 7
+    open: alu_count.v:21 toggle clz_x, 34 bits between 6 and 39
+    open: alu_count.v:22 toggle ones_x, 34 bits between 6 and 39
+    open: alu_count.v:25 toggle unused
+    open: alu_count.v:6 toggle clz, 26 bits between 6 and 31
+    open: alu_count.v:7 toggle ones, 26 bits between 6 and 31
+    open: alu_pipe.v:150 toggle unused
+    open: alu_pipe.v:92 toggle clz, 26 bits between 6 and 31
+    open: alu_pipe.v:92 toggle ones, 26 bits between 6 and 31
+    open: alu_shift.v:36 toggle unused
+coverage-driven, operations=7134, functional COVERAGE 2743 of 2743 bins = 100.00%
+    branch      24 of    24 points  100.00%
+    line        38 of    38 points  100.00%
+    toggle    1246 of  1425 points   87.44%
+    open: alu_count.v:11 toggle n_clz, 2 bits between 6 and 7
+    open: alu_count.v:11 toggle n_ones, 2 bits between 6 and 7
+    open: alu_count.v:21 toggle clz_x, 34 bits between 6 and 39
+    open: alu_count.v:22 toggle ones_x, 34 bits between 6 and 39
+    open: alu_count.v:25 toggle unused
+    open: alu_count.v:6 toggle clz, 26 bits between 6 and 31
+    open: alu_count.v:7 toggle ones, 26 bits between 6 and 31
+    open: alu_pipe.v:150 toggle unused
+    open: alu_pipe.v:92 toggle clz, 26 bits between 6 and 31
+    open: alu_pipe.v:92 toggle ones, 26 bits between 6 and 31
+    open: alu_shift.v:36 toggle unused

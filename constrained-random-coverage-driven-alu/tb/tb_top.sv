@@ -238,6 +238,9 @@ module tb_top;
     end
     $display("RESULT %s W=%0d mode=%s operations=%0d clocks=%0d resets=%0d checks=%0d errors=%0d",
              errors == 0 ? "PASS" : "FAIL", W, mode_s, n_acc, clocks, resets, checks, errors);
+`ifdef CODECOV
+    $c("Verilated::threadContextp()->coveragep()->write(\"build/codecov.dat\");");
+`endif
     $finish;
   endfunction
 

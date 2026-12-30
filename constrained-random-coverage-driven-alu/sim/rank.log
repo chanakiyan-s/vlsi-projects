@@ -1,13 +1,13 @@
-100 constrained-random runs with 2000 operations each, W = 32, 2738 bins
-one run alone: 63.18% to 66.29%
-merged after   1 runs:  64.97%
-merged after   2 runs:  79.33%
-merged after   5 runs:  94.19%
-merged after  10 runs:  98.43%
+100 constrained-random runs with 2000 operations each, W = 32, 2743 bins
+one run alone: 63.14% to 66.13%
+merged after   1 runs:  64.09%
+merged after   2 runs:  79.73%
+merged after   5 runs:  94.46%
+merged after  10 runs:  98.32%
 merged after  20 runs:  99.74%
 merged after  50 runs: 100.00%
 merged after 100 runs: 100.00%
 
-ranked: 14 of 100 seeds give the same merged coverage
-seed (new bins): 37 (1815), 80 (421), 62 (207), 47 (116), 29 (71), 7 (42), 22 (26), 19 (15), 64 (11), 93 (6), 9 (4), 14 (2), 3 (1), 24 (1)
+ranked: 16 of 100 seeds give the same merged coverage
+seed (new bins): 36 (1814), 26 (417), 93 (207), 40 (120), 2 (69), 28 (45), 91 (27), 12 (15), 63 (10), 42 (6), 1 (4), 38 (3), 70 (3), 5 (1), 7 (1), 43 (1)
 open bins after merging: none
