@@ -62,6 +62,7 @@ b tb_elevator "elevator: press lost while the door starts to close" $E "(at_open
 b tb_elevator "elevator: stuck button counts as a new press"     $E "btn_car & ~car_q;" "btn_car;"
 b tb_elevator "elevator: tapping holds the door for ever"        $E "press && patient && !fire" "press && !fire"
 b tb_elevator "elevator: light barrier ignored while closing"    $E "wire reopen   = obstruct ||" "wire reopen   = (obstruct && state == OPEN) ||"
+b tb_elevator "elevator: close button works at once"             $E "(btn_close && timer >= T_CLOSE[5:0])" "btn_close"
 b tb_elevator "elevator: overload ignored"                       $E "obstruct || overload ||" "obstruct ||"
 b tb_elevator "elevator: door contact does not cut the motor"    $E "state == MOVE && up && door_closed;" "state == MOVE && up;"
 b tb_elevator "elevator: leaves before the door is closed"       $E "else if (door_closed) begin

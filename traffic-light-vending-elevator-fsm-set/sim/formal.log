@@ -1,0 +1,23 @@
+== Traffic light
+PROVED     never two roads open, people only with red, green then yellow, no false alarm
+PROVED     binary and one-hot version give the same lamps for ever
+PROVED     a side car waits 38 ticks at most, measured on the lamps
+FOUND      the same limit one tick lower (in clock 47)
+PROVED     a pedestrian waits 41 ticks at most
+FOUND      the same limit one tick lower (in clock 58)
+== Elevator, car and door at any speed
+PROVED     3 floors: stays in the shaft, moves only with a closed door, opens only at a floor
+PROVED     3 floors: every call is answered after 4 floor arrivals at most
+PROVED     3 floors: at most one second opening while somebody waits elsewhere
+PROVED     4 floors: stays in the shaft, moves only with a closed door, opens only at a floor
+PROVED     4 floors: every call is answered after 6 floor arrivals at most
+PROVED     4 floors: at most one second opening while somebody waits elsewhere
+FOUND      3 floors: 3 arrivals are enough (in clock 30)
+== Vending machine
+PROVED     credit can always be paid back, coins exist, no money appears or disappears
+== Planted bugs
+FOUND      traffic: timer not cleared before yellow (in clock 13)
+FOUND      elevator: turns round too early (in clock 47)
+FOUND      elevator: starts while the door closes (in clock 34)
+FOUND      vending: tubes too small for a refund
+FORMAL PASSED

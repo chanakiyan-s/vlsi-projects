@@ -1,0 +1,20 @@
+== Traffic light, default times
+  shown (clocks): main green 146223 yellow 30994, side green 72800 yellow 23072, walk 38159 clear 30657, all red 54862, night 46773
+  longest wait: side car 35 ticks (limit 36), pedestrian 40 ticks (limit 41); 6 lamp faults caught
+PASSED traffic: 3251560 checks, 0 errors
+== Traffic light, second set of times
+  shown (clocks): main green 173071 yellow 67094, side green 48613 yellow 51479, walk 10253 clear 10148, all red 35430, night 47554
+  longest wait: side car 45 ticks (limit 46), pedestrian 47 ticks (limit 48); 6 lamp faults caught
+PASSED traffic: 3278922 checks, 0 errors
+== Vending machine
+  sold 6582, sold out 896, more money 11161, no change 495, jams 109, cancels 941, walked away 84
+  coins returned at once 14812, paid as change 13179, to the cash box 6358; button and coin in one clock 2397
+PASSED vending: 1861202 checks, 0 errors
+== Elevator, 2, 6 and 8 floors
+  N=2: 5375 passengers carried, 4201 floors passed, 4133 stops checked, longest trip 109 ticks, a call was passed by at most 2 floor arrivals (limit 2)
+PASSED elevator N=2: 5270740 checks, 0 errors
+  N=6: 5976 passengers carried, 6970 floors passed, 4692 stops checked, longest trip 1667 ticks, a call was passed by at most 10 floor arrivals (limit 10)
+PASSED elevator N=6: 5570956 checks, 0 errors
+  N=8: 5137 passengers carried, 7431 floors passed, 4576 stops checked, longest trip 1774 ticks, a call was passed by at most 14 floor arrivals (limit 14)
+PASSED elevator N=8: 5644389 checks, 0 errors
+ALL TESTS PASSED

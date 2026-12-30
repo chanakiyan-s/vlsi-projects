@@ -1,0 +1,5 @@
+  traffic light, binary (3 flops)  : 300 flips: 201 carried on normally, 99 stopped by the monitor, 0 stuck; conflicting lamps in 0 cases, for 0 clock(s) at most
+  traffic light, one-hot (8 flops): 800 flips: 536 carried on normally, 264 stopped by the monitor, 0 stuck; conflicting lamps in 0 cases, for 0 clock(s) at most
+  vending machine, codes as written (2 flops)           : 8 flips: 8 working again, 0 dead until reset
+  vending machine, recoded to one-hot by Yosys (4 flops): 16 flips: 12 working again, 4 dead until reset
+PASSED upset experiment

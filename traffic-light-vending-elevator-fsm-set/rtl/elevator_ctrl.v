@@ -9,6 +9,7 @@ module elevator_ctrl #(
     parameter N        = 6,
     parameter FW       = 3,        // bits of a floor number
     parameter T_DWELL  = 4,        // ticks the door stays open after the last event
+    parameter T_CLOSE  = 2,        // the close button works only after this many ticks, so people can get out
     parameter T_HOLD   = 12,       // after this many ticks, buttons no longer hold the door
     parameter T_TRAVEL = 20        // ticks without a floor sensor before the motor is stopped
 ) (
@@ -103,7 +104,7 @@ module elevator_ctrl #(
     wire open_up    = up ^ ((state == CLOSING) ? turn_c : turn_a);
 
     wire idle_open  = state == IDLE && !start_open && (!door_closed || (btn_open && !open_q && !fire));
-    wire do_close   = state == OPEN && !reopen && !recalled && (timer >= T_DWELL[5:0] || btn_close || fire);
+    wire do_close   = state == OPEN && !reopen && !recalled && (timer >= T_DWELL[5:0] || (btn_close && timer >= T_CLOSE[5:0]) || fire);
     wire do_reopen  = state == CLOSING && (reopen || recalled);
 
     // While the door command is "open", the call in the car and the hall call of the served

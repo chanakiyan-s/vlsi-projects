@@ -50,9 +50,9 @@ module tb_elevator;
     // ---- the ledger: open calls, kept by the testbench ----------------------
     reg [N-1:0] lu, ld, lc, pu, pd, pc;
     integer age_u [0:31], age_d [0:31], age_c [0:31], max_age;      // floors passed since the call
-    integer here, last_dir, was_pos, was_level, stops, trips;
+    integer here, last_dir, was_level, stops, trips;
     reg     was_fault, was_up, was_dn, was_open, any_ahead, any_behind, must_stop;
-    reg     expect_run; integer expect_stop;
+    reg     expect_run;
     reg     healthy;            // no injected failure at the moment
     task look(input integer f, input integer dir);  // calls ahead of floor f?
         integer x;
@@ -67,7 +67,7 @@ module tb_elevator;
 
     // ---- people ---------------------------------------------------------------
     integer from [0:NP-1], to [0:NP-1], st [0:NP-1], born [0:NP-1];   // st 0 away, 1 waiting, 2 aboard
-    integer aboard, carried, longest, now, people, t_open, dwell;
+    integer aboard, carried, longest, now, people, t_open;
     integer h_u [0:31], h_d [0:31], h_c [0:31];                        // how long a finger stays on a button
     task finger(input integer kind, input integer f);
         integer n;
@@ -84,6 +84,7 @@ module tb_elevator;
         integer p, f;
         begin
             f = level(pos);
+            t_open = door_opened ? t_open + 1 : 0;
             for (p = 0; p < NP; p = p + 1) case (st[p])
                 0: if (p < people && ($random(seed) & 1023) == 0) begin
                        from[p] = $unsigned($random(seed)) % N;
@@ -95,7 +96,7 @@ module tb_elevator;
                    end else if (!(to[p] > from[p] ? lu[from[p]] : ld[from[p]]) && !(door_open && f == from[p]) && ($random(seed) & 15) == 0)
                        finger(to[p] > from[p] ? 0 : 1, from[p]);
                 2: if (door_opened && (f == to[p] || fire)) begin
-                       if (($random(seed) & 1) == 0 || !door_open) begin
+                       if (($random(seed) & 1) == 0 || t_open > 4) begin        // out within 5 clocks
                            st[p] = 0; aboard = aboard - 1;
                            if (!fire) begin
                                carried = carried + 1;
@@ -109,7 +110,6 @@ module tb_elevator;
 
     // ---- one clock: checks, plant, ledger -----------------------------------
     reg people_on; reg [N-1:0] stuck_u, stuck_c;
-    integer hold_ticks;
     task clock;
         integer p;
         begin
@@ -230,7 +230,8 @@ module tb_elevator;
     endtask
 
     initial begin
-        carried = 0; longest = 0; now = 0; stops = 0; trips = 0; people = NP; q = 0;
+        if ($value$plusargs("seed=%d", seed)) ;
+        carried = 0; longest = 0; t_open = 0; now = 0; stops = 0; trips = 0; people = NP; q = 0;
         if ($test$plusargs("vcd")) begin $dumpfile("sim/elevator.vcd"); $dumpvars(0, tb_elevator); end
         // 1. Homing from every position in the shaft, also with an open door
         for (i = 0; i <= (N-1)*S; i = i + 3) reset(i, (level(i) >= 0) ? i % 9 : 0);
@@ -260,7 +261,8 @@ module tb_elevator;
         // obstruction while closing reopens the door; the close button shortens the stop
         finger(2, 0); until_quiet(9000); finger(2, 0); until_open(0, 100, "open button of this floor");
         while (door_open) clock; clock; clock; obstruct = 1; clock; clock; check(door_open, "door must reopen"); run(30); obstruct = 0;
-        btn_close = 1; clock; clock; check(!door_open, "close button"); btn_close = 0; until_quiet(500);
+        btn_close = 1; run(TICK); check(door_open, "the close button must leave people time to get out");
+        run(TICK + 2); check(!door_open, "close button"); btn_close = 0; until_quiet(500);
         btn_open = 1; run(10); check(door_open, "open button at rest"); btn_open = 0; until_quiet(1000);
         // 4. Order of a round trip, written by hand: car goes 0 -> up calls -> top -> down call
         if (N >= 5) begin

@@ -14,7 +14,7 @@ module fv_elevator #(parameter N = 3, FW = 2, LIMIT = 2*(N-1), REOPEN = 1) (
     wire       level = !pos[1];
     wire [N-1:0] sns = level ? ({{N-1{1'b0}}, 1'b1} << pos[3:2]) : 0;
     wire up, dn, op, lu, ld, fault; wire [FW-1:0] fl; wire [N-1:0] cu, cd, cc;
-    elevator_ctrl #(.N(N), .FW(FW), .T_DWELL(1), .T_HOLD(2), .T_TRAVEL(3)) dut (
+    elevator_ctrl #(.N(N), .FW(FW), .T_DWELL(2), .T_CLOSE(1), .T_HOLD(3), .T_TRAVEL(3)) dut (
         .clk(clk), .rst_n(run), .tick(tick), .btn_up(bu), .btn_dn(bd), .btn_car(bk), .btn_open(bo), .btn_close(bc),
         .obstruct(ob), .overload(ov), .fire(fr), .sns(sns), .door_opened(door == 2), .door_closed(door == 0),
         .motor_up(up), .motor_dn(dn), .door_open(op), .floor(fl), .lamp_up(lu), .lamp_dn(ld),

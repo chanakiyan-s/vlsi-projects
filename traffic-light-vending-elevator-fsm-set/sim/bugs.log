@@ -6,7 +6,7 @@ CAUGHT  traffic: car on the side road is not remembered                    | lam
 CAUGHT  traffic: request cleared when its phase ends                       | button lamp
 CAUGHT  traffic: no maximum for main green                                 | lamps differ from the timetable
 CAUGHT  traffic: side road before pedestrians                              | lamps differ from the timetable
-MISSED  traffic: both emergencies give green to the side road
+CAUGHT  traffic: both emergencies give green to the side road              | lamps differ from the timetable
 CAUGHT  traffic: flashing out of phase by a missing blink                  | lamps differ from the timetable
 CAUGHT  traffic: 'last' not updated after the pedestrians                  | button lamp
 CAUGHT  monitor: does not look at the pedestrians                          | monitor missed a fault
@@ -31,17 +31,18 @@ CAUGHT  vending: change leaves without the ready signal                    | mon
 CAUGHT  elevator: stops for hall calls in the wrong direction              | stopped without a reason
 CAUGHT  elevator: turns round with calls ahead                             | stopped without a reason
 CAUGHT  elevator: both hall calls cleared at one stop                      | call lamps differ from the ledger
-MISSED  elevator: press lost while the door starts to close
+CAUGHT  elevator: press lost while the door starts to close                | call lamps differ from the ledger
 CAUGHT  elevator: stuck button counts as a new press                       | call lamps differ from the ledger
 CAUGHT  elevator: tapping holds the door for ever                          | tapping a button keeps the lift
 CAUGHT  elevator: light barrier ignored while closing                      | door must reopen
+CAUGHT  elevator: close button works at once                               | the close button must leave people time to get out
 CAUGHT  elevator: overload ignored                                         | overload must hold the door
 CAUGHT  elevator: door contact does not cut the motor                      | door contact must cut the motor at once
 CAUGHT  elevator: leaves before the door is closed                         | lift never comes to rest
 CAUGHT  elevator: no time limit for the motor                              | fault not detected
 CAUGHT  elevator: implausible sensors accepted                             | fault not detected
-MISSED  elevator: fire recall opens the door on the way
+CAUGHT  elevator: fire recall opens the door on the way                    | fire: door opened on the way
 CAUGHT  elevator: 'down' accepted on the ground floor                      | call lamps differ from the ledger
-CAUGHT  elevator: call behind forgotten at a turn                          | a passenger is carried in the wrong direction
+CAUGHT  elevator: call behind forgotten at a turn                          | the late call is lost
 CAUGHT  elevator: goes the wrong way after homing                          | started without a call ahead
-43 of 46 bugs caught
+47 of 47 bugs caught
