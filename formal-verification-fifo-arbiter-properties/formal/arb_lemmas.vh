@@ -1,5 +1,6 @@
 // Helper invariants ("lemmas") for the k-induction proof of rr_arbiter.
 // This file is included INSIDE the arbiter.
+`include "prop.vh"
 localparam SW = (N > 1) ? $clog2(N) : 1;
 (* anyconst *) wire [SW-1:0] pick_w;
 wire [SW-1:0] watch = (pick_w < N) ? pick_w : 0;

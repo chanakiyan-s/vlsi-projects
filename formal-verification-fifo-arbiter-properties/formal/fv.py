@@ -25,11 +25,14 @@ def run(cmd, timeout=600):
         return None, time.time() - t
 
 
-def yosys(script, timeout=600):
-    out, sec = run(["yosys", "-q", "-p", script], timeout)
-    if out is None or re.search(r"^ERROR|\nERROR", out):
-        raise RuntimeError("yosys failed:\n" + str(out)[-1500:])
-    return out
+def yosys(script, result, timeout=600):
+    """Runs Yosys, which must write the file `result`. An old file is deleted first, so
+    a failed build can never pass as a proof of yesterday's design."""
+    if os.path.exists(result):
+        os.remove(result)
+    p = subprocess.run(["yosys", "-q", "-p", script], capture_output=True, text=True, timeout=timeout)
+    if p.returncode != 0 or not os.path.exists(result):
+        raise RuntimeError("yosys failed:\n" + (p.stdout + p.stderr)[-1500:])
 
 
 def front(top, params=None, rtl=None, defines=()):
@@ -50,7 +53,7 @@ def build_aig(aig, top, params=None, rtl=None, defines=(), ascii=False):
     names = aig + ".names"
     yosys(front(top, params, rtl, defines) + TO_AIG +
           f"tee -q -o {names} select -list t:$assert; "
-          f"write_aiger {'-ascii' if ascii else ''} -zinit -symbols {aig}")
+          f"write_aiger {'-ascii' if ascii else ''} -zinit -symbols {aig}", aig)
     # Yosys deletes an assertion when it becomes the constant 1 while it simplifies
     # the logic. Such an assertion holds, so it needs no engine.
     return [l.strip().split("/")[-1].split(".")[-1] for l in open(names) if "/" in l]
@@ -85,7 +88,7 @@ def pdr(aig, names, timeout=300):
 
 def build_smt2(smt2, top, params=None, rtl=None, defines=()):
     yosys(front(top, params, rtl, defines) +
-          f"memory_map; opt -full; async2sync; dffunmap; setundef -anyseq; opt_clean; write_smt2 -wires {smt2}")
+          f"memory_map; opt -full; async2sync; dffunmap; setundef -anyseq; opt_clean; write_smt2 -wires {smt2}", smt2)
 
 
 def smtbmc(smt2, *args, timeout=600):

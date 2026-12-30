@@ -1,6 +1,7 @@
 // Helper invariants ("lemmas") for the k-induction proof of sync_fifo.
 // This file is included INSIDE the FIFO, so it can see the pointers and memory.
 // The lemmas connect the state of the checker to the state of the design.
+`include "prop.vh"
 wire [LW-1:0] m_level, t_ahead;
 wire          t_on;
 wire [DW-1:0] t_data;
