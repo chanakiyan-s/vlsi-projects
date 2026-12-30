@@ -1,0 +1,34 @@
+CAUGHT  divider: neg flop also used for even ratios                  | output wrong after posedge
+CAUGHT  divider: odd ratios without the neg flop                     | output wrong after posedge
+CAUGHT  divider: neg flop on the rising edge                         | output wrong after negedge
+CAUGHT  divider: new ratio starts at once, not at the boundary       | output wrong after posedge
+CAUGHT  divider: phase not cleared by a new ratio                    | output wrong after posedge
+CAUGHT  divider: carry of the fraction lost                          | output wrong after negedge
+CAUGHT  divider: load during a boundary is lost                      | div_busy wrong
+CAUGHT  divider: ratio 1 also bypasses in 1.5 mode                   | output wrong after negedge
+CAUGHT  divider: ratio 0 runs like ratio 1                           | output wrong after posedge
+CAUGHT  divider: high time one clock too long                        | output wrong after negedge
+CAUGHT  divider: high time rounded up for odd ratios                 | output wrong after negedge
+CAUGHT  divider: bypass gate is a plain AND                          | output wrong after posedge
+CAUGHT  divider: tick also while stopped                             | tick wrong
+CAUGHT  half divider: second pulse on the rising edge                | half M=3 t=10001
+CAUGHT  half divider: second pulse one clock late                    | half M=3 t=10001
+CAUGHT  classic mux: no look at the other side                       | classic mux glitched with sel held
+CAUGHT  classic mux: enable on the rising edge                       | classic mux glitched with sel held
+CAUGHT  safe mux: enable on the rising edge                          | wrong input after a burst
+CAUGHT  safe mux: new clock on before the old one is off             | healthy clock reported as stopped
+CAUGHT  safe mux: no timeout when leaving a clock                    | stuck on a stopped clock
+CAUGHT  safe mux: no timeout when choosing a clock                   | no_clock not set
+CAUGHT  safe mux: timeout far too short                              | input 0 not running after reset
+CAUGHT  safe mux: stopped channel not put in reset                   | a clock that was left came back
+CAUGHT  safe mux: channel reset does not clear the enable            | output does not follow the chosen clock
+CAUGHT  safe mux: sel >= N not refused                               | switch took too long
+CAUGHT  safe mux: sel copied during a switch                         | wrong input after a burst
+CAUGHT  safe mux: ready too early                                    | output does not follow the chosen clock
+CAUGHT  safe mux: forced_off never set                               | forced_off not set
+CAUGHT  safe mux: stuck after no_clock                               | no recovery from no_clock
+CAUGHT  clock generator: gate is a plain AND                         | gated pulse starts late
+CAUGHT  clock generator: ratio data not held for the crossing        | wrong frequency
+CAUGHT  clock generator: answer before the ratio is in use           | ratio 0 does not stop the clock
+CAUGHT  gates: clock OR input from a comparator, not from a flop     | wrong frequency
+33 of 33 bugs caught

@@ -6,10 +6,10 @@ A clock generator that picks one of several unrelated clocks, divides it by a wh
 |---|---|
 | Dividers | `clkdiv`: 1 to 255 plus a 4-bit fraction, 50% duty cycle in every period, ratio changes while running. `clkdiv_half`: exact 1.5, 2.5, 3.5 ... |
 | Muxes | `clkmux2`: the classic circuit. `clkmux_safe`: N inputs, `sel` may change at any time, survives stopped clocks |
-| Simulation | @SIMCHECKS@ checks in 4 runs, 0 errors |
-| Gate-level | Same clock generator test on synthesised gates with random delays: @GLCHECKS@ checks, no pulse shorter than a full clock phase |
+| Simulation | **3,853,335** checks in 4 runs, 0 errors |
+| Gate-level | Same clock generator test on synthesised gates with random delays: 54,919 checks, no pulse shorter than a full clock phase |
 | Formal | `clkmux_safe` (3 inputs) and `clkdiv` (3-bit ratio, 2-bit fraction) proved with k-induction |
-| Bug injection | @BUGS@ |
+| Bug injection | 33 deliberate bugs, all caught |
 | Lint | Verilator `-Wall`: clean (declaration-filename and unused-signal messages are off) |
 | Synthesis (Yosys) | Clock generator with 4 inputs: 497 generic cells, 123 flip-flops, 2 clock-gate latches |
 
@@ -36,7 +36,7 @@ assign clk_o = sel ? clk_b : clk_a;     // cuts a pulse when sel changes
 assign clk_o = (cnt < n/2);             // comparator output glitches while cnt changes
 ```
 
-The first one fails in RTL simulation: @NAIVE@. The second one looks perfect in RTL simulation. It fails only on gates: with random gate delays, the comparator gave short pulses for @NAIVEDIV@ ratios.
+The first one fails in RTL simulation: 3,000 switches gave 4,116 wrong edges, and the shortest pulse was 1 ps. The second one looks perfect in RTL simulation. It fails only on gates: with random gate delays, the comparator gave short pulses for 6 of 14 ratios.
 
 ## How the divider works
 `clkdiv` builds each output period from `len` input clocks. The output is an OR of three signals:
@@ -74,7 +74,7 @@ This is correct **only if `sel` stays still until the switch is complete**. Here
 4. The old "go" is still travelling through the slow synchroniser. `en1` goes on at 814 ns.
 5. Both enables are on. `a2` and `b2` are ORed together.
 
-In simulation, @EARLY@. The formal tool finds the same problem without a testbench.
+In simulation, 3,000 early turn-backs gave 477 wrong edges with a shortest pulse of 17 ps. With `sel` held, the same circuit made none. The formal tool finds the same problem without a testbench.
 
 ## How the safe mux works
 A small state machine on an always-running control clock does one thing at a time:
@@ -96,22 +96,33 @@ At most one channel is ever out of reset, and a channel in reset can't drive the
 ## Test plan
 | Test | What is checked | Result |
 |---|---|---|
-| Dividers | Output, `tick` and `div_busy` in every half clock, for 4 sizes. The reference computes start times as k*INT + floor(k*FRAC/2^FW); it has no counter like the RTL | @DIVRES@ |
+| Dividers | Output, `tick` and `div_busy` in every half clock, for 4 sizes. The reference computes start times as k*INT + floor(k*FRAC/2^FW); it has no counter like the RTL | 3,107,184 checks, 0 errors |
 | Dividers | Every whole ratio, 8,000 random reloads per size, stop and restart, 200 resets, exact average | same run |
 | Half-integer | 1.5 to 5.5, every half clock | same run |
 | Classic mux | `sel` held: must be clean. `sel` turned back early and the plain mux: the checker must complain | as expected |
-| Safe mux | Each output pulse must be one complete high phase of one input clock, after a complete low phase. 5 inputs, 20 ordered pairs, random periods and jitter, bursts on `sel`, `sel` >= N | @MUXRES@ |
-| Safe mux | 400 clocks frozen low or high, before and after being chosen; 200 resets | 0 bad edges |
-| Clock generator | 600 random source and ratio changes; 16 output periods must have the exact length; gate and stop | @GENRES@ |
-| Gate level | The same test, 20 to 90 ps random delay per gate, glitches are not filtered | @GLRES@ |
+| Safe mux | Each output pulse must be one complete high phase of one input clock, after a complete low phase. 5 inputs, 20 ordered pairs, random periods and jitter, bursts on `sel`, `sel` >= N | 343,229 checks with random synchroniser delay, 348,721 without; 0 bad edges |
+| Safe mux | 400 clocks frozen low or high, before and after being chosen, also with the output then switched off; 200 resets | 0 bad edges |
+| Clock generator | 600 random source and ratio changes; 16 output periods must have the exact length; gate and stop | 54,201 checks, 0 errors |
+| Gate level | The same test, 20 to 90 ps random delay per gate, glitches are not filtered | 54,919 checks, 0 errors |
 
 Two details matter:
 - **Synchronisers in simulation** use `tb/sync_2ff_jitter.v`, which takes a changed input one clock late at random. The mux test runs a second time with the plain synchronisers.
 - **The mux checker looks only at clock pins**, never at enables. It would work on any mux.
 
+### Bugs that only one kind of test finds
+- One planted bug feeds the clock OR gate from a comparator (`rem >= lo`) in place of the `pos` flop. The logic is identical, and all 54,201 RTL checks pass. The gate-level run fails, because the glitches clock the flops behind it.
+- The first version of the mux test missed one bug: a stopped channel that was not put in reset. The test always moved on to another running clock, which hid it. Switching the output *off* while the clock is dead, and then letting the clock run again, exposes it.
+
 ### Formal proofs
 ```
-@FORMAL@
+PROVED     clkmux_safe, 3 inputs: one enable at most, output edges are whole-clock edges, for any clocks and any sel
+REACHED    both cover points: two clocks used one after the other, a stopped clock left
+PROVED     clkdiv, W=3 FW=2: output equals the specification in every half clock, any ratio loaded at any time
+FOUND      classic mux, sel free to change at any time: both enables on (both_enables_on)
+FOUND      planted bug: channel released without waiting for its answer (cut_after_timeout)
+FOUND      planted bug: enable on the rising edge (on_while_low)
+FOUND      planted bug: neg flop also used for even ratios (output_is_spec)
+FORMAL PASSED
 ```
 In the mux proof the solver toggles every clock freely, so all frequencies, phases and stopped clocks are covered. The proof uses 3 inputs and TIMEOUT = 8. The proof doesn't say that a switch always ends; the simulation checks that against a time limit.
 
