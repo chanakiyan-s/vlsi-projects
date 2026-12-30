@@ -46,7 +46,7 @@ sweep "IPC and size of the reorder buffer, latency 10 (stations 8+4, load/store 
     "R16:-GROB_AW=4 -GALU_RS=8 -GMD_RS=4 -GLSQ_AW=4 -GLBUF=8 -GCKPTS=8" \
     "R32:-GROB_AW=5 -GALU_RS=8 -GMD_RS=4 -GLSQ_AW=4 -GLBUF=8 -GCKPTS=8" \
     "R64:-GROB_AW=6 -GALU_RS=8 -GMD_RS=4 -GLSQ_AW=4 -GLBUF=8 -GCKPTS=8"
-sweep "IPC and number of branch checkpoints, latency 10, ROB 16 (C0: recover when the branch commits)" \
-    "C0:-GCKPTS=0" "C1:-GCKPTS=1" "C2:-GCKPTS=2" "C4:-GCKPTS=4" "C8:-GCKPTS=8"
+sweep "IPC and number of branch checkpoints, latency 10, ROB 16, stations 8+2 (C0: recover when the branch commits)" \
+    "C0:-GCKPTS=0 -GALU_RS=8" "C1:-GCKPTS=1 -GALU_RS=8" "C2:-GCKPTS=2 -GALU_RS=8" "C4:-GCKPTS=4 -GALU_RS=8" "C8:-GCKPTS=8 -GALU_RS=8"
 echo; echo "$runs runs, $bad wrong"
 [ $bad = 0 ] && echo "TEST PASSED" || echo "TEST FAILED"

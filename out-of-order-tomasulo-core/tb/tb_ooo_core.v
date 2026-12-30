@@ -281,7 +281,9 @@ module tb_ooo_core;
             need("device reads", c_dev, 1);
             need("reorder buffer full", c_robfull, 1);
             need("load/store queue full", c_lsqfull, ROB_AW > LSQ_AW);
-            need("no checkpoint free", c_ckfull, CKPTS != 0 && CKPTS < 4 && ROB_AW > 2);
+            // unresolved branches wait in the integer stations: with fewer stations than
+            // checkpoints, the checkpoints can never run out
+            need("no checkpoint free", c_ckfull, CKPTS != 0 && CKPTS < ALU_RS && ROB_AW > 2);
             need("two units want the bus", c_buswait, 1);
             need("CSR, MRET", c_csr, 1);
             need("trap: misaligned jump", c_cause[0], 1);

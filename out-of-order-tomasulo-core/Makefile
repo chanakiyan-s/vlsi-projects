@@ -53,8 +53,9 @@ lint:
 
 synth:
 	@mkdir -p synth
-	yosys -q -l synth/yosys.log -p "read_verilog -Irtl $(RTL); synth -flatten -top $(TOP); check -assert; stat; write_verilog -noattr synth/$(TOP)_netlist.v"
-	@grep -E "Number of cells|_DFF|LATCH" synth/yosys.log | tail -8
+	yosys -q -l synth/full.log -p "read_verilog -Irtl $(RTL); synth -flatten -top $(TOP); check -assert; stat; write_verilog -noattr synth/$(TOP)_netlist.v"
+	@grep -vE "Activation pattern|^Warning: Replacing memory" synth/full.log > synth/yosys.log; rm synth/full.log
+	@grep -E "Number of cells|_DFF|LATCH" synth/yosys.log | tail -12
 
 compare:
 	bash tools/compare.sh | tee synth/compare.log
