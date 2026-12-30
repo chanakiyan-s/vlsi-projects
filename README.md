@@ -46,6 +46,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 40 | [Parallel-prefix adders: nine architectures compared](parallel-prefix-adder-comparison) | Computer arithmetic, logical effort, formal | 17,399,187 checks over 60 configurations, 1 to 128 bits, 564 configurations formally proved equal to a plus sign, 270 million results matched with a real CPU, area, delay, fan-out and wires measured, 30 injected bugs caught |
 | 41 | [Constrained-random, coverage-driven ALU verification](constrained-random-coverage-driven-alu) | Verification methodology, functional coverage | 241,731,162 checks in 121 runs over 4 widths, 100% of 2,743 coverage bins, reached 18 times sooner with coverage feedback, reference model matched with a real CPU, 33 injected bugs caught |
 | 42 | [Hardware trojan detection demo](hardware-trojan-detection-demo) | Hardware security, side channels, formal | 2,036,500 checks, five teaching trojans against eleven detection methods, runtime guard formally proved safe for any untrusted core, 28 injected bugs caught |
+| 43 | [Out-of-order RISC-V core (Tomasulo, reorder buffer)](out-of-order-tomasulo-core) | Processor design, out-of-order execution, speculation | 15,328,878 checks over 10 configurations, 29,855,842 structural checks, exact clock counts, 1,000 programs matched with the QEMU-based Unicorn, up to 2.37x fewer clocks than in-order issue, 43 injected bugs caught |
 
 ## Run a project
 
