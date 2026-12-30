@@ -17,7 +17,7 @@ bug() { # description file sed-expression proof-kind or -
   n=$((n+1)); rm -rf $D/rtl; cp -r rtl $D/rtl; sed -i "$3" $D/rtl/$2
   if cmp -s rtl/$2 $D/rtl/$2; then echo "BUG $n NOT APPLIED: $1"; wrong=1; return; fi
   local i=$(sim ideal) m=$(sim model) f="-" c
-  [ $4 = - ] || { f=$(KINDS="$4" bash formal/prove.sh $D/rtl); if grep -q ERROR <<< "$f"; then echo "$f"; wrong=1; f=error; elif grep -q violated <<< "$f"; then f=CAUGHT; else f=missed; fi; }
+  [ "$4" = - ] || { f=$(KINDS="$4" bash formal/prove.sh $D/rtl); if grep -q ERROR <<< "$f"; then echo "$f"; wrong=1; f=error; elif grep -q violated <<< "$f"; then f=CAUGHT; else f=missed; fi; }
   $CHK $D/rtl/*.v > $D/k.log 2>&1; c=missed; grep -q "violations: " $D/k.log && c=CAUGHT; grep -q "violations" $D/k.log || { c=error; wrong=1; cat $D/k.log; }
   printf "%2d  %-66s %-7s %-7s %-7s %-7s\n" $n "$1" $i $m $f $c
   [ $i$m$f$c = "${i//CAUGHT/x}${m//CAUGHT/x}${f//CAUGHT/x}${c//CAUGHT/x}" ] || caught=$((caught+1))

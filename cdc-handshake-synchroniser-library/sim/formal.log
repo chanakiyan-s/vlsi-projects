@@ -3,3 +3,60 @@ cdc_hs4       2 stages, paired resets   sequence                proved       2 s
 cdc_hs4       2 stages, paired resets   hold                    proved       0 s
 cdc_hs4       2 stages, paired resets   early                   proved       0 s
 cdc_hs4       2 stages, paired resets   late                    proved       4 s
+cdc_hs4       2 stages, paired resets   stuck                   proved      87 s
+cdc_hs2       2 stages, paired resets   sequence                proved       1 s
+cdc_hs2       2 stages, paired resets   hold                    proved       0 s
+cdc_hs2       2 stages, paired resets   early                   proved       0 s
+cdc_hs2       2 stages, paired resets   late                    proved       2 s
+cdc_hs2       2 stages, paired resets   stuck                   proved       1 s
+cdc_fifo2     2 stages, paired resets   sequence                proved       1 s
+cdc_fifo2     2 stages, paired resets   hold                    proved       0 s
+cdc_fifo2     2 stages, paired resets   early                   proved       0 s
+cdc_fifo2     2 stages, paired resets   late                    proved       3 s
+cdc_fifo2     2 stages, paired resets   stuck                   proved       1 s
+cdc_pulse_fb  2 stages, paired resets   sequence                proved       0 s
+cdc_pulse_fb  2 stages, paired resets   late                    proved       1 s
+cdc_pulse_fb  2 stages, paired resets   stuck                   proved       0 s
+cdc_event     2 stages, paired resets   sequence                proved       3 s
+cdc_event     2 stages, paired resets   late                    proved       3 s
+cdc_event     2 stages, paired resets   stuck                   proved       0 s
+cdc_hs4       3 stages, paired resets   sequence                proved       4 s
+cdc_hs4       3 stages, paired resets   hold                    proved       0 s
+cdc_hs4       3 stages, paired resets   early                   proved       1 s
+cdc_hs4       3 stages, paired resets   late                    proved       6 s
+cdc_hs2       3 stages, paired resets   sequence                proved       1 s
+cdc_hs2       3 stages, paired resets   hold                    proved       0 s
+cdc_hs2       3 stages, paired resets   early                   proved       0 s
+cdc_hs2       3 stages, paired resets   late                    proved       3 s
+cdc_hs2       3 stages, paired resets   stuck                   proved       2 s
+cdc_fifo2     3 stages, paired resets   sequence                proved       3 s
+cdc_fifo2     3 stages, paired resets   hold                    proved       0 s
+cdc_fifo2     3 stages, paired resets   early                   proved       2 s
+cdc_fifo2     3 stages, paired resets   late                    proved       8 s
+cdc_fifo2     3 stages, paired resets   stuck                   proved       8 s
+cdc_pulse_fb  3 stages, paired resets   sequence                proved       0 s
+cdc_pulse_fb  3 stages, paired resets   late                    proved       2 s
+cdc_pulse_fb  3 stages, paired resets   stuck                   proved       1 s
+cdc_event     3 stages, paired resets   sequence                proved       6 s
+cdc_event     3 stages, paired resets   late                    proved      20 s
+cdc_event     3 stages, paired resets   stuck                   proved       0 s
+-- must be violated: the limits are exact, the proofs are not empty, separate resets are unsafe
+cdc_hs4       2 stages, paired resets   early, limit - 1 edge   violated     0 s
+cdc_hs2       2 stages, paired resets   early, limit - 1 edge   violated     1 s
+cdc_fifo2     2 stages, paired resets   early, limit - 1 edge   violated     0 s
+cdc_hs4       2 stages, paired resets   late, limit - 1 edge    violated     0 s
+cdc_hs4       2 stages, paired resets   reach                   violated     0 s
+cdc_hs2       2 stages, paired resets   late, limit - 1 edge    violated     0 s
+cdc_hs2       2 stages, paired resets   reach                   violated     0 s
+cdc_fifo2     2 stages, paired resets   late, limit - 1 edge    violated     0 s
+cdc_fifo2     2 stages, paired resets   reach                   violated     1 s
+cdc_pulse_fb  2 stages, paired resets   late, limit - 1 edge    violated     0 s
+cdc_pulse_fb  2 stages, paired resets   reach                   violated     0 s
+cdc_event     2 stages, paired resets   late, limit - 1 edge    violated     0 s
+cdc_event     2 stages, paired resets   reach                   violated     0 s
+cdc_hs4       2 stages, separate resets sequence                violated     0 s
+cdc_hs2       2 stages, separate resets sequence                violated     0 s
+cdc_fifo2     2 stages, separate resets sequence                violated     0 s
+cdc_pulse_fb  2 stages, separate resets sequence                violated     0 s
+cdc_event     2 stages, separate resets sequence                violated     0 s
+*** ALL PROOFS AS EXPECTED ***

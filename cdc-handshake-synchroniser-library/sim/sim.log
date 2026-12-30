@@ -1,0 +1,157 @@
+STAGES=2 DW=8 CW=8 EW=4
+[T1] directed: 2, 2 and 3 words held when stalled, burst of 15 events accepted
+[T2] source  100.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  100.0  hs2   50.4  fifo2   25.2
+[T2] source  100.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  100.0  hs2   50.4  fifo2   31.1
+[T2] source  100.0 MHz, destination   99.7 MHz, ideal      : ns per word  hs4  100.1  hs2   50.5  fifo2   25.2
+[T2] source  100.0 MHz, destination   99.7 MHz, worst case : ns per word  hs4  107.3  hs2   53.2  fifo2   31.5
+[T2] source  100.0 MHz, destination   68.5 MHz, ideal      : ns per word  hs4  121.0  hs2   61.0  fifo2   30.6
+[T2] source  100.0 MHz, destination   68.5 MHz, worst case : ns per word  hs4  131.8  hs2   65.3  fifo2   36.4
+[T2] source   68.5 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  123.0  hs2   61.5  fifo2   30.8
+[T2] source   68.5 MHz, destination  100.0 MHz, worst case : ns per word  hs4  131.8  hs2   65.3  fifo2   36.7
+[T2] source  500.0 MHz, destination   36.5 MHz, ideal      : ns per word  hs4  166.4  hs2   83.2  fifo2   41.8
+[T2] source  500.0 MHz, destination   36.5 MHz, worst case : ns per word  hs4  166.4  hs2   83.2  fifo2   41.6
+[T2] source   36.5 MHz, destination  500.0 MHz, ideal      : ns per word  hs4  163.3  hs2   82.4  fifo2   41.4
+[T2] source   36.5 MHz, destination  500.0 MHz, worst case : ns per word  hs4  163.3  hs2   82.4  fifo2   41.2
+[T2] source  100.0 MHz, destination   50.0 MHz, ideal      : ns per word  hs4  160.7  hs2   80.4  fifo2   40.4
+[T2] source  100.0 MHz, destination   50.0 MHz, worst case : ns per word  hs4  160.7  hs2   80.4  fifo2   42.9
+[T2] source   50.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  160.7  hs2   80.4  fifo2   40.4
+[T2] source   50.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  160.7  hs2   80.4  fifo2   43.9
+[T3] 362 resets from either side in the middle of traffic, no lost, extra or repeated word
+[T4] 60 random mixes of clock periods, wire delays and traffic
+[T5] each clock stopped 10 times in the middle of traffic, nothing lost
+[LAT] destination edges from accept to visible word, min/max: hs4 3/5  hs2 3/5  fifo2 3/5 (8851 measured)
+[COV] words 6751 11651 18680, pulses 30020 open-loop, 11607 closed-loop (66978 ignored while busy), 40324 events (35125 refused), 30202 level changes, 57189 counter values
+[COV] synchroniser kept the old value 36898 times, caught a new one early 2514 times, 121304 data bits crossed as X, 433 resets
+*** ALL TESTS PASSED : 784635 checks, 0 errors ***
+
+STAGES=3 DW=1 CW=1 EW=2
+[T1] directed: 2, 2 and 3 words held when stalled, burst of 3 events accepted
+[T2] source  100.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  139.5  hs2   70.6  fifo2   35.3
+[T2] source  100.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  139.5  hs2   70.6  fifo2   40.5
+[T2] source  100.0 MHz, destination   99.7 MHz, ideal      : ns per word  hs4  139.7  hs2   70.7  fifo2   35.3
+[T2] source  100.0 MHz, destination   99.7 MHz, worst case : ns per word  hs4  146.5  hs2   74.2  fifo2   40.3
+[T2] source  100.0 MHz, destination   68.5 MHz, ideal      : ns per word  hs4  175.7  hs2   88.9  fifo2   44.5
+[T2] source  100.0 MHz, destination   68.5 MHz, worst case : ns per word  hs4  180.0  hs2   90.0  fifo2   48.6
+[T2] source   68.5 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  175.7  hs2   87.9  fifo2   44.2
+[T2] source   68.5 MHz, destination  100.0 MHz, worst case : ns per word  hs4  180.0  hs2   91.1  fifo2   48.9
+[T2] source  500.0 MHz, destination   36.5 MHz, ideal      : ns per word  hs4  220.5  hs2  111.6  fifo2   55.8
+[T2] source  500.0 MHz, destination   36.5 MHz, worst case : ns per word  hs4  220.5  hs2  110.2  fifo2   55.5
+[T2] source   36.5 MHz, destination  500.0 MHz, ideal      : ns per word  hs4  220.5  hs2  110.2  fifo2   55.1
+[T2] source   36.5 MHz, destination  500.0 MHz, worst case : ns per word  hs4  220.5  hs2  110.2  fifo2   55.1
+[T2] source  100.0 MHz, destination   50.0 MHz, ideal      : ns per word  hs4  200.0  hs2  101.1  fifo2   50.6
+[T2] source  100.0 MHz, destination   50.0 MHz, worst case : ns per word  hs4  225.0  hs2  109.8  fifo2   59.6
+[T2] source   50.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  200.0  hs2  101.1  fifo2   50.6
+[T2] source   50.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  219.5  hs2  109.8  fifo2   59.6
+[T3] 362 resets from either side in the middle of traffic, no lost, extra or repeated word
+[T4] 60 random mixes of clock periods, wire delays and traffic
+[T5] each clock stopped 10 times in the middle of traffic, nothing lost
+[LAT] destination edges from accept to visible word, min/max: hs4 4/6  hs2 4/6  fifo2 4/6 (7646 measured)
+[COV] words 5053 8985 14964, pulses 29972 open-loop, 8584 closed-loop (72562 ignored while busy), 22654 events (57862 refused), 30150 level changes, 43534 counter values
+[COV] synchroniser kept the old value 27869 times, caught a new one early 2037 times, 11844 data bits crossed as X, 433 resets
+*** ALL TESTS PASSED : 776524 checks, 0 errors ***
+
+STAGES=4 DW=32 CW=5 EW=3
+[T1] directed: 2, 2 and 3 words held when stalled, burst of 7 events accepted
+[T2] source  100.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  181.8  hs2   90.9  fifo2   45.5
+[T2] source  100.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  187.5  hs2   95.2  fifo2   50.4
+[T2] source  100.0 MHz, destination   99.7 MHz, ideal      : ns per word  hs4  182.1  hs2   91.0  fifo2   45.5
+[T2] source  100.0 MHz, destination   99.7 MHz, worst case : ns per word  hs4  187.7  hs2   93.9  fifo2   50.5
+[T2] source  100.0 MHz, destination   68.5 MHz, ideal      : ns per word  hs4  217.1  hs2  110.1  fifo2   55.1
+[T2] source  100.0 MHz, destination   68.5 MHz, worst case : ns per word  hs4  230.6  hs2  115.3  fifo2   60.5
+[T2] source   68.5 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  217.1  hs2  110.1  fifo2   55.1
+[T2] source   68.5 MHz, destination  100.0 MHz, worst case : ns per word  hs4  230.6  hs2  115.3  fifo2   61.5
+[T2] source  500.0 MHz, destination   36.5 MHz, ideal      : ns per word  hs4  275.6  hs2  140.0  fifo2   70.0
+[T2] source  500.0 MHz, destination   36.5 MHz, worst case : ns per word  hs4  275.6  hs2  137.8  fifo2   69.4
+[T2] source   36.5 MHz, destination  500.0 MHz, ideal      : ns per word  hs4  275.6  hs2  137.8  fifo2   69.4
+[T2] source   36.5 MHz, destination  500.0 MHz, worst case : ns per word  hs4  275.6  hs2  137.8  fifo2   68.9
+[T2] source  100.0 MHz, destination   50.0 MHz, ideal      : ns per word  hs4  281.2  hs2  142.9  fifo2   71.4
+[T2] source  100.0 MHz, destination   50.0 MHz, worst case : ns per word  hs4  281.2  hs2  140.6  fifo2   73.8
+[T2] source   50.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  281.2  hs2  140.6  fifo2   70.9
+[T2] source   50.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  281.2  hs2  140.6  fifo2   73.2
+[T3] 362 resets from either side in the middle of traffic, no lost, extra or repeated word
+[T4] 60 random mixes of clock periods, wire delays and traffic
+[T5] each clock stopped 10 times in the middle of traffic, nothing lost
+[LAT] destination edges from accept to visible word, min/max: hs4 5/7  hs2 5/7  fifo2 5/7 (6058 measured)
+[COV] words 4212 7485 12831, pulses 30119 open-loop, 7022 closed-loop (74733 ignored while busy), 36722 events (43824 refused), 30352 level changes, 61221 counter values
+[COV] synchroniser kept the old value 33239 times, caught a new one early 2807 times, 323862 data bits crossed as X, 433 resets
+*** ALL TESTS PASSED : 802556 checks, 0 errors ***
+
+STAGES=2 DW=16 CW=12 EW=6
+[T1] directed: 2, 2 and 3 words held when stalled, burst of 63 events accepted
+[T2] source  100.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  100.0  hs2   50.4  fifo2   25.2
+[T2] source  100.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  109.1  hs2   55.0  fifo2   30.9
+[T2] source  100.0 MHz, destination   99.7 MHz, ideal      : ns per word  hs4  100.1  hs2   50.5  fifo2   25.2
+[T2] source  100.0 MHz, destination   99.7 MHz, worst case : ns per word  hs4  109.2  hs2   53.6  fifo2   30.5
+[T2] source  100.0 MHz, destination   68.5 MHz, ideal      : ns per word  hs4  121.0  hs2   61.0  fifo2   30.6
+[T2] source  100.0 MHz, destination   68.5 MHz, worst case : ns per word  hs4  129.5  hs2   65.9  fifo2   36.7
+[T2] source   68.5 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  121.0  hs2   61.0  fifo2   30.6
+[T2] source   68.5 MHz, destination  100.0 MHz, worst case : ns per word  hs4  129.5  hs2   67.1  fifo2   36.5
+[T2] source  500.0 MHz, destination   36.5 MHz, ideal      : ns per word  hs4  166.4  hs2   83.2  fifo2   41.6
+[T2] source  500.0 MHz, destination   36.5 MHz, worst case : ns per word  hs4  166.4  hs2   83.2  fifo2   41.6
+[T2] source   36.5 MHz, destination  500.0 MHz, ideal      : ns per word  hs4  163.3  hs2   82.4  fifo2   41.4
+[T2] source   36.5 MHz, destination  500.0 MHz, worst case : ns per word  hs4  163.3  hs2   82.4  fifo2   41.2
+[T2] source  100.0 MHz, destination   50.0 MHz, ideal      : ns per word  hs4  160.7  hs2   80.4  fifo2   40.4
+[T2] source  100.0 MHz, destination   50.0 MHz, worst case : ns per word  hs4  160.7  hs2   80.4  fifo2   43.3
+[T2] source   50.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  160.7  hs2   80.4  fifo2   40.2
+[T2] source   50.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  160.7  hs2   80.4  fifo2   43.9
+[T3] 362 resets from either side in the middle of traffic, no lost, extra or repeated word
+[T4] 60 random mixes of clock periods, wire delays and traffic
+[T5] each clock stopped 10 times in the middle of traffic, nothing lost
+[LAT] destination edges from accept to visible word, min/max: hs4 3/5  hs2 3/5  fifo2 3/5 (9227 measured)
+[COV] words 6806 11853 19278, pulses 30999 open-loop, 11818 closed-loop (70375 ignored while busy), 44794 events (28936 refused), 31214 level changes, 65103 counter values
+[COV] synchroniser kept the old value 37185 times, caught a new one early 3191 times, 250511 data bits crossed as X, 433 resets
+*** ALL TESTS PASSED : 837462 checks, 0 errors ***
+
+STAGES=3 DW=8 CW=8 EW=4
+[T1] directed: 2, 2 and 3 words held when stalled, burst of 15 events accepted
+[T2] source  100.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  139.5  hs2   70.6  fifo2   35.3
+[T2] source  100.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  150.0  hs2   75.9  fifo2   41.1
+[T2] source  100.0 MHz, destination   99.7 MHz, ideal      : ns per word  hs4  139.7  hs2   70.7  fifo2   35.3
+[T2] source  100.0 MHz, destination   99.7 MHz, worst case : ns per word  hs4  150.2  hs2   74.2  fifo2   40.3
+[T2] source  100.0 MHz, destination   68.5 MHz, ideal      : ns per word  hs4  175.7  hs2   87.9  fifo2   44.2
+[T2] source  100.0 MHz, destination   68.5 MHz, worst case : ns per word  hs4  180.0  hs2   91.1  fifo2   49.2
+[T2] source   68.5 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  175.7  hs2   88.9  fifo2   44.5
+[T2] source   68.5 MHz, destination  100.0 MHz, worst case : ns per word  hs4  180.0  hs2   90.0  fifo2   48.9
+[T2] source  500.0 MHz, destination   36.5 MHz, ideal      : ns per word  hs4  220.5  hs2  111.6  fifo2   55.8
+[T2] source  500.0 MHz, destination   36.5 MHz, worst case : ns per word  hs4  220.5  hs2  110.2  fifo2   55.5
+[T2] source   36.5 MHz, destination  500.0 MHz, ideal      : ns per word  hs4  220.5  hs2  110.2  fifo2   55.5
+[T2] source   36.5 MHz, destination  500.0 MHz, worst case : ns per word  hs4  220.5  hs2  110.2  fifo2   55.1
+[T2] source  100.0 MHz, destination   50.0 MHz, ideal      : ns per word  hs4  200.0  hs2  101.1  fifo2   50.6
+[T2] source  100.0 MHz, destination   50.0 MHz, worst case : ns per word  hs4  219.5  hs2  111.1  fifo2   59.6
+[T2] source   50.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  200.0  hs2  101.1  fifo2   50.6
+[T2] source   50.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  219.5  hs2  109.8  fifo2   59.6
+[T3] 362 resets from either side in the middle of traffic, no lost, extra or repeated word
+[T4] 60 random mixes of clock periods, wire delays and traffic
+[T5] each clock stopped 10 times in the middle of traffic, nothing lost
+[LAT] destination edges from accept to visible word, min/max: hs4 4/6  hs2 4/6  fifo2 4/6 (6611 measured)
+[COV] words 5209 9310 15400, pulses 30266 open-loop, 8876 closed-loop (71094 ignored while busy), 41524 events (35623 refused), 30417 level changes, 59919 counter values
+[COV] synchroniser kept the old value 36054 times, caught a new one early 3051 times, 98601 data bits crossed as X, 433 resets
+*** ALL TESTS PASSED : 786424 checks, 0 errors ***
+
+Original RTL files, ideal flops and wires
+STAGES=2 DW=8 CW=8 EW=4
+[T1] directed: 2, 2 and 3 words held when stalled, burst of 15 events accepted
+[T2] source  100.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  100.0  hs2   50.4  fifo2   25.2
+[T2] source  100.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  100.0  hs2   50.4  fifo2   25.2
+[T2] source  100.0 MHz, destination   99.7 MHz, ideal      : ns per word  hs4  100.1  hs2   50.5  fifo2   25.2
+[T2] source  100.0 MHz, destination   99.7 MHz, worst case : ns per word  hs4  100.1  hs2   50.5  fifo2   25.2
+[T2] source  100.0 MHz, destination   68.5 MHz, ideal      : ns per word  hs4  121.0  hs2   61.0  fifo2   30.6
+[T2] source  100.0 MHz, destination   68.5 MHz, worst case : ns per word  hs4  121.0  hs2   61.0  fifo2   30.5
+[T2] source   68.5 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  123.0  hs2   61.5  fifo2   30.8
+[T2] source   68.5 MHz, destination  100.0 MHz, worst case : ns per word  hs4  121.0  hs2   61.0  fifo2   30.5
+[T2] source  500.0 MHz, destination   36.5 MHz, ideal      : ns per word  hs4  166.4  hs2   83.2  fifo2   41.6
+[T2] source  500.0 MHz, destination   36.5 MHz, worst case : ns per word  hs4  166.4  hs2   83.2  fifo2   41.6
+[T2] source   36.5 MHz, destination  500.0 MHz, ideal      : ns per word  hs4  166.4  hs2   83.2  fifo2   41.6
+[T2] source   36.5 MHz, destination  500.0 MHz, worst case : ns per word  hs4  163.3  hs2   82.4  fifo2   41.2
+[T2] source  100.0 MHz, destination   50.0 MHz, ideal      : ns per word  hs4  160.7  hs2   80.4  fifo2   40.4
+[T2] source  100.0 MHz, destination   50.0 MHz, worst case : ns per word  hs4  160.7  hs2   80.4  fifo2   40.2
+[T2] source   50.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  160.7  hs2   80.4  fifo2   40.2
+[T2] source   50.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  160.7  hs2   80.4  fifo2   40.2
+[T3] 362 resets from either side in the middle of traffic, no lost, extra or repeated word
+[T4] 60 random mixes of clock periods, wire delays and traffic
+[T5] each clock stopped 10 times in the middle of traffic, nothing lost
+[LAT] destination edges from accept to visible word, min/max: hs4 4/4  hs2 4/4  fifo2 4/4 (9294 measured)
+[COV] words 6978 12112 19980, pulses 31889 open-loop, 12058 closed-loop (71053 ignored while busy), 41333 events (38628 refused), 32009 level changes, 57756 counter values
+[COV] synchroniser kept the old value 0 times, caught a new one early 0 times, 0 data bits crossed as X, 433 resets
+*** ALL TESTS PASSED : 769190 checks, 0 errors ***
+

@@ -18,7 +18,7 @@ module formal_cdc #(parameter KIND = 0, parameter STAGES = 2, parameter PAIR = 1
     wire bad_seq;               // wrong, lost, repeated or invented word or pulse
     wire bad_hold;              // output moved while it waited for d_ready
     wire bad_early;             // data captured before it had STAGES full periods to settle
-    wire bad_late;              // a word or pulse took more than STAGES+2 destination edges
+    wire bad_late;              // a word or pulse not visible after STAGES+2 destination edges
     wire bad_stuck;             // an empty crossing did not become ready again
     wire reach;                 // not an error: proves that five deliveries can happen
     wire [5:0] all = {reach, bad_stuck, bad_late, bad_early, bad_hold, bad_seq};
@@ -105,7 +105,8 @@ module formal_cdc #(parameter KIND = 0, parameter STAGES = 2, parameter PAIR = 1
         else if ((s_seen | s_e) && (d_seen | d_e)) begin s_seen <= 0; d_seen <= 0; if (!(&rounds)) rounds <= rounds + 1; end
         else begin s_seen <= s_seen | s_e; d_seen <= d_seen | d_e; end
     end
-    assign bad_late  = wait_d >= STAGES + 2 - TIGHT;
+    // d_pulse of cdc_pulse_fb has no output register, so it is one edge faster
+    assign bad_late  = wait_d >= STAGES + 2 - (KIND == 3) - TIGHT;
     assign bad_stuck = rounds > 3 * STAGES + 6;
 
     // ------------------------------------- how long the captured data was still

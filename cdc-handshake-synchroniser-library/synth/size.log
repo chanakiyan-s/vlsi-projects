@@ -1,0 +1,10 @@
+block           gates  flip-flops
+cdc_sync            0           2
+cdc_reset_pair      1           4
+cdc_pulse           2           4
+cdc_pulse_fb        4           6
+cdc_hs4             8          23
+cdc_hs2             7          23
+cdc_fifo2          24          37
+cdc_gray           25          32
+cdc_event          55          31

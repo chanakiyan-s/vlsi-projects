@@ -1,0 +1,51 @@
+L1  8-bit bus, two flops per bit, 5000 random words (100 MHz to 39 MHz)
+    ordinary simulation         :    0 samples that were never sent
+    with the synchroniser model :  353 samples that were never sent
+L2  2000 one-cycle pulses, 100 MHz to 39.4 MHz (destination period = 2.54 source cycles)
+    distance  |  lost, ordinary simulation  |  lost, synchroniser model
+    (cycles)  |  two flops      toggle      |  two flops      toggle
+       1      |      1999        1576      |      1999        1576
+       2      |      1574         850      |      1575         850
+       3      |      1638           0      |      1637           0
+       4      |      1213           0      |      1217           0
+       5      |      1212           0      |      1219           0
+       6      |      1213           0      |      1201           0
+       7      |      1212           0      |      1224           0
+L3  XOR in front of a synchroniser, result should always be 0: 0 wrong samples in ordinary simulation, 1613 with wire skew
+L4  two one-hot bits, one synchroniser each: 0 samples with both or none in ordinary simulation, 220 with the model
+L5  reset of one side only, 500 trials each. First number: trials with a repeated or invented word.
+    Second number: trials in which four words sent later did not arrive as four words.
+                                               |        each side its own reset        |          cdc_reset_pair
+                                               |    hs4    |    hs2    |   fifo2   |    hs4    |    hs2    |   fifo2
+  100 to  39 MHz, source      side, idle       |    0    0 |  241    0 |  369    0 |    0    0 |    0    0 |    0    0
+  100 to  39 MHz, destination side, idle       |    0    0 |  243    0 |  367    0 |    0    0 |    0    0 |    0    0
+  100 to  39 MHz, source      side, in traffic |    0    0 |  293    0 |  419    0 |    0    0 |    0    0 |    0    0
+  100 to  39 MHz, destination side, in traffic |    0    0 |  110    0 |  296    0 |    0    0 |    0    0 |    0    0
+   39 to 100 MHz, source      side, idle       |    0    0 |  254    0 |  393    0 |    0    0 |    0    0 |    0    0
+   39 to 100 MHz, destination side, idle       |    0    0 |  253    0 |  374    0 |    0    0 |    0    0 |    0    0
+   39 to 100 MHz, source      side, in traffic |    0    0 |  329    0 |  428    0 |    0    0 |    0    0 |    0    0
+   39 to 100 MHz, destination side, in traffic |   19    0 |  210    0 |  390    0 |    0    0 |    0    0 |    0    0
+L6  slowest data wire (in destination periods) and wrong words of cdc_hs2, by number of synchroniser stages
+    delay |  2 stages |  3 stages |  4 stages
+     1.0  |  0.0 %    |  0.0 %    |  0.0 %
+     1.5  |  0.0 %    |  0.0 %    |  0.0 %
+     1.9  |  0.0 %    |  0.0 %    |  0.0 %
+     2.1  | 12.6 %    |  0.0 %    |  0.0 %
+     2.5  | 36.8 %    |  0.0 %    |  0.0 %
+     2.9  | 53.2 %    |  0.0 %    |  0.0 %
+     3.1  | 99.7 %    |  3.6 %    |  0.0 %
+     3.5  | 100.0 %    | 48.4 %    |  0.0 %
+     3.9  | 100.0 %    | 96.7 %    |  0.0 %
+     4.1  | 100.0 %    | 98.5 %    |  4.4 %
+     4.5  | 100.0 %    | 100.0 %    | 27.4 %
+    skew between the bits of a Gray counter that changes in every source cycle (in source periods), window 0.05
+     0.0  | 0 garbled values in 20000 samples
+     0.3  | 0 garbled values in 20000 samples
+     0.6  | 0 garbled values in 20000 samples
+     0.9  | 0 garbled values in 20000 samples
+     1.0  | 8 garbled values in 20000 samples
+     1.1  | 94 garbled values in 20000 samples
+     1.2  | 233 garbled values in 20000 samples
+     1.3  | 421 garbled values in 20000 samples
+     1.4  | 691 garbled values in 20000 samples
+*** LESSONS AS EXPECTED ***

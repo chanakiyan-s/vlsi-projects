@@ -117,11 +117,11 @@ for q, p in ff.items():
 for q, p in ff.items():
     if any(q == t for _, _, t in found):
         continue
-    src, _ = cone(p["D"][0])
+    en = p.get("E", [None])[0]
+    src = cone(p["D"][0])[0] | (cone(en)[0] if en is not None else set())
     foreign = {s for s in src if clock(s) != clock(q)}
     if not foreign:
         continue
-    en = p.get("E", [None])[0]
     good = en is not None and any(s in sync_out for s in cone(en)[0]) and all(clock(s) == clock(q) for s in cone(en)[0])
     found.append(("QUAL" if good else "NOSYNC", foreign, q))
 

@@ -1,0 +1,26 @@
+STAGES=2 DW=8 CW=8 EW=4
+[T1] directed: 2, 2 and 3 words held when stalled, burst of 15 events accepted
+[T2] source  100.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  100.0  hs2   50.4  fifo2   25.2
+[T2] source  100.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  100.0  hs2   50.4  fifo2   25.2
+[T2] source  100.0 MHz, destination   99.7 MHz, ideal      : ns per word  hs4  100.1  hs2   50.5  fifo2   25.2
+[T2] source  100.0 MHz, destination   99.7 MHz, worst case : ns per word  hs4  100.1  hs2   50.5  fifo2   25.2
+[T2] source  100.0 MHz, destination   68.5 MHz, ideal      : ns per word  hs4  121.0  hs2   61.0  fifo2   30.6
+[T2] source  100.0 MHz, destination   68.5 MHz, worst case : ns per word  hs4  121.0  hs2   61.0  fifo2   30.5
+[T2] source   68.5 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  123.0  hs2   61.5  fifo2   30.8
+[T2] source   68.5 MHz, destination  100.0 MHz, worst case : ns per word  hs4  121.0  hs2   61.0  fifo2   30.5
+[T2] source  500.0 MHz, destination   36.5 MHz, ideal      : ns per word  hs4  166.4  hs2   83.2  fifo2   41.6
+[T2] source  500.0 MHz, destination   36.5 MHz, worst case : ns per word  hs4  166.4  hs2   83.2  fifo2   41.6
+[T2] source   36.5 MHz, destination  500.0 MHz, ideal      : ns per word  hs4  166.4  hs2   83.2  fifo2   41.6
+[T2] source   36.5 MHz, destination  500.0 MHz, worst case : ns per word  hs4  163.3  hs2   82.4  fifo2   41.2
+[T2] source  100.0 MHz, destination   50.0 MHz, ideal      : ns per word  hs4  160.7  hs2   80.4  fifo2   40.4
+[T2] source  100.0 MHz, destination   50.0 MHz, worst case : ns per word  hs4  160.7  hs2   80.4  fifo2   40.2
+[T2] source   50.0 MHz, destination  100.0 MHz, ideal      : ns per word  hs4  160.7  hs2   80.4  fifo2   40.2
+[T2] source   50.0 MHz, destination  100.0 MHz, worst case : ns per word  hs4  160.7  hs2   80.4  fifo2   40.2
+[T3] 362 resets from either side in the middle of traffic, no lost, extra or repeated word
+[T4] 60 random mixes of clock periods, wire delays and traffic
+[T5] each clock stopped 10 times in the middle of traffic, nothing lost
+[LAT] destination edges from accept to visible word, min/max: hs4 4/4  hs2 4/4  fifo2 4/4 (9294 measured)
+[COV] words 6978 12112 19980, pulses 31889 open-loop, 12058 closed-loop (71053 ignored while busy), 41333 events (38628 refused), 32009 level changes, 57756 counter values
+[COV] synchroniser kept the old value 0 times, caught a new one early 0 times, 0 data bits crossed as X, 433 resets
+*** ALL TESTS PASSED : 769190 checks, 0 errors ***
+

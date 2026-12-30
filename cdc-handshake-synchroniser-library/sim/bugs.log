@@ -1,0 +1,31 @@
+    bug                                                                ideal   model   proof   struct 
+    none (must be missed)                                              missed  missed 
+ 1  hs4: source drops req after one cycle, without waiting for ack     CAUGHT  CAUGHT  CAUGHT  missed 
+ 2  hs4: ready again before ack has returned to zero                   CAUGHT  CAUGHT  CAUGHT  missed 
+ 3  hs4: data register keeps loading while a word is crossing          CAUGHT  CAUGHT  CAUGHT  missed 
+ 4  hs4: ack given although the output is still full                   CAUGHT  CAUGHT  CAUGHT  missed 
+ 5  hs4: req used in the destination without a synchroniser            CAUGHT  CAUGHT  CAUGHT  CAUGHT 
+ 6  hs2: ack flips one cycle after req, before the word is taken       CAUGHT  CAUGHT  CAUGHT  missed 
+ 7  hs2: ready is always high                                          CAUGHT  CAUGHT  CAUGHT  missed 
+ 8  hs2: ack returned without a synchroniser                           CAUGHT  CAUGHT  missed  CAUGHT 
+ 9  hs2: data captured one edge early, from the first synchroniser flop CAUGHT  CAUGHT  CAUGHT  CAUGHT 
+10  hs2: output word replaced while it waits for d_ready               CAUGHT  CAUGHT  CAUGHT  missed 
+11  fifo2: binary pointers instead of Gray                             missed  missed  CAUGHT  missed 
+12  fifo2: full one word too late                                      CAUGHT  CAUGHT  CAUGHT  missed 
+13  fifo2: full one word too early (slow, but no word is lost)         CAUGHT  CAUGHT  missed  missed 
+14  fifo2: slots swapped on the read side                              CAUGHT  CAUGHT  CAUGHT  missed 
+15  pulse: level sampled by one flop only                              missed  missed  -       CAUGHT 
+16  pulse: pulse registered instead of toggled                         CAUGHT  CAUGHT  -       missed 
+17  pulse_fb: busy falls when the level leaves, not when it returns    CAUGHT  CAUGHT  CAUGHT  missed 
+18  pulse_fb: feedback taken from the source side                      CAUGHT  CAUGHT  CAUGHT  missed 
+19  gray: conversion is wrong, two bits change at some steps           missed  CAUGHT  -       missed 
+20  gray: plain binary value sent across                               missed  CAUGHT  -       missed 
+21  gray: Gray value not registered, so the XOR gates can glitch       CAUGHT  CAUGHT  -       missed 
+22  event: limit ignored, more events than the counter can hold        CAUGHT  CAUGHT  CAUGHT  missed 
+23  event: binary count sent across                                    missed  missed  CAUGHT  missed 
+24  event: destination jumps to the new count and drops events         CAUGHT  CAUGHT  CAUGHT  missed 
+25  reset pair: each side reset on its own                             CAUGHT  CAUGHT  CAUGHT  missed 
+26  reset sync: reset needs a clock edge to assert                     CAUGHT  CAUGHT  -       missed 
+
+26 of 26 bugs caught, 2 of them only with the synchroniser and wire model
+*** ALL BUGS CAUGHT ***
