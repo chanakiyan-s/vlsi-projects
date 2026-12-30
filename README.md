@@ -48,6 +48,7 @@ RTL design and verification projects in Verilog. Each folder stands alone: RTL, 
 | 42 | [Hardware trojan detection demo](hardware-trojan-detection-demo) | Hardware security, side channels, formal | 2,036,500 checks, five teaching trojans against eleven detection methods, runtime guard formally proved safe for any untrusted core, 28 injected bugs caught |
 | 43 | [Out-of-order RISC-V core (Tomasulo, reorder buffer)](out-of-order-tomasulo-core) | Processor design, out-of-order execution, speculation | 15,328,878 checks over 10 configurations, 29,855,842 structural checks, exact clock counts, 1,000 programs matched with the QEMU-based Unicorn, up to 2.37x fewer clocks than in-order issue, 43 injected bugs caught |
 | 44 | [Formal verification of a FIFO, an arbiter and a stream merger](formal-verification-fifo-arbiter-properties) | Formal verification: BMC, k-induction, PDR, invariants | 124 rule proofs for unlimited time in 21 configurations with two engines, all 18 rules shown able to fail, 26 injected bugs caught (2 of them missed by the standard simulation), 19,324,824 simulation checks |
+| 45 | [FSM set: traffic light, vending machine, elevator](traffic-light-vending-elevator-fsm-set) | State machines, safety, formal | 24,877,769 checks in 6 runs, 16,488 simulated passengers all arrived, no-starvation formally proved for 3 and 4 floors, state-bit upsets tried on gate netlists, 47 injected bugs caught |
 
 ## Run a project
 
