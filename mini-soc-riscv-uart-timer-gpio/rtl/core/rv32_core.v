@@ -10,6 +10,7 @@
 //
 //  Stalls    go = 0    data phase not finished: all stages stand still
 //            load_use  an instruction in ID needs the load that is in EX: 1 clock
+//            csr_wait  mstatus or mie is being written in EX: 1 clock
 //            ex_wait   WFI sleeps, FENCE.I waits for the last store: EX, ID and IF stand still
 //  Jumps     resolved in EX, the 2 younger instructions are flushed
 //  Traps     precise. Everything is detected in EX, except a bus error, which comes back in
@@ -63,9 +64,9 @@ module rv32_core #(
     // ------------------------------------------------------------------ control
     wire        go = hready;           // the data phase in MEM ends (or there is none)
     reg         mem_fault;             // second clock of an ERROR response
-    wire        load_use, ex_wait, ex_jump;
+    wire        load_use, csr_wait, ex_wait, ex_jump;
     wire [31:0] ex_target, mtvec, mepc;
-    wire        hold    = !go || load_use || ex_wait;    // IF and ID keep their instruction
+    wire        hold    = !go || load_use || csr_wait || ex_wait;    // IF and ID keep their instruction
     wire        ex_live = idex_valid && !mem_fault;      // not cancelled by an older fault
     wire        ex_done = ex_live && go && !ex_wait;
 
@@ -110,10 +111,12 @@ module rv32_core #(
     assign load_use = ifid_valid && idex_valid && idex_load && (idex_instr[11:7] != 5'd0) &&
                       ((id_use1 && id_rs1 == idex_instr[11:7]) || (id_use2 && id_rs2 == idex_instr[11:7]));
 
-    // The interrupt decision uses the CSRs. If the instruction in EX may still change them,
-    // the decision waits for the next instruction.
+    // The interrupt decision for the instruction in ID uses mstatus and mie. If the instruction
+    // in EX writes one of them, ID waits one clock. The specification demands that an interrupt
+    // is taken directly behind the instruction that enables it.
     wire irq_take, irq_is_ext, irq_wake;
-    wire id_irq = irq_take && !(idex_valid && (idex_csr || idex_mret));
+    assign csr_wait = ifid_valid && idex_valid && idex_csr &&
+                      (idex_instr[31:20] == 12'h300 || idex_instr[31:20] == 12'h304);
 
     always @(posedge clk or negedge rst_n)
         if (!rst_n) begin
@@ -122,9 +125,9 @@ module rv32_core #(
             idex_rs1 <= 5'd0; idex_rs2 <= 5'd0; idex_op <= 4'd0;
             {idex_a_pc, idex_a_zero, idex_b_imm, idex_rw, idex_load, idex_store, idex_br, idex_jal, idex_jalr,
              idex_csr, idex_mret, idex_wfi, idex_fencei, idex_ecall, idex_ebreak} <= 15'd0;
-        end else if (flush || (go && !ex_wait && load_use)) idex_valid <= 1'b0;       // bubble
+        end else if (flush || (go && !ex_wait && (load_use || csr_wait))) idex_valid <= 1'b0;       // bubble
         else if (!hold) begin
-            idex_valid <= ifid_valid; idex_irq <= id_irq; idex_irq_ext <= irq_is_ext;
+            idex_valid <= ifid_valid; idex_irq <= irq_take; idex_irq_ext <= irq_is_ext;
             idex_err <= ifid_err; idex_ill <= id_ill;
             idex_pc <= ifid_pc; idex_instr <= ifid_instr; idex_a <= id_a; idex_b <= id_b; idex_imm <= id_imm;
             idex_rs1 <= id_rs1; idex_rs2 <= id_rs2; idex_op <= id_op;
