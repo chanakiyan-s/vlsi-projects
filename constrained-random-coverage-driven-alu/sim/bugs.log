@@ -1,0 +1,4 @@
+W = 32, 10 seeds, at most 200,000 operations per run.
+Each number is the median operation count at the first error; (k/10) = found with only k seeds.
+
+     Bug                                                                                 uniform      constrained         feedback

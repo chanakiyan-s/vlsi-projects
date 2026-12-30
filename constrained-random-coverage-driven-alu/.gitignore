@@ -1,0 +1,6 @@
+build/
+sim/*.vcd
+sim/cov/
+synth/*_netlist.v
+__pycache__/
+*.fst
