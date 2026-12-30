@@ -7,9 +7,9 @@ How fast can a computer add? This project builds the same add/subtract unit with
 | Function | `a + b + cin` or `a - b`, with carry, signed overflow and zero flags |
 | Architectures (`ARCH`) | ripple, carry-skip, carry-select, Sklansky, Kogge-Stone, Brent-Kung, Han-Carlson, Ladner-Fischer, Knowles |
 | Size and speed | Any width `W` from 1 bit (tested to 128), 0 to 3 clocks latency (`PIPE`), one result per clock |
-| Simulation | **@CHECKS@ checks, 0 errors**: @CONF@ configurations with 13 adders each. W = 1 to 5 and 8 with **every** input |
+| Simulation | **17,399,187 checks, 0 errors**: 60 configurations with 13 adders each. W = 1 to 5 and 8 with **every** input |
 | Against a real CPU | 270 million additions and subtractions, 64 bits, equal to the computer's own adder |
-| Formal proof | **@PROOFS@ configurations proved equal to one plus sign, for all inputs**, up to 128 bits |
+| Formal proof | **564 configurations proved equal to one plus sign, for all inputs**, up to 128 bits |
 | Bug injection | 30 deliberate bugs, all caught. 2 harmless changes proved harmless |
 | Lint | Verilator `-Wall` (unused-signal and file-name warnings off): clean in 288 configurations |
 | Synthesis (Yosys) | 633 generic cells, 36 of them flip-flops (32-bit Kogge-Stone, output register) |
@@ -192,7 +192,7 @@ Two of my planted "bugs" would survive any test, because the circuit still works
 
 ## Run it
 ```bash
-make sim         # about @SIMTIME@ minutes
+make sim         # about 20 minutes
 make lint
 make synth
 make bugs        # about 2 minutes

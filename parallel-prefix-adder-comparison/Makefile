@@ -1,4 +1,4 @@
-# Usage:  make sim        -> self-checking testbench, Icarus Verilog (60 configurations, about 15 minutes)
+# Usage:  make sim        -> self-checking testbench, Icarus Verilog (60 configurations, about 20 minutes)
 #         make cpu        -> compare with the adder of this computer (Verilator)
 #         make formal     -> prove every adder equal to one plus sign
 #         make bugs       -> inject deliberate bugs, the testbench must catch each

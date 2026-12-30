@@ -1083,6 +1083,6 @@ Found and reported 0 problems.
 8.2. Executing DEMUXMAP pass.
 Dumping module `\prefix_adder'.
 
-End of script. Logfile hash: f307132dfd, CPU: user 1.69s system 0.00s, MEM: 19.26 MB peak
+End of script. Logfile hash: f307132dfd, CPU: user 1.51s system 0.01s, MEM: 19.16 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 35% 2x hierarchy (0 sec), 32% 6x read_verilog (0 sec), ...
+Time spent: 36% 2x hierarchy (0 sec), 35% 6x read_verilog (0 sec), ...
