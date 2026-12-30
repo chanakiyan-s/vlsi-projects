@@ -40,7 +40,7 @@ A project is ticked only after simulation passes, lint is clean and synthesis co
 - [x] interrupt-controller-plic
 - [x] clock-divider-glitch-free-mux
 - [x] cdc-handshake-synchroniser-library
-- [~] parallel-prefix-adder-comparison (started 2026-12-30 05:21 IST)
+- [x] parallel-prefix-adder-comparison
 - [~] out-of-order-tomasulo-core (started 2026-12-30 05:26 IST)
 - [x] mesi-cache-coherence
 - [~] hardware-trojan-detection-demo (started 2026-12-30 06:06 IST)
