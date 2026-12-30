@@ -1,0 +1,30 @@
+original design: test passed, proof passed
+CAUGHT  S-box: one AND term missing                              + proof fails  |  [ERR] tb_present.m_core t=365000 ready 1/1 valid 1/1 ct a673cfcb6a27462e/5579c1387b228445
+CAUGHT  S-box: output y3 not inverted                            + proof fails  |  [ERR] tb_present.m_core t=365000 ready 1/1 valid 1/1 ct 9002a0d679690a1a/5579c1387b228445
+CAUGHT  inverse S-box: one input swapped                                        |  [ERR] false alarm on the trusted core, t=1035000
+CAUGHT  round: permutation slices 1 and 2 swapped                + proof fails  |  [ERR] tb_present.m_core t=365000 ready 1/1 valid 1/1 ct 080bb917e4f20cd7/5579c1387b228445
+CAUGHT  round: round key taken from the wrong end                + proof fails  |  [ERR] tb_present.m_core t=365000 ready 1/1 valid 1/1 ct 0fe56963dba96277/5579c1387b228445
+CAUGHT  key schedule: rotate by 60 instead of 61                 + proof fails  |  [ERR] tb_present.m_core t=365000 ready 1/1 valid 1/1 ct 84dd76a01d9b343a/5579c1387b228445
+CAUGHT  key schedule: round number one bit too low               + proof fails  |  [ERR] tb_present.m_core t=365000 ready 1/1 valid 1/1 ct 0efb2a159f31e56e/5579c1387b228445
+CAUGHT  key schedule: S-box on the top bits missing              + proof fails  |  [ERR] tb_present.m_core t=365000 ready 1/1 valid 1/1 ct 8c8f24973721c812/5579c1387b228445
+CAUGHT  core: last key addition missing                          + proof fails  |  [ERR] tb_present.m_core t=365000 ready 1/1 valid 1/1 ct 38d2f04c34635345/5579c1387b228445
+CAUGHT  core: one round too few                                  + proof fails  |  [ERR] tb_present.m_core t=355000 ready 1/0 valid 1/0 ct c19abfeebafbc168/0000000000000000
+CAUGHT  core: round counter starts at 0                          + proof fails  |  [ERR] tb_present.m_core t=365000 ready 0/1 valid 0/1 ct 0000000000000000/5579c1387b228445
+CAUGHT  core: state visible while it is still working            + proof fails  |  [ERR] tb_present.m_core t=65000 ready 0/0 valid 0/0 ct 3fffffff00000000/0000000000000000 
+CAUGHT  core: accepts a block while the output is stalled        + proof fails  |  [ERR] tb_present.m_core t=70865000 ready 1/0 valid 1/1 ct ed08d3bdbf920905/ed08d3bdbf9209
+CAUGHT  core: answer disappears without out_ready                + proof fails  |  [ERR] tb_present.m_core t=70875000 ready 1/0 valid 0/1 ct 0000000000000000/ed08d3bdbf9209
+CAUGHT  core: reset forgets the state machine                    + proof fails  |  [ERR] outputs during reset, t=11000
+CAUGHT  guard: data check compares only 63 bits                                 |  [ERR] unchecked ciphertext released, t=768191000
+CAUGHT  guard: data check removed                                               |  [ERR] unchecked ciphertext released, t=453511000
+CAUGHT  guard: early answer not noticed                                         |  [ERR] unchecked ciphertext released, t=455091000
+CAUGHT  guard: late answer not noticed                                          |  [ERR] wrong alarm code, t=456011000
+CAUGHT  guard: idle core not watched                                            |  [ERR] wrong alarm code, t=460431000
+CAUGHT  guard: unchecked ciphertext visible during the check                    |  [ERR] tb_present.m_sec t=715000 ready 0/0 valid 0/0 ct 5579c1387b228445/0000000000000000 
+CAUGHT  guard: valid already in the check phase                                 |  [ERR] tb_present.m_sec t=1025000 ready 0/0 valid 1/0 ct 5579c1387b228445/0000000000000000
+CAUGHT  guard: unlocks itself after an alarm                                    |  [ERR] guard not locked and erased, t=453521000
+CAUGHT  guard: key always visible to the core                                   |  [ERR] guard shows key or data to an idle core, t=451555000
+CAUGHT  guard: key not erased after an alarm                                    |  [ERR] guard not locked and erased, t=453511000
+CAUGHT  guard: alarm bits for time and data swapped                             |  [ERR] wrong alarm code, t=453511000
+CAUGHT  guard: backward key schedule, wrong round number                        |  [ERR] false alarm on the trusted core, t=1035000
+CAUGHT  guard: decryption stops one round early                                 |  [ERR] false alarm on the trusted core, t=1025000
+28 of 28 bugs caught

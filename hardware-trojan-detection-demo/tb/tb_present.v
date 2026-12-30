@@ -3,7 +3,7 @@
 // guard alone against a core that misbehaves on purpose.
 //   T1 published test vectors      T2 random traffic and back-pressure, every output
 //   T3 one-hot keys and plaintexts    predicted on every clock
-//   T4 reset in the middle         T5 guard against 10 kinds of faulty core
+//   T4 reset in the middle         T5 guard against 11 kinds of faulty core
 module tb_present;
     `include "present_ref.vh"
     parameter N = 600, FAULTS = 800;
@@ -65,8 +65,9 @@ module tb_present;
         expect_(f_ov || f_ct === 0, "ciphertext visible without valid");
     end
 
-    integer seen [0:10]; integer t_alarm, x_time; reg [2:0] x_code;
-    task fault_case; integer good, j; reg [63:0] want; begin
+    integer seen [0:11]; integer t_alarm, x_time; reg [2:0] x_code;
+    // what = 0: random kind, 1 to 10
+    task fault_case(input integer what, input [5:0] which); integer good, j; reg [63:0] want; begin
         @(negedge clk) f_rst_n = 0; kind = 0; f_iv = 0; f_ordy = 1; @(negedge clk) f_rst_n = 1;
         good = $urandom % 3;
         for (j = 0; j < good; j = j + 1) begin          // honest blocks first, must pass
@@ -76,8 +77,8 @@ module tb_present;
             @(negedge clk);
         end
         // the fault is switched on between two clock edges while the guard is idle
-        kind = 1 + $urandom % 10; seen[kind] = seen[kind] + 1; junk = {$urandom, $urandom};
-        case (kind) 1: arg = $urandom; 2, 7: arg = 1 + $urandom % 30; default: arg = 1 + $urandom % 40; endcase
+        kind = what ? what : 1 + $urandom % 10; seen[kind] = seen[kind] + 1; junk = {$urandom, $urandom};
+        case (kind) 1: arg = $urandom; 2, 7: arg = 1 + $urandom % 30; 11: arg = which; default: arg = 1 + $urandom % 40; endcase
         f_iv = !(kind >= 8 && kind <= 9) || ($urandom & 1);
         f_key = {$urandom, $urandom, $urandom}; f_pt = {$urandom, $urandom};
         case (kind)
@@ -107,7 +108,7 @@ module tb_present;
 
     initial begin
         if ($test$plusargs("vcd")) begin $dumpfile("sim/tb_present.vcd"); $dumpvars(0, tb_present); end
-        for (i = 0; i <= 10; i = i + 1) seen[i] = 0;
+        for (i = 0; i <= 11; i = i + 1) seen[i] = 0;
         key[0] = 0; key[1] = 0; pt[0] = 0; pt[1] = 0;
         do_reset;
         kat(80'h0,                      64'h0,                64'h5579C1387B228445);
@@ -135,9 +136,13 @@ module tb_present;
         end
         $display("[T4] 140 resets at every point of a block, next block correct");
 
-        for (i = 0; i < FAULTS; i = i + 1) fault_case;
-        for (i = 1; i <= 10; i = i + 1) expect_(seen[i] > 0, "fault kind never used");
-        $display("[T5] guard against %0d faulty blocks of 10 kinds: every one stopped, in the exact clock expected", FAULTS);
+        for (i = 0; i < FAULTS; i = i + 1) fault_case(0, 0);
+        // A random wrong ciphertext decrypts to garbage. Only these cases show that the guard
+        // compares every single bit of the plaintext.
+        for (i = 0; i < 64; i = i + 1) fault_case(11, i[5:0]);
+        for (i = 1; i <= 11; i = i + 1) expect_(seen[i] > 0, "fault kind never used");
+        $display("[T5] guard against %0d faulty blocks of 11 kinds: %0s", FAULTS + 64,
+                 errors == 0 ? "every one stopped, in the exact clock expected" : "see the errors above");
 
         expect_(m_core.b2b > 0 && m_core.stalls > 0 && m_sec.stalls > 0, "coverage hole");
         errors = errors + m_core.errors + m_sec.errors; checks = checks + m_core.checks + m_sec.checks;

@@ -20,10 +20,14 @@ P
         bash formal/prove.sh "$p" core > "$p/prf" 2>&1
         grep -q "NOT PROVED" "$p/prf" && f="+ proof fails" || f="  PROOF: $(head -1 "$p/prf")"
     fi
-    if grep -q "TEST FAILED" "$p/out"; then
+    if grep -q "TEST FAILED" "$p/out" && ! grep -q "TEST PASSED" "$p/out"; then
         printf 'CAUGHT  %-56s %-14s | %s\n' "$2" "$f" "$(grep -m1 'ERR\|TIMEOUT' "$p/out" | tr -s ' ' | cut -c1-90)" > "$p/res"
     else echo "MISSED  $2 $f" > "$p/res"; fi
 }
+# The original must pass with the same settings, or a "caught" bug would mean nothing.
+bug 00 "original" present80_core.v "round <= round + 5'd1" "round <= round + 5'd1"
+grep -q "TEST PASSED" "$W/00/out" && grep -q "PROVED for all" "$W/00/prf" || { echo "THE ORIGINAL DOES NOT PASS"; exit 1; }
+echo "original design: test passed, proof passed"; rm "$W/00/res"
 n=0
 b() { n=$((n + 1)); bug "$(printf %02d $n)" "$@" & while [ "$(jobs -r | wc -l)" -ge "$(nproc)" ]; do wait -n; done; }
 S=present_sbox.v; I=present_sbox_inv.v; R=present_round.v; C=present80_core.v; G=present80_guard.v

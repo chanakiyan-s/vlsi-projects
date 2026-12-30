@@ -11,11 +11,13 @@ module faulty_core (
     // kind: 1 one ciphertext bit wrong   2 arg clocks early   3 arg clocks late   4 no answer
     //       5 random ciphertext          6 last round key sent out   7 one-clock valid pulse, arg clocks early
     //       8 not ready while idle       9 valid while idle  10 plaintext sent out
+    //      11 correct encryption of a plaintext in which bit arg is flipped
     reg busy; integer age; reg [63:0] ct;
     wire idle_ok = !busy && rst_n;
     reg [63:0] good; reg [79:0] last;
-    integer due;
-    always @(*) case (kind) 2: due = 31 - arg; 3: due = 31 + arg; 4: due = 1000000; default: due = 31; endcase
+    // An assign, not always @(*): that would wait for a first change of kind or arg and
+    // leave `due` unknown (x) until then.
+    wire [31:0] due = (kind == 2) ? 31 - arg : (kind == 3) ? 31 + arg : (kind == 4) ? 1000000 : 31;
     wire normal = busy && (age >= due);
     assign out_valid = normal || (busy && kind == 7 && age == 31 - arg) || (idle_ok && kind == 9);
     assign in_ready  = (idle_ok && kind != 8) || (normal && out_ready);
@@ -33,6 +35,7 @@ module faulty_core (
                     5: ct <= (junk == good) ? ~junk : junk;
                     6: ct <= last[79:16];
                     10: ct <= in_pt;
+                    11: ct <= ref_enc(in_pt ^ (64'h1 << arg), in_key);
                     default: ct <= good;
                 endcase
             end

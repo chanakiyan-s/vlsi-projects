@@ -1,0 +1,13 @@
+method                                     clean  T1 rare  T2 bomb  T3 seq  T4 time  T5 power
+Random test, 200 blocks, ciphertext only   .        .        .        .        .        .    
+The same test, clocks counted too          .        .        .        .        FOUND    .    
+Random test, 2 million blocks              .        .        FOUND    .        .        .    
+Netlist: silent nets                       .        FOUND    FOUND    FOUND    .        .    
+Netlist: nearly unused inputs              .        FOUND    FOUND    FOUND    .        .    
+Netlist: dead-end registers                .        .        .        .        .        FOUND
+Formal: bounded search from reset          .        FOUND    .        FOUND    FOUND    .    
+Formal: one inductive step                 .        FOUND    FOUND    FOUND    FOUND    .    
+Formal: timing independent of the key      .        .        .        .        FOUND    .    
+Power fingerprint                          .        .        .        .        .        FOUND
+Runtime guard                              .        FOUND    FOUND    FOUND    FOUND    .    
+every trojan is found by at least one method, no false alarm on the clean core

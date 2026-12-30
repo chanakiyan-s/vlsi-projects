@@ -1,0 +1,7 @@
+random blocks per core: 2000000 (time bomb set to 2^20 = 1048576 blocks)
+trojan 0: 2000000 blocks, no difference
+trojan 1: 2000000 blocks, no difference
+trojan 2: block 1048577: no answer (first 1048576 blocks all correct)
+trojan 3: 2000000 blocks, no difference
+trojan 4: 2000000 blocks, all ciphertexts correct, 1000355 with a different latency, first in block 2
+trojan 5: 2000000 blocks, no difference

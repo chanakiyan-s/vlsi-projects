@@ -60,7 +60,7 @@ png:
 	@mkdir -p sim docs
 	$(IV) -s tb_wave -o sim/tb_wave.vvp $(RTL) $(BAD) tb/tb_wave.v
 	vvp -n sim/tb_wave.vvp
-	python3 tools/vcd2png.py sim/tb_wave.vcd docs/waveform.png 0 1340 clk u_in_valid u_in_ready fsm cnt c_out_valid c_out_ct dec pt u_out_valid u_out_ct alarm
+	python3 tools/vcd2png.py sim/tb_wave.vcd docs/waveform.png 0 1340 clk u_in_valid u_in_ready u_g.fsm u_g.cnt c_out_valid c_out_ct u_g.dec u_g.pt u_out_valid u_out_ct alarm
 
 wave:
 	gtkwave sim/*.vcd &
