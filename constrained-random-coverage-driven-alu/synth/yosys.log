@@ -1316,6 +1316,6 @@ Found and reported 0 problems.
 7.2. Executing DEMUXMAP pass.
 Dumping module `\alu_pipe'.
 
-End of script. Logfile hash: 87ef1f9758, CPU: user 3.36s system 0.03s, MEM: 62.31 MB peak
+End of script. Logfile hash: 87ef1f9758, CPU: user 2.99s system 0.03s, MEM: 62.33 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 24% 31x opt_expr (0 sec), 16% 1x abc (0 sec), ...
+Time spent: 25% 31x opt_expr (0 sec), 17% 1x abc (0 sec), ...

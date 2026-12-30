@@ -1,4 +1,53 @@
 W = 32, 10 seeds, at most 200,000 operations per run.
 Each number is the median operation count at the first error; (k/10) = found with only k seeds.
+Escapes: feedback runs (of 20) that reach 100% coverage, stop, and have not seen the bug.
 
-     Bug                                                                                 uniform      constrained         feedback
+     Bug                                                                                 uniform      constrained         feedback     escapes
+  2  Signed less-than ignores overflow                                                        99               97               39        0/20
+  1  ADC and SBC: carry-out forgets the carry-in                                           never              296              345        0/20
+  4  ABS does not flag overflow for the most negative number                               6,993              337              283        0/20
+  3  SLTU gives 1 for equal operands                                                       never              248              430        0/20
+  5  SADD and SSUB saturate to the wrong side                                                 65               72               53        0/20
+  6  UADD reports saturation when the sum is exactly the maximum                           never              210              216        0/20
+  7  USUB reports saturation when the result is exactly 0                                  never              351              471        0/20
+  8  MUL: no overflow flag when the high half is all ones                                 19,840              879              585        0/20
+ 10  MULHU treats both operands as signed                                                     47               29               43        0/20
+  9  MULH treats operand b as unsigned                                                        86               34               67        0/20
+ 11  CLZ of 0 gives 0                                                                        470              156              119        0/20
+ 12  POPC counter is one bit too short                                                     1,417              229              482        0/20
+ 13  MIN returns b if the operands have different signs                                      178              185               78        0/20
+ 14  Shift by exactly W: wrong carry                                                       4,117              322              377        0/20
+ 15  Shift by exactly W is treated as shift by 0                                           2,696               74               59        0/20
+ 16  SRA by more than W gives 0                                                               64              157              373        0/20
+ 17  ROR by a multiple of W keeps the old carry                                            1,195              472              177        0/20
+ 18  Shift by 0 changes the carry                                                          2,447              121              135        0/20
+ 19  Shift amount also uses bit 8                                                             35                6               16        0/20
+ 20  CMP writes the accumulator                                                               49              123               68        0/20
+ 21  An illegal operation changes N and Z                                                      3               49               36        0/20
+ 22  Illegal operation 31 is not reported                                                      3               62               97        0/20
+ 23  Logic operations clear the carry                                                         60               24               50        0/20
+ 24  SADD does not write V when it does not saturate                                          81              131               68        0/20
+ 25  Interlock missing: old accumulator is used                                                5                5                8        0/20
+ 26  Interlock missing only while the output is stalled                                        6                9                9        0/20
+ 27  Needless wait after CMP (only slower)                                                    24               79               60        0/20
+ 28  Pipeline does not close a bubble (only slower)                                            3               10                7        0/20
+ 29  Result is overwritten during a stall                                                      4                4                6        0/20
+ 30  out_valid drops after a stall of 8 clocks                                               316               45               27        0/20
+ 31  q_clr wins against a new saturation                                                      69              137              183        0/20
+ 32  Accumulator is not reset                                                              4,118            3,650            3,030        0/20
+ 33  Carry flag is not reset                                                               2,142            2,727              572        0/20
+
+Triggers without a coverage bin (not counted below):
+102  ADD is wrong if three operations before were MULH, CLZ, ROR in this order   >200,000 (2/10)  >200,000 (3/10)  >200,000 (3/10)       20/20
+101  XOR is wrong for a = DEADBEEF only                                                    never            never            never       20/20
+
+uniform      found by all 10 seeds: 29 of 33, by no seed: 4
+constrained  found by all 10 seeds: 33 of 33, by no seed: 0
+feedback     found by all 10 seeds: 33 of 33, by no seed: 0
+escapes at 100% coverage: 0 of 660 runs
+
+Bug 4 in the design, all checkers switched off:
+COVERAGE 2743 of 2743 bins = 100.00%
+RESULT PASS W=32 mode=feedback operations=7134 clocks=16504 resets=13 checks=0 errors=0
+
+RESULT PASS: constrained and feedback find every listed bug with every seed
