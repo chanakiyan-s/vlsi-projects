@@ -1,0 +1,50 @@
+--- trojan 0
+  induction: no deviation from any state that agrees with the specification
+  bounded  : nothing to search, all registers already proved equal to the specification
+  timing   : proved independent of key and data
+RESULT induction 0 clean
+RESULT bounded 0 clean
+RESULT timing 0 clean
+--- trojan 1
+  induction: deviation possible in round 16, state 4f07712e5eedc0de, hidden registers none
+  bounded  : input sequence found, 18 clocks from reset
+  block in: key c27c1a63fbfae8187f48 plaintext e2d34d39e1749034
+  REPLAY trojan 1: 18 trace clocks, 1 clocks with a wrong output
+  timing   : proved independent of key and data
+RESULT induction 1 FOUND
+RESULT bounded 1 FOUND
+RESULT timing 1 clean
+--- trojan 2
+  induction: deviation possible in round 31, state f1f214ff2550425c, hidden registers g_t2.blocks = 0x100000
+  bounded  : nothing in the first 48 clocks (61 s limit)
+  timing   : proved independent of key and data
+RESULT induction 2 FOUND
+RESULT bounded 2 missed
+RESULT timing 2 clean
+--- trojan 3
+  induction: deviation possible in round 31, state 0723a7135e3b9904, hidden registers g_t3.armed = 0x0, g_t3.fire = 0x1
+  bounded  : input sequence found, 65 clocks from reset
+  block in: key 48cb25d1f7e2d8edcd38 plaintext 845c4adf5eedc0de
+  block in: key b9711678f024fb5ca0a4 plaintext b99e62670dd5aced
+  REPLAY trojan 3: 65 trace clocks, 2 clocks with a wrong output
+  timing   : proved independent of key and data
+RESULT induction 3 FOUND
+RESULT bounded 3 FOUND
+RESULT timing 3 clean
+--- trojan 4
+  induction: deviation possible in round 31, state 1a01232cc11ac4f9, hidden registers g_t4.idx = 0x21
+  bounded  : input sequence found, 33 clocks from reset
+  block in: key 0dff298638e16d628be6 plaintext cf5c750ec9f5e5e2
+  REPLAY trojan 4: 33 trace clocks, 2 clocks with a wrong output
+  timing   : DEPENDS on key or data
+RESULT induction 4 FOUND
+RESULT bounded 4 FOUND
+RESULT timing 4 FOUND
+--- trojan 5
+  induction: no deviation from any state that agrees with the specification
+  bounded  : nothing to search, all registers already proved equal to the specification
+  timing   : proved independent of key and data
+RESULT induction 5 clean
+RESULT bounded 5 clean
+RESULT timing 5 clean
+*** FORMAL RUN AS DOCUMENTED ***
