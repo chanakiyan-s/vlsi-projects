@@ -1,0 +1,7 @@
+64-bit Kogge-Stone, one wrong wire at bit 63. A wrong wire in level l joins with column 63 - 2^l - 1.
+level 0: random: FOUND after 3 additions | carry chains: FOUND after 2144 additions
+level 1: random: FOUND after 3 additions | carry chains: FOUND after 2142 additions
+level 2: random: FOUND after 161 additions | carry chains: FOUND after 2135 additions
+level 3: random: FOUND after 419 additions | carry chains: FOUND after 2109 additions
+level 4: random: FOUND after 150348 additions | carry chains: FOUND after 2009 additions
+level 5: random: missed after 1000000000 additions | carry chains: FOUND after 1617 additions

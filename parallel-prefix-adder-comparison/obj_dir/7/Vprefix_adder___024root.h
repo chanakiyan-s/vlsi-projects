@@ -1,0 +1,52 @@
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Design internal header
+// See Vprefix_adder.h for the primary calling header
+
+#ifndef VERILATED_VPREFIX_ADDER___024ROOT_H_
+#define VERILATED_VPREFIX_ADDER___024ROOT_H_  // guard
+
+#include "verilated.h"
+
+
+class Vprefix_adder__Syms;
+
+class alignas(VL_CACHE_LINE_BYTES) Vprefix_adder___024root final : public VerilatedModule {
+  public:
+
+    // DESIGN SPECIFIC STATE
+    VL_IN8(clk,0,0);
+    VL_IN8(rst_n,0,0);
+    VL_IN8(in_valid,0,0);
+    VL_IN8(cin,0,0);
+    VL_IN8(sub,0,0);
+    VL_OUT8(out_valid,0,0);
+    VL_OUT8(cout,0,0);
+    VL_OUT8(ovf,0,0);
+    VL_OUT8(zero,0,0);
+    CData/*0:0*/ __VstlFirstIteration;
+    CData/*0:0*/ __VicoFirstIteration;
+    CData/*0:0*/ __VactContinue;
+    IData/*31:0*/ __VactIterCount;
+    VL_IN64(a,63,0);
+    VL_IN64(b,63,0);
+    VL_OUT64(sum,63,0);
+    QData/*63:0*/ prefix_adder__DOT__c;
+    VlTriggerVec<1> __VstlTriggered;
+    VlTriggerVec<1> __VicoTriggered;
+    VlTriggerVec<0> __VactTriggered;
+    VlTriggerVec<0> __VnbaTriggered;
+
+    // INTERNAL VARIABLES
+    Vprefix_adder__Syms* const vlSymsp;
+
+    // CONSTRUCTORS
+    Vprefix_adder___024root(Vprefix_adder__Syms* symsp, const char* v__name);
+    ~Vprefix_adder___024root();
+    VL_UNCOPYABLE(Vprefix_adder___024root);
+
+    // INTERNAL METHODS
+    void __Vconfigure(bool first);
+};
+
+
+#endif  // guard

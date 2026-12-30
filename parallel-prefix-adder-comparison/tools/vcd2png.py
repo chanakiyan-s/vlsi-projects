@@ -109,7 +109,7 @@ def main():
                 xs = [ta, ta + d, tb - d, tb, tb - d, ta + d, ta]
                 ys = [y + 0.42, y + 0.75, y + 0.75, y + 0.42, y + 0.1, y + 0.1, y + 0.42]
                 ax.plot(xs, ys, color="tab:green", lw=1)
-                if tb - ta > (t1 - t0) / 60:
+                if tb - ta > (t1 - t0) * max(1 / 60, 0.006 * len(to_hex(va))):    # only if the text fits
                     ax.text((ta + tb) / 2, y + 0.42, to_hex(va), ha="center", va="center", fontsize=7)
         # vertical edges for 1-bit
         if wd[s] == 1:

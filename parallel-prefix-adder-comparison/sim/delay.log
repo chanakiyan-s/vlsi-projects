@@ -1,0 +1,12 @@
+W=32, every gate takes 1 ns, 5000 random additions, 0 errors
+                  slowest seen random average  output changes per change
+                            ns             ns     that was really needed
+ripple                   64 ns        11.2 ns                       4.17
+carry-skip               28 ns        11.4 ns                       4.16
+carry-select             17 ns         9.5 ns                       4.09
+Sklansky                 13 ns         9.4 ns                       3.99
+Kogge-Stone              12 ns         9.5 ns                       3.75
+Brent-Kung               19 ns         9.7 ns                       3.94
+Han-Carlson              13 ns        10.7 ns                       3.83
+Ladner-Fischer           15 ns         9.9 ns                       3.93
+Knowles                  13 ns         9.5 ns                       3.76

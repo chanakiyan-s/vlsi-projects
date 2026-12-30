@@ -1,0 +1,9 @@
+W=64 ARCH=0: 2145 carry chains and 30000000 random a+b and a-b, 0 errors
+W=64 ARCH=1: 2145 carry chains and 30000000 random a+b and a-b, 0 errors
+W=64 ARCH=2: 2145 carry chains and 30000000 random a+b and a-b, 0 errors
+W=64 ARCH=3: 2145 carry chains and 30000000 random a+b and a-b, 0 errors
+W=64 ARCH=4: 2145 carry chains and 30000000 random a+b and a-b, 0 errors
+W=64 ARCH=5: 2145 carry chains and 30000000 random a+b and a-b, 0 errors
+W=64 ARCH=6: 2145 carry chains and 30000000 random a+b and a-b, 0 errors
+W=64 ARCH=7: 2145 carry chains and 30000000 random a+b and a-b, 0 errors
+W=64 ARCH=8: 2145 carry chains and 30000000 random a+b and a-b, 0 errors

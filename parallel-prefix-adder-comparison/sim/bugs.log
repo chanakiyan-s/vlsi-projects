@@ -1,0 +1,35 @@
+CAUGHT  cell: generate ignores the upper propagate                 | W=13 PIPE=0, carry chain: adder 3 gives 13c6b, expected 16c6b
+CAUGHT  cell: generate uses the lower propagate                    | W=13 PIPE=0, carry chain: adder 3 gives 10006, expected 10002
+CAUGHT  cell: group propagate is OR instead of AND                 | W=13 PIPE=0, carry chain: adder 4 gives 17556, expected 11ffe
+CAUGHT  cell: group propagate forgets the lower half               | W=13 PIPE=0, carry chain: adder 4 gives 17556, expected 11ffe
+CAUGHT  network: gray cell used where p is still needed            | W=13 PIPE=0, carry chain: adder 4 gives 10000, expected 10008
+CAUGHT  Sklansky: joins one column too low                         | W=13 PIPE=0, carry chain: adder 3 gives 12006, expected 11ffe
+CAUGHT  Kogge-Stone: one wrong wire in the last level              | W=13 PIPE=0, carry chain: adder 4 gives 17ff0, expected 11ff0
+CAUGHT  Kogge-Stone: cell missing where the group is complete      | W=13 PIPE=0, carry chain: adder 4 gives 10000, expected 10004
+CAUGHT  Brent-Kung: going down, blocks right at the edge missed    | W=13 PIPE=0, carry chain: adder 5 gives 10000, expected 10008
+CAUGHT  Brent-Kung: down levels in the wrong order                 | W=13 PIPE=0, carry chain: adder 5 gives 148a0, expected 120a0
+CAUGHT  Brent-Kung: one level too few                              | W=13 PIPE=0, carry chain: adder 5 gives 11e2c, expected 11eac
+CAUGHT  Han-Carlson: even bits take the carry two below            | W=13 PIPE=0, carry chain: adder 6 gives 11ff6, expected 11ffe
+CAUGHT  Han-Carlson, Ladner-Fischer: last level missing            | W=13 PIPE=0, carry chain: adder 6 gives 11e2c, expected 11eac
+CAUGHT  Ladner-Fischer: joins with an even column                  | W=13 PIPE=0, carry chain: adder 7 gives 10000, expected 10040
+CAUGHT  Knowles: shared wire leaves a gap of one bit               | W=13 PIPE=0, carry chain: adder 8 gives 11fee, expected 11ffe
+CAUGHT  network: middle register one level late for p              | W=13 PIPE=3, carry chain: adder 5 gives 11e24, expected 11eac
+CAUGHT  network: 1-bit adder has no middle register                | W=1  PIPE=3, every input: adder 3 gives 13, expected 15
+CAUGHT  ripple: carry starts at 1                                  | W=13 PIPE=0, carry chain: adder 1 gives 121ff, expected 11fff
+CAUGHT  carry-skip: skips although one bit does not pass           | W=13 PIPE=0, carry chain: adder 9 gives 17eac, expected 11eac
+CAUGHT  carry-skip: skip path missing                              | W=13 PIPE=0, carry chain: adder 1 gives 140a0, expected 120a0
+CAUGHT  carry-select: block carry not selected                     | W=13 PIPE=0, carry chain: adder 2 gives 140a0, expected 120a0
+CAUGHT  carry-select: the two answers swapped                      | W=13 PIPE=0, carry chain: adder 2 gives 1201f, expected 11fff
+CAUGHT  top: carry-in does not check the propagate of bit 0        | W=13 PIPE=0, carry chain: adder 0 gives 10003, expected 10001
+CAUGHT  top: subtraction does not invert b                         | W=13 PIPE=0, carry chain: adder 0 gives 1a000, expected 10001
+CAUGHT  top: sum uses the carry out of its own bit                 | W=13 PIPE=0, carry chain: adder 0 gives 10000, expected 10001
+CAUGHT  top: overflow is the carry out                             | W=13 PIPE=0, carry chain: adder 0 gives 160a0, expected 120a0
+CAUGHT  top: zero flag ignores the carry-in                        | W=13 PIPE=0, carry chain: adder 0 gives 18001, expected 10001
+CAUGHT  top: zero flag looks at generate instead of a|b            | W=13 PIPE=0, carry chain: adder 0 gives 18002, expected 10002
+CAUGHT  pipeline: carry-in not delayed with the network            | W=13 PIPE=3, carry chain: adder 0 gives 1a001, expected 1a000
+CAUGHT  pipeline: middle valid bit is not reset                    | W=13 PIPE=3, random: adder 0 gives 15123, expected 05123
+30 of 30 bugs caught
+
+Changes that look wrong but are not (formal proof, 32 bits, all six prefix networks):
+PROVED EQUAL  propagate as a|b instead of a^b inside the network
+PROVED EQUAL  only black cells, p worked out everywhere
