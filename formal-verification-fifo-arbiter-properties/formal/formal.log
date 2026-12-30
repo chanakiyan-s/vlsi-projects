@@ -1,0 +1,72 @@
+1. UNLIMITED TIME: engine PDR of ABC, no helper invariants
+  f_fifo  DW=8 DEPTH=1         5 of 5 rules proved (1 already by simplification), 0.1 s   ok
+  f_fifo  DW=8 DEPTH=2         5 of 5 rules proved, 0.1 s   ok
+  f_fifo  DW=8 DEPTH=3         5 of 5 rules proved, 0.5 s   ok
+  f_fifo  DW=8 DEPTH=4         5 of 5 rules proved, 1.0 s   ok
+  f_fifo  DW=8 DEPTH=5         5 of 5 rules proved, 3.2 s   ok
+  f_fifo  DW=8 DEPTH=8         5 of 5 rules proved, 16.7 s   ok
+  f_fifo  DW=1 DEPTH=12        5 of 5 rules proved, 11.4 s   ok
+  f_fifo  DW=1 DEPTH=16        5 of 5 rules proved, 36.6 s   ok
+  f_arb   N=1                  6 of 6 rules proved, 0.0 s   ok
+  f_arb   N=2                  6 of 6 rules proved, 0.0 s   ok
+  f_arb   N=3                  6 of 6 rules proved, 0.1 s   ok
+  f_arb   N=4                  6 of 6 rules proved, 0.1 s   ok
+  f_arb   N=5                  6 of 6 rules proved, 0.1 s   ok
+  f_arb   N=8                  6 of 6 rules proved, 0.4 s   ok
+  f_arb   N=12                 6 of 6 rules proved, 1.4 s   ok
+  f_merge N=1 DW=8 DEPTH=2     7 of 7 rules proved, 0.2 s   ok
+  f_merge N=2 DW=8 DEPTH=2     7 of 7 rules proved, 0.4 s   ok
+  f_merge N=3 DW=8 DEPTH=2     7 of 7 rules proved, 1.3 s   ok
+  f_merge N=3 DW=1 DEPTH=3     7 of 7 rules proved, 0.9 s   ok
+  f_merge N=4 DW=8 DEPTH=2     7 of 7 rules proved, 1.6 s   ok
+  f_merge N=4 DW=8 DEPTH=4     7 of 7 rules proved, 23.3 s   ok
+  total: 124 rules proved
+
+2. RULES THAT MUST FAIL: the bound is one too low. Both engines must refute exactly this rule
+  f_arb   N=2 BOUND=0                  PDR refutes A5_wait; shortest counterexample (BMC) 3 clocks   ok
+  f_arb   N=4 BOUND=2                  PDR refutes A5_wait; shortest counterexample (BMC) 5 clocks   ok
+  f_arb   N=8 BOUND=6                  PDR refutes A5_wait; shortest counterexample (BMC) 9 clocks   ok
+  f_merge N=2 DW=1 DEPTH=2 TIGHT=1     PDR refutes M7_wait; shortest counterexample (BMC) 5 clocks   ok
+  f_merge N=3 DW=1 DEPTH=2 TIGHT=1     PDR refutes M7_wait; shortest counterexample (BMC) 6 clocks   ok
+
+3. COVERAGE: situations that must be reachable. The clock is the end of the shortest trace
+  f_fifo  DW=1 DEPTH=4         C1_full                      reached   ok
+  f_fifo  DW=1 DEPTH=4         C2_full_after_wrap           reached   ok
+  f_fifo  DW=1 DEPTH=4         C3_followed_word_is_last     reached   ok
+  f_fifo  DW=1 DEPTH=4         C4_last_word_got_out         reached   ok
+  f_fifo  DW=1 DEPTH=4         C5_push_and_pop              reached   ok
+  f_fifo  DW=1 DEPTH=4         C6_refused                   reached   ok
+  f_fifo  DW=1 DEPTH=4         all other rules still proved     ok
+  f_fifo  DW=1 DEPTH=5         C1_full                      reached   ok
+  f_fifo  DW=1 DEPTH=5         C2_full_after_wrap           reached   ok
+  f_fifo  DW=1 DEPTH=5         C3_followed_word_is_last     reached   ok
+  f_fifo  DW=1 DEPTH=5         C4_last_word_got_out         reached   ok
+  f_fifo  DW=1 DEPTH=5         C5_push_and_pop              reached   ok
+  f_fifo  DW=1 DEPTH=5         C6_refused                   reached   ok
+  f_fifo  DW=1 DEPTH=5         all other rules still proved     ok
+  f_arb   N=4                  C1_longest_wait              reached   ok
+  f_arb   N=4                  C2_held_against_better       reached   ok
+  f_arb   N=4                  C3_gives_up                  reached   ok
+  f_arb   N=4                  C4_same_winner_twice         reached   ok
+  f_arb   N=4                  C5_wrap                      reached   ok
+  f_arb   N=4                  all other rules still proved     ok
+  f_merge N=2 DW=1 DEPTH=2     C1_all_full                  reached   ok
+  f_merge N=2 DW=1 DEPTH=2     C2_longest_wait              reached   ok
+  f_merge N=2 DW=1 DEPTH=2     C3_word_got_out              reached   ok
+  f_merge N=2 DW=1 DEPTH=2     C4_stalled_full              reached   ok
+  f_merge N=2 DW=1 DEPTH=2     all other rules still proved     ok
+
+4. K-INDUCTION: engine cvc5, k = 2
+  f_fifo  DW=8 DEPTH=4   without lemmas fails at F4_stable, 0.2 s   ok
+  f_arb   N=4            without lemmas fails at A6_order, 0.2 s   ok
+  f_fifo  DW=8 DEPTH=1   with lemmas    PROVED, 0.2 s   ok
+  f_fifo  DW=8 DEPTH=4   with lemmas    PROVED, 2.0 s   ok
+  f_fifo  DW=8 DEPTH=5   with lemmas    PROVED, 3.7 s   ok
+  f_fifo  DW=8 DEPTH=8   with lemmas    PROVED, 9.3 s   ok
+  f_arb   N=2            with lemmas    PROVED, 0.4 s   ok
+  f_arb   N=4            with lemmas    PROVED, 1.8 s   ok
+  f_arb   N=5            with lemmas    PROVED, 7.4 s   ok
+  A larger k does not help without lemmas (FIFO, DW=1, DEPTH=2):
+    k=2   fails at F5_data   ok
+    k=5   fails at F5_data   ok
+    k=10  fails at F5_data   ok

@@ -4,7 +4,7 @@
   build_aig()  Verilog -> Yosys -> one and-inverter graph (AIGER file)
   pdr()        proves or refutes every assertion for unlimited time (ABC, PDR = IC3)
   build_smt2() Verilog -> Yosys -> SMT-LIB 2
-  smtbmc()     bounded check, k-induction or cover search (yosys-smtbmc + Z3)
+  smtbmc()     bounded check, k-induction or cover search (yosys-smtbmc + cvc5)
 """
 import glob, os, re, signal, subprocess, time
 
@@ -49,14 +49,17 @@ TO_AIG = ("memory_map; opt -full; async2sync; techmap; opt -fast; dffunmap; "
 
 
 def build_aig(aig, top, params=None, rtl=None, defines=(), ascii=False):
-    """Returns the names of the assertions in the order of the AIGER file."""
+    """Returns the names of the assertions in the order of the AIGER file, and how many
+    were deleted. Yosys deletes an assertion when it becomes the constant 1 while it
+    simplifies the logic. Such an assertion holds, so it needs no engine."""
     names = aig + ".names"
-    yosys(front(top, params, rtl, defines) + TO_AIG +
+    d, p = front(top, params, rtl, defines).split("flatten; ", 1)
+    yosys(d + f"flatten; tee -q -o {aig}.all select -list t:$assert; " + p + TO_AIG +
           f"tee -q -o {names} select -list t:$assert; "
           f"write_aiger {'-ascii' if ascii else ''} -zinit -symbols {aig}", aig)
-    # Yosys deletes an assertion when it becomes the constant 1 while it simplifies
-    # the logic. Such an assertion holds, so it needs no engine.
-    return [l.strip().split("/")[-1].split(".")[-1] for l in open(names) if "/" in l]
+    left, before = ([l.strip().split("/")[-1].split(".")[-1] for l in open(f) if "/" in l]
+                    for f in (names, aig + ".all"))
+    return left, len(before) - len(left)
 
 
 def pdr(aig, names, timeout=300):
@@ -92,4 +95,31 @@ def build_smt2(smt2, top, params=None, rtl=None, defines=()):
 
 
 def smtbmc(smt2, *args, timeout=600):
-    return run(["yosys-smtbmc", "-s", "z3", *map(str, args), smt2], timeout)
+    return run(["yosys-smtbmc", "-s", "cvc5", *map(str, args), smt2], timeout)
+
+
+def bmc(smt2, clocks, *args, timeout=600):
+    """Bounded check. Returns (first failing clock or None, names of failed assertions, seconds)."""
+    out, sec = smtbmc(smt2, "-t", clocks, *args, timeout=timeout)
+    if out is None:
+        return "timeout", [], sec
+    names = [n.split(".")[-1] for n in re.findall(r"Assert failed in \S+: (\S+)", out)]
+    if "Status: PASSED" in out:
+        return None, [], sec
+    steps = [int(x) for x in re.findall(r"Checking assertions in step (\d+)", out)]
+    if not names or not steps:
+        raise RuntimeError("cannot read the answer of yosys-smtbmc:\n" + out[-800:])
+    return steps[-1] + 1, names, sec
+
+
+def induction(smt2, k, *args, timeout=600):
+    """Returns ("PROVED" | "fails" | "timeout", names, seconds). Base case and step, both with k clocks."""
+    first, names, s1 = bmc(smt2, k + 1, timeout=timeout)
+    if first is not None:
+        return "base case fails", names, s1
+    out, s2 = smtbmc(smt2, "-i", "-t", k, *args, timeout=timeout)
+    if out is None:
+        return "timeout", [], s1 + s2
+    if "Temporal induction successful" in out and "Status: PASSED" in out:
+        return "PROVED", [], s1 + s2
+    return "fails", [n.split(".")[-1] for n in re.findall(r"Assert failed in \S+: (\S+)", out)], s1 + s2

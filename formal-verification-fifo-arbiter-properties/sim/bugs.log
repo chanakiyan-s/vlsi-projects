@@ -1,0 +1,34 @@
+Simulation: 20000 clocks. Column BMC: length of the shortest counterexample. The reset clocks are counted.
+
+bug                                                simulation      BMC  rules refuted by PDR
+full one word too early                                     6        6  F1
+full FIFO still accepts                                     7        7  F1 F4 F5
+empty FIFO still gives                                      3        3  F2 F4 F5
+write pointer wraps at 8, not at DEPTH                     15        9  F4 F5
+read pointer wraps one too early                           12        7  F4 F5
+push and pop together counts as push                       11        5  F1 F2 F3 F4 F5
+push and pop together counts as pop                        11        5  F1 F2 F3 F4 F5
+refused word overwrites memory                              8        8  F4 F5
+reset forgets the read pointer                              4        4  F4 F5
+RARE: one data value of 2^32 is damaged                MISSED        4  F5
+   3 more simulations of 1,000,000 clocks each   MISSED, MISSED, MISSED; PDR needed 0.1 s
+RARE: word lost after 100 full clocks in a row         MISSED  timeout  F1 F2 F3 F4 F5
+   3 more simulations of 1,000,000 clocks each   clock 79772, clock 218323, clock 71003; PDR needed 3.9 s
+turn moves on without a transfer                           13        4  A4 A5 A6
+grant stays after its requester gave up                    19        4  A2 A6
+better request steals a stalled grant                      13        4  A4 A6
+winner keeps the best place                                 4        4  A5 A6
+no wrap-around                                              3        3  A3 A6
+fixed priority instead of round robin                       4        4  A5 A6
+several grants at once                                      3        3  A1 A4 A6
+reset forgets the turn                                      3        3  A6
+every FIFO moves when one is read                           7        5  M1 M2 M3 M6 M7
+FIFO moves although the output stalls                       5        5  M1 M2 M3 M5 M6 M7
+arbiter does not know about the stall                       5        5  M5 M7
+arbiter believes there is always a stall                    7        6  M7
+data of all FIFOs mixed together                            4        4  M1 M2 M3 M5 M6 M7
+source number of the neighbour                              4        4  M1 M2 M3 M6 M7
+
+25 bugs: simulation caught 23, formal caught 25
+Rules that no bug has broken: M4
+TEST PASSED

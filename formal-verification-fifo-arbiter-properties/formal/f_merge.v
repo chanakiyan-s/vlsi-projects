@@ -1,3 +1,4 @@
+`include "prop.vh"
 // Proof harness: stream_merge + checker.
 module f_merge #(parameter N = 2, parameter DW = 1, parameter DEPTH = 2, parameter TIGHT = 0) (
     input wire clk, rst_in, out_ready, track,
@@ -21,4 +22,13 @@ module f_merge #(parameter N = 2, parameter DW = 1, parameter DEPTH = 2, paramet
     wire [CW-1:0] t_left;
     stream_merge #(.N(N), .DW(DW), .DEPTH(DEPTH)) dut (.*);
     merge_checker #(.N(N), .DW(DW), .DEPTH(DEPTH), .TIGHT(TIGHT)) chk (.*);
+
+`ifdef COVERS
+    always @(posedge clk) if (rst_n) begin       // "this never happens", must be refuted
+        `PROP(C1_all_full, in_ready != 0)
+        `PROP(C2_longest_wait, !(t_on && t_left == 1 && t_ahead == 0 && t_data == 0))
+        `PROP(C3_word_got_out, !(t_on && t_ahead == 0 && out_valid && out_ready && out_src == watch))
+        `PROP(C4_stalled_full, !(m_level == DEPTH && out_valid && !out_ready))
+    end
+`endif
 endmodule

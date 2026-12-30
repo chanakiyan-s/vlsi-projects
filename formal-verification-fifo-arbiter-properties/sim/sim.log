@@ -1,0 +1,29 @@
+fifo DW=1 DEPTH=1: 200016 clocks, 40545 words, 97349 clocks full, 694511 checks, 0 errors
+fifo DW=1 DEPTH=2: 200023 clocks, 62101 words, 60374 clocks full, 733664 checks, 0 errors
+fifo DW=8 DEPTH=1: 200016 clocks, 40545 words, 97349 clocks full, 694511 checks, 0 errors
+fifo DW=8 DEPTH=2: 200023 clocks, 62101 words, 60374 clocks full, 733664 checks, 0 errors
+fifo DW=8 DEPTH=3: 200034 clocks, 66098 words, 52162 clocks full, 740095 checks, 0 errors
+fifo DW=8 DEPTH=4: 200049 clocks, 68936 words, 48399 clocks full, 744010 checks, 0 errors
+fifo DW=8 DEPTH=5: 200004 clocks, 69905 words, 46282 clocks full, 745758 checks, 0 errors
+fifo DW=8 DEPTH=7: 200054 clocks, 70512 words, 43574 clocks full, 746500 checks, 0 errors
+fifo DW=8 DEPTH=8: 200021 clocks, 70467 words, 41422 clocks full, 746896 checks, 0 errors
+fifo DW=8 DEPTH=16: 200029 clocks, 78442 words, 30092 clocks full, 752586 checks, 0 errors
+fifo DW=13 DEPTH=12: 200057 clocks, 75289 words, 34054 clocks full, 750332 checks, 0 errors
+fifo DW=32 DEPTH=64: 200013 clocks, 98443 words, 6758 clocks full, 761528 checks, 0 errors
+arbiter N=1: 200010 clocks, longest wait 0 transfers, 199078 checks, 0 errors
+arbiter N=2: 200012 clocks, longest wait 1 transfers, 199087 checks, 0 errors
+arbiter N=3: 200014 clocks, longest wait 2 transfers, 199031 checks, 0 errors
+arbiter N=4: 200016 clocks, longest wait 3 transfers, 199054 checks, 0 errors
+arbiter N=5: 200018 clocks, longest wait 4 transfers, 199057 checks, 0 errors
+arbiter N=8: 200024 clocks, longest wait 7 transfers, 198994 checks, 0 errors
+arbiter N=13: 200034 clocks, longest wait 12 transfers, 199106 checks, 0 errors
+arbiter N=16: 200040 clocks, longest wait 15 transfers, 199050 checks, 0 errors
+merge N=1 DW=8 DEPTH=2: 200014 clocks, 60308 words, 671020 checks, 0 errors
+merge N=2 DW=1 DEPTH=2: 200025 clocks, 88030 words, 960668 checks, 0 errors
+merge N=2 DW=8 DEPTH=1: 200018 clocks, 69609 words, 902981 checks, 0 errors
+merge N=3 DW=8 DEPTH=3: 200053 clocks, 95705 words, 1187136 checks, 0 errors
+merge N=4 DW=8 DEPTH=4: 200037 clocks, 98985 words, 1390561 checks, 0 errors
+merge N=5 DW=16 DEPTH=2: 200018 clocks, 97840 words, 1589738 checks, 0 errors
+merge N=8 DW=32 DEPTH=8: 200037 clocks, 99817 words, 2186208 checks, 0 errors
+27 simulations, 19324824 checks, formal checkers silent in all of them
+TEST PASSED

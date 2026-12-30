@@ -1,0 +1,966 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog rtl/rr_arbiter.v rtl/stream_merge.v rtl/sync_fifo.v; synth -flatten -top stream_merge; check -assert; stat; write_verilog -noattr synth/stream_merge_netlist.v' --
+
+1. Executing Verilog-2005 frontend: rtl/rr_arbiter.v
+Parsing Verilog input from `rtl/rr_arbiter.v' to AST representation.
+Generating RTLIL representation for module `\rr_arbiter'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/stream_merge.v
+Parsing Verilog input from `rtl/stream_merge.v' to AST representation.
+Generating RTLIL representation for module `\stream_merge'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/sync_fifo.v
+Parsing Verilog input from `rtl/sync_fifo.v' to AST representation.
+Generating RTLIL representation for module `\sync_fifo'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \stream_merge
+Used module:     \sync_fifo
+Used module:     \rr_arbiter
+Parameter \DW = 8
+Parameter \DEPTH = 4
+
+4.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\sync_fifo'.
+Parameter \DW = 8
+Parameter \DEPTH = 4
+Generating RTLIL representation for module `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo'.
+Parameter \DW = 8
+Parameter \DEPTH = 4
+Found cached RTLIL representation for module `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo'.
+Parameter \DW = 8
+Parameter \DEPTH = 4
+Found cached RTLIL representation for module `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo'.
+Parameter \DW = 8
+Parameter \DEPTH = 4
+Found cached RTLIL representation for module `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo'.
+Parameter \N = 4
+
+4.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\rr_arbiter'.
+Parameter \N = 4
+Generating RTLIL representation for module `$paramod\rr_arbiter\N=s32'00000000000000000000000000000100'.
+
+4.1.4. Analyzing design hierarchy..
+Top module:  \stream_merge
+Used module:     $paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo
+Used module:     $paramod\rr_arbiter\N=s32'00000000000000000000000000000100
+
+4.1.5. Analyzing design hierarchy..
+Top module:  \stream_merge
+Used module:     $paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo
+Used module:     $paramod\rr_arbiter\N=s32'00000000000000000000000000000100
+Removing unused module `\sync_fifo'.
+Removing unused module `\rr_arbiter'.
+Removed 2 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/rr_arbiter.v:28$96 in module $paramod\rr_arbiter\N=s32'00000000000000000000000000000100.
+Marked 4 switch rules as full_case in process $proc$rtl/stream_merge.v:43$20 in module stream_merge.
+Marked 1 switch rules as full_case in process $proc$rtl/sync_fifo.v:43$73 in module $paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.
+Marked 1 switch rules as full_case in process $proc$rtl/sync_fifo.v:41$66 in module $paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 6 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~13 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\rr_arbiter\N=s32'00000000000000000000000000000100.$proc$rtl/rr_arbiter.v:28$96'.
+     1/2: $0\held[3:0]
+     2/2: $0\above[3:0]
+Creating decoders for process `\stream_merge.$proc$rtl/stream_merge.v:43$20'.
+     1/8: $4\out_src[1:0]
+     2/8: $4\out_data[7:0]
+     3/8: $3\out_src[1:0]
+     4/8: $3\out_data[7:0]
+     5/8: $2\out_src[1:0]
+     6/8: $2\out_data[7:0]
+     7/8: $1\out_src[1:0]
+     8/8: $1\out_data[7:0]
+Creating decoders for process `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:43$73'.
+     1/3: $0\count[2:0]
+     2/3: $0\rptr[1:0]
+     3/3: $0\wptr[1:0]
+Creating decoders for process `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:41$66'.
+     1/3: $1$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$72
+     2/3: $1$memwr$\mem$rtl/sync_fifo.v:41$60_DATA[7:0]$71
+     3/3: $1$memwr$\mem$rtl/sync_fifo.v:41$60_ADDR[1:0]$70
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\stream_merge.\out_data' from process `\stream_merge.$proc$rtl/stream_merge.v:43$20'.
+No latch inferred for signal `\stream_merge.\out_src' from process `\stream_merge.$proc$rtl/stream_merge.v:43$20'.
+No latch inferred for signal `\stream_merge.\i' from process `\stream_merge.$proc$rtl/stream_merge.v:43$20'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\rr_arbiter\N=s32'00000000000000000000000000000100.\above' using process `$paramod\rr_arbiter\N=s32'00000000000000000000000000000100.$proc$rtl/rr_arbiter.v:28$96'.
+  created $dff cell `$procdff$168' with positive edge clock.
+Creating register for signal `$paramod\rr_arbiter\N=s32'00000000000000000000000000000100.\held' using process `$paramod\rr_arbiter\N=s32'00000000000000000000000000000100.$proc$rtl/rr_arbiter.v:28$96'.
+  created $dff cell `$procdff$169' with positive edge clock.
+Creating register for signal `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.\wptr' using process `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:43$73'.
+  created $dff cell `$procdff$170' with positive edge clock.
+Creating register for signal `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.\rptr' using process `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:43$73'.
+  created $dff cell `$procdff$171' with positive edge clock.
+Creating register for signal `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.\count' using process `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:43$73'.
+  created $dff cell `$procdff$172' with positive edge clock.
+Creating register for signal `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:41$60_ADDR' using process `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:41$66'.
+  created $dff cell `$procdff$173' with positive edge clock.
+Creating register for signal `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:41$60_DATA' using process `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:41$66'.
+  created $dff cell `$procdff$174' with positive edge clock.
+Creating register for signal `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$memwr$\mem$rtl/sync_fifo.v:41$60_EN' using process `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:41$66'.
+  created $dff cell `$procdff$175' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `$paramod\rr_arbiter\N=s32'00000000000000000000000000000100.$proc$rtl/rr_arbiter.v:28$96'.
+Removing empty process `$paramod\rr_arbiter\N=s32'00000000000000000000000000000100.$proc$rtl/rr_arbiter.v:28$96'.
+Found and cleaned up 4 empty switches in `\stream_merge.$proc$rtl/stream_merge.v:43$20'.
+Removing empty process `stream_merge.$proc$rtl/stream_merge.v:43$20'.
+Found and cleaned up 5 empty switches in `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:43$73'.
+Removing empty process `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:43$73'.
+Found and cleaned up 1 empty switch in `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:41$66'.
+Removing empty process `$paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.$proc$rtl/sync_fifo.v:41$66'.
+Cleaned up 13 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\rr_arbiter\N=s32'00000000000000000000000000000100.
+<suppressed ~6 debug messages>
+Optimizing module stream_merge.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.
+<suppressed ~4 debug messages>
+
+4.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\rr_arbiter\N=s32'00000000000000000000000000000100.
+Deleting now unused module $paramod$652e6e332cd2b5d63d1379f259bc4b765b32f786\sync_fifo.
+<suppressed ~5 debug messages>
+
+4.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+
+4.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+Removed 17 unused cells and 157 unused wires.
+<suppressed ~18 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module stream_merge...
+Found and reported 0 problems.
+
+4.7. Executing OPT pass (performing simple optimizations).
+
+4.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+
+4.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stream_merge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+4.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stream_merge.
+    Consolidated identical input bits for $mux cell $flatten\src[0].u_fifo.$procmux$160:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\src[0].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69
+      New ports: A=1'0, B=1'1, Y=$flatten\src[0].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0]
+      New connections: $flatten\src[0].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [7:1] = { $flatten\src[0].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[0].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[0].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[0].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[0].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[0].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[0].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] }
+    Consolidated identical input bits for $mux cell $flatten\src[1].u_fifo.$procmux$160:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\src[1].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69
+      New ports: A=1'0, B=1'1, Y=$flatten\src[1].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0]
+      New connections: $flatten\src[1].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [7:1] = { $flatten\src[1].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[1].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[1].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[1].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[1].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[1].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[1].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] }
+    Consolidated identical input bits for $mux cell $flatten\src[2].u_fifo.$procmux$160:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\src[2].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69
+      New ports: A=1'0, B=1'1, Y=$flatten\src[2].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0]
+      New connections: $flatten\src[2].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [7:1] = { $flatten\src[2].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[2].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[2].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[2].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[2].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[2].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[2].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] }
+    Consolidated identical input bits for $mux cell $flatten\src[3].u_fifo.$procmux$160:
+      Old ports: A=8'00000000, B=8'11111111, Y=$flatten\src[3].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69
+      New ports: A=1'0, B=1'1, Y=$flatten\src[3].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0]
+      New connections: $flatten\src[3].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [7:1] = { $flatten\src[3].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[3].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[3].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[3].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[3].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[3].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] $flatten\src[3].u_fifo.$0$memwr$\mem$rtl/sync_fifo.v:41$60_EN[7:0]$69 [0] }
+  Optimizing cells in module \stream_merge.
+Performed a total of 4 changes.
+
+4.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+
+4.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+
+4.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stream_merge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+4.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stream_merge.
+Performed a total of 0 changes.
+
+4.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+
+4.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+
+4.7.16. Finished OPT passes. (There is nothing left to do.)
+
+4.8. Executing FSM pass (extract and optimize FSM).
+
+4.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+4.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+
+4.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.9. Executing OPT pass (performing simple optimizations).
+
+4.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+
+4.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stream_merge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+4.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stream_merge.
+Performed a total of 0 changes.
+
+4.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\u_arb.$procdff$169 ($dff) from module stream_merge (D = \u_arb.gnt, Q = \u_arb.held, rval = 4'0000).
+Adding SRST signal on $flatten\u_arb.$procdff$168 ($dff) from module stream_merge (D = $flatten\u_arb.$procmux$113_Y, Q = \u_arb.above, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$182 ($sdff) from module stream_merge (D = $flatten\u_arb.$not$rtl/rr_arbiter.v:33$103_Y, Q = \u_arb.above).
+Adding SRST signal on $flatten\src[3].u_fifo.$procdff$172 ($dff) from module stream_merge (D = $flatten\src[3].u_fifo.$procmux$144_Y, Q = \src[3].u_fifo.count, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$186 ($sdff) from module stream_merge (D = $flatten\src[3].u_fifo.$procmux$144_Y, Q = \src[3].u_fifo.count).
+Adding SRST signal on $flatten\src[3].u_fifo.$procdff$171 ($dff) from module stream_merge (D = $flatten\src[3].u_fifo.$procmux$149_Y, Q = \src[3].u_fifo.rptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$190 ($sdff) from module stream_merge (D = $flatten\src[3].u_fifo.$ternary$rtl/sync_fifo.v:48$80_Y, Q = \src[3].u_fifo.rptr).
+Adding SRST signal on $flatten\src[3].u_fifo.$procdff$170 ($dff) from module stream_merge (D = $flatten\src[3].u_fifo.$procmux$154_Y, Q = \src[3].u_fifo.wptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$192 ($sdff) from module stream_merge (D = $flatten\src[3].u_fifo.$ternary$rtl/sync_fifo.v:47$77_Y, Q = \src[3].u_fifo.wptr).
+Adding SRST signal on $flatten\src[2].u_fifo.$procdff$172 ($dff) from module stream_merge (D = $flatten\src[2].u_fifo.$procmux$144_Y, Q = \src[2].u_fifo.count, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$194 ($sdff) from module stream_merge (D = $flatten\src[2].u_fifo.$procmux$144_Y, Q = \src[2].u_fifo.count).
+Adding SRST signal on $flatten\src[2].u_fifo.$procdff$171 ($dff) from module stream_merge (D = $flatten\src[2].u_fifo.$procmux$149_Y, Q = \src[2].u_fifo.rptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$198 ($sdff) from module stream_merge (D = $flatten\src[2].u_fifo.$ternary$rtl/sync_fifo.v:48$80_Y, Q = \src[2].u_fifo.rptr).
+Adding SRST signal on $flatten\src[2].u_fifo.$procdff$170 ($dff) from module stream_merge (D = $flatten\src[2].u_fifo.$procmux$154_Y, Q = \src[2].u_fifo.wptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$200 ($sdff) from module stream_merge (D = $flatten\src[2].u_fifo.$ternary$rtl/sync_fifo.v:47$77_Y, Q = \src[2].u_fifo.wptr).
+Adding SRST signal on $flatten\src[1].u_fifo.$procdff$172 ($dff) from module stream_merge (D = $flatten\src[1].u_fifo.$procmux$144_Y, Q = \src[1].u_fifo.count, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$202 ($sdff) from module stream_merge (D = $flatten\src[1].u_fifo.$procmux$144_Y, Q = \src[1].u_fifo.count).
+Adding SRST signal on $flatten\src[1].u_fifo.$procdff$171 ($dff) from module stream_merge (D = $flatten\src[1].u_fifo.$procmux$149_Y, Q = \src[1].u_fifo.rptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$206 ($sdff) from module stream_merge (D = $flatten\src[1].u_fifo.$ternary$rtl/sync_fifo.v:48$80_Y, Q = \src[1].u_fifo.rptr).
+Adding SRST signal on $flatten\src[1].u_fifo.$procdff$170 ($dff) from module stream_merge (D = $flatten\src[1].u_fifo.$procmux$154_Y, Q = \src[1].u_fifo.wptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$208 ($sdff) from module stream_merge (D = $flatten\src[1].u_fifo.$ternary$rtl/sync_fifo.v:47$77_Y, Q = \src[1].u_fifo.wptr).
+Adding SRST signal on $flatten\src[0].u_fifo.$procdff$172 ($dff) from module stream_merge (D = $flatten\src[0].u_fifo.$procmux$144_Y, Q = \src[0].u_fifo.count, rval = 3'000).
+Adding EN signal on $auto$ff.cc:266:slice$210 ($sdff) from module stream_merge (D = $flatten\src[0].u_fifo.$procmux$144_Y, Q = \src[0].u_fifo.count).
+Adding SRST signal on $flatten\src[0].u_fifo.$procdff$171 ($dff) from module stream_merge (D = $flatten\src[0].u_fifo.$procmux$149_Y, Q = \src[0].u_fifo.rptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$214 ($sdff) from module stream_merge (D = $flatten\src[0].u_fifo.$ternary$rtl/sync_fifo.v:48$80_Y, Q = \src[0].u_fifo.rptr).
+Adding SRST signal on $flatten\src[0].u_fifo.$procdff$170 ($dff) from module stream_merge (D = $flatten\src[0].u_fifo.$procmux$154_Y, Q = \src[0].u_fifo.wptr, rval = 2'00).
+Adding EN signal on $auto$ff.cc:266:slice$216 ($sdff) from module stream_merge (D = $flatten\src[0].u_fifo.$ternary$rtl/sync_fifo.v:47$77_Y, Q = \src[0].u_fifo.wptr).
+
+4.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+Removed 25 unused cells and 25 unused wires.
+<suppressed ~26 debug messages>
+
+4.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+<suppressed ~4 debug messages>
+
+4.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stream_merge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+4.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stream_merge.
+Performed a total of 0 changes.
+
+4.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+
+4.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+
+4.9.16. Finished OPT passes. (There is nothing left to do.)
+
+4.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from mux cell stream_merge.$procmux$131 ($mux).
+Removed top 1 bits (of 2) from wire stream_merge.$2\out_src[1:0].
+
+4.11. Executing PEEPOPT pass (run peephole optimizers).
+
+4.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module stream_merge:
+  creating $macc model for $flatten\src[0].u_fifo.$add$rtl/sync_fifo.v:47$76 ($add).
+  creating $macc model for $flatten\src[0].u_fifo.$add$rtl/sync_fifo.v:48$79 ($add).
+  creating $macc model for $flatten\src[0].u_fifo.$add$rtl/sync_fifo.v:49$83 ($add).
+  creating $macc model for $flatten\src[0].u_fifo.$sub$rtl/sync_fifo.v:50$86 ($sub).
+  creating $macc model for $flatten\src[1].u_fifo.$add$rtl/sync_fifo.v:47$76 ($add).
+  creating $macc model for $flatten\src[1].u_fifo.$add$rtl/sync_fifo.v:48$79 ($add).
+  creating $macc model for $flatten\src[1].u_fifo.$add$rtl/sync_fifo.v:49$83 ($add).
+  creating $macc model for $flatten\src[1].u_fifo.$sub$rtl/sync_fifo.v:50$86 ($sub).
+  creating $macc model for $flatten\src[2].u_fifo.$add$rtl/sync_fifo.v:47$76 ($add).
+  creating $macc model for $flatten\src[2].u_fifo.$add$rtl/sync_fifo.v:48$79 ($add).
+  creating $macc model for $flatten\src[2].u_fifo.$add$rtl/sync_fifo.v:49$83 ($add).
+  creating $macc model for $flatten\src[2].u_fifo.$sub$rtl/sync_fifo.v:50$86 ($sub).
+  creating $macc model for $flatten\src[3].u_fifo.$add$rtl/sync_fifo.v:47$76 ($add).
+  creating $macc model for $flatten\src[3].u_fifo.$add$rtl/sync_fifo.v:48$79 ($add).
+  creating $macc model for $flatten\src[3].u_fifo.$add$rtl/sync_fifo.v:49$83 ($add).
+  creating $macc model for $flatten\src[3].u_fifo.$sub$rtl/sync_fifo.v:50$86 ($sub).
+  creating $macc model for $flatten\u_arb.$add$rtl/rr_arbiter.v:23$91 ($add).
+  creating $macc model for $flatten\u_arb.$sub$rtl/rr_arbiter.v:33$101 ($sub).
+  creating $alu model for $macc $flatten\u_arb.$sub$rtl/rr_arbiter.v:33$101.
+  creating $alu model for $macc $flatten\u_arb.$add$rtl/rr_arbiter.v:23$91.
+  creating $alu model for $macc $flatten\src[3].u_fifo.$sub$rtl/sync_fifo.v:50$86.
+  creating $alu model for $macc $flatten\src[3].u_fifo.$add$rtl/sync_fifo.v:49$83.
+  creating $alu model for $macc $flatten\src[3].u_fifo.$add$rtl/sync_fifo.v:48$79.
+  creating $alu model for $macc $flatten\src[3].u_fifo.$add$rtl/sync_fifo.v:47$76.
+  creating $alu model for $macc $flatten\src[2].u_fifo.$sub$rtl/sync_fifo.v:50$86.
+  creating $alu model for $macc $flatten\src[2].u_fifo.$add$rtl/sync_fifo.v:49$83.
+  creating $alu model for $macc $flatten\src[2].u_fifo.$add$rtl/sync_fifo.v:48$79.
+  creating $alu model for $macc $flatten\src[2].u_fifo.$add$rtl/sync_fifo.v:47$76.
+  creating $alu model for $macc $flatten\src[1].u_fifo.$sub$rtl/sync_fifo.v:50$86.
+  creating $alu model for $macc $flatten\src[1].u_fifo.$add$rtl/sync_fifo.v:49$83.
+  creating $alu model for $macc $flatten\src[1].u_fifo.$add$rtl/sync_fifo.v:48$79.
+  creating $alu model for $macc $flatten\src[1].u_fifo.$add$rtl/sync_fifo.v:47$76.
+  creating $alu model for $macc $flatten\src[0].u_fifo.$sub$rtl/sync_fifo.v:50$86.
+  creating $alu model for $macc $flatten\src[0].u_fifo.$add$rtl/sync_fifo.v:49$83.
+  creating $alu model for $macc $flatten\src[0].u_fifo.$add$rtl/sync_fifo.v:48$79.
+  creating $alu model for $macc $flatten\src[0].u_fifo.$add$rtl/sync_fifo.v:47$76.
+  creating $alu cell for $flatten\src[0].u_fifo.$add$rtl/sync_fifo.v:47$76: $auto$alumacc.cc:485:replace_alu$219
+  creating $alu cell for $flatten\src[0].u_fifo.$add$rtl/sync_fifo.v:48$79: $auto$alumacc.cc:485:replace_alu$222
+  creating $alu cell for $flatten\src[0].u_fifo.$add$rtl/sync_fifo.v:49$83: $auto$alumacc.cc:485:replace_alu$225
+  creating $alu cell for $flatten\src[0].u_fifo.$sub$rtl/sync_fifo.v:50$86: $auto$alumacc.cc:485:replace_alu$228
+  creating $alu cell for $flatten\src[1].u_fifo.$add$rtl/sync_fifo.v:47$76: $auto$alumacc.cc:485:replace_alu$231
+  creating $alu cell for $flatten\src[1].u_fifo.$add$rtl/sync_fifo.v:48$79: $auto$alumacc.cc:485:replace_alu$234
+  creating $alu cell for $flatten\src[1].u_fifo.$add$rtl/sync_fifo.v:49$83: $auto$alumacc.cc:485:replace_alu$237
+  creating $alu cell for $flatten\src[1].u_fifo.$sub$rtl/sync_fifo.v:50$86: $auto$alumacc.cc:485:replace_alu$240
+  creating $alu cell for $flatten\src[2].u_fifo.$add$rtl/sync_fifo.v:47$76: $auto$alumacc.cc:485:replace_alu$243
+  creating $alu cell for $flatten\src[2].u_fifo.$add$rtl/sync_fifo.v:48$79: $auto$alumacc.cc:485:replace_alu$246
+  creating $alu cell for $flatten\src[2].u_fifo.$add$rtl/sync_fifo.v:49$83: $auto$alumacc.cc:485:replace_alu$249
+  creating $alu cell for $flatten\src[2].u_fifo.$sub$rtl/sync_fifo.v:50$86: $auto$alumacc.cc:485:replace_alu$252
+  creating $alu cell for $flatten\src[3].u_fifo.$add$rtl/sync_fifo.v:47$76: $auto$alumacc.cc:485:replace_alu$255
+  creating $alu cell for $flatten\src[3].u_fifo.$add$rtl/sync_fifo.v:48$79: $auto$alumacc.cc:485:replace_alu$258
+  creating $alu cell for $flatten\src[3].u_fifo.$add$rtl/sync_fifo.v:49$83: $auto$alumacc.cc:485:replace_alu$261
+  creating $alu cell for $flatten\src[3].u_fifo.$sub$rtl/sync_fifo.v:50$86: $auto$alumacc.cc:485:replace_alu$264
+  creating $alu cell for $flatten\u_arb.$add$rtl/rr_arbiter.v:23$91: $auto$alumacc.cc:485:replace_alu$267
+  creating $alu cell for $flatten\u_arb.$sub$rtl/rr_arbiter.v:33$101: $auto$alumacc.cc:485:replace_alu$270
+  created 18 $alu and 0 $macc cells.
+
+4.14. Executing SHARE pass (SAT-based resource sharing).
+Found 4 cells in module stream_merge that may be considered for resource sharing.
+  Analyzing resource sharing options for $flatten\src[3].u_fifo.$memrd$\mem$rtl/sync_fifo.v:38$65 ($memrd):
+    Found 1 activation_patterns using ctrl signal \u_arb.gnt [3].
+    No candidates found.
+  Analyzing resource sharing options for $flatten\src[2].u_fifo.$memrd$\mem$rtl/sync_fifo.v:38$65 ($memrd):
+    Found 1 activation_patterns using ctrl signal \u_arb.gnt [2].
+    No candidates found.
+  Analyzing resource sharing options for $flatten\src[1].u_fifo.$memrd$\mem$rtl/sync_fifo.v:38$65 ($memrd):
+    Found 1 activation_patterns using ctrl signal \u_arb.gnt [1].
+    No candidates found.
+  Analyzing resource sharing options for $flatten\src[0].u_fifo.$memrd$\mem$rtl/sync_fifo.v:38$65 ($memrd):
+    Found 1 activation_patterns using ctrl signal \u_arb.gnt [0].
+    No candidates found.
+
+4.15. Executing OPT pass (performing simple optimizations).
+
+4.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+
+4.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stream_merge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+4.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stream_merge.
+Performed a total of 0 changes.
+
+4.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+
+4.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+
+4.15.9. Finished OPT passes. (There is nothing left to do.)
+
+4.16. Executing MEMORY pass.
+
+4.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing stream_merge.src[0].u_fifo.mem write port 0.
+  Analyzing stream_merge.src[1].u_fifo.mem write port 0.
+  Analyzing stream_merge.src[2].u_fifo.mem write port 0.
+  Analyzing stream_merge.src[3].u_fifo.mem write port 0.
+
+4.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\src[0].u_fifo.mem'[0] in module `\stream_merge': no output FF found.
+Checking read port `\src[1].u_fifo.mem'[0] in module `\stream_merge': no output FF found.
+Checking read port `\src[2].u_fifo.mem'[0] in module `\stream_merge': no output FF found.
+Checking read port `\src[3].u_fifo.mem'[0] in module `\stream_merge': no output FF found.
+Checking read port address `\src[0].u_fifo.mem'[0] in module `\stream_merge': merged address FF to cell.
+Checking read port address `\src[1].u_fifo.mem'[0] in module `\stream_merge': merged address FF to cell.
+Checking read port address `\src[2].u_fifo.mem'[0] in module `\stream_merge': merged address FF to cell.
+Checking read port address `\src[3].u_fifo.mem'[0] in module `\stream_merge': merged address FF to cell.
+
+4.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+
+4.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+
+4.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+
+4.18. Executing OPT pass (performing simple optimizations).
+
+4.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+<suppressed ~17 debug messages>
+
+4.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+Removed 0 unused cells and 17 unused wires.
+<suppressed ~1 debug messages>
+
+4.18.5. Finished fast OPT passes.
+
+4.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \src[0].u_fifo.mem in module \stream_merge:
+  created 4 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 0 of stream_merge.src[0].u_fifo.mem: $\src[0].u_fifo.mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+Mapping memory \src[1].u_fifo.mem in module \stream_merge:
+  created 4 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 0 of stream_merge.src[1].u_fifo.mem: $\src[1].u_fifo.mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+Mapping memory \src[2].u_fifo.mem in module \stream_merge:
+  created 4 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 0 of stream_merge.src[2].u_fifo.mem: $\src[2].u_fifo.mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+Mapping memory \src[3].u_fifo.mem in module \stream_merge:
+  created 4 $dff cells and 0 static cells of width 8.
+Extracted addr FF from read port 0 of stream_merge.src[3].u_fifo.mem: $\src[3].u_fifo.mem$rdreg[0]
+  read interface: 1 $dff and 3 $mux cells.
+  write interface: 4 write mux blocks.
+
+4.20. Executing OPT pass (performing simple optimizations).
+
+4.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+<suppressed ~16 debug messages>
+
+4.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stream_merge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stream_merge.
+    Consolidated identical input bits for $mux cell $procmux$125:
+      Old ports: A={ 1'0 \u_arb.gnt [1] }, B={ 1'1 \u_arb.gnt [1] }, Y=$3\out_src[1:0]
+      New ports: A=1'0, B=1'1, Y=$3\out_src[1:0] [1]
+      New connections: $3\out_src[1:0] [0] = \u_arb.gnt [1]
+  Optimizing cells in module \stream_merge.
+Performed a total of 1 changes.
+
+4.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.20.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $flatten\src[0].u_fifo.$procmux$144 in front of them:
+        $auto$alumacc.cc:485:replace_alu$228
+        $auto$alumacc.cc:485:replace_alu$225
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\src[1].u_fifo.$procmux$144 in front of them:
+        $auto$alumacc.cc:485:replace_alu$240
+        $auto$alumacc.cc:485:replace_alu$237
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\src[2].u_fifo.$procmux$144 in front of them:
+        $auto$alumacc.cc:485:replace_alu$252
+        $auto$alumacc.cc:485:replace_alu$249
+
+    Found cells that share an operand and can be merged by moving the $mux $flatten\src[3].u_fifo.$procmux$144 in front of them:
+        $auto$alumacc.cc:485:replace_alu$264
+        $auto$alumacc.cc:485:replace_alu$261
+
+4.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $\src[0].u_fifo.mem$rdreg[0] ($dff) from module stream_merge (D = $auto$rtlil.cc:2498:Mux$279, Q = $\src[0].u_fifo.mem$rdreg[0]$q, rval = 2'00).
+Adding SRST signal on $\src[1].u_fifo.mem$rdreg[0] ($dff) from module stream_merge (D = $auto$rtlil.cc:2498:Mux$284, Q = $\src[1].u_fifo.mem$rdreg[0]$q, rval = 2'00).
+Adding SRST signal on $\src[2].u_fifo.mem$rdreg[0] ($dff) from module stream_merge (D = $auto$rtlil.cc:2498:Mux$289, Q = $\src[2].u_fifo.mem$rdreg[0]$q, rval = 2'00).
+Adding SRST signal on $\src[3].u_fifo.mem$rdreg[0] ($dff) from module stream_merge (D = $auto$rtlil.cc:2498:Mux$294, Q = $\src[3].u_fifo.mem$rdreg[0]$q, rval = 2'00).
+
+4.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+Removed 4 unused cells and 68 unused wires.
+<suppressed ~5 debug messages>
+
+4.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+<suppressed ~9 debug messages>
+
+4.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stream_merge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~42 debug messages>
+
+4.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stream_merge.
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$496:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$497
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$497 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$497 [2] $auto$rtlil.cc:2498:Mux$497 [0] } = { $auto$rtlil.cc:2498:Mux$497 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$503:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$504
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$504 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$504 [2] $auto$rtlil.cc:2498:Mux$504 [0] } = { $auto$rtlil.cc:2498:Mux$504 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$510:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$511
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$511 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$511 [2] $auto$rtlil.cc:2498:Mux$511 [0] } = { $auto$rtlil.cc:2498:Mux$511 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:244:merge_operators$517:
+      Old ports: A=3'111, B=3'001, Y=$auto$rtlil.cc:2498:Mux$518
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:2498:Mux$518 [1]
+      New connections: { $auto$rtlil.cc:2498:Mux$518 [2] $auto$rtlil.cc:2498:Mux$518 [0] } = { $auto$rtlil.cc:2498:Mux$518 [1] 1'1 }
+  Optimizing cells in module \stream_merge.
+Performed a total of 4 changes.
+
+4.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.20.14. Executing OPT_SHARE pass.
+
+4.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\src[3].u_fifo.mem[3]$450 ($dff) from module stream_merge (D = \in_data [31:24], Q = \src[3].u_fifo.mem[3]).
+Adding EN signal on $memory\src[3].u_fifo.mem[2]$448 ($dff) from module stream_merge (D = \in_data [31:24], Q = \src[3].u_fifo.mem[2]).
+Adding EN signal on $memory\src[3].u_fifo.mem[1]$446 ($dff) from module stream_merge (D = \in_data [31:24], Q = \src[3].u_fifo.mem[1]).
+Adding EN signal on $memory\src[3].u_fifo.mem[0]$444 ($dff) from module stream_merge (D = \in_data [31:24], Q = \src[3].u_fifo.mem[0]).
+Adding EN signal on $memory\src[2].u_fifo.mem[3]$401 ($dff) from module stream_merge (D = \in_data [23:16], Q = \src[2].u_fifo.mem[3]).
+Adding EN signal on $memory\src[2].u_fifo.mem[2]$399 ($dff) from module stream_merge (D = \in_data [23:16], Q = \src[2].u_fifo.mem[2]).
+Adding EN signal on $memory\src[2].u_fifo.mem[1]$397 ($dff) from module stream_merge (D = \in_data [23:16], Q = \src[2].u_fifo.mem[1]).
+Adding EN signal on $memory\src[2].u_fifo.mem[0]$395 ($dff) from module stream_merge (D = \in_data [23:16], Q = \src[2].u_fifo.mem[0]).
+Adding EN signal on $memory\src[1].u_fifo.mem[3]$352 ($dff) from module stream_merge (D = \in_data [15:8], Q = \src[1].u_fifo.mem[3]).
+Adding EN signal on $memory\src[1].u_fifo.mem[2]$350 ($dff) from module stream_merge (D = \in_data [15:8], Q = \src[1].u_fifo.mem[2]).
+Adding EN signal on $memory\src[1].u_fifo.mem[1]$348 ($dff) from module stream_merge (D = \in_data [15:8], Q = \src[1].u_fifo.mem[1]).
+Adding EN signal on $memory\src[1].u_fifo.mem[0]$346 ($dff) from module stream_merge (D = \in_data [15:8], Q = \src[1].u_fifo.mem[0]).
+Adding EN signal on $memory\src[0].u_fifo.mem[3]$303 ($dff) from module stream_merge (D = \in_data [7:0], Q = \src[0].u_fifo.mem[3]).
+Adding EN signal on $memory\src[0].u_fifo.mem[2]$301 ($dff) from module stream_merge (D = \in_data [7:0], Q = \src[0].u_fifo.mem[2]).
+Adding EN signal on $memory\src[0].u_fifo.mem[1]$299 ($dff) from module stream_merge (D = \in_data [7:0], Q = \src[0].u_fifo.mem[1]).
+Adding EN signal on $memory\src[0].u_fifo.mem[0]$297 ($dff) from module stream_merge (D = \in_data [7:0], Q = \src[0].u_fifo.mem[0]).
+
+4.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+Removed 16 unused cells and 25 unused wires.
+<suppressed ~17 debug messages>
+
+4.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+<suppressed ~4 debug messages>
+
+4.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \stream_merge..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+4.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \stream_merge.
+Performed a total of 0 changes.
+
+4.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.20.22. Executing OPT_SHARE pass.
+
+4.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+
+4.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+
+4.20.26. Finished OPT passes. (There is nothing left to do.)
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~852 debug messages>
+
+4.22. Executing OPT pass (performing simple optimizations).
+
+4.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+<suppressed ~229 debug messages>
+
+4.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+<suppressed ~129 debug messages>
+Removed a total of 43 cells.
+
+4.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$753 ($_SDFFE_PN0P_) from module stream_merge.
+
+4.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+Removed 36 unused cells and 480 unused wires.
+<suppressed ~37 debug messages>
+
+4.22.5. Rerunning OPT passes. (Removed registers in this run.)
+
+4.22.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+<suppressed ~2 debug messages>
+
+4.22.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+Removed a total of 0 cells.
+
+4.22.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.22.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+
+4.22.10. Finished fast OPT passes.
+
+4.23. Executing ABC pass (technology mapping using ABC).
+
+4.23.1. Extracting gate netlist of module `\stream_merge' to `<abc-temp-dir>/input.blif'..
+Extracted 381 gates and 560 wires to a netlist network with 177 inputs and 88 outputs.
+
+4.23.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:       26
+ABC RESULTS:               NOR cells:        8
+ABC RESULTS:               MUX cells:      135
+ABC RESULTS:              XNOR cells:        5
+ABC RESULTS:              NAND cells:       16
+ABC RESULTS:               XOR cells:       23
+ABC RESULTS:               AND cells:       18
+ABC RESULTS:             ORNOT cells:       11
+ABC RESULTS:                OR cells:       42
+ABC RESULTS:            ANDNOT cells:       55
+ABC RESULTS:        internal signals:      295
+ABC RESULTS:           input signals:      177
+ABC RESULTS:          output signals:       88
+Removing temp directory.
+
+4.24. Executing OPT pass (performing simple optimizations).
+
+4.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stream_merge.
+<suppressed ~34 debug messages>
+
+4.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\stream_merge'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \stream_merge..
+Removed 5 unused cells and 386 unused wires.
+<suppressed ~13 debug messages>
+
+4.24.5. Finished fast OPT passes.
+
+4.25. Executing HIERARCHY pass (managing design hierarchy).
+
+4.25.1. Analyzing design hierarchy..
+Top module:  \stream_merge
+
+4.25.2. Analyzing design hierarchy..
+Top module:  \stream_merge
+Removed 0 unused modules.
+
+4.26. Printing statistics.
+
+=== stream_merge ===
+
+   Number of wires:                390
+   Number of wire bits:            722
+   Number of public wires:          89
+   Number of public wire bits:     409
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                503
+     $_ANDNOT_                      54
+     $_AND_                         18
+     $_DFFE_PP_                    128
+     $_MUX_                        135
+     $_NAND_                        15
+     $_NOR_                          8
+     $_NOT_                         21
+     $_ORNOT_                       11
+     $_OR_                          42
+     $_SDFFE_PN0P_                  31
+     $_SDFF_PN0_                     8
+     $_SDFF_PP0_                     4
+     $_XNOR_                         5
+     $_XOR_                         23
+
+4.27. Executing CHECK pass (checking for obvious problems).
+Checking module stream_merge...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module stream_merge...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== stream_merge ===
+
+   Number of wires:                390
+   Number of wire bits:            722
+   Number of public wires:          89
+   Number of public wire bits:     409
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                503
+     $_ANDNOT_                      54
+     $_AND_                         18
+     $_DFFE_PP_                    128
+     $_MUX_                        135
+     $_NAND_                        15
+     $_NOR_                          8
+     $_NOT_                         21
+     $_ORNOT_                       11
+     $_OR_                          42
+     $_SDFFE_PN0P_                  31
+     $_SDFF_PN0_                     8
+     $_SDFF_PP0_                     4
+     $_XNOR_                         5
+     $_XOR_                         23
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\stream_merge'.
+
+End of script. Logfile hash: 6140847b98, CPU: user 0.32s system 0.01s, MEM: 17.96 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 26% 24x opt_expr (0 sec), 17% 1x abc (0 sec), ...
