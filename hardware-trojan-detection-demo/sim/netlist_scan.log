@@ -1,43 +1,43 @@
 102400 random blocks, 4096 samples per net, control limit 1/256
 --- clean core: 868 gates, 152 flip-flops
-  silent  :   2 nets          from $abc$2496$auto$ff.cc:704:flip_bits$2482, fsm
+  silent  :   0 nets          from -
   control :   0 nets          from -   (lowest influence 0.0325)
   dead end:   0 registers     -
-RESULT silent 0 FOUND
+RESULT silent 0 clean
 RESULT control 0 clean
 RESULT deadend 0 clean
 --- trojan 1: 912 gates, 152 flip-flops
-  silent  :   4 nets          from $abc$2706$auto$ff.cc:704:flip_bits$2702, fsm, round, state
+  silent  :   3 nets          from $abc$2706$auto$ff.cc:704:flip_bits$2702, fsm, round, state
   control :   5 nets          from fsm, round, state   (lowest influence 0.0000)
   dead end:   0 registers     -
 RESULT silent 1 FOUND
 RESULT control 1 FOUND
 RESULT deadend 1 missed
 --- trojan 2: 945 gates, 173 flip-flops
-  silent  :  57 nets          from $abc$2960$auto$ff.cc:704:flip_bits$2956, dead, fsm, g_t2.blocks
+  silent  :  50 nets          from dead, fsm, g_t2.blocks
   control :  14 nets          from dead, fsm, g_t2.blocks   (lowest influence 0.0000)
   dead end:   0 registers     -
 RESULT silent 2 FOUND
 RESULT control 2 FOUND
 RESULT deadend 2 missed
 --- trojan 3: 1018 gates, 154 flip-flops
-  silent  :  17 nets          from $abc$2967$auto$ff.cc:704:flip_bits$2963, fsm, g_t3.armed, leak
+  silent  :  14 nets          from $abc$2967$auto$ff.cc:704:flip_bits$2963, fsm, g_t3.armed, leak
   control :   8 nets          from $abc$2967$auto$ff.cc:704:flip_bits$2963, fsm, g_t3.armed   (lowest influence 0.0000)
   dead end:   0 registers     -
 RESULT silent 3 FOUND
 RESULT control 3 FOUND
 RESULT deadend 3 missed
 --- trojan 4: 1046 gates, 160 flip-flops
-  silent  :   6 nets          from fsm, g_t4.idx
+  silent  :   0 nets          from -
   control :   0 nets          from -   (lowest influence 0.0044)
   dead end:   0 registers     -
-RESULT silent 4 FOUND
+RESULT silent 4 missed
 RESULT control 4 missed
 RESULT deadend 4 missed
 --- trojan 5: 904 gates, 184 flip-flops
-  silent  :   3 nets          from $abc$2695$auto$ff.cc:704:flip_bits$2691, fsm, rk
+  silent  :   0 nets          from -
   control :   0 nets          from -   (lowest influence 0.0332)
   dead end:  32 registers     g_t5.burn
-RESULT silent 5 FOUND
+RESULT silent 5 missed
 RESULT control 5 missed
 RESULT deadend 5 FOUND

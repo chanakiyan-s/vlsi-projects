@@ -16,7 +16,7 @@ RESULT bounded 1 FOUND
 RESULT timing 1 clean
 --- trojan 2
   induction: deviation possible in round 31, state f1f214ff2550425c, hidden registers g_t2.blocks = 0x100000
-  bounded  : nothing in the first 48 clocks (61 s limit)
+  bounded  : nothing in the first 53 clocks (61 s limit)
   timing   : proved independent of key and data
 RESULT induction 2 FOUND
 RESULT bounded 2 missed
@@ -33,18 +33,3 @@ RESULT bounded 3 FOUND
 RESULT timing 3 clean
 --- trojan 4
   induction: deviation possible in round 31, state 1a01232cc11ac4f9, hidden registers g_t4.idx = 0x21
-  bounded  : input sequence found, 33 clocks from reset
-  block in: key 0dff298638e16d628be6 plaintext cf5c750ec9f5e5e2
-  REPLAY trojan 4: 33 trace clocks, 2 clocks with a wrong output
-  timing   : DEPENDS on key or data
-RESULT induction 4 FOUND
-RESULT bounded 4 FOUND
-RESULT timing 4 FOUND
---- trojan 5
-  induction: no deviation from any state that agrees with the specification
-  bounded  : nothing to search, all registers already proved equal to the specification
-  timing   : proved independent of key and data
-RESULT induction 5 clean
-RESULT bounded 5 clean
-RESULT timing 5 clean
-*** FORMAL RUN AS DOCUMENTED ***

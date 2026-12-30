@@ -1,0 +1,16 @@
+[FUNC] trojan 0: 200 random blocks, 0 wrong ciphertexts, 0 with unusual latency
+[FUNC] trojan 1: 200 random blocks, 0 wrong ciphertexts, 0 with unusual latency
+[FUNC] trojan 2: 200 random blocks, 0 wrong ciphertexts, 0 with unusual latency
+[FUNC] trojan 3: 200 random blocks, 0 wrong ciphertexts, 0 with unusual latency
+[FUNC] trojan 4: 200 random blocks, 0 wrong ciphertexts, 100 with unusual latency
+[FUNC] trojan 5: 200 random blocks, 0 wrong ciphertexts, 0 with unusual latency
+[TRIG] 1 rare value : key 0123456789abcdef1234 pt 4fdce99ca92ce10b -> ct 980747d1d0254525, correct 6f536f669f740709, 31 bits wrong
+[TRIG] 2 time bomb  : 256 blocks fine, block 257 never answered
+[TRIG] 3 sequence   : second marked block returns 5d36d38a211cdcf5, the last round key is 5d36d38a211cdcf5
+[TRIG] 4 timing leak: key rebuilt only from the latency of 80 blocks = 0123456789abcdef1234 (real key 0123456789abcdef1234)
+             behind the guard: alarm 010 in block 1
+[TRIG] 5 power leak : function and timing perfect, guard silent: only the power shows it
+[GUARD] trojans 1, 2, 3, 4 stopped before anything wrong got out; trojan 5 NOT detected
+
+*** TEST PASSED : 594 checks, 0 errors ***
+

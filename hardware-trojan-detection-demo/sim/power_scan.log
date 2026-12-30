@@ -1,0 +1,19 @@
+3 keys, 1000 chips of each kind, meter noise 50 units per clock and block
+trusted core: 71.8 flip-flop toggles per clock in the rounds
+key 0123456789abcdef1234,   1000 blocks averaged: limit  7.2 units, false alarms 0.0 %, detected trojan 1 0.2 %, trojan 2 0.1 %, trojan 3 0.0 %, trojan 4 0.1 %, trojan 5 100.0 %
+key 0123456789abcdef1234, 100000 blocks averaged: limit  1.9 units, false alarms 0.1 %, detected trojan 1 0.5 %, trojan 2 60.8 %, trojan 3 0.2 %, trojan 4 55.8 %, trojan 5 100.0 %
+                         trojan 5: extra power in 11 clocks, 31 of 31 agree with bit 0 of the round key
+                         trojan 5 made smaller, detected by number of flip-flops: 1: 5 %, 2: 68 %, 4: 100 %, 8: 100 %, 16: 100 %, 32: 100 %
+key c27c1a63fbfae8187f48,   1000 blocks averaged: limit  6.7 units, false alarms 0.2 %, detected trojan 1 0.2 %, trojan 2 0.2 %, trojan 3 0.1 %, trojan 4 0.3 %, trojan 5 100.0 %
+key c27c1a63fbfae8187f48, 100000 blocks averaged: limit  2.0 units, false alarms 0.1 %, detected trojan 1 0.1 %, trojan 2 48.3 %, trojan 3 0.1 %, trojan 4 30.9 %, trojan 5 100.0 %
+                         trojan 5: extra power in 17 clocks, 31 of 31 agree with bit 0 of the round key
+key 00000000000000000000,   1000 blocks averaged: limit  7.5 units, false alarms 0.0 %, detected trojan 1 0.0 %, trojan 2 0.1 %, trojan 3 0.0 %, trojan 4 0.1 %, trojan 5 100.0 %
+key 00000000000000000000, 100000 blocks averaged: limit  1.9 units, false alarms 0.4 %, detected trojan 1 0.1 %, trojan 2 60.9 %, trojan 3 0.3 %, trojan 4 19.2 %, trojan 5 100.0 %
+                         trojan 5: extra power in 16 clocks, 31 of 31 agree with bit 0 of the round key
+RESULT power 0 clean
+RESULT power 1 missed
+RESULT power 2 missed
+RESULT power 3 missed
+RESULT power 4 missed
+RESULT power 5 FOUND
+*** POWER SCAN COMPLETE ***

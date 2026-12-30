@@ -66,18 +66,21 @@ class Netlist:
         src += "\n return (" + ",".join(f"n{n}" for n in self.nets) + ",),(" + ",".join(self.var(d) for _, d in self.ff) + ",)"
         g = {}; exec(src, g); return g["f"]
 
-    def run_blocks(self, blocks, lanes, stimulus, seed=1):
-        """Runs `blocks` back-to-back blocks in every lane. stimulus(b, rng) returns the key bits
-        and the plaintext bits (lists of lane words). Yields the values of self.nets per clock."""
+    def run_blocks(self, blocks, lanes, stimulus, stalls=True, seed=1):
+        """Runs `blocks` blocks in every lane, one every 34 clocks. stimulus(b, rng) returns the
+        key bits and the plaintext bits (lists of lane words). Yields the values of self.nets per
+        clock. Blocks have idle clocks between them, and with `stalls` the receiver is sometimes
+        slow. Without this the idle state is never used, and normal logic looks suspicious."""
         f, rng, M = self.compile_step(), random.Random(seed), (1 << lanes) - 1
         one = {n: b[0] for n, b in self.ports.items() if len(b) == 1}
         st = (0,) * len(self.ff)
         for b in range(blocks):
             key, pt = stimulus(b, rng)
-            for c in range(32):
-                i = {one["rst_n"]: M, one["out_ready"]: M}
+            for c in range(34):
+                i = {one["rst_n"]: M}
+                # always ready in the last clock, so that the next block can enter
+                i[one["out_ready"]] = rng.getrandbits(lanes) if stalls and c < 33 else M
                 i[one["in_valid"]] = M if c == 0 else 0
-                # inputs are always driven, so that key and data also toggle between blocks
                 i.update(zip(self.ports["in_key"], key)); i.update(zip(self.ports["in_pt"], pt))
                 v, st = f(st, i, M)
                 yield v

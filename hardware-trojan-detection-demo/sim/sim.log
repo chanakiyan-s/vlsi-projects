@@ -1,0 +1,8 @@
+[T1] 4 published PRESENT-80 vectors: core, guarded core and reference model
+[T2] random traffic: core 1807 blocks (1502 back to back, 4252 stalled clocks), guarded core 604 blocks
+[T3] 80 one-hot keys and 64 one-hot plaintexts
+[T4] 140 resets at every point of a block, next block correct
+[T5] guard against 800 faulty blocks of 10 kinds: every one stopped, in the exact clock expected
+
+*** TEST PASSED : 1938598 checks, 0 errors ***
+

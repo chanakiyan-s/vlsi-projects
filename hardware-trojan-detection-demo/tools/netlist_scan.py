@@ -2,6 +2,7 @@
 """Three searches for suspicious logic in the gate-level netlist. None needs a golden design.
 
   silent  : nets that never change in many random blocks (idea of UCI, unused circuit identification)
+            100 blocks per lane, because an honest counter of a core may need time to count
   control : for every net, how often does flipping one of its inputs change it? A trigger that
             compares many bits is almost never influenced by any single one (idea of FANCI)
   dead end: registers from which no path leads to an output
@@ -9,7 +10,7 @@
 import re, sys, random
 from gates import Netlist, random_stimulus
 
-LANES, BLOCKS, SAMPLES, LIMIT = 2048, 50, 4096, 1 / 256
+LANES, BLOCKS, SAMPLES, LIMIT = 1024, 100, 4096, 1 / 256
 
 
 def silent(n):
